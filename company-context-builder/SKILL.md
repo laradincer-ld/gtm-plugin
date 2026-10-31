@@ -11,7 +11,7 @@ Every other skill in the family reads `company-context.md`: proposals take their
 
 **The context belongs to the company.** Keep it with the company's own files and the Claude project instructions. Never copy its content into a portable or shared skill or plugin, or into a personal repository; the skills stay portable because the facts live here. One exception: a plugin the company itself owns and distributes only internally (built and stored in the company's accounts, not a personal one) may carry the context file, as long as its skills read the file rather than copying facts into their own text. A packaged copy is a snapshot, so repackage it whenever the context changes.
 
-The method is plain markdown. `scripts/context_check.py` (next to this file) reports the state of a context file; `references/company-context.template.md` holds the sections; `references/optional-sections.md` holds the optional sections and the rules for out-of-scope sections, restricted files, employee names and price columns; `references/tool-stack.md` holds the tool-stack method.
+The method is plain markdown. `scripts/context_check.py` (next to this file) reports the state of a context file; `references/company-context.template.md` holds the sections; `references/extraction-rules.md` holds the rule for each kind of fact (read before extracting); `references/optional-sections.md` holds the optional sections and the rules for out-of-scope sections, restricted files, employee names and price columns; `references/tool-stack.md` holds the tool-stack method.
 
 ## Three modes
 
@@ -53,21 +53,16 @@ List each input in the context's "Kaynaklar" section: what it is, its date (or "
 
 ### 3. Extract, section by section
 
-Work through the sections in `references/company-context.template.md` in order. For each fact write one short line and its source: `(kaynak: nirengi-brosur-2025.pdf, s.3)` or `(kaynak: https://..., 2026-09-20)`. Put the section's date and main sources on the line under its heading, where every reader sees them.
+Read `references/extraction-rules.md` first; it holds the rule for each kind of fact. Work through the sections in `references/company-context.template.md` in order. For each fact write one short line and its source: `(kaynak: nirengi-brosur-2025.pdf, s.3)` or `(kaynak: https://..., 2026-09-20)`. Put the section's date and main sources on the line under its heading. In short:
 
-- **What counts as approved.** Text the company approved for external use (an intro paragraph, product descriptions, a reference with permission) is copied word for word and marked with where the approval comes from. Website or brochure copy is public but not necessarily approved for proposals; record it with "(web sitesinden; onaylı metin olarak teyit edilmeli)".
-- **Prices** come only from a price document the company uses, or a public pricing page recorded with its URL and capture date as "public list price". Never from memory, a competitor comparison, a blog or an estimate. Copy the numbers exactly, with currency, unit, VAT treatment and effective date. Several prices per item (Flex and Commit, monthly and annual) stay side by side as the source prints them, with the rule that picks the column right above the table; one table per currency. Add nothing the source does not print: no annual equivalents, converted currencies or break-even points inside the price table (a currency shown only as "$" is written as it appears, with a question if it matters). A calculation that helps can go below the table, labelled as a calculation.
-- **Rules** (discount limits, approvals, payment terms) come from whoever owns them: a sales-leadership note, a policy, a finance document. Write roles, not people.
-- **Proof points** need a source and a status: a measured result with permission, an anonymous reference, or a company claim that has not been verified ("şirketin iddiası; doğrulanmadı"). Marketing superlatives ("Türkiye'nin en hızlı SOC'u") are not proof points; leave them out or list them under open questions.
-- **Certifications and partner levels** are written with the status the source gives ("SOC 2 Type II: süreçte" is not "SOC 2 sertifikalı") and a validity date where there is one.
-- **ICP and competitors from data.** A CRM export can show where deals are won and lost; write the counts and the period ("Q1-Q3 2026: 12 fırsat, 7'si finans; kayıpların 3'ünde fiyat, rakip Kalkan"), and label anything beyond the counts as a hypothesis. One deal is an anecdote; the thresholds section says how many make a pattern (default 3).
-- **CRM amounts against the price list.** When both are present, compare each won deal's amount with what the list would give for its product. The differences show the real discount practice and what gets bundled (setup fees, services), and they expose data-quality problems. Write the result as counts and ranges under "İndirim ve onay" or as a question, never as a per-customer table in the context.
-- **Conflicts** between sources: write both with their sources, do not pick one silently, and add a question.
-- **Thresholds** are settings, not facts: fill "Eşikler" with the defaults from the template unless the company has its own. To change one limit, change only its number and keep the wording the check reads ("fiyat listesi 30 gün").
-- **Out of scope.** A section the company deliberately does not keep gets one line, `**Kapsam dışı (<rol>, <tarih>):** <ne, bilgi nerede>`, and is reported as a decision, not a gap: no question, no staleness. Only the user or the section's owner makes that call; missing materials are not a reason.
-- **Optional sections** (sales process and CRM rules, sending infrastructure, data providers, automation and warehouse, people and internal links) are written only when the materials or the user cover them; their absence is not a gap. See `references/optional-sections.md`.
-- Leave sections you have nothing for with a `[[SORU: ...]]` line rather than template text, so the gap is visible. Once the question list exists (step 4), give each marker its number from the list (`[[SORU S3: ...]]`) so the two stay linked; markers without a number are the low-priority ones. In an English context the labels are `[[QUESTION Q3: ...]]`, `(source: ...)` and `(hypothesis: ...)`.
-- **A finding covers only the data it rests on.** "No won deal shows a discount" is true only if every won deal was checked and matched; when two deals do not match the list, say what the others show and list those two as open.
+- Approved text is copied word for word with where the approval comes from; website or brochure copy is marked "(web sitesinden; onaylı metin olarak teyit edilmeli)".
+- Prices come only from a price document or a dated public pricing page, copied exactly, columns as the source prints them; nothing is added inside the table.
+- Rules come from their owner and name roles; proof points carry a source and a status; certifications and partner levels carry the status and validity the source gives.
+- CRM data gives counts with their period; anything beyond the counts is a hypothesis, and the threshold (default 3) makes a pattern. Compare CRM amounts with the price list when both are present.
+- Conflicting sources: write both and add a question. Thresholds: the template's defaults unless the company has its own.
+- A section the company deliberately does not keep gets `**Kapsam dışı (<rol>, <tarih>):** <ne, bilgi nerede>`; optional sections are written only when covered (`references/optional-sections.md`).
+- A section with nothing gets `[[SORU: ...]]`, numbered once the question list exists (`[[SORU S3: ...]]`). English contexts use `[[QUESTION Q3: ...]]`, `(source: ...)` and `(hypothesis: ...)`.
+- A finding covers only the data it rests on.
 
 ### 4. Gaps and questions
 
@@ -106,7 +101,7 @@ Write the result as a draft "Araçlar" section and ask whether to add it to the 
 ## Refresh
 
 1. Run `context_check.py` on the current context to see what is stale or empty. When you stop for approval, run it again on a draft copy with your proposed text, so the table you show has already been checked.
-2. Read the new evidence with the same data rules as above.
+2. Read the new evidence with the same data rules as above and the rules in `references/extraction-rules.md`.
 3. Build a **change table**: section, what it says now, proposed text, source, and whether it is evidence or hypothesis. Apply the thresholds: one lost deal or one customer remark is a signal to watch, not a new messaging line or a new competitor strength. Say how many independent sources support each change.
 4. **Show the table and wait for approval** before writing. A context changes what every other skill produces, so the user decides. If you also hand over a full draft of the updated file, its first line says it is an unapplied draft ("TASLAK: onay bekliyor, henüz uygulanmadı") and its change-log lines say "önerildi", not "eklendi".
 5. Apply the approved changes, update each changed section's date and sources, and add a line per change to "Değişiklik günlüğü" (date, section, change, source). Keep old prices in the log when a price list is replaced; the price section itself keeps one table in the layout proposal-builder reads.

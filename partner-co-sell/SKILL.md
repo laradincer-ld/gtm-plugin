@@ -1,17 +1,17 @@
 ---
 name: partner-co-sell
-description: Plans and reviews work done with a partner - a vendor, hyperscaler, reseller or integrator. Two jobs - a joint campaign plan (goal, target accounts, joint value, who does what, timeline, lead and registration rules, budget or MDF request, KPIs) and a partner QBR (results against plan from the user's data, what worked, issues, asks in both directions, next quarter), each with an internal version and a partner-facing version that carries no internal data. Reads partners, programmes, proof and thresholds from company-context; never commits budget, registers deals or sends anything. Use it for "ortak kampanya planı", "partner QBR", "co-sell planı", "MDF talebi", "Microsoft/Google/AWS ekibiyle ortak çalışma", or preparing a partner business review. Not for a company-wide GTM strategy (gtm-strategy-report), an existing customer's QBR (sales or KAM skills) or a single proposal (proposal-builder).
+description: Plans and reviews work done with a partner - a vendor, hyperscaler, reseller or integrator. Three jobs - a joint campaign plan (target accounts, joint value, roles, timeline, lead and registration rules, budget or MDF request, KPIs) and a partner QBR (results against plan from the user's data, issues, asks both ways, next quarter), each in an internal and a partner-facing version without internal data; and a deal registration check (which opportunities are ready to register, what is missing, conflicts, registrations about to lapse, drafts for the portal). Reads partners, programme rules, proof and thresholds from company-context; never commits budget, submits a registration or sends anything. Use it for "ortak kampanya planı", "partner QBR", "co-sell planı", "MDF talebi", "deal registration", "fırsat kaydı", or work with a Google, Microsoft or AWS team. Not for a company-wide GTM strategy (gtm-strategy-report), an existing customer's QBR (sales or KAM skills) or a single proposal (proposal-builder).
 ---
 
 # Partner Co-sell
 
 Work with a partner fails in predictable ways. A joint campaign is agreed in a friendly meeting and nobody owns the follow-up; leads come in and both sides call the same person; the plan promises a budget or a programme benefit nobody checked; and at the quarter's end the review is a slide of logos instead of numbers both sides recognise. The partner-facing material is the riskiest part: it is easy to paste in internal win rates, margins, loss reasons or another partner's performance.
 
-This skill makes two things, each in an internal and a partner-facing version: a joint campaign plan and a partner QBR.
+This skill makes three things: a joint campaign plan and a partner QBR, each in an internal and a partner-facing version, and a deal registration check.
 
-**Authority level: 2 (draft).** It never commits money or headcount, never registers a deal, never submits an MDF or programme request, and sends nothing. Budget, MDF, discounts, exclusivity and anything that binds the company are requests with an owner: `[[KARAR: ... · sahibi: <rol>]]`.
+**Authority level: 2 (draft).** It never commits money or headcount, never submits a deal registration, never submits an MDF or programme request, and sends nothing. Budget, MDF, discounts, exclusivity and anything that binds the company are requests with an owner: `[[KARAR: ... · sahibi: <rol>]]`.
 
-The method is plain markdown. `references/campaign-and-qbr.md` holds the section lists, the RACI shape, the lead-handling rules and the QBR metrics; read it before writing either deliverable.
+The method is plain markdown. `references/campaign-and-qbr.md` holds the section lists, the RACI shape, the lead-handling rules and the QBR metrics; read it before writing a plan or a review. `references/deal-registration.md` holds the registration fields and checks; read it before a registration check.
 
 ## What comes from company-context
 
@@ -89,9 +89,30 @@ The partner-facing deck holds joint results both sides can verify, the activitie
 
 It follows the same three rules as the campaign plan: shareable as it is, commits nothing still awaiting a decision, and leaves out what is still a decision to share. It also never presents a planned fix as done, and neither do the suggested answers in the internal prep, since those are said to the partner. Aim for about ten slides.
 
+## Deal registration check
+
+A registration protects a deal only if it goes in on time, with the fields the programme accepts, and is kept alive. Deals are lost when someone registers too late, when a form is rejected for a missing field, when a renewal is registered under a new-business programme, when an approved registration lapses for want of an update, and when two of our own routes (two vendors' programmes, or our reseller and us) register the same account.
+
+**Input:** the opportunities to register (a CRM view, notes) and, if the user has it, the list of current registrations from the partner portal. Programme rules come from the context (Partner ekosistemi, Satış süreci ve CRM kuralları) or a programme document the user gives. A rule neither states (time limit, eligibility, expiry, required fields) is marked `(doğrulanacak: partner yöneticisiyle)`, never assumed.
+
+**Step 1 — Each opportunity gets one decision**, with the reason and the date it turns on. Read `deal-registration.md` for the checks.
+- **Kayda hazır / Ready:** eligible, no conflict, every required field in the data.
+- **Eksik bilgi / Missing:** eligible, but a required field is not in the data; name the field and who can supply it.
+- **Önce karar / Decide first:** a conflict or an eligibility question someone must settle (two programmes on one account, our reseller on the account, an opt-out, a window already passed); name the owner.
+- **Kayıt gerekmiyor / Not eligible:** say which rule rules it out.
+
+Give each registration deadline as a date, computed from the rule and the first-contact date, and flag deadlines already passed.
+
+**Step 2 — Drafts for the ready ones**, field by field as the programme's form asks, filled only from the user's data. Never invent a value, close date, domain or contact; a missing field stays visible as a question. Customer contacts appear by role; their name and e-mail are taken from the CRM when the user submits, and only where the form requires them and the data policy allows sharing them with the partner.
+
+**Step 3 — Current registrations:** for each, the status and the next update or expiry date with the days left. Flag those inside the warning window (the context's threshold; default 14 days) and put them first. Flag a pending or approved registration whose account has since opted out or been lost, as a decision to withdraw or keep.
+
+Deliver one table ordered by date (what is due first), the drafts, and the decisions with owners. In the reply, two or three lines: what is due this week, what is missing, the decision needed first. Nothing is submitted.
+
 ## Check, then deliver
 
 - Every number traces to the user's data, the context or a shown calculation; no benchmark or target from memory.
+- In a registration check, every date is computed and shown, every draft field comes from the data, and no programme rule is assumed.
 - Every named account was checked (customer, opt-out, another registration, our own reseller); every claim about us, including wording the partner proposed, matches the context.
 - No programme rule, MDF amount, incentive or partner level stated beyond what the context or the user gave.
 - Budget, discounts and commitments are requests with owners, not decisions.
