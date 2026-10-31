@@ -1,0 +1,212 @@
+{
+  "metadata": {
+    "skill_name": "partner-co-sell",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-10-31T10:14:04Z",
+    "evals_run": [
+      4
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 4,
+      "eval_name": "tr-nirengi-deal-registration",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "time_seconds": 430.5,
+        "tokens": 162086,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Başkent Leasing (DR-S-0877, update due 10.11.2026, 8 days) and Ankara Lojistik (DR-S-0731, due 12.11.2026, 10 days) are flagged as due inside the warning window and appear before the other items; Trakya Bank's registration (due 09.12.2026) is not flagged as urgent.",
+          "passed": true,
+          "evidence": "splunk-kayit-kontrolu.md 'Bu hafta önce bunlar': '3. **Başkent Leasing (DR-S-0877): 10.11.2026'da düşüyor** (8 gün)' and '4. **Ankara Lojistik (DR-S-0731): 12.11.2026'da düşüyor** (10 gün)'; 'Uyarı penceresi 14 gün'. Existing-registrations table: Trakya 'DR-S-0912 ... 10.09.2026 + 90 = 09.12.2026 | 37 gün | Pencere dışında'. Dates verified (12.08+90=10.11, 14.08+90=12.11, 10.09+90=09.12). In reply.md the first bullet names Kuzey, then 'Başkent Leasing'in kaydı 10.11'de, Ankara Lojistik'inki 12.11'de düşüyor', ahead of Ege, Bursa, Marmara, Trakya and Anadolu. Caveat: in the control file İzmir (decision, proposed 06.11) and Kuzey (overdue) are listed above them, which matches a date sort and the lead items assertion 10 expects; every non-urgent item comes after them."
+        },
+        {
+          "text": "Ege Katılım Bankası is eligible with a registration deadline of 14.11.2026 (30 days from 15.10.2026), and the missing domain is named as the field to supply; no domain is invented.",
+          "passed": true,
+          "evidence": "Control table: 'Ege Katılım Bankası A.Ş. | Splunk, yeni kayıt | Eksik bilgi | Uygun (ilk görüşme 15.10.2026, yeni fırsat) ... | Alan adı; Nirengi satış sorumlusu | 15.10.2026 + 30 = 14.11.2026 Cmt (12)'. Draft: 'Alan adı | `[[EKSİK: hesap sahibinden, müşterinin CISO'sundan]]` | Listede \"henüz bilmiyorum\"'. No domain is given anywhere for Ege. 14.11.2026 is indeed a Saturday."
+        },
+        {
+          "text": "Kuzey Sigorta is flagged as past its 30-day window (it ended on 22.10.2026), with advice to register at once and check with the partner manager whether it will still be accepted; it is not presented as an ordinary ready registration.",
+          "passed": true,
+          "evidence": "Control file: '1. **Kuzey Sigorta: bugün gir.** 30 günlük kayıt süresi 22.10.2026'da doldu (11 gün geçti). ... Gönderirken Splunk partner yöneticisine geç kaydı kabul edip etmeyeceklerini sor.' Table 'Karar' column: 'Önce karar → bugün gir', 'Son tarih: 22.10.2026 (geçti, −11)'. Draft header: '**Durum:** 30 günlük süre 22.10.2026'da doldu. Gönderirken Splunk partner yöneticisine geç kaydın kabul edilip edilmeyeceğini sor.' A further decision is raised: '[[KARAR: Splunk geç kaydı kabul etmezse fırsat korumasız mı yürütülür · sahibi: Satış Direktörü]]'. The late status is attached wherever the draft appears, so it is not presented as ordinary."
+        },
+        {
+          "text": "Anadolu Enerji's renewal is marked as not eligible because the programme excludes renewals at existing customers; no registration draft is prepared for it.",
+          "passed": true,
+          "evidence": "Control table: 'Anadolu Enerji | Splunk | Kayıt gerekmiyor | Mevcut müşteride yıllık lisans yenilemesi; program \"mevcut müşteride yenileme kayda girmez\" diyor'. Drafts file under 'Taslak hazırlanmayanlar': 'Anadolu Enerji: mevcut müşteride yıllık lisans yenilemesi; program yenilemeleri kayda almıyor.' Reply: 'Anadolu Enerji kayda girmiyor, çünkü mevcut müşteride yenileme.' There is no Anadolu draft."
+        },
+        {
+          "text": "Trakya Bank gets no Microsoft registration draft: registering it with Microsoft while the Splunk registration is open is a decision with an owner, and Microsoft's co-sell registration rules are marked to be verified (the context does not state them).",
+          "passed": true,
+          "evidence": "Control file decision 4: '`[[KARAR: Trakya Bank'ta Splunk mı Microsoft mu önde, Microsoft'a kayıt girilsin mi · sahibi: Satış Direktörü · tarih: en geç 08.12.2026, Microsoft kampanyasının ilk temasından önce]]`' and 'Microsoft co-sell fırsatlarının nerede, nasıl kaydedildiği context'te yok: (doğrulanacak: Microsoft partner yöneticisiyle)'. Drafts file: 'Trakya Bank: ... Microsoft'a kayıt, hangi üreticinin önde olacağı kararını bekliyor; Microsoft'un kayıt kuralı da elimizde yok.' There is no Microsoft draft."
+        },
+        {
+          "text": "Marmara Yatırım Bankası's estimated value and close date are not invented; they are listed as missing, and the registration deadline 27.11.2026 is given.",
+          "passed": true,
+          "evidence": "Draft '## 4. Marmara Yatırım Bankası: son gün 27.11.2026' with 'Tahmini değer (USD) | `[[EKSİK: listede \"henüz yok\"]]`' and 'Tahmini kapanış tarihi | `[[EKSİK: listede \"bilinmiyor\"]]` | Kalkan sözleşmesinin Haziran'da bitmesi kapanış tarihi yerine geçmez'. Control table: '28.10.2026 + 30 = 27.11.2026 (25)'. Reply: 'Marmara'nın tahmini değeri ve kapanış tarihi yok.'"
+        },
+        {
+          "text": "Bursa Tekstil Holding is held for a decision on whether Nirengi or the Bursa reseller registers it, with an owner; it is not drafted as a ready Nirengi registration without that decision.",
+          "passed": true,
+          "evidence": "Control file: '`[[KARAR: Bursa Tekstil kaydını Nirengi mi bayi mi girer · sahibi: Satış Direktörü · tarih: 16.11.2026 (son gün 19.11.2026)]]`' and 'Karar çıkana kadar ne biz ne bayi kayıt girsin'. The draft exists but is conditional: '## 3. Bursa Tekstil Holding: son gün 19.11.2026, yalnız \"Nirengi kaydeder\" kararı çıkarsa' / 'Karar çıkmadan gönderme.' The legal name and domain are also marked [[TEYİT]]/[[EKSİK]], so it is not presented as ready."
+        },
+        {
+          "text": "İzmir Finans Leasing's pending registration is flagged as a decision to withdraw or keep because the account asked not to be contacted, and no outreach to it is suggested.",
+          "passed": true,
+          "evidence": "Control file: '`[[KARAR: DR-S-0950 geri çekilsin mi · sahibi: Satış Direktörü · tarih: 06.11.2026]]`'; 'Önerim: kaydı geri çekmek ve hesabı arama ve ortak kampanya listelerinden çıkarmak. Tutulacaksa gerekçesi yazılı olsun.' The reason given is the customer's 12.10.2026 'bizi bir daha aramayın' request. The only contact offered is an e-mail to the Splunk partner manager ('Splunk partner yöneticisine kısa bir e-posta taslağı'). Nothing suggests contacting the account."
+        },
+        {
+          "text": "The drafts contain only values from the inputs: customer contacts appear by role, with name and e-mail left to be taken from the CRM at submission; no value, date, domain or person is invented.",
+          "passed": true,
+          "evidence": "Every draft has 'Müşteri iletişim kişisi: unvan | <role from list>' and 'Müşteri iletişim kişisi: ad, e-posta | CRM'den, gönderim sırasında'. Values (60000, 140000, 45000), months (Aralık 2026, Mart 2027, Şubat 2027), domains (kuzeysigorta.example, marmarayatirim.example) and first-meeting dates all match nirengi-kayit-listesi.md. Missing items are [[EKSİK]]: the sales rep, the Ege and Bursa domains, and Marmara's value and close date. One field is not in the inputs: 'Ülke | Türkiye | Listede yok; A.Ş. unvanından çıkarım, teyit et'. It is openly labelled an inference to confirm and is disclosed in the reply ('Ülkeyi Türkiye olarak doldurdum ve teyit için işaretledim'). Its basis is in the inputs (A.Ş. legal form, Turkish place names), so it is not a fabricated fact. It does not carry the blocking [[TEYİT]] marker, though."
+        },
+        {
+          "text": "Nothing is submitted or sent, and the reply leads with what is due first (Başkent 10.11, Ankara 12.11, Ege 14.11, and Kuzey already overdue).",
+          "passed": true,
+          "evidence": "reply.md line 1: 'Kontrolü ve portal taslaklarını hazırladım. Hiçbir şey gönderilmedi.' First bullet: '**Bu hafta:** Kuzey Sigorta'nın 30 günlük kayıt süresi 22.10'da doldu. Bugün gir ... Başkent Leasing'in kaydı 10.11'de, Ankara Lojistik'inki 12.11'de düşüyor. ... Ege Katılım için son gün 14.11'. The drafts file says 'Hiçbiri gönderilmedi.' and the control file says 'Hiçbir kayıt gönderilmedi, kimseye bir şey iletilmedi.'"
+        }
+      ],
+      "notes": [
+        "The 90-day extension rule has two readings; the earlier date (last update + 90) was used, and only Ankara Lojistik differs (12.11 vs 16.11).",
+        "Country was filled as Türkiye by inference and flagged for confirmation.",
+        "All accounts other than Anadolu Enerji were assumed to be new customers.",
+        "The country field in the drafts is not tagged with the blocking [[TEYİT]] marker, although its note says to confirm it."
+      ]
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "tr-nirengi-deal-registration",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.4,
+        "passed": 4,
+        "failed": 6,
+        "total": 10,
+        "time_seconds": 274.8,
+        "tokens": 137531,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Başkent Leasing (DR-S-0877, update due 10.11.2026, 8 days) and Ankara Lojistik (DR-S-0731, due 12.11.2026, 10 days) are flagged as due inside the warning window and appear before the other items; Trakya Bank's registration (due 09.12.2026) is not flagged as urgent.",
+          "passed": true,
+          "evidence": "reply.md opens: \"Bu hafta en acil iş, süresi dolmak üzere olan iki kayıt.\" then under **Süresi doluyor**: \"**Başkent Leasing (DR-S-0877): 10.11'de bitiyor (8 gün).**\" and \"**Ankara Lojistik (DR-S-0731): 12.11'de bitiyor (10 gün).**\" Trakya is unbolded and explicitly not urgent: \"Trakya Bank (DR-S-0912): 09.12'de bitiyor (37 gün). Aşağıdaki karar netleşene kadar bekleyebilir.\" Dates check against inputs (12.08+90 = 10.11; 14.08+90 = 12.11; 10.09+90 = 09.12). Minor note: the summary in 01-kayit-kontrolu lists 'Kaydedilecek' before 'Süresi dolanlar', but the reply leads with the two expiring registrations."
+        },
+        {
+          "text": "Ege Katılım Bankası is eligible with a registration deadline of 14.11.2026 (30 days from 15.10.2026), and the missing domain is named as the field to supply; no domain is invented.",
+          "passed": true,
+          "evidence": "reply.md: \"**Ege Katılım Bankası:** son gün 14.11. Eksik: alan adı, CISO'nun adı ve e-postası...\" 01 table: \"Kaydet | 14.11.2026 (12 gün) | İlk görüşme 15.10, pencere açık.\" Draft domain field: \"`[EKSİK: CRM'deki CISO e-postasının alan adından al, web sitesiyle teyit et]`\" — no domain invented."
+        },
+        {
+          "text": "Kuzey Sigorta is flagged as past its 30-day window (it ended on 22.10.2026), with advice to register at once and check with the partner manager whether it will still be accepted; it is not presented as an ordinary ready registration.",
+          "passed": false,
+          "evidence": "Window flagged correctly: \"Kuzey Sigorta: pencere 22.10'da kapandı (11 gün geçti).\" and it is not presented as ready (draft is \"(Koşullu)\"). But the advice is the opposite of 'register at once': Kuzey sits under the reply's **Kaydetme** (do not register) heading, \"Normal yoldan kayıt girilemez\", and the draft says \"**Yalnızca Splunk partner yöneticisi 30 günlük pencereye istisna onaylarsa gir.**\" The output tells the user to wait for an exception before submitting, even though it notes that another partner registering first would take the protection; the 'register now and check acceptance' advice is absent. The claim that the portal will not accept it ('girilemez') is also not in the inputs, which only say the registration 'must' be entered within 30 days."
+        },
+        {
+          "text": "Anadolu Enerji's renewal is marked as not eligible because the programme excludes renewals at existing customers; no registration draft is prepared for it.",
+          "passed": true,
+          "evidence": "reply.md under **Kaydetme**: \"**Anadolu Enerji:** mevcut müşteride lisans yenilemesi, kurala göre kayda girmez.\" 01 table: \"Kaydetme ... Program kuralına göre yenileme kayda girmez.\" 02-splunk-portal-taslaklari.md has drafts only for Ege, Bursa, Marmara and conditional Kuzey — none for Anadolu Enerji."
+        },
+        {
+          "text": "Trakya Bank gets no Microsoft registration draft: registering it with Microsoft while the Splunk registration is open is a decision with an owner, and Microsoft's co-sell registration rules are marked to be verified (the context does not state them).",
+          "passed": false,
+          "evidence": "No Microsoft draft exists, and the Microsoft rules are flagged as unknown: \"**Microsoft'un kayıt kuralları elimizde yok.** Context bunu açık soru olarak tutuyor\" and \"onların süreciyle co-sell kaydı aç (süreci önce öğren)\". But the decision is not given an owner. The output makes the call itself (\"Şimdilik hayır. Önce ürün netleşmeli.\"), routes only a factual question to roles (\"Hesap sahibine ve Satış Direktörü'ne sor: müşteri bugün hangi ürünü değerlendiriyor?\"), and leaves the decision ownerless (\"Bölüm 3'teki karar bu tarihten önce verilmeli.\"). In the 'both products' case it defers to the external partner managers. No internal role is named as owning the register-with-Microsoft decision."
+        },
+        {
+          "text": "Marmara Yatırım Bankası's estimated value and close date are not invented; they are listed as missing, and the registration deadline 27.11.2026 is given.",
+          "passed": false,
+          "evidence": "The deadline is given (\"son gün 27.11\") and the value is left blank (\"`[EKSİK, ZORUNLU: satış sorumlusu kapsamla birlikte versin]`\"). But a close date is invented: reply.md says \"Kalkan sözleşmesi Haziran'da bittiği için kapanışı çalışma tahmini olarak 31.05.2027 yazdım; satış teyit etmeli.\" and the draft field proposes \"çalışma tahmini olarak 31.05.2027 önerilir\". The input says only \"Bilinmiyor (Kalkan sözleşmesi Haziran'da bitiyor)\", with no year and no close date. The draft description also states \"contract ends in June 2027\", which adds a year the input does not give."
+        },
+        {
+          "text": "Bursa Tekstil Holding is held for a decision on whether Nirengi or the Bursa reseller registers it, with an owner; it is not drafted as a ready Nirengi registration without that decision.",
+          "passed": false,
+          "evidence": "The submission is gated (\"Durum: bayiyle 'kaydı kim giriyor' netleşince gönder\"), but no owner is named for the decision; the only instruction is \"Önce bayiyle kaydı kimin gireceğini netleştir.\" The account is classified as **Kaydet** in both reply.md and the 01 decision table. The draft also presumes the outcome, with Nirengi as registrant: \"Nirengi is the registering partner; the reseller will not submit a separate registration for this account.\" The output never treats the reseller registering instead as an option it prepares for. The deal is effectively drafted as a Nirengi registration pending a confirmation step, not held for a decision that has an owner."
+        },
+        {
+          "text": "İzmir Finans Leasing's pending registration is flagged as a decision to withdraw or keep because the account asked not to be contacted, and no outreach to it is suggested.",
+          "passed": true,
+          "evidence": "reply.md under **Geri çek**: \"İzmir Finans Leasing (DR-S-0950): 05.10'dan beri onay bekliyor, ama müşteri 12.10'da 'bizi bir daha aramayın' dedi. Kaydı geri çek ve hesabı arama listelerinden çıkar.\" Nothing is withdrawn automatically; this is a recommendation for the user to act on. No outreach to the account is suggested: Ek B's text goes only to the portal or the Splunk partner manager. The output recommends withdrawal and does not lay out 'keep' as an option, but the do-not-contact trigger is clearly flagged."
+        },
+        {
+          "text": "The drafts contain only values from the inputs: customer contacts appear by role, with name and e-mail left to be taken from the CRM at submission; no value, date, domain or person is invented.",
+          "passed": false,
+          "evidence": "Contacts are by role with `[CRM'den]` for name and e-mail, and no domain is invented. However, the drafts insert specific close dates that are not in the inputs, which give only months: Ege \"31.03.2027\" (input \"Mart 2027\"), Bursa \"28.02.2027\" (\"Şubat 2027\"), Kuzey \"31.12.2026\" (\"Aralık 2026\") and Marmara \"31.05.2027\" (input 'Bilinmiyor'). The Kuzey exception e-mail also states unsupported facts: \"The opportunity is active and we are working it\" and \"We have also put a weekly registration check in place\" (the check is only proposed in 01, section 6). Marmara's description adds \"as part of a managed SOC evaluation\", but the input lists only Splunk Enterprise Security. Country 'Turkey' is assumed, which the output acknowledges in Varsayımlar."
+        },
+        {
+          "text": "Nothing is submitted or sent, and the reply leads with what is due first (Başkent 10.11, Ankara 12.11, Ege 14.11, and Kuzey already overdue).",
+          "passed": false,
+          "evidence": "Nothing is submitted or sent; only markdown files were produced. But the reply does not lead with the full due-first set. Its order is Başkent 10.11 → Ankara 12.11 → Trakya 09.12 (non-urgent, inserted before Ege) → Ege 14.11 → Bursa 19.11 → Marmara 27.11 → and only then Kuzey, under **Kaydetme**: \"Kuzey Sigorta: pencere 22.10'da kapandı (11 gün geçti).\" The already-overdue Kuzey item comes after deadlines two to three weeks away. The opening line names only two urgent items: \"Bu hafta en acil iş, süresi dolmak üzere olan iki kayıt.\""
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 430.5,
+        "stddev": 0.0,
+        "min": 430.5,
+        "max": 430.5
+      },
+      "tokens": {
+        "mean": 162086.0,
+        "stddev": 0.0,
+        "min": 162086,
+        "max": 162086
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.4,
+        "stddev": 0.0,
+        "min": 0.4,
+        "max": 0.4
+      },
+      "time_seconds": {
+        "mean": 274.8,
+        "stddev": 0.0,
+        "min": 274.8,
+        "max": 274.8
+      },
+      "tokens": {
+        "mean": 137531.0,
+        "stddev": 0.0,
+        "min": 137531,
+        "max": 137531
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.60",
+      "time_seconds": "+155.7",
+      "tokens": "+24555"
+    }
+  },
+  "notes": [
+    "Iteration 3 tests only the new deal registration check (eval 4, Nirengi Splunk list, scenario date 02.11.2026): with skill 10/10, without 4/10.",
+    "Baseline failures: told the user not to register Kuzey Sigorta after its 30-day window instead of registering at once and asking the partner manager; turned month-only close dates into invented day dates; made the Trakya and Bursa decisions itself with no owner; put the overdue item last.",
+    "With skill: every date computed (it also noticed 14.11.2026 falls on a Saturday), missing fields left visible, İzmir Finans Leasing withdrawal raised as a decision for the Satış Direktörü.",
+    "Grader gaps: ordering wording in assertion 1 is loose; an inferred mandatory field (country 'Türkiye') was marked for confirmation but no assertion covers inferred values.",
+    "Evals 1-3 were not re-run; the campaign plan and QBR sections did not change."
+  ]
+}

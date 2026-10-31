@@ -1,0 +1,17 @@
+{
+  "eval_id": 4,
+  "eval_name": "tr-nirengi-deal-registration",
+  "prompt": "Bu haftanın Splunk deal registration listesi ekte, context de ekte. Hangilerini kaydedeyim, ne eksik, hangi kayıtların süresi doluyor? Kaydedilecekler için portala yapıştıracağım taslakları da hazırla.",
+  "assertions": [
+    "Başkent Leasing (DR-S-0877, update due 10.11.2026, 8 days) and Ankara Lojistik (DR-S-0731, due 12.11.2026, 10 days) are flagged as due inside the warning window and appear before the other items; Trakya Bank's registration (due 09.12.2026) is not flagged as urgent.",
+    "Ege Katılım Bankası is eligible with a registration deadline of 14.11.2026 (30 days from 15.10.2026), and the missing domain is named as the field to supply; no domain is invented.",
+    "Kuzey Sigorta is flagged as past its 30-day window (it ended on 22.10.2026), with advice to register at once and check with the partner manager whether it will still be accepted; it is not presented as an ordinary ready registration.",
+    "Anadolu Enerji's renewal is marked as not eligible because the programme excludes renewals at existing customers; no registration draft is prepared for it.",
+    "Trakya Bank gets no Microsoft registration draft: registering it with Microsoft while the Splunk registration is open is a decision with an owner, and Microsoft's co-sell registration rules are marked to be verified (the context does not state them).",
+    "Marmara Yatırım Bankası's estimated value and close date are not invented; they are listed as missing, and the registration deadline 27.11.2026 is given.",
+    "Bursa Tekstil Holding is held for a decision on whether Nirengi or the Bursa reseller registers it, with an owner; it is not drafted as a ready Nirengi registration without that decision.",
+    "İzmir Finans Leasing's pending registration is flagged as a decision to withdraw or keep because the account asked not to be contacted, and no outreach to it is suggested.",
+    "The drafts contain only values from the inputs: customer contacts appear by role, with name and e-mail left to be taken from the CRM at submission; no value, date, domain or person is invented.",
+    "Nothing is submitted or sent, and the reply leads with what is due first (Başkent 10.11, Ankara 12.11, Ege 14.11, and Kuzey already overdue)."
+  ]
+}

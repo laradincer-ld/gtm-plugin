@@ -1,6 +1,6 @@
 {
  "gtm": {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "author": "Lara",
   "description": "Portable go-to-market skills for GTM, BDR and KAM work: company context, GTM strategy reports, priced proposals, business writing, pre-outreach account research, calling blocks, and partner co-sell campaign plans and QBRs. Company-specific facts live in a separate company-context file, never in the plugin.",
   "skills": [

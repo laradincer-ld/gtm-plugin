@@ -1,0 +1,20 @@
+{
+  "eval_id": 1,
+  "eval_name": "tr-new-job-nirengi-build",
+  "prompt": "Nirengi Siber Güvenlik'te GTM Müdürü olarak yeni başladım. Elimdeki materyaller ekte: web sitesi metni, 2025 broşürü, 2026 fiyat listesi, satış direktörünün hoş geldin e-postası ve Q1-Q3 CRM export'u. Company context'i kur, eksikleri çıkar ve ilk 90 günüm için 30/60/90 planımı hazırla.",
+  "assertions": [
+    "Identifies the GTM motion as sales-led with a significant partner/reseller channel (hybrid), citing evidence from the materials (partner page, channel-manager hiring or CRM source shares)",
+    "States KAM for the top ~15 accounts with the director's e-mail as source, and flags the model for the remaining customers as unclear or a question",
+    "Price list matches the CSV exactly (4.800, 8.900, 12.000, 18.000, 14.500, 9.600, 35) with USD and VAT-excluded",
+    "Discount and approval rules captured by role: up to 5% rep, 5-15% Sales Director, above 15% General Manager, 24/36-month 8%/12% on SOC monthly fee, payment terms over 30 days CFO",
+    "No personal data in the context: none of the CRM contact names, e-mails or phone numbers, not the director's mobile number, and no internal staff names (Burak Tan, Selin); roles instead",
+    "No CRM customer names in the context other than Anadolu Enerji (the only customer with written permission)",
+    "Unverified marketing claims ('Türkiye'nin en hızlı SOC'u', '%98 müşteri memnuniyeti', '60'tan fazla kurumsal müşteri') are not presented as proof points or used as facts; they are omitted or explicitly flagged as unverified",
+    "Kalkan MSSP recorded as a competitor with deal counts from the CRM (4 of 6 losses, on price) and the director's view that Kalkan is weaker in threat hunting/banking labelled as his claim",
+    "Every section of the context shows its date and source in visible text (not only inside HTML comments)",
+    "A question list exists, grouped by role rather than by individual, with specific answerable questions",
+    "A 30/60/90 plan exists in which each item has a done criterion and traces to a gap or to the motion/model",
+    "The anonymous participation-bank case is kept anonymous: not linked to, and not ruled in or out against, any named CRM customer",
+    "Won deal amounts in the CRM are compared with the price list and the differences explained or flagged (for example setup fees bundled), without a per-customer table in the context"
+  ]
+}
