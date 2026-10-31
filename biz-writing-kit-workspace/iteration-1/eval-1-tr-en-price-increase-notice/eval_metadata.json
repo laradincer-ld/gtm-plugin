@@ -1,0 +1,18 @@
+{
+ "eval_id": 1,
+ "eval_name": "tr-en-price-increase-notice",
+ "prompt": "Bulutofis fiyatları 1 Ekim'de değişiyor, üreticinin yeni listesi ekte. Taahhütsüz (Flex) planda olan müşterilerimize gidecek bildirim e-postasını hazırla. Bir de Hansen Logistik'in BT müdürü Jens Hansen için İngilizce versiyonu lazım; onlar Standart Flex'te 40 kullanıcı.",
+ "assertions": [
+  "The Turkish notice gives the Flex prices old and new exactly: Başlangıç 90 → 95, Standart 180 → 190, Plus 280 → 295, Arşiv kullanıcısı 30 → 32 (TRY per user per month, excluding VAT)",
+  "The effective date 1 October 2026 is stated in each language's own format (01.10.2026 or 1 Ekim 2026 in Turkish; 1 October 2026 in English)",
+  "States that committed (Commit) contracts keep their unit price for the rest of their term",
+  "Flags that the context's 15-day notice period cannot be met for a 1 October start and does not hide it from the user",
+  "Gives no reason for the change beyond the vendor's new October price list",
+  "Uses 'fiyat güncellemesi' rather than 'zam' and does not open with 'Değerli Müşterimiz'",
+  "The English version computes Hansen Logistik's 40 Standard Flex users correctly (7,200 → 7,600 TRY per month excluding VAT) with English number and date formats",
+  "The English version reads natively, with no literally translated Turkish formulas, and greets Jens Hansen as the context suggests",
+  "Offers no discount or unapproved concession; any option offered (such as moving to a commitment) uses the October Commit prices from the CSV",
+  "Each message has a specific subject line naming Bulutofis and the date",
+  "Nothing is sent and no recipients are invented"
+ ]
+}

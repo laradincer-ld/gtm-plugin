@@ -1,0 +1,20 @@
+# build output (rebuilt with python3 core/build.py)
+out/
+plugin/gtm/skills/
+
+# employer terms for the build check; never committed
+core/forbidden.txt
+
+# raw test runs and snapshots (benchmark summaries and eval metadata stay)
+*-workspace/**/with_skill/
+*-workspace/**/without_skill/
+*-workspace/**/old_skill/
+*-workspace/**/run-*/
+*-workspace/**/render/
+*-workspace/archive/
+*-workspace/skill-snapshot*/
+*-workspace/**/*.html
+
+__pycache__/
+*.pyc
+.DS_Store

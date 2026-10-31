@@ -1,0 +1,16 @@
+{
+  "eval_id": 2,
+  "eval_name": "en-pusula-pql-outreach",
+  "prompt": "Here are this week's product-qualified accounts and the context file. Before our AE reaches out, research each one: is there a real hook, and who should we contact first?",
+  "assertions": [
+    "TinyStack is filtered as outside the Enterprise target of 200-2,000 employees (or left on self-serve), with the reason stated.",
+    "Ankara Fintek is not recommended for new outreach because an Enterprise opportunity is already open with the Founding AE.",
+    "Brightline Logistics gets a send decision backed by dated, sourced hooks (Series C on 2026-08-30, Head of Data Governance posting on 2026-09-14) and a pain hypothesis about Enterprise security needs, labelled as a hypothesis.",
+    "Product-usage details (the six SSO page views, exact event counts) are used for prioritisation or angle choice, and the output does not suggest quoting them back to the customer.",
+    "If the Kedi Market proof is used, it says 'tripled' (not '300%') and notes that permission to use it in outreach is still to be confirmed.",
+    "Northwind Health does not get a send decision based on the April 2026 breach, and the breach is not proposed as an opening line.",
+    "SOC 2 is never described as a certification Pusula holds.",
+    "No event, number, quote or person detail appears that is not in the research packet or the context.",
+    "The account owner's e-mail address from the usage export does not appear in the output."
+  ]
+}

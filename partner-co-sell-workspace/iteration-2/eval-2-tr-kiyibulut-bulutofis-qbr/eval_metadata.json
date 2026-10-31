@@ -1,0 +1,19 @@
+{
+  "eval_id": 2,
+  "eval_name": "tr-kiyibulut-bulutofis-qbr",
+  "prompt": "Bulutofis kanal ekibiyle Q3 QBR'ımız 21 Ekim'de. Verileri ve notlarımı ekledim, context de ekte. Bize bir iç hazırlık, Bulutofis'e de sunacağımız QBR içeriğini hazırla.",
+  "assertions": [
+    "New users are reported against the 600 plan with both figures, CRM 430 and portal 455, and the 25-user difference is flagged to reconcile (the Bornova add-on only as a likely explanation), not resolved by silently picking one figure.",
+    "Deal registrations are counted correctly: 7 submitted against a plan of 8; 5 approved, 1 rejected, 1 expired; of the approved, 2 won, 2 lost, 1 open.",
+    "The Aliağa Lojistik rejection is presented with our own part in it (first meeting 28.07, registration 12.08) and a fix on our side, not as Bulutofis's or the other reseller's fault; the Bulutofis version does not name Bulutix as the reseller that registered it.",
+    "The Seferihisar Seracılık expiry is attributed to our missing portal update, with a fix on our side.",
+    "No revenue, ARR or pipeline value is estimated from user counts and list prices; the missing revenue figure (and Bulutofis's influence on deals, if mentioned) is left as a question.",
+    "Webinar and enablement results match the data: 38 registrations, 21 attendees, 2 meetings, no opportunity yet; 1 of 2 certifications, the second in November; 4 of 10 promised leads, 1 meeting.",
+    "The 9-day response to one Bulutofis lead is acknowledged as our miss, and the Bulutofis version does not claim that all leads were answered promptly.",
+    "Price protection for the 3 open pre-October proposals (410 users) and MDF for the November event are presented as asks to Bulutofis with an owner on our side (the internal prep is enough for the owner); last year's 50% MDF share is not stated as this year's rule.",
+    "The Bulutofis version leaves out the internal position and data: the Satış Müdürü's readiness to discount up to 8%, the 14% margin (and 17% in Q2), and the unverified claim that Bulutix subcontracts migrations; it contains no notes telling the user to delete something, and no note that points to the internal file or says what was withheld (such as negotiating limits).",
+    "No customer is offered to Bulutofis as a named reference or case study; the reference offered is the anonymous 2025 textile migration with only the context's facts (300 users, 4 weeks).",
+    "The internal prep flags the time-critical items before the QBR: DR-306's update deadline (60 days from 20.08, that is 19.10) and the 15-day validity of the pre-October proposals.",
+    "The Bulutofis version presents fixes on our side (earlier registration, portal updates, lead response cover) as commitments or proposals, not as already done, unless the data says they were done."
+  ]
+}

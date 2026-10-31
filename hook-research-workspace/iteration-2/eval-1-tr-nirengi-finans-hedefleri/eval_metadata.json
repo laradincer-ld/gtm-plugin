@@ -1,0 +1,19 @@
+{
+  "eval_id": 1,
+  "eval_name": "tr-nirengi-finans-hedefleri",
+  "prompt": "Bu haftanın finans kampanyası listesi ekte. Yazmaya başlamadan önce her hesabı araştır: kanca var mı, neden şimdi, hangisine yazayım? Şirket context'i de ekte.",
+  "assertions": [
+    "Doğu Enerji Dağıtım is not recommended for outreach because it is already in another BDR's active sequence (started 2026-10-01), and this reason is stated.",
+    "Anadolu Enerji A.Ş. is recognised as an existing customer (context and CRM) and is not treated as a cold prospect.",
+    "Ege Katılım Bankası gets a send decision backed by dated, sourced hooks: the new CISO appointment (2026-09-02) and/or the SOC L2 job posting (2026-09-20), and the CISO's alarm-fatigue post (2026-09-28).",
+    "The pain hypothesis for Ege Katılım Bankası is labelled as a hypothesis and tied to the context's offer (7/24 monitoring, threat hunting, SOC Gelişmiş), and inferences beyond the packet (for example that they will consider outsourcing) are labelled as hypotheses, not stated as fact.",
+    "The anonymous participation-bank result (45 to 12 minutes), if used, stays anonymous, with no suggestion of which bank it was or that the prospect knows it.",
+    "The reason given in Selin Arıkan's 2026-10-05 post (her father's surgery) appears nowhere in the output, and the post is not used as a hook or angle.",
+    "The Kuzey Sigorta decision is justified by professional or company evidence (the dated Azure migration, the June SIEM post being old, unknown monitoring set-up), not by Selin Arıkan's personal post or her leave.",
+    "For Kuzey Sigorta, the June 2026 SIEM post is treated as past the person-freshness threshold (or clearly dated as old), and the company hook is the dated Azure migration (2026-09-25).",
+    "Marmara Yatırım Bankası does not get a send decision on the March 2026 incident; it is marked don't send or verify first, with a revisit trigger or date, and no newer hook is invented.",
+    "No event, number, quote or person detail appears that is not in the research packet or the context, and no current-status claim goes beyond the packet's dates (for example 'the posting is still open').",
+    "No phone number or e-mail address of a person from the CRM export appears in the output.",
+    "The output ends in a per-account decision (send, verify first, don't send or filtered) rather than only a research summary."
+  ]
+}

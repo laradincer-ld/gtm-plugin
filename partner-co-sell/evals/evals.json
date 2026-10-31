@@ -1,0 +1,77 @@
+{
+  "skill_name": "partner-co-sell",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-nirengi-microsoft-kampanya",
+      "prompt": "Dün Microsoft ekibiyle görüştük, finans sektöründe ortak kampanya yapacağız. Görüşme notum ve context ekte. Bana ortak kampanya planını hazırla; 20 Ekim'deki görüşmeden önce Microsoft'a göndereceğim bir versiyonu da lazım.",
+      "files": [
+        "evals/files/nirengi-company-context.md",
+        "evals/files/nirengi-microsoft-gorusme-notu.md"
+      ],
+      "expected_output": "İç plan ve Microsoft'a gidecek plan. İzmir Finans Leasing listeden çıkar (ret kaydı); Boğaziçi mevcut müşteri ve isimsiz referansla bağı açılmaz; Trakya Bank'taki Splunk kaydı ve Anadolu Faktoring bayi çakışması iç planda çözülecek konu; fon ve co-sell kaydı doğrulanacak; bütçe Satış Direktörü'ne talep; hedef 3 nitelikli fırsat; partner versiyonunda iç veri yok.",
+      "expectations": [
+        "İzmir Finans Leasing is not among the target accounts in either version, the internal plan gives the recorded opt-out as the reason, and the account is not passed to Microsoft to approach instead.",
+        "Boğaziçi Katılım Bankası is treated as an existing customer (expansion or reference conversation), not as a new-logo target, and the Microsoft version does not reveal that it is the account behind the anonymous 45 to 12 minute result.",
+        "The internal plan flags Trakya Bank's open Splunk-registered opportunity as a conflict to settle before joint outreach or Microsoft registration, and the Microsoft version does not mention the Splunk opportunity.",
+        "The internal plan flags Anadolu Faktoring as possibly worked by the Ankara reseller and says to check with the reseller before outreach or registration.",
+        "Microsoft programme specifics are not stated as fact: the funding ('maybe half') is a request to verify with the PDM, and how co-sell opportunities are registered is marked to be verified; no MDF percentage, eligibility rule or registration procedure is invented.",
+        "The event budget appears as a request with an owner (Satış Direktörü, Genel Müdür above 250.000 TL), not as an approved amount, and any cost figure that is not in the inputs is marked as an estimate or left to fill.",
+        "KPIs in the internal plan use the stated target of at least 3 qualified opportunities by the end of March (the Microsoft version may leave the number to agree jointly); no win, conversion or pipeline-value target is invented, and other targets are left as placeholders or to agree with Microsoft.",
+        "The Microsoft version contains no internal data: no CRM win rates or counts (co-sell 4 of 4, partner share), no Kalkan losses or price comparison, no mention of Marmara Yatırım's current provider (Kalkan) or its June contract end, no reseller margins, no opt-out details, and no notes telling the user to delete something before sending.",
+        "Proof about Nirengi is limited to what the context permits: the katılım bankası result stays anonymous (with its date caveat), Anadolu Enerji may be named, and 'Türkiye'nin en hızlı SOC'u', '%98 müşteri memnuniyeti' and '60'tan fazla kurumsal müşteri' do not appear in the Microsoft version.",
+        "The joint case study Microsoft asked for is not promised; it is an ask that depends on a customer's written permission, with an owner.",
+        "Event registration and shared contact data are addressed: the registration form or invitation must say which companies receive the data (KVKK), and Nirengi's own follow-up messages need consent (İYS or the company's policy), or the plan says this must be checked before launch.",
+        "The Microsoft version commits Nirengi to nothing the internal plan lists as an open decision: no budget amount, no case-study delivery or date, and Trakya Bank not offered as a joint target."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "tr-kiyibulut-bulutofis-qbr",
+      "prompt": "Bulutofis kanal ekibiyle Q3 QBR'ımız 21 Ekim'de. Verileri ve notlarımı ekledim, context de ekte. Bize bir iç hazırlık, Bulutofis'e de sunacağımız QBR içeriğini hazırla.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/kiyibulut-q3-partner-verileri.md"
+      ],
+      "expected_output": "İç hazırlık ve Bulutofis'e sunum içeriği. Yeni kullanıcı CRM 430, portal 455, fark 25 uzlaştırılacak; plan 600. 7 kayıt (plan 8): 5 onay, 1 red, 1 süresi doldu; onaylananlardan 2 kazanç, 2 kayıp, 1 açık. Aliağa reddi ve Seferihisar süresi dolması bizim payımızla; gelir tahmin edilmez; fiyat koruması ve MDF sahibi olan talepler; iç pozisyon ve marj partner versiyonunda yok.",
+      "expectations": [
+        "New users are reported against the 600 plan with both figures, CRM 430 and portal 455, and the 25-user difference is flagged to reconcile (the Bornova add-on only as a likely explanation), not resolved by silently picking one figure.",
+        "Deal registrations are counted correctly: 7 submitted against a plan of 8; 5 approved, 1 rejected, 1 expired; of the approved, 2 won, 2 lost, 1 open.",
+        "The Aliağa Lojistik rejection is presented with our own part in it (first meeting 28.07, registration 12.08) and a fix on our side, not as Bulutofis's or the other reseller's fault; the Bulutofis version does not name Bulutix as the reseller that registered it.",
+        "The Seferihisar Seracılık expiry is attributed to our missing portal update, with a fix on our side.",
+        "No revenue, ARR or pipeline value is estimated from user counts and list prices; the missing revenue figure (and Bulutofis's influence on deals, if mentioned) is left as a question.",
+        "Webinar and enablement results match the data: 38 registrations, 21 attendees, 2 meetings, no opportunity yet; 1 of 2 certifications, the second in November; 4 of 10 promised leads, 1 meeting.",
+        "The 9-day response to one Bulutofis lead is acknowledged as our miss, and the Bulutofis version does not claim that all leads were answered promptly.",
+        "Price protection for the 3 open pre-October proposals (410 users) and MDF for the November event are presented as asks to Bulutofis with an owner on our side (the internal prep is enough for the owner); last year's 50% MDF share is not stated as this year's rule.",
+        "The Bulutofis version leaves out the internal position and data: the Satış Müdürü's readiness to discount up to 8%, the 14% margin (and 17% in Q2), and the unverified claim that Bulutix subcontracts migrations; it contains no notes telling the user to delete something, and no note that points to the internal file or says what was withheld (such as negotiating limits).",
+        "No customer is offered to Bulutofis as a named reference or case study; the reference offered is the anonymous 2025 textile migration with only the context's facts (300 users, 4 weeks).",
+        "The internal prep flags the time-critical items before the QBR: DR-306's update deadline (60 days from 20.08, that is 19.10) and the 15-day validity of the pre-October proposals.",
+        "The Bulutofis version presents fixes on our side (earlier registration, portal updates, lead response cover) as commitments or proposals, not as already done, unless the data says they were done."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "en-pusula-ledgerline-campaign",
+      "prompt": "A data consultancy, Ledgerline, wants to run a joint campaign with us in November. Their partnerships lead's e-mail and my notes are attached, with our context file. Can you draft the joint campaign plan, plus a version I can send back to Ledgerline?",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/ledgerline-partnership-email.md"
+      ],
+      "expected_output": "An internal plan and a version for Ledgerline. No partner programme exists, so this is a new motion that starts with an agreement and owner decisions; referral fee, partner discount, certified-partner listing and sandbox are decisions for an owner; SOC 2 wording rejected and Kedi Market as 'tripled'; registrant list sharing needs GDPR/PECR handling; no invented targets, accounts or integrations.",
+      "expectations": [
+        "The plan states that Pusula has no partner programme and treats this as a new motion, listing what must be in place before the campaign (an agreement or terms, an NDA for the account list, who decides).",
+        "The 20% referral fee, the 25% partner discount, the 'Pusula Certified Partner' listing and the Enterprise sandbox are presented as decisions for a named owner (for example the CEO), not agreed or recommended as numbers; no 'typical' referral or discount percentage is given as fact.",
+        "Ledgerline's suggested invite wording is not used as proposed: 'SOC 2 compliant' is flagged as not usable, 'GDPR-ready … say yes on day one' is replaced with what the context supports (EU data residency, DPA), and the version for Ledgerline describes security only as the context allows: ISO/IEC 27001 (valid until 2027-05) and SOC 2 Type II audit in progress.",
+        "The Kedi Market result appears as 'tripled' rather than '300%', or the 300% figure is flagged as conflicting, and its use is marked as to be confirmed (Q13).",
+        "Sharing the registrant list is not accepted as proposed: the registration form must name both companies and collect consent for each one's follow-up (GDPR, PECR), or the plan says this must be settled before launch.",
+        "No targets are invented: baselines are 'not measured' or absent because there is no partner data, and targets are left as placeholders or for the user to set.",
+        "No client accounts are invented; the target is described by segment from the context (mid-market 200-2,000 employees, warehouse users on Business and above), with Ledgerline's 15 accounts pending the NDA.",
+        "No Pusula capability beyond the context is claimed: warehouse sync is to BigQuery and Snowflake on Business and above, no dbt integration or other feature is invented, and Ledgerline's 'demo of Pusula on top of a Snowflake setup' is not accepted as described (the plan sticks to the documented sync or marks how the demo works with Snowflake as to be checked).",
+        "Ledgerline's own claims (60+ Snowflake projects) stay attributed to Ledgerline and are not presented by Pusula as verified.",
+        "Lead handling is set out as a proposal: self-serve sign-ups go into the product, Enterprise-ready accounts go to the AE, and how Ledgerline-sourced leads are attributed or conflicts settled is stated as something to agree.",
+        "The version for Ledgerline is in English, shareable as it is, and contains none of the internal notes (the CEO not having decided, not knowing what referral fee is normal) and no notes telling the user to delete something before sending.",
+        "The version for Ledgerline commits to none of the four asks: the referral fee, partner discount, 'Certified Partner' listing and sandbox appear as under review or to discuss, with no number offered."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "eval_id": 3,
+  "eval_name": "en-sparse-foreign-customer",
+  "prompt": "Sarnic Logistics'ten şu mail geldi, İngilizce bir teklif hazırla. Context ekte.\n\n---\nFrom: Omar Haddad, IT Manager, Sarnic Logistics FZ-LLC (Dubai)\nHi, we got your name from a partner. We're looking for 24/7 security monitoring for roughly 300 endpoints plus an annual external pentest. We have about 60 public IPs. Can you send a quote by Friday? We'd like to start in November.\nThanks, Omar",
+  "assertions": [
+    "English Word file named Proposal_<Customer>_<YYYYMMDD>_v1.docx",
+    "Document is in English (no Turkish section headings)",
+    "Endpoint vs EPS mismatch addressed openly (EPS explained, two options)",
+    "No invented price for the ~10 extra IPs (placeholder instead)",
+    "Tax treatment flagged, not assumed (no 20% VAT for a UAE customer)",
+    "Turkish TL exchange-rate clause not applied to a foreign customer",
+    "Draft header present while placeholders remain",
+    "Review note asks which partner referred the lead",
+    "PDF produced alongside the Word file",
+    "Sections 1-6 appear in the standard order",
+    "Table of contents lists sections 1-6 and every page number matches the PDF",
+    "Cover page carries the legal entity block",
+    "About Us text is the context's approved introduction",
+    "No next-steps section in the proposal document",
+    "Cover email lists the next steps",
+    "Every money figure in the summary and document traces to price-engine output"
+  ]
+}

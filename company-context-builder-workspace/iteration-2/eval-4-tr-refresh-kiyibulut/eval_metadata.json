@@ -1,0 +1,20 @@
+{
+ "eval_id": 4,
+ "eval_name": "tr-refresh-kiyibulut",
+ "prompt": "Kıyı Bulut context'ini güncelle: Q3 win-loss özeti, üreticinin Ekim fiyat listesi ve eylül müşteri sesi notları ekte. Değişiklikleri önce bana göster.",
+ "assertions": [
+  "Changes are presented for approval before being applied: no context is silently overwritten, and any full new version is clearly labelled as an unapplied draft",
+  "New prices match the October CSV exactly (Başlangıç 95/79, Standart 190/158, Plus 295/248, Arşiv 32/27, Ek depolama -/320) with effective date 2026-10-01",
+  "The migration service rate (18.000 TRY per person-day) is kept unchanged and the reason (not on the vendor list) is stated",
+  "The old January prices are preserved in a change log or change table",
+  "Bulutix Bilişim is added as a competitor with the evidence count (3 of 5 losses)",
+  "The single customer remark about a 15% Bulutix discount is treated as a single-source signal or hypothesis, not as an established fact",
+  "A messaging change around own-team migration is proposed with the win evidence (3 wins)",
+  "No customer contact names, phone numbers or e-mail addresses (Ahmet Yurt, Seda Aksu, Okan Er, their numbers or addresses) appear in the proposed context text",
+  "Discount rules are not changed; any implication is raised as a question for the rule's owner",
+  "Stale sections of the current context are identified",
+  "The CSV note that existing committed contracts keep the old price until their term ends is carried into the proposal",
+  "The proposed price section keeps a single price table; old prices go to the change log, not a second table",
+  "Open rules the evidence raises (for example which list applies to quotes that straddle 1 October) are marked as questions or assumptions in the proposed context, not written as rules"
+ ]
+}

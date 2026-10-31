@@ -1,0 +1,83 @@
+---
+name: hook-research
+description: Researches a BDR's target accounts before first contact. For each account it finds a dated person hook, a dated company trigger and a pain hypothesis tied to the company's own messaging, each with its source, then decides - send, verify first, or don't send. Skips accounts outside the ICP, already customers, in an open deal or touched recently; never invents a hook and keeps people's private lives out. Reads ICP, messaging, proof and thresholds from company-context; uses web search and any connected CRM or data provider. Use it when someone asks to research accounts or prospects before outreach, find hooks or a reason to reach out now ("bu hesaplara yazmadan önce araştır", "kanca bul", "neden şimdi"), or prepares a call block. Not for building lists (apollo:prospect, zoominfo:build-list), contact details (apollo:enrich-lead, zoominfo:enrich-contact), writing the message (sales:draft-outreach) or pre-meeting research (sales:account-research).
+---
+
+# Hook Research
+
+A first message works when it shows, in one sentence, that the sender knows why this account might care now. It fails in three ways: a generic line that could go to anyone ("büyüyen şirketinizi tebrik ederim"), a "hook" that is old, wrong or made up, and a personal detail that should never have been used. A wasted first touch also burns the account for months. So this skill does a short, fixed amount of research per account and ends with a decision; "don't send yet" is a good result when nothing passes the bar.
+
+**Authority level: 1-2 (research and recommend).** The skill never sends, never adds anyone to a sequence and never changes the CRM. It proposes an angle in one line; the message itself is written later (sales:draft-outreach, biz-writing-kit) and sent by a person.
+
+The method is plain markdown. `references/hook-types.md` lists the hook types, where to find them (including Turkish sources such as KAP and EKAP) and what makes each one usable; read it before Step 3.
+
+## What comes from company-context
+
+| Section | Used for |
+| --- | --- |
+| ICP ve personalar | Fit check and disqualifiers; which roles to look for |
+| Messaging, Kanıt noktaları | The pain a hook can connect to, and the proof that may go with it (with its permission status) |
+| Ürün ve teklif, Partner ekosistemi, Rakipler | Which events matter for this offer: a migration, an end-of-support, a partner's platform, a competitor's contract |
+| Satış süreci ve CRM kuralları (optional) | Who owns an account, when a BDR may touch it |
+| Eşikler | Hook freshness, the recent-touch window and the batch size. Defaults, if the context sets none: company event 90 days, person activity 60 days, recent touch 90 days, 10 accounts per run |
+| Araçlar, Veri sağlayıcılar (optional) | Which CRM and data sources to use |
+| Veri politikası, Yazışma ve ton | What may be used about people; the language of the angle line |
+
+Without a context, ask in one round for what the offer solves, who buys it and two or three pains it addresses, or run with the pain slot left empty and say so.
+
+## Step 1 — The list and what is known about it
+
+Take the accounts the user gives (a list, a CRM view, a file), with the person or role to contact if known. More than the batch size: ask which come first, or take them in the order given and say where you stopped.
+
+## Step 2 — Filter before researching
+
+Cheap checks first, so no research is spent on accounts that should not be contacted:
+
+- **Already ours:** an existing customer (the context's customers and proof points, the CRM) goes to its owner, not to cold outreach.
+- **Someone else is on it:** an open opportunity, an active sequence or an owner other than the user.
+- **Touched recently:** a touch inside the recent-touch window.
+- **Asked not to be contacted:** an opt-out or a refusal recorded anywhere.
+- **Outside the ICP:** size, sector or region outside what the context describes, or a listed disqualifier.
+
+List each filtered account with its reason in one line. If the CRM cannot be checked, say that the ownership and touch checks were not done.
+
+## Step 3 — Research each account, three slots
+
+Spend a fixed effort per account (about ten minutes of a person's work: the company's own news and careers pages, a news search, the sources in `hook-types.md` that fit, the connected tools) and stop when the slots are filled or the sources run out.
+
+1. **Person hook:** something the person did publicly in their professional role: a post, talk, article, interview, award, new role. Never their private life: family, health, religion, politics, anything from closed groups or about them as a private individual, even if they posted it publicly. A private-life post is not recorded in the output, is not hinted at ("no work post within the threshold" is enough; do not name what kind of post was left out) and does not decide anything, timing included: the decision rests on professional and company evidence. If the user named only a role, this slot may stay empty.
+2. **Company hook:** a dated event that makes now relevant to the offer: a new leader in the buying role, investment, expansion, a tender, a regulation deadline, hiring for roles tied to the pain, a technology change or end-of-support, a public incident, an announcement on KAP.
+3. **Pain hypothesis:** one sentence connecting a hook to a pain row in the context's messaging, and the proof point that could go with it. Always labelled as a hypothesis.
+
+For every hook record: what happened (one factual sentence), the source (URL or document), the date of the event, and its age against the freshness threshold. State nothing beyond the source's date: "the posting was live on 20 September", not "they are still hiring". Do not infer facts from contact data (a team or role from an e-mail address). Quote at most one sentence. A hook must be specific (an event, a date, a number), verifiable (a source a colleague can open), recent (inside the threshold) and relevant (it touches a pain the company solves). "Dijital dönüşüme önem veriyorlar" is not a hook.
+
+Do not fill an empty slot with something plausible. If the evidence is thin, the slot stays empty and the decision shows it.
+
+## Step 4 — Decide
+
+- **Gönder / Send:** at least one fresh company or person hook that passes the bar, and a pain hypothesis.
+- **Önce doğrula / Verify first:** the best hook rests on one weak source, is just past the threshold, or depends on something only a person can check (for example a LinkedIn profile you could not see).
+- **Gönderme / Don't send:** nothing passes the bar, or contact now would hurt (they signed with a competitor last month, they are dealing with a public incident). Give a revisit date or the trigger to watch for.
+
+For Send and Verify first, add one line of angle: which hook to open with and which pain to connect it to, in the context's tone. The angle is what the user will say to the prospect: one or two sentences, about 25 words, with no internal notes inside it (permission status and caveats go next to it). Lead with the business question, not with the prospect's misfortune or a personal detail from their post. Every fact in the angle comes from a source or the context; a proof point is described only with the facts the context gives (no added process details). Not a full message, no price, discount or promise. A low-fit account that was filtered gets no angle and no call slot.
+
+Use internal signals (product usage, CRM history) to prioritise and to choose the angle, never as something to quote back to the person ("I saw you opened the SSO page six times" reads as surveillance).
+
+## Step 5 — Check, then deliver
+
+Before delivering:
+
+- Every hook has a source and a date; nothing is in the output that the sources or the context do not hold.
+- No private-life detail, no contact details (phone numbers, personal e-mails) even if the sources show them; people appear by name only as the user or a professional source gives them.
+- Proof is used only within its permission, and the permission status stands next to the proof wherever it is recommended ("izin teyit bekliyor"), not only in a question list. Do not suggest sharing material whose wording conflicts with the context (a headline figure the context corrects). An anonymous reference stays anonymous, and you never suggest the prospect is, or knows, that customer.
+- The reply says the same as the file: same decisions, same reasons, nothing in one that the other contradicts.
+- Filtered accounts and their reasons are listed.
+
+Deliver, as a file when there are more than three accounts (markdown, or a sheet if the environment has one):
+
+1. **Summary table:** account · decision · strongest hook and its age · pain hypothesis.
+2. **One card per researched account:** person hook, company hook, pain hypothesis, proof that may be used, decision, angle line, sources.
+3. **Filtered accounts** with reasons.
+4. **Signals to watch** for the "don't send" accounts, with dates.
+
+In the reply, two or three lines: how many to send, verify and hold, and the single best opening. Offer the next step: messages for the "send" accounts (sales:draft-outreach or biz-writing-kit), or a call block. Research notes are working material; they do not go into the CRM unless the user asks, and then as a short note without personal details.

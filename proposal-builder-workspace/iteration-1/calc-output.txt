@@ -1,0 +1,27 @@
+== T1 v1
+  SOC Gelismis: 8900 x 1 (month) = 8900.00
+  Kurulum Gelismis: 18000 x 1 (once) = 18000.00
+  Sizma testi: 14500 x 1 (year) = 14500.00
+  Egitim: 35 x 800 (year) = 28000.00
+  one-time=18000.00 monthly=8900.00 (x12=106800.00) annual=42500.00 FIRST-YEAR=167300.00
+  commit 24m @0.08: monthly=8188.00 yearly=98256.00 first-year=158756.00 SOC-contract-total=196512.00
+  commit 36m @0.12: monthly=7832.00 yearly=93984.00 first-year=154484.00 SOC-contract-total=281952.00
+  budget gap vs 150000: 17300.00  incident retainer optional: 9600
+== T2 v2
+  SOC Gelismis: 8900 x 1 (month) = 8900.00
+  Kurulum Gelismis: 18000 x 1 (once) = 18000.00
+  Egitim: 35 x 600 (year) = 21000.00
+  Olay mudahale: 9600 x 1 (year) = 9600.00
+  one-time=18000.00 monthly=8900.00 (x12=106800.00) annual=30600.00 FIRST-YEAR=155400.00
+  commit 36m @0.12: monthly=7832.00 yearly=93984.00 first-year=142584.00 SOC-contract-total=281952.00
+  delta v1->v2: -11900.00
+== T3 option A
+  SOC Standard: 4800 x 1 (month) = 4800.00
+  Setup Standard: 12000 x 1 (once) = 12000.00
+  Pentest base 50 IP: 14500 x 1 (year) = 14500.00
+  one-time=12000.00 monthly=4800.00 (x12=57600.00) annual=14500.00 FIRST-YEAR=84100.00
+== T3 option B
+  SOC Advanced: 8900 x 1 (month) = 8900.00
+  Setup Advanced: 18000 x 1 (once) = 18000.00
+  Pentest base 50 IP: 14500 x 1 (year) = 14500.00
+  one-time=18000.00 monthly=8900.00 (x12=106800.00) annual=14500.00 FIRST-YEAR=139300.00

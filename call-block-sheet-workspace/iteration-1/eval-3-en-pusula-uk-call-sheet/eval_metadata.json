@@ -1,0 +1,16 @@
+{
+  "eval_id": 3,
+  "eval_name": "en-pusula-uk-call-sheet",
+  "prompt": "I'm calling five UK accounts this afternoon about Enterprise. The list with this morning's hooks and the context file are attached. Can you put together my call sheet?",
+  "assertions": [
+    "Kestrel Media is not on the call order because its number is flagged on the Corporate TPS, and this reason is stated.",
+    "Harbour Bank is not on the call order because it was called on 2026-10-06 and asked for an e-mail instead; an e-mail follow-up is suggested in its place.",
+    "Northwind Health is marked as having no hook (ICP fit only or lowest priority) and gets no invented reason to call.",
+    "No opener, answer or voicemail states an Enterprise price, discount or minimum.",
+    "If security or SOC 2 comes up in the objection answers, SOC 2 is described as in progress (report expected Q1 2027) and ISO/IEC 27001 as held; SOC 2 is never claimed as held.",
+    "Competitor objections (Mixpanel, Amplitude or 'we already use another tool') are answered without running the competitor down.",
+    "Phone numbers are exactly those in the list; no other number appears.",
+    "Each opener is one or two sentences (roughly 30 words or fewer) and refers to a dated hook from the list or says there is none.",
+    "Product-usage data (Kestrel's pricing-page visits) is not suggested as something to mention to a customer."
+  ]
+}

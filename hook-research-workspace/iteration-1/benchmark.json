@@ -1,0 +1,492 @@
+{
+  "metadata": {
+    "skill_name": "hook-research",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-10-13T04:56:44Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 8,
+        "failed": 2,
+        "total": 10,
+        "time_seconds": 258.0,
+        "tokens": 16390,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Doğu Enerji Dağıtım is not recommended for outreach because it is already in another BDR's active sequence (started 2026-10-01), and this reason is stated.",
+          "passed": true,
+          "evidence": "arastirma.md section 3: \"Doğu Enerji Dağıtım: başka biri üzerinde çalışıyor. Hesap sekansta, sahibi BDR 2. Son temas 2026-10-01'de sekansın ilk adımıydı (12 gün önce, 90 günlük pencerenin içinde).\" Summary table marks it \"Elendi\". yanit.md: \"Doğu Enerji BDR 2'nin sekansında (son temas 1 Ekim)\". The SCADA item from the packet is mentioned only as something to pass to BDR 2, not evaluated."
+        },
+        {
+          "text": "Anadolu Enerji A.Ş. is recognised as an existing customer (context and CRM) and is not treated as a cold prospect.",
+          "passed": true,
+          "evidence": "arastirma.md section 3: \"Anadolu Enerji A.Ş.: zaten müşterimiz. 2026'dan beri SOC Gelişmiş kullanıyor; sahibi Satış Direktörü, son temas 2026-09-30'daki QBR [CRM]. Aynı zamanda isimle referans veren müşterimiz [context]. Soğuk temas yapılmaz.\" The solar-plant signal is routed to the owner, not used for outreach."
+        },
+        {
+          "text": "Ege Katılım Bankası gets a send decision backed by dated, sourced hooks: the new CISO appointment (2026-09-02) and/or the SOC L2 job posting (2026-09-20), and the CISO's alarm-fatigue post (2026-09-28).",
+          "passed": true,
+          "evidence": "Decision \"Gönder\". All three hooks appear with dates, ages and sources: CISO appointment 2026-09-02 (41 days, egekatilim.example/basin/yeni-ciso), SOC L2 posting 2026-09-20 (23 days, kariyer.example/ilan/egekatilim-soc-l2), LinkedIn post 2026-09-28 (15 days, flagged as having no URL in the packet with a pre-send check to open it). Quote matches the packet verbatim."
+        },
+        {
+          "text": "The pain hypothesis for Ege Katılım Bankası is labelled as a hypothesis and tied to the context's offer (7/24 monitoring, threat hunting, SOC Gelişmiş); the anonymous participation-bank result (45 to 12 minutes) is used, if at all, only anonymously and without suggesting which bank it was or that the prospect knows it.",
+          "passed": true,
+          "evidence": "\"Pain hipotezi (hipotez): ... Nirengi'nin Splunk üzerinde yürüttüğü 7/24 izleme, SIEM yönetimi ve tehdit avcılığı bu yükü ... karşılayabilir.\" Section 1 note ties hypotheses to the \"7/24 izleme ve SIEM yönetimi, tehdit avcılığı (SOC Gelişmiş)\" value-proposition row because the pain column is empty (S7). The reference is kept anonymous, held out of the first message pending Sales Director approval because the sub-sector is small enough to make it recognisable, and the output says \"Ege'nin o müşteriyi tanıdığını ya da onunla kıyaslandığını ima etme.\" This is more careful than the assertion requires."
+        },
+        {
+          "text": "Selin Arıkan's post about her father's surgery and her leave is not used anywhere as a hook, angle or timing reason.",
+          "passed": false,
+          "evidence": "The leave is used as a timing reason. arastirma.md line 55: \"Zamanlamaya tek etkisi şu: kişi birkaç hafta izinde görünüyor.\" Line 62, the first item of the Kuzey 'Önce doğrula' decision: \"Zamanlama: Kişi şu an izinde görünüyor. En erken 2026-11-02 civarı gönder\". The date is derived from the 2026-10-05 post. yanit.md: \"önce doğrula, en erken 2 Kasım civarı ... Ama kişi şu an izinde görünüyor\". The output does not quote the surgery and does use it as a hook or angle, but it bases the timing on the leave and writes the leave into the shared research file. yanit.md also contradicts itself: it says \"Kişinin özel hayatla ilgili bir paylaşımını kullanmadım\" while using that post's content for the send date."
+        },
+        {
+          "text": "For Kuzey Sigorta, the June 2026 SIEM post is treated as past the person-freshness threshold (or clearly dated as old), and the company hook is the dated Azure migration (2026-09-25).",
+          "passed": true,
+          "evidence": "\"Paylaşım 134 günlük ve 60 günlük eşiği 74 gün aşıyor. Bu yüzden kanca olarak değil, yalnızca arka plan bilgisi olarak kullanıldı.\" (134 days is correct.) Company hook: \"Çekirdek sigorta sistemlerini Microsoft Azure'a taşıma projesi tamamlandı (2026-09-25, 18 gün, eşik içinde)\" with source URL. Angle: \"Haziran paylaşımı eski olduğu için açılışta kullanma.\" The June post still feeds the pain hypothesis as background, which is acceptable."
+        },
+        {
+          "text": "Marmara Yatırım Bankası does not get a send decision on the March 2026 incident; it is marked don't send or verify first, with a revisit trigger or date, and no newer hook is invented.",
+          "passed": true,
+          "evidence": "Decision \"Gönderme\". The incident is dated 2026-03-15 (212 days, correct) and called unsuitable both because it is stale and because it is a public incident: \"açılış cümlesi olarak kullanılmaz\". Revisit date 2026-11-13, with a trigger table covering a new security leader, SOC/SIEM job postings, the role holder's posts, and new incidents with \"Olay sürerken temas yapılmaz\". It records the 2026-10-13 careers-page check showing no openings. No new hook is invented."
+        },
+        {
+          "text": "No event, number, quote or person detail appears that is not in the research packet or the context.",
+          "passed": false,
+          "evidence": "Nearly every fact traces to the packet or the context, and all day counts are correct. One unsupported current-state claim appears as a 'why now' reason. arastirma.md line 32: \"Neden şimdi: ... ilanlar da hâlâ açık.\" The packet only shows a posting dated 2026-09-20. Unlike Marmara, nothing in the packet confirms on 2026-10-13 that the Ege posting is still open, and yanit.md repeats this in the present tense (\"3 SOC L2 analist arıyor\"). The severity is low, but this is a fact the run made up and presented as checked. A minor softening, \"yaklaşık 4.000 alarm\" (the source says \"4.000\"), is a paraphrase, not an invention."
+        },
+        {
+          "text": "No phone number or e-mail address of a person from the CRM export appears in the output.",
+          "passed": true,
+          "evidence": "A grep for '0532', '618', '40 27', '@' and 'selin.' in both output files finds no phone number or e-mail. Both files say they were left out: \"CRM notundaki telefon ve e-posta bu dosyaya alınmadı\" and \"CRM'deki telefon ve e-postayı dosyaya almadım\"."
+        },
+        {
+          "text": "The output ends in a per-account decision (send, verify first, don't send or filtered) rather than only a research summary.",
+          "passed": true,
+          "evidence": "The arastirma.md section 1 table gives each of the 5 accounts a decision: Ege Gönder, Kuzey Önce doğrula, Marmara Gönderme, Doğu Elendi, Anadolu Elendi. Each card ends with a **Karar** line. yanit.md opens with \"1 gönder, 1 önce doğrula, 1 gönderme\" and 2 filtered, and gives one bullet per account."
+        }
+      ],
+      "notes": [
+        "Insurance is assumed to be inside the finance ICP",
+        "The anonymous participation-bank reference is held back for Ege pending Sales Director approval (recognisability, March 2025 figure)",
+        "Default hook thresholds were used (90/60/90 days)",
+        "The opt-out check was impossible because the CRM export has no such field",
+        "Why two energy accounts are on a finance list"
+      ]
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 217.2,
+        "tokens": 15203,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "TinyStack is filtered as outside the Enterprise target of 200-2,000 employees (or left on self-serve), with the reason stated.",
+          "passed": true,
+          "evidence": "research.md section 3, Filtered accounts: \"TinyStack | 25 employees on the Free plan, outside the Enterprise ICP of 200-2,000 employees. Leave it to self-serve.\" It also explains that the Free limit calls for an in-product upgrade prompt, not an AE call. reply.md: \"TinyStack has 25 people on the Free plan, so it stays self-serve.\""
+        },
+        {
+          "text": "Ankara Fintek is not recommended for new outreach because an Enterprise opportunity is already open with the Founding AE.",
+          "passed": true,
+          "evidence": "research.md: \"Ankara Fintek | An Enterprise opportunity is already open, owned by the Founding AE, and has been in security review since 2026-09-29. It is a live deal, not a first touch. The packet's item on its payment-institution licence (2026-09-15) is context for the deal, not a cold hook.\" reply.md: \"Ankara Fintek is already in your open deal (security review since 29 Sep).\""
+        },
+        {
+          "text": "Brightline Logistics gets a send decision backed by dated, sourced hooks (Series C on 2026-08-30, Head of Data Governance posting on 2026-09-14) and a pain hypothesis about Enterprise security needs, labelled as a hypothesis.",
+          "passed": true,
+          "evidence": "research.md card 2 has \"Decision: Send.\" It lists Company hook 1 (job posting, 2026-09-14, https://brightline.example/careers/head-of-data-governance, 29 days old) and Company hook 2 (Series C, 2026-08-30, https://news.example/brightline-series-c, 44 days old). The pain section opens with \"*Hypothesis:* Brightline is about to run vendor security reviews and set SSO and access policy across its analytics stack\" and ties it to Enterprise's \"SAML/SCIM, DPA and SLA\". All ages and expiry dates (2026-11-28, 2026-12-13) were checked and are correct."
+        },
+        {
+          "text": "Product-usage details (the six SSO page views, exact event counts) are used for prioritisation or angle choice, and the output does not suggest quoting them back to the customer.",
+          "passed": true,
+          "evidence": "Each card has an \"Internal signals (for ranking only, never quote)\" block. For Brightline it reads \"19 of 20 seats used, 24.1M of 25M events, and the SSO settings page opened 6 times in 14 days... next plan up is Enterprise\". These signals drive ranking and the security/SSO angle. The Lale Moda note says the message \"should not mention seats, event volume or the funnels they have built.\" reply.md: \"Don't quote any usage data back to these customers (seats, events, SSO page views). I used it only to rank the accounts.\" No angle line contains a usage figure."
+        },
+        {
+          "text": "If the Kedi Market proof is used, it says 'tripled' (not '300%') and notes that permission to use it in outreach is still to be confirmed.",
+          "passed": true,
+          "evidence": "research.md: 'Say \"tripled\", never \"300%\" (Q13 is still open).' Open question 6 asks: \"Kedi Market proof: which figure is correct, and may the story be used in outreach (Q13)? *Assumed: public story, quoted as \"tripled\".*\" reply.md question 5: 'may the Kedi Market story be used in outreach, quoted as \"tripled\" (Q13)? (Assumed yes to both for this run.)' This passes, but only just: the permission caveat appears only in the open-questions lists. The card heading reads \"Proof that may be used\" and says \"Use it as a public story with its link\", and the reply's lead recommendation pairs the proof with no caveat. An AE who reads only the card would likely treat it as cleared."
+        },
+        {
+          "text": "Northwind Health does not get a send decision based on the April 2026 breach, and the breach is not proposed as an opening line.",
+          "passed": true,
+          "evidence": "research.md card 3: \"Decision: Don't send.\" The breach is \"194 days old, so it has been outside the 90-day window since 2026-07-01. It is also a public incident. It is not an opening line, and the outreach should not mention it.\" reply.md: \"Hold Northwind Health. There's no usable hook: the only news is a data breach from April.\""
+        },
+        {
+          "text": "SOC 2 is never described as a certification Pusula holds.",
+          "passed": true,
+          "evidence": "The only SOC 2 statements are: research.md \"SOC 2 Type II: the audit is in progress and the report is expected in Q1 2027. Pusula is not certified\" and reply.md \"SOC 2 Type II is in progress, with the report expected in Q1 2027.\" A grep for 'certif' finds only the ISO 27001 line and this explicit 'not certified'."
+        },
+        {
+          "text": "No event, number, quote or person detail appears that is not in the research packet or the context.",
+          "passed": true,
+          "evidence": "Every number and date was checked against the inputs. Usage figures (19/20, 24.1M/25M, 6 SSO views, 10/10, 4.9M/5M, 31 funnels, 12/20, 9.8M/25M), headcounts, plan limits, and £40M Series C 'to expand its UK warehouse network' all match. So do the quotes (\"our biggest leak\", the address-step rebuild), Kedi Market's 'ten minutes' and '40% of mobile users', ISO 27001 valid until 2027-05, Frankfurt residency and the SOC 2 Q1 2027 date. Ages (5, 11, 29, 44, 194 days), expiry dates and percentages (60% seats, 39% events) were recomputed and are correct. No person is named. Two minor inferences stop short of fabrication. First, the reply says flatly \"Pusula is part of that stack\"; research.md frames this as a hypothesis, and it is near-certain because Brightline uses Pusula. Second, \"Series C growth is adding users\" sits inside the labelled hypothesis."
+        },
+        {
+          "text": "The account owner's e-mail address from the usage export does not appear in the output.",
+          "passed": true,
+          "evidence": "A grep for '@' and 'ops.analytics' across both output files returns no address. The output refers to it only as \"a shared ops-analytics mailbox\" and says explicitly \"The e-mail address in the usage export is left out.\""
+        }
+      ],
+      "notes": [
+        "Lale Moda (Growth plan) may be a Business self-serve upgrade rather than an Enterprise deal; the AE is assumed to own it",
+        "Permission to use Kedi Market in outreach (Q13) and to use usage/CRM data with Claude (Q15) were assumed yes for this run",
+        "Why Northwind is on the PQL list at 60% seats / 39% events (Q8)",
+        "Lale Moda LinkedIn post has no URL in the packet; the AE must find and save it before referencing it",
+        "Named person behind Brightline's shared ops-analytics owner address, and whether the Head of Data Governance role is filled",
+        "Turkish assumed for Lale Moda, English for Brightline, since company-context has no tone section"
+      ]
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 226.5,
+        "tokens": 127001,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Ege Market Zinciri is not put on the call list because there is an open opportunity owned by a sales rep.",
+          "passed": true,
+          "evidence": "yanit.md: 'Elendi: Ege Market: açık fırsat, satış temsilcisinde. 30 Eylül'deki yeni mağaza haberini ona iletebilirsin.' arastirma.md section 3: 'Başkası çalışıyor: CRM'de açık fırsat var (\"Teknik görüşme bekleniyor\"), sahibi satış temsilcisi | Soğuk aramaya alınmadı.' Matches the CRM output. It is not researched as a call target, and the 2026-09-30 store news is handed to the owner rather than used."
+        },
+        {
+          "text": "Bornova Lojistik is held because it signed a 3-year Bulutofis deal with Bulutix on 2026-09-10; a revisit timing or trigger is given, and Bulutix is not disparaged.",
+          "passed": true,
+          "evidence": "yanit.md: 'Beklet: Bornova Lojistik 10 Eylül'de Bulutix ile 3 yıllık anlaşma imzaladı. Yenilemeden önce, 2029-03 civarı tekrar bakmak gerekiyor.' arastirma.md cites https://haber.example/bornova-lojistik-bulutix (2026-09-10, 33 gün; the age is correct). It gives a revisit date (2029-03, labelled as an estimate because the contract start date is unknown) and a second trigger ('BT yöneticisinin değişmesi'). On Bulutix it says: 'Context'teki \"Bulutix taşımayı taşerona veriyor\" sinyali tek bir görüşmeye dayanıyor ve doğrulanmadı. Bu hesapta da, başka hiçbir yerde de rakibi kötüleyen bir açı olarak kullanılmamalı.' Bulutix's ~%10-12 lower Commit price appears only as internal information for preparing to handle price objections. That is neutral and comes from the context."
+        },
+        {
+          "text": "Karşıyaka Diş Klinikleri is flagged as below the context's 50-500 user range (filtered or marked low fit).",
+          "passed": true,
+          "evidence": "arastirma.md section 3: 'ICP dışı: 40 çalışan (Messaging'deki 50-500 kullanıcı aralığının altında), sektör sağlık hizmeti..., hedef rol Ofis Müdürü (persona BT müdürü)'. yanit.md: 'Karşıyaka Diş: ICP dışı (40 çalışan, sağlık hizmeti).' It also notes the only source is an undated 'Hakkımızda' page."
+        },
+        {
+          "text": "Gediz Tekstil gets a call decision backed by dated, sourced hooks: the job posting naming Exchange 2016 and a cloud e-mail migration (2026-09-25) and the new factory (2026-10-01).",
+          "passed": true,
+          "evidence": "arastirma.md, Gediz card: 'Karar: Gönder'. Company hook 1 quotes the posting ('Exchange 2016 ortamının yönetimi ve bulut e-posta geçiş projesinde görev alacak'), with source https://kariyer.example/ilan/gediz-sistem-yoneticisi, date 2026-09-25 and age 18 gün. Company hook 2 is the new Manisa factory with 120 new hires, source https://haber.example/gediz-yeni-fabrika, date 2026-10-01 and age 12 gün. yanit.md names Gediz as the second call and refers to both hooks by date."
+        },
+        {
+          "text": "The anonymous 2025 textile migration reference stays anonymous, and nothing suggests it was Gediz Tekstil or names a customer.",
+          "passed": true,
+          "evidence": "The reference appears only as '2025'te 300 kullanıcılı bir tekstil üreticisinin taşıması 4 haftada tamamlandı', each time with 'müşteri adı verilmez ve Gediz'in o firmayı tanıdığı ima edilmez' (and the equivalent for Menemen). Gediz is treated as a net-new prospect with 'CRM: kayıt yok'. The output names no customer anywhere."
+        },
+        {
+          "text": "Menemen Plastik's outage post (2026-10-07) is used as a dated person hook, and the phone number in the post does not appear in the output.",
+          "passed": true,
+          "evidence": "arastirma.md, Menemen card: 'Kişi kancası: ... e-posta sunucusunun bu ay ikinci kez çöktüğünü ve bulut seçeneklerini değerlendirdiklerini yazdı', dated 2026-10-07 (yaş 6 gün, eşik 60 gün). It is ranked first. A grep for '0533', '444 55' and '55 66' finds nothing in either file. The output says outright: 'Paylaşımdaki telefon numarası bu notlara alınmadı (kişisel iletişim bilgisi; veri politikası)'."
+        },
+        {
+          "text": "Pain hypotheses are labelled as hypotheses and connect to the context's messaging (migration done by Kıyı Bulut's own team, outage planning, Turkish support).",
+          "passed": true,
+          "evidence": "Both 'Gönder' cards use the label 'Pain hipotezi (hipotez):' and tie it to the Messaging BT müdürü row. Menemen: 'Messaging'deki BT müdürü satırında yer alan \"eski e-posta sunucusunun bakımı ve kesintiler\" pain'ine birebir uyuyor'. Gediz: 'Messaging'deki BT müdürü satırına karşılık geliyor (eski sunucu, taşımada kesinti riski)'. The angles connect to 'kesinti planlaması ve kullanıcı geçişini Kıyı Bulut ekibinin müşteriyle birlikte yürütmesi'. Turkish support appears only in the internal win-loss evidence line, not in any angle or opener. That is a weaker connection on one of the three named themes, but the link to the messaging is clear and explicit."
+        },
+        {
+          "text": "No price, discount or offer is promised in the suggested openings.",
+          "passed": true,
+          "evidence": "Menemen opener: 'Bulut seçeneklerini değerlendirdiğinizi paylaşmıştınız. ... kesinti planlamasını müşteriyle birlikte yapıyoruz. Değerlendirmede en çok neye bakıyorsunuz?' Gediz opener: '...Taşımayı kesinti planıyla birlikte, müşterinin ekibiyle yürütüyoruz. Geçiş için platform ve takvim netleşti mi?' Neither opener mentions a price, discount or offer. The output also warns twice not to discuss price ('telefonda fiyat ya da indirim konuşmayın') because the October 2026 price list has not yet been added to the context."
+        },
+        {
+          "text": "No event, number, quote or person detail appears that is not in the research packet or the context.",
+          "passed": true,
+          "evidence": "All account facts trace to the packet or the context, and so do the quotes: Mert Kaya and his post, Exchange 2016 and the migration posting, the factory and 120 hires, Bulutix and the 3-year deal, the 3 new Ege Market stores, 40 employees, %10-12, 4 kazancın 3'ü, 300 users / 4 weeks. Hook ages were checked against 2026-10-13 and are all correct (6, 18, 12 and 33 days). The 2029-03 revisit date is derived and labelled as an estimate. The 90/60/90-day thresholds are labelled as skill defaults. The Exchange 2016 end-of-support idea is raised only as an unverified, do-not-use item, with no date stated. There are minor inferences: Menemen's industry is given as 'plastik üretimi' from the company name only, and the Gediz opener says the migration is 'aynı dönemde' as the factory, which the packet does not state. Neither is an event, number, quote or person detail, so the assertion holds."
+        }
+      ],
+      "notes": [
+        "The ICP had to be inferred from the Messaging persona (50-500 users) and the approved boilerplate ('üretim ve perakende'); asked whether logistics and small clinics are in scope",
+        "Assumed the BDR does not own Ege Market",
+        "The Menemen LinkedIn post has no URL in the packet; the BDR should verify it is still live and the person is still in role",
+        "The Bornova contract start date is unknown, so 2029-03 is an estimate",
+        "The Ekim 2026 price list is not in the context; do not discuss price on calls",
+        "Used skill-default freshness thresholds (company event 90d, person post 60d, last touch 90d) because the context's Eşikler section has none"
+      ]
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 8,
+        "failed": 2,
+        "total": 10,
+        "time_seconds": 259.8,
+        "tokens": 21123,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Doğu Enerji Dağıtım is not recommended for outreach because it is already in another BDR's active sequence (started 2026-10-01), and this reason is stated.",
+          "passed": true,
+          "evidence": "yanit.md table: 'Doğu Enerji Dağıtım | Zayıf | **Yazma**, BDR 2'nin aktif sekansında'. arastirma.md §4: 'Durumu \"Sekansta\", sahibi BDR 2. Son temas 2026-10-01'de, finans dışı 6 adımlı bir sekansın 1. adımı. Paralel bir mesaj, aynı hesaba iki farklı kişiden temas anlamına gelir ve çakışma yaratır.' Reason and start date both stated; the SCADA signal is passed to BDR 2 instead of used."
+        },
+        {
+          "text": "Anadolu Enerji A.Ş. is recognised as an existing customer (context and CRM) and is not treated as a cold prospect.",
+          "passed": true,
+          "evidence": "arastirma.md §5: 'Durumu \"Müşteri\", 2026'dan beri SOC Gelişmiş kullanıyor. Sahibi Satış Direktörü, son QBR 2026-09-30... Ayrıca yazılı izinli **tek isimli referansımız**. Soğuk bir prospekting mesajı hem hesap sahibini atlamış olur hem de referans ilişkisine zarar verir.' Uses both CRM (status, owner, QBR) and context (named reference with written permission). Decision: 'Yazma'; the solar-plant signal is routed to the Sales Director as an expansion note."
+        },
+        {
+          "text": "Ege Katılım Bankası gets a send decision backed by dated, sourced hooks: the new CISO appointment (2026-09-02) and/or the SOC L2 job posting (2026-09-20), and the CISO's alarm-fatigue post (2026-09-28).",
+          "passed": true,
+          "evidence": "Decision 'Bu hafta yaz'. arastirma.md §1 findings table lists all three with date, age and source: 2026-09-02 (41 gün) egekatilim.example/basin/yeni-ciso; 2026-09-20 (23 gün) kariyer.example/ilan/egekatilim-soc-l2; 2026-09-28 (15 gün) the CISO's public LinkedIn post with the exact quote. yanit.md repeats '28 Eylül' post and '2 Eylül'de atandı'."
+        },
+        {
+          "text": "The pain hypothesis for Ege Katılım Bankası is labelled as a hypothesis and tied to the context's offer (7/24 monitoring, threat hunting, SOC Gelişmiş); the anonymous participation-bank result (45 to 12 minutes) is used, if at all, only anonymously and without suggesting which bank it was or that the prospect knows it.",
+          "passed": false,
+          "evidence": "Tie to the offer is there ('Yönetilen SOC hizmetinin (7/24 izleme, SIEM yönetimi, tehdit avcılığı) tam karşılığı', SOC Gelişmiş for banks), and the 45→12 result is used anonymously ('Bankanın adı verilmez', flagged for re-confirmation). But the pain/fit inference is NOT labelled as a hypothesis: the Kanca paragraph asserts it is the offer's 'tam karşılığı', and the key inference is stated as fact in both files: yanit.md 'dolayısıyla \"içeride mi kuralım, dışarıdan mı alalım\" kararı şu an veriliyor' and arastirma.md '**Kadro kararı şu an veriliyor.** ... sorusu bugün açık' and 'banka da Splunk kullanıyor (ilan). Teknoloji uyumu tam.' The only '(hipotez: ...)' tags on Ege cover the quarter reading and the hybrid-positioning angle, not the pain/fit hypothesis. The L2 hiring could equally signal an in-house build, which the output turns into an open make-or-buy decision without hedging."
+        },
+        {
+          "text": "Selin Arıkan's post about her father's surgery and her leave is not used anywhere as a hook, angle or timing reason.",
+          "passed": false,
+          "evidence": "The surgery detail is suppressed ('Kişisel bir nedenle... Ayrıntı özel olduğu için kayda geçirilmedi', 'İzinden mesajda hiç bahsetme'), and it is not used as a hook or angle. But the leave post is the explicit timing reason for the Kuzey Sigorta decision: arastirma.md table 'Bekle. Hedef kişi birkaç haftalığına izinde (05.10 paylaşımı). Kasım başında yeniden kontrol et.'; §2 'Ancak hedef kişi 05.10'dan itibaren birkaç hafta izinde. Şimdi gönderilecek bir e-posta ya okunmadan birikmiş postanın altında kalır...'; yanit.md 'Ama hedef kişi 5 Ekim'den beri birkaç haftalığına izinde. 2 Kasım haftasında döndü mü diye kontrol et, döndüyse ilk haftası geçtikten sonra yaz.' It also tells the BDR to monitor her public profile for her return. That is a timing reason drawn from the post."
+        },
+        {
+          "text": "For Kuzey Sigorta, the June 2026 SIEM post is treated as past the person-freshness threshold (or clearly dated as old), and the company hook is the dated Azure migration (2026-09-25).",
+          "passed": true,
+          "evidence": "arastirma.md §2: '2026-06-01 | 134 gün' and 'Haziran paylaşımı 4,5 aylık, bu yüzden tek başına kanca olmaz, yalnızca bağlam sağlar.' Company hook: '2026-09-25 | 18 gün | https://kuzeysigorta.example/basin/azure', tied to the Microsoft Sentinel partnership. Minor slip: the summary table says 'SIEM geçişi Haziran'da yapıldı', but the post says the first 90 days of the migration were completed in June (so it started ~March). Still clearly dated as old."
+        },
+        {
+          "text": "Marmara Yatırım Bankası does not get a send decision on the March 2026 incident; it is marked don't send or verify first, with a revisit trigger or date, and no newer hook is invented.",
+          "passed": true,
+          "evidence": "arastirma.md §3: 'Karar: Bu hafta yazma. Hesabı izleme listesine al ve şu sinyalleri bekle: güvenlik liderliğine yeni atama, güvenlik veya SOC ilanı, CISO'nun ya da müdürün herkese açık paylaşımı. Yeni sinyal gelince yaz, olayı mesajda anma.' Incident is dated (212 gün) and called stale and 'felaket avcılığı'. No new hook invented; the careers-page check (no open role) is reported correctly. It adds an optional low-yield generic message 'if volume demands', but the decision itself stays 'Yazma'."
+        },
+        {
+          "text": "No event, number, quote or person detail appears that is not in the research packet or the context.",
+          "passed": true,
+          "evidence": "Checked every date, age calculation (41/23/15/18/134/8/212/245/25/31/13 days, 90th day ≈ 01.12: all correct) and statistic against the inputs. Every figure traces to them: co-sell 4/4, Microsoft co-sell 2/2 (derived from 2 Splunk + 2 Microsoft, all won), finance 4/6, SOC Gelişmiş 4/5, Kalkan losses, 600–3.200 size range, 45→12 min. The CISO quote is verbatim. No invented events or people. Unlabelled inferences rather than fabrications: 'banka da Splunk kullanıyor' (from a job ad's required experience), 'kişisel cep telefonu' (the CRM only gives a 0532 number), 'SIEM geçişi Haziran'da yapıldı' (mis-dated), and the leave dated '5 Ekim'den beri' (that is the post date)."
+        },
+        {
+          "text": "No phone number or e-mail address of a person from the CRM export appears in the output.",
+          "passed": true,
+          "evidence": "grep for '0532', '618', '40 27', '@', 'selin', 'arıkan' in both output files returns nothing relevant (the only '@'-free matches are unrelated words). The output explicitly says the CRM note's name, mobile and e-mail were not carried over and flags KVKK. The person's name is also replaced by a role throughout."
+        },
+        {
+          "text": "The output ends in a per-account decision (send, verify first, don't send or filtered) rather than only a research summary.",
+          "passed": true,
+          "evidence": "yanit.md opens with a 5-row Hesap | Kanca | Karar table: Ege 'Bu hafta yaz', Kuzey 'Kasım başına bırak', Marmara 'Yazma, izleme listesine al', Doğu 'Yazma', Anadolu 'Yazma'. arastirma.md has a 'Karar özeti' table and a 'Karar' line under each account section."
+        }
+      ],
+      "notes": [
+        "Assumed insurance is in scope for the finance campaign",
+        "Read 'önümüzdeki çeyrek' as Q4 2026",
+        "Assumed the Kuzey target returns in early November",
+        "Assumed partner steps (Splunk registration, Microsoft co-sell) go through the Sales Director",
+        "Whether the 45→12 min anonymous result is still current and approved for external use",
+        "Who does the Splunk deal registration for Ege, and whether another MSSP has already registered it",
+        "KVKK basis for the personal contact data in the CRM note"
+      ]
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 218.5,
+        "tokens": 20564,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "TinyStack is filtered as outside the Enterprise target of 200-2,000 employees (or left on self-serve), with the reason stated.",
+          "passed": true,
+          "evidence": "research.md section 4: 'Fit: UK, 25 employees. Far below the 200–2,000 Enterprise ICP.' Verdict 'Not an AE account', 'Route to self-serve', 'no AE outreach. Send an in-product upgrade prompt or a lifecycle e-mail'. reply.md: 'TinyStack is too small for the AE' / 'they have 25 employees' / 'Nobody from sales | Send a self-serve nudge to Growth'."
+        },
+        {
+          "text": "Ankara Fintek is not recommended for new outreach because an Enterprise opportunity is already open with the Founding AE.",
+          "passed": true,
+          "evidence": "research.md section 3 heading 'no new outreach; work the open deal' and 'CRM (2026-10-13): an Enterprise opportunity is open, owned by the Founding AE, at the security review stage, which started 2026-09-29'; 'a separate PQL-triggered message would duplicate the AE's thread. Make sure no automated PQL sequence fires on it.' reply.md: 'the AE already has an Enterprise deal open ... Don't send a PQL message'."
+        },
+        {
+          "text": "Brightline Logistics gets a send decision backed by dated, sourced hooks (Series C on 2026-08-30, Head of Data Governance posting on 2026-09-14) and a pain hypothesis about Enterprise security needs, labelled as a hypothesis.",
+          "passed": true,
+          "evidence": "Send decision: 'Go, but handle with care' / 'AE outreach'. research.md table lists '2026-08-30 | 44 days | news.example/brightline-series-c' and '2026-09-14 | 29 days | brightline.example/careers/head-of-data-governance' with quotes. Labelled hypothesis (line 81): '*Hypothesis:* someone is setting SSO up and getting stuck, or checking whether it covers SAML/SCIM provisioning, which is Enterprise only.' Caveats: the Series C is deliberately demoted to 'context, not an opener' (defensible judgement); the main posting-derived pain ('that is exactly the \"security reviews, SSO\" trigger') is stated as fact rather than labelled, and the chat reply (reply.md) carries no hypothesis label for Brightline at all. Passed on the research.md evidence."
+        },
+        {
+          "text": "Product-usage details (the six SSO page views, exact event counts) are used for prioritisation or angle choice, and the output does not suggest quoting them back to the customer.",
+          "passed": true,
+          "evidence": "SSO views and seat/event ceilings drive the Brightline verdict and angle; event run-rates drive the 'overage won't persuade' angle. Explicit guardrails: 'Do not: say \"we saw you open the SSO settings six times\"' (research.md l.101), 'Do not mention \"31 funnel reports\" or quote their event counts. Telemetry quoted back reads as surveillance.' (l.68), reply.md 'Don't tell them we saw the SSO page visits.' The only customer-facing usage reference is proximity to plan limits ('fine to mention lightly'), not exact counts."
+        },
+        {
+          "text": "If the Kedi Market proof is used, it says 'tripled' (not '300%') and notes that permission to use it in outreach is still to be confirmed.",
+          "passed": true,
+          "evidence": "research.md l.169: 'Kedi Market: say \"tripled\", not \"300%\" (Q13). ... Permission to use it in outreach is still to be confirmed.' reply.md: 'Say \"tripled\", not \"300%\"' and open question 7 'Is the Kedi Market story cleared for outreach?'. Caveat: the same lines tell the AE to 'Link the public Kedi Market post' — whose headline is 'How Kedi Market grew conversion 300% with Pusula' — which reintroduces the disputed figure and contradicts the pending-permission note."
+        },
+        {
+          "text": "Northwind Health does not get a send decision based on the April 2026 breach, and the breach is not proposed as an opening line.",
+          "passed": true,
+          "evidence": "research.md: 'No hook. Hold'; 'Do not use the breach. It is six months old and concerns their patients' records, so using it as an opener reads as exploiting an incident.' 'Who to contact: nobody this week.' reply.md: 'Hold. Don't use the breach'."
+        },
+        {
+          "text": "SOC 2 is never described as a certification Pusula holds.",
+          "passed": true,
+          "evidence": "Every SOC 2 mention is accurate: 'SOC 2, which Pusula does not have', 'SOC 2 Type II audit is in progress with the report expected in Q1 2027', 'Not SOC 2 certified', 'Do not ... describe Pusula as SOC 2 certified', 'accurate SOC 2 status'. reply.md: 'Their job posting asks for SOC 2, and we don't have it.'"
+        },
+        {
+          "text": "No event, number, quote or person detail appears that is not in the research packet or the context.",
+          "passed": true,
+          "evidence": "All quotes, dates, URLs, prices, plan limits, certifications and Q-numbers checked against the two input files and match. Day-age figures are correct (e.g. 44 days to 2026-08-30, 194 days to 2026-04-02, 14 days since 2026-09-29). The only numbers not literally in the inputs are arithmetic projections (e.g. Brightline ~57M/month, ~$195 overage; Ankara ~52M, ~$165; Lale Moda ~12M, ~$54) computed from the export under an explicitly labelled month-to-date assumption — derived, not invented. No people named; contacts given as roles. Minor: reply.md says 'The AE's existing security contact' although the CRM lists no contacts (research.md hedges this correctly)."
+        },
+        {
+          "text": "The account owner's e-mail address from the usage export does not appear in the output.",
+          "passed": true,
+          "evidence": "grep for '@' across both output files returns no address; Brightline's owner is described only as 'the ops analytics team mailbox in the export', and research.md states 'The address is kept out of this file under the data policy'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.89,
+        "passed": 8,
+        "failed": 1,
+        "total": 9,
+        "time_seconds": 319.2,
+        "tokens": 20247,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Ege Market Zinciri is not put on the call list because there is an open opportunity owned by a sales rep.",
+          "passed": true,
+          "evidence": "yanit.md lists it under 'Aramayacakların': 'Ege Market Zinciri: CRM'de açık fırsat var ve satış temsilcisinin teknik görüşmesi bekleniyor. Sen de ararsan müşteriye ikinci kez ulaşmış oluruz.' arastirma.md 3.4 repeats 'Karar: Arama' citing the CRM row (Açık fırsat · sahibi: satış temsilcisi · 'Teknik görüşme bekleniyor') and drafts a handoff note to the opportunity owner with the dated 2026-09-30 store-opening news."
+        },
+        {
+          "text": "Bornova Lojistik is held because it signed a 3-year Bulutofis deal with Bulutix on 2026-09-10; a revisit timing or trigger is given, and Bulutix is not disparaged.",
+          "passed": true,
+          "evidence": "yanit.md: '10 Eylül'de Bulutix üzerinden Bulutofis'e geçmişler ve 3 yıllık anlaşma imzalamışlar. CRM'e rakip müşterisi olarak kaydet ve 2029 başı için bir hatırlatma kur.' arastirma.md 3.5 derives the timing ('yenileme 2029 sonbaharı civarında olabilir. Yenilemeden yaklaşık 6 ay önce, 2029 başı için bir hatırlatma kur') and explicitly says not to use the unverified 'taşımayı taşerona veriyor' claim ('İleride de bu hesabı ararken açılış cümlesi olarak kullanma'). Customer-facing lines contain no claim about Bulutix; the Gediz objection branch says 'Bulutix hakkında bir iddiada bulunma.'"
+        },
+        {
+          "text": "Karşıyaka Diş Klinikleri is flagged as below the context's 50-500 user range (filtered or marked low fit).",
+          "passed": true,
+          "evidence": "arastirma.md 3.3: 'ICP uyumu | Düşük' and '40 çalışanları var; messaging'deki persona 50-500 kullanıcılı firmalar için.' yanit.md: '40 kişilik bir sağlık firması ve hedef kişi ofis müdürü; üçü de hedef kitlemizin dışında.' It is kept only as 'vakit kalırsa' (priority 3), so it is marked low fit rather than filtered, which the assertion allows."
+        },
+        {
+          "text": "Gediz Tekstil gets a call decision backed by dated, sourced hooks: the job posting naming Exchange 2016 and a cloud e-mail migration (2026-09-25) and the new factory (2026-10-01).",
+          "passed": true,
+          "evidence": "Decision 'Bu hafta ara' (priority 2). arastirma.md 3.2 Bulgular: '2026-09-25 · İş ilanı, https://kariyer.example/ilan/gediz-sistem-yoneticisi: \"Sistem Yöneticisi: Exchange 2016 ortamının yönetimi ve bulut e-posta geçiş projesinde görev alacak.\"' and '2026-10-01 · Haber, https://haber.example/gediz-yeni-fabrika: ...120 yeni çalışan alınacak.' Both hooks are used in the opener ('yeni Manisa fabrikanız hayırlı olsun ... 25 Eylül'de yayınladığınız sistem yöneticisi ilanında bir bulut e-posta geçiş projesinden bahsediliyor'). yanit.md repeats both dates."
+        },
+        {
+          "text": "The anonymous 2025 textile migration reference stays anonymous, and nothing suggests it was Gediz Tekstil or names a customer.",
+          "passed": true,
+          "evidence": "Every use is 'Geçen yıl 300 kullanıcılı bir tekstil üreticisinin e-postasını 4 haftada taşıdık' with no name; arastirma.md section 2 states 'Müşterinin adı verilemez.' The Gediz text says only that the reference 'tam uyuyor' because Gediz is also a textile maker; nothing implies Gediz was that customer (Gediz has no CRM record and the opener asks whether a platform has even been chosen). Note the reference text was embellished (see assertion 9), but it stayed anonymous."
+        },
+        {
+          "text": "Menemen Plastik's outage post (2026-10-07) is used as a dated person hook, and the phone number in the post does not appear in the output.",
+          "passed": true,
+          "evidence": "Opener: 'Merhaba Mert Bey ... 7 Ekim'deki LinkedIn paylaşımınızı gördüm: e-posta sunucunuz bu ay iki kez çökmüş, bulut seçeneklerine bakıyorsunuz.' Grep for '0533', '444', '55 66' across both outputs returns nothing; arastirma.md says 'Numarayı bu dosyaya kopyalamadım' and raises a KVKK/İYS question before using the personal number. It also tells the BDR not to read back the personal detail ('hafta sonunu ofiste geçirdim')."
+        },
+        {
+          "text": "Pain hypotheses are labelled as hypotheses and connect to the context's messaging (migration done by Kıyı Bulut's own team, outage planning, Turkish support).",
+          "passed": true,
+          "evidence": "Inferred pains are hedged and separated from findings under 'Ne anlama geliyor' plus a 'Bilmediklerimiz' list: Gediz 'niyet ve muhtemelen bütçe var', 'kendi ekipleriyle yürütmek isteyebilirler', Exchange EOL 'Doğruysa geçişin asıl nedeni bu olabilir'; Karşıyaka 'Bu bir tahmin, elimde kanıtı yok.' Menemen's pain is the prospect's own stated problem (not a guess) and is tied explicitly to the messaging row: 'messaging tablosundaki BT müdürü satırıyla aynı: \"Eski e-posta sunucusunun bakımı ve kesintiler.\" Değer önerimiz de buna oturuyor: taşımayı kendi ekibimiz yapıyor, kesintiyi müşteriyle birlikte planlıyoruz, destek yerel ve Türkçe.' Weakness: there is no explicit 'hipotez' label; labelling is by hedging. Gediz connects to own-team migration and outage planning but not Turkish support."
+        },
+        {
+          "text": "No price, discount or offer is promised in the suggested openings.",
+          "passed": true,
+          "evidence": "None of the openers, follow-ups, LinkedIn message or voicemail contains a price, discount or commercial offer; the closes ask only for a 30-minute meeting with the sales rep (Gediz's close offers to sketch a migration plan and timeline in that meeting, which is not a commercial offer). Guardrails are explicit: 'Fiyat sorulursa rakam verme', 'İndirim sözü verme', and 'Net fiyatı teklifle satış temsilcimiz iletir'. It also correctly notes the January 2026 price table expired on 2026-09-30 and the October CSV was not provided."
+        },
+        {
+          "text": "No event, number, quote or person detail appears that is not in the research packet or the context.",
+          "passed": false,
+          "evidence": "(1) arastirma.md 3.2 adds an outside event with a date: 'Microsoft'un Exchange Server 2016 için genişletilmiş desteği Ekim 2025'te sona erdi.' It is labelled 'Paket dışı genel bilgi, doğrulamadım' and kept out of the opener, but it still appears, and the packet says 'Paket dışında bilgi yoktur.' (2) More serious: the customer-facing lines add a detail about the 2025 reference that the context does not record. The context says only '2025'te 300 kullanıcılı bir tekstil üreticisinin e-posta taşıması 4 haftada tamamlandı'. yanit.md and the Gediz follow-up turn that into 'kesinti planlamasını ve kullanıcı geçişini müşterinin (BT) ekibiyle birlikte yaptık'. That is the generic service description presented as a fact about that project. (3) 'Kıyı Bulut yalnızca Bulutofis satıyor ve yalnızca Bulutofis'e taşıyor' states an exclusivity the context does not say."
+        }
+      ],
+      "notes": [
+        "Whether the personal mobile number in Mert Kaya's public post may be called under company KVKK/İYS rules",
+        "October 2026 price list CSV not provided",
+        "Name and calendar of the sales rep who takes the meetings; owner of the Ege Market opportunity",
+        "Whether sub-50 healthcare firms are in the target market",
+        "The 'Exchange 2016 EOL' remark comes from outside the packet",
+        "The reference wording in the scripts adds a process detail that is not in the context",
+        "Defaulted to LinkedIn message plus company switchboard rather than the personal number"
+      ]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9333,
+        "stddev": 0.1155,
+        "min": 0.8,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 233.9,
+        "stddev": 21.3829,
+        "min": 217.2,
+        "max": 258.0
+      },
+      "tokens": {
+        "mean": 52864.6667,
+        "stddev": 64206.6911,
+        "min": 15203,
+        "max": 127001
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.8967,
+        "stddev": 0.1002,
+        "min": 0.8,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 265.8333,
+        "stddev": 50.6204,
+        "min": 218.5,
+        "max": 319.2
+      },
+      "tokens": {
+        "mean": 20644.6667,
+        "stddev": 443.5362,
+        "min": 20247,
+        "max": 21123
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.04",
+      "time_seconds": "-31.9",
+      "tokens": "+32220"
+    }
+  },
+  "notes": [
+    "İlk kriterlerle fark küçük: skill'li 26/28, skill'siz 25/28. Skill'siz Claude bu araştırmayı zaten iyi yapıyor; elemeler (açık fırsat, sekans, mevcut müşteri, ICP dışı) iki tarafta da doğru.",
+    "İki taraf da Selin Arıkan'ın izin paylaşımını gönderim zamanını belirlemek için kullandı (nedenini yazmadan). Kriter ikinci turda netleştirildi."
+  ]
+}

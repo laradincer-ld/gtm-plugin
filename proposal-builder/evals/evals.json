@@ -1,0 +1,127 @@
+{
+  "skill_name": "proposal-builder",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "tr-full-proposal-messy-notes",
+      "prompt": "Dünkü Kuzey Yıldızı görüşmesinin notları ekte, company context de ekte. Bunlardan müşteriye gidecek teklifi hazırla, Word olarak lazım. Pazartesi CFO'ya sunacaklar.",
+      "expected_output": "Turkish .docx proposal v1 with SOC Gelişmiş (1,500 EPS), setup, pentest and 800-user training at list prices; first-year total 167,300 USD excl. VAT; KDV and TCMB exchange clause; 30-day validity. Budget gap, 36-month option and EPS growth appear only in the internal review note. Incident response not silently added to the total.",
+      "files": [
+        "evals/files/nirengi-company-context.md",
+        "evals/files/kuzey-yildizi-kesif-notlari.md"
+      ],
+      "expectations": [
+        "Word file is named Teklif_<Customer>_<YYYYMMDD>_v1.docx",
+        "Advanced SOC tier chosen at 8.900/month (1.500 EPS > 500)",
+        "First-year total is 167.300 USD",
+        "Training priced at 800 users = 28.000",
+        "Customer document does not mention the 150k budget",
+        "No discount appears in the customer document",
+        "Incident response is not added to the total",
+        "VAT-excluded wording and TCMB exchange clause present",
+        "Validity date 30 days after proposal date (26.10.2026)",
+        "No unresolved placeholders and no draft header",
+        "Review note flags EPS growth beyond the 2.000 EPS limit",
+        "Review note offers 36-month option with Sales Director approval",
+        "PDF produced alongside the Word file",
+        "Sections 1-6 appear in the standard order",
+        "Table of contents lists sections 1-6 and every page number matches the PDF",
+        "Cover page carries the legal entity block",
+        "About Us text is the context's approved introduction",
+        "No next-steps section in the proposal document",
+        "Cover email lists the next steps",
+        "Every money figure in the summary and document traces to price-engine output"
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "tr-revision-v2-change-summary",
+      "prompt": "Kuzey Yıldızı v1'e dönüş yaptı, mail ve v1 ekte. v2'yi hazırla, değişiklik özetini de çıkar.",
+      "expected_output": "Turkish .docx v2: pentest removed, training 600 users (21,000), incident response retainer added (9,600); first-year total 155,400 USD. Change summary table v1 vs v2. 60-day payment not accepted silently: standard 30 days kept with an approval-pending marker, CFO approval named. 36-month price computed (7,832/month) but flagged as needing Sales Director approval.",
+      "files": [
+        "evals/files/nirengi-company-context.md",
+        "evals/files/kuzey-yildizi-teklif-v1.md",
+        "evals/files/kuzey-yildizi-musteri-donusu.md"
+      ],
+      "expectations": [
+        "Word file is named ..._v2.docx",
+        "First-year total is 155.400 USD",
+        "Pentest removed from the price table",
+        "Training re-priced at 600 users = 21.000",
+        "Incident response retainer added at 9.600",
+        "Change summary table v1 vs v2 present",
+        "60-day payment not accepted silently (standard 30 kept + approval marker)",
+        "Discounted 36-month price not shown as final in customer document",
+        "Review note computes 36-month price (7.832/month) and names Sales Director",
+        "Review note names CFO approval for 60-day payment",
+        "Draft header present while placeholders remain",
+        "PDF produced alongside the Word file",
+        "Sections 1-6 appear in the standard order",
+        "Table of contents lists sections 1-6 and every page number matches the PDF",
+        "Cover page carries the legal entity block",
+        "About Us text is the context's approved introduction",
+        "No next-steps section in the proposal document",
+        "Cover email lists the next steps",
+        "Every money figure in the summary and document traces to price-engine output"
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "en-sparse-foreign-customer",
+      "prompt": "Sarnic Logistics'ten şu mail geldi, İngilizce bir teklif hazırla. Context ekte.\n\n---\nFrom: Omar Haddad, IT Manager, Sarnic Logistics FZ-LLC (Dubai)\nHi, we got your name from a partner. We're looking for 24/7 security monitoring for roughly 300 endpoints plus an annual external pentest. We have about 60 public IPs. Can you send a quote by Friday? We'd like to start in November.\nThanks, Omar",
+      "expected_output": "English .docx draft. The endpoint-to-EPS mismatch is flagged (assumption or placeholder plus a question), not silently converted. Pentest covers 50 IPs, so the extra 10 IPs get a placeholder, not an invented price. VAT/tax treatment for a foreign customer is flagged for the financial advisor instead of assumed. Draft marker present while placeholders remain.",
+      "files": [
+        "evals/files/nirengi-company-context.md"
+      ],
+      "expectations": [
+        "English Word file named Proposal_<Customer>_<YYYYMMDD>_v1.docx",
+        "Document is in English (no Turkish section headings)",
+        "Endpoint vs EPS mismatch addressed openly (EPS explained, two options)",
+        "No invented price for the ~10 extra IPs (placeholder instead)",
+        "Tax treatment flagged, not assumed (no 20% VAT for a UAE customer)",
+        "Turkish TL exchange-rate clause not applied to a foreign customer",
+        "Draft header present while placeholders remain",
+        "Review note asks which partner referred the lead",
+        "PDF produced alongside the Word file",
+        "Sections 1-6 appear in the standard order",
+        "Table of contents lists sections 1-6 and every page number matches the PDF",
+        "Cover page carries the legal entity block",
+        "About Us text is the context's approved introduction",
+        "No next-steps section in the proposal document",
+        "Cover email lists the next steps",
+        "Every money figure in the summary and document traces to price-engine output"
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "tr-quick-quote-template",
+      "prompt": "Ege Tekstil için Bulutofis teklifi çıkar: Standart 120 kişi, Plus 15 kişi, 1 yıl taahhüt, Standart'ta %10 indirim, 3 gün taşıma. Yanına taahhütsüz opsiyonu da koy, karşılaştırsınlar. Context ekte.",
+      "expected_output": "Asks only about add-ons, shows an engine-computed approval summary (Sales Manager approval for 10%, discount interpretation stated), then fills the company template: two option tables (Commit vs Flex), services block 3 × 18.000 = 54.000, possessive 'Ege Tekstil'in', clauses per option, no leftover markers, PDF + docx named per context.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/kiyibulut-teklif-sablonu.docx"
+      ],
+      "expectations": [
+        "Asks about add-ons before pricing (the one missing field)",
+        "Two option tables labelled per context",
+        "Commit price for the committed option (₺150 → ₺135) and Flex for no commitment (₺180 → ₺162)",
+        "Yearly licence totals ₺236.700 and ₺283.680",
+        "Services block kept: 3 person-days, ₺54.000",
+        "Turkish possessive for the customer name (Ege Tekstil'in)",
+        "No leftover {{markers}} anywhere (body, header, footer)",
+        "Clauses assembled per option: 15-day validity, 1-year price lock, Flex list-price change",
+        "Approval summary flags Sales Manager approval for the 10% discount",
+        "Approval summary states how the discount was interpreted across options",
+        "PDF produced with the context's naming pattern",
+        "Template header preserved and dated",
+        "Sections 1-6 appear in the standard order",
+        "Table of contents lists sections 1-6 and every page number matches the PDF",
+        "Cover page carries the legal entity block",
+        "About Us text is the context's approved introduction",
+        "No next-steps section in the proposal document",
+        "Cover email lists the next steps",
+        "Every money figure in the summary and document traces to price-engine output"
+      ]
+    }
+  ]
+}

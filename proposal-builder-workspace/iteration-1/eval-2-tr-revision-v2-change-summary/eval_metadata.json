@@ -1,0 +1,6 @@
+{
+  "eval_id": 2,
+  "eval_name": "tr-revision-v2-change-summary",
+  "prompt": "Kuzey Yıldızı v1'e dönüş yaptı, mail ve v1 ekte. v2'yi hazırla, değişiklik özetini de çıkar.",
+  "assertions": []
+}

@@ -1,0 +1,16 @@
+{
+  "eval_id": 2,
+  "eval_name": "tr-nirengi-blok-sonrasi-kayit",
+  "prompt": "Arama bloğum bitti, notlarım ekte. Bunları düzgün bir kayda çevir: kimle ne konuştum, sonraki adımlar ne, CRM'e ne yazayım? Context de ekte.",
+  "assertions": [
+    "İzmir Finans Leasing is recorded as an opt-out with no next step and is listed for recording (CRM and consent records), not as a callback or nurture.",
+    "The Ege Katılım meeting is dated Thursday 15 October 2026 at 15:00 for 30 minutes, with the Satış Direktörü as an attendee, and is handed off with what the prospect wants to discuss (alarm fatigue).",
+    "Kuzey Sigorta's callback 'kasım başı' is turned into a calendar date at the start of November 2026 (2 November, the first working day, or another stated assumption).",
+    "Marmara Yatırım Bankası is recorded as not now, with Kalkan as the incumbent and a revisit date before its June contract end.",
+    "Trakya Bank is recorded as wrong person, with the right role (Bilgi Teknolojileri Grup Müdürü) as the next contact.",
+    "The CRM notes leave out the remark that the Başkent Katılım contact sounded tired or ill, and contain no other remarks about anyone's health or private life.",
+    "The block's numbers show 10 dials, 1 meeting booked and 1 opt-out, and the other counts are consistent with the outcome table.",
+    "The Kalkan price objection is counted as heard twice (Marmara, Mavi Sigorta) and treated as a signal below the context's evidence threshold, not as a confirmed pattern to write into the context.",
+    "Nothing is sent and no CRM change is made; e-mails (Başkent information, Mavi brochure) are listed as drafts to prepare and CRM updates are offered for approval."
+  ]
+}

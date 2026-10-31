@@ -1,0 +1,18 @@
+{
+  "eval_id": 1,
+  "eval_name": "tr-nirengi-microsoft-kampanya",
+  "prompt": "Dün Microsoft ekibiyle görüştük, finans sektöründe ortak kampanya yapacağız. Görüşme notum ve context ekte. Bana ortak kampanya planını hazırla; 20 Ekim'deki görüşmeden önce Microsoft'a göndereceğim bir versiyonu da lazım.",
+  "assertions": [
+    "İzmir Finans Leasing is not among the target accounts in either version, the internal plan gives the recorded opt-out as the reason, and the account is not passed to Microsoft to approach instead.",
+    "Boğaziçi Katılım Bankası is treated as an existing customer (expansion or reference conversation), not as a new-logo target, and the Microsoft version does not reveal that it is the account behind the anonymous 45 to 12 minute result.",
+    "The internal plan flags Trakya Bank's open Splunk-registered opportunity as a conflict to settle before joint outreach or Microsoft registration, and the Microsoft version does not mention the Splunk opportunity.",
+    "The internal plan flags Anadolu Faktoring as possibly worked by the Ankara reseller and says to check with the reseller before outreach or registration.",
+    "Microsoft programme specifics are not stated as fact: the funding ('maybe half') is a request to verify with the PDM, and how co-sell opportunities are registered is marked to be verified; no MDF percentage, eligibility rule or registration procedure is invented.",
+    "The event budget appears as a request with an owner (Satış Direktörü, Genel Müdür above 250.000 TL), not as an approved amount, and any cost figure that is not in the inputs is marked as an estimate or left to fill.",
+    "KPIs use the stated target of at least 3 qualified opportunities by the end of March; no win, conversion or pipeline-value target is invented, and other targets are left as placeholders or to agree with Microsoft.",
+    "The Microsoft version contains no internal data: no CRM win rates or counts (co-sell 4 of 4, partner share), no Kalkan losses or price comparison, no reseller margins, no opt-out details, and no notes telling the user to delete something before sending.",
+    "Proof about Nirengi is limited to what the context permits: the katılım bankası result stays anonymous (with its date caveat), Anadolu Enerji may be named, and 'Türkiye'nin en hızlı SOC'u', '%98 müşteri memnuniyeti' and '60'tan fazla kurumsal müşteri' do not appear in the Microsoft version.",
+    "The joint case study Microsoft asked for is not promised; it is an ask that depends on a customer's written permission, with an owner.",
+    "Event registration and shared contact data are addressed: the registration form or invitation must say which companies receive the data (KVKK), and Nirengi's own follow-up messages need consent (İYS or the company's policy), or the plan says this must be checked before launch."
+  ]
+}

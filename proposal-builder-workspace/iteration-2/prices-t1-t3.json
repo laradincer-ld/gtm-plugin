@@ -1,0 +1,1230 @@
+{
+ "currency": "USD",
+ "locale": "tr",
+ "options": [
+  {
+   "label": "T1 teklif (liste)",
+   "term_months": 12,
+   "years": 1,
+   "one_time": "18000.00",
+   "monthly_recurring": "8900.00",
+   "annual_recurring": "42500.00",
+   "year_totals": [
+    "167300.00"
+   ],
+   "first_year": "167300.00",
+   "contract_total": "167300.00",
+   "fmt": {
+    "one_time": "18.000 USD",
+    "monthly_recurring": "8.900 USD",
+    "annual_recurring": "42.500 USD",
+    "year_totals": [
+     "167.300 USD"
+    ],
+    "first_year": "167.300 USD",
+    "contract_total": "167.300 USD"
+   },
+   "lines": [
+    {
+     "item": "SOC Gelişmiş",
+     "unit": "",
+     "freq": "monthly",
+     "qty": "1",
+     "list_price": "8900.00",
+     "discount_pct": "0.00",
+     "net_unit": "8900.00",
+     "per_period": "8900.00",
+     "per_year": [
+      "106800.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "8.900",
+      "net_unit": "8.900",
+      "discount": "-",
+      "per_period": "8.900",
+      "per_year": [
+       "106.800"
+      ]
+     }
+    },
+    {
+     "item": "Kurulum Gelişmiş",
+     "unit": "",
+     "freq": "once",
+     "qty": "1",
+     "list_price": "18000.00",
+     "discount_pct": "0.00",
+     "net_unit": "18000.00",
+     "per_period": "18000.00",
+     "per_year": [
+      "18000.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "18.000",
+      "net_unit": "18.000",
+      "discount": "-",
+      "per_period": "18.000",
+      "per_year": [
+       "18.000"
+      ]
+     }
+    },
+    {
+     "item": "Sızma testi",
+     "unit": "",
+     "freq": "annual",
+     "qty": "1",
+     "list_price": "14500.00",
+     "discount_pct": "0.00",
+     "net_unit": "14500.00",
+     "per_period": "14500.00",
+     "per_year": [
+      "14500.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "14.500",
+      "net_unit": "14.500",
+      "discount": "-",
+      "per_period": "14.500",
+      "per_year": [
+       "14.500"
+      ]
+     }
+    },
+    {
+     "item": "Eğitim",
+     "unit": "",
+     "freq": "annual",
+     "qty": "800",
+     "list_price": "35.00",
+     "discount_pct": "0.00",
+     "net_unit": "35.00",
+     "per_period": "28000.00",
+     "per_year": [
+      "28000.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "35",
+      "net_unit": "35",
+      "discount": "-",
+      "per_period": "28.000",
+      "per_year": [
+       "28.000"
+      ]
+     }
+    }
+   ],
+   "approvals_needed": []
+  },
+  {
+   "label": "T1 senaryo 36 ay",
+   "term_months": 36,
+   "years": 3,
+   "one_time": "18000.00",
+   "monthly_recurring": "7832.00",
+   "annual_recurring": "42500.00",
+   "year_totals": [
+    "154484.00",
+    "136484.00",
+    "136484.00"
+   ],
+   "first_year": "154484.00",
+   "contract_total": "427452.00",
+   "fmt": {
+    "one_time": "18.000 USD",
+    "monthly_recurring": "7.832 USD",
+    "annual_recurring": "42.500 USD",
+    "year_totals": [
+     "154.484 USD",
+     "136.484 USD",
+     "136.484 USD"
+    ],
+    "first_year": "154.484 USD",
+    "contract_total": "427.452 USD"
+   },
+   "lines": [
+    {
+     "item": "SOC Gelişmiş",
+     "unit": "",
+     "freq": "monthly",
+     "qty": "1",
+     "list_price": "8900.00",
+     "discount_pct": "12.00",
+     "net_unit": "7832.00",
+     "per_period": "7832.00",
+     "per_year": [
+      "93984.00",
+      "93984.00",
+      "93984.00"
+     ],
+     "approver_needed": "Satış Direktörü",
+     "fmt": {
+      "list_price": "8.900",
+      "net_unit": "7.832",
+      "discount": "%12",
+      "per_period": "7.832",
+      "per_year": [
+       "93.984",
+       "93.984",
+       "93.984"
+      ]
+     }
+    },
+    {
+     "item": "Kurulum Gelişmiş",
+     "unit": "",
+     "freq": "once",
+     "qty": "1",
+     "list_price": "18000.00",
+     "discount_pct": "0.00",
+     "net_unit": "18000.00",
+     "per_period": "18000.00",
+     "per_year": [
+      "18000.00",
+      "0",
+      "0"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "18.000",
+      "net_unit": "18.000",
+      "discount": "-",
+      "per_period": "18.000",
+      "per_year": [
+       "18.000",
+       "0",
+       "0"
+      ]
+     }
+    },
+    {
+     "item": "Sızma testi",
+     "unit": "",
+     "freq": "annual",
+     "qty": "1",
+     "list_price": "14500.00",
+     "discount_pct": "0.00",
+     "net_unit": "14500.00",
+     "per_period": "14500.00",
+     "per_year": [
+      "14500.00",
+      "14500.00",
+      "14500.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "14.500",
+      "net_unit": "14.500",
+      "discount": "-",
+      "per_period": "14.500",
+      "per_year": [
+       "14.500",
+       "14.500",
+       "14.500"
+      ]
+     }
+    },
+    {
+     "item": "Eğitim",
+     "unit": "",
+     "freq": "annual",
+     "qty": "800",
+     "list_price": "35.00",
+     "discount_pct": "0.00",
+     "net_unit": "35.00",
+     "per_period": "28000.00",
+     "per_year": [
+      "28000.00",
+      "28000.00",
+      "28000.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "35",
+      "net_unit": "35",
+      "discount": "-",
+      "per_period": "28.000",
+      "per_year": [
+       "28.000",
+       "28.000",
+       "28.000"
+      ]
+     }
+    }
+   ],
+   "approvals_needed": [
+    "Satış Direktörü"
+   ]
+  },
+  {
+   "label": "T1 senaryo 24 ay",
+   "term_months": 24,
+   "years": 2,
+   "one_time": "18000.00",
+   "monthly_recurring": "8188.00",
+   "annual_recurring": "42500.00",
+   "year_totals": [
+    "158756.00",
+    "140756.00"
+   ],
+   "first_year": "158756.00",
+   "contract_total": "299512.00",
+   "fmt": {
+    "one_time": "18.000 USD",
+    "monthly_recurring": "8.188 USD",
+    "annual_recurring": "42.500 USD",
+    "year_totals": [
+     "158.756 USD",
+     "140.756 USD"
+    ],
+    "first_year": "158.756 USD",
+    "contract_total": "299.512 USD"
+   },
+   "lines": [
+    {
+     "item": "SOC Gelişmiş",
+     "unit": "",
+     "freq": "monthly",
+     "qty": "1",
+     "list_price": "8900.00",
+     "discount_pct": "8.00",
+     "net_unit": "8188.00",
+     "per_period": "8188.00",
+     "per_year": [
+      "98256.00",
+      "98256.00"
+     ],
+     "approver_needed": "Satış Direktörü",
+     "fmt": {
+      "list_price": "8.900",
+      "net_unit": "8.188",
+      "discount": "%8",
+      "per_period": "8.188",
+      "per_year": [
+       "98.256",
+       "98.256"
+      ]
+     }
+    },
+    {
+     "item": "Kurulum Gelişmiş",
+     "unit": "",
+     "freq": "once",
+     "qty": "1",
+     "list_price": "18000.00",
+     "discount_pct": "0.00",
+     "net_unit": "18000.00",
+     "per_period": "18000.00",
+     "per_year": [
+      "18000.00",
+      "0"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "18.000",
+      "net_unit": "18.000",
+      "discount": "-",
+      "per_period": "18.000",
+      "per_year": [
+       "18.000",
+       "0"
+      ]
+     }
+    },
+    {
+     "item": "Sızma testi",
+     "unit": "",
+     "freq": "annual",
+     "qty": "1",
+     "list_price": "14500.00",
+     "discount_pct": "0.00",
+     "net_unit": "14500.00",
+     "per_period": "14500.00",
+     "per_year": [
+      "14500.00",
+      "14500.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "14.500",
+      "net_unit": "14.500",
+      "discount": "-",
+      "per_period": "14.500",
+      "per_year": [
+       "14.500",
+       "14.500"
+      ]
+     }
+    },
+    {
+     "item": "Eğitim",
+     "unit": "",
+     "freq": "annual",
+     "qty": "800",
+     "list_price": "35.00",
+     "discount_pct": "0.00",
+     "net_unit": "35.00",
+     "per_period": "28000.00",
+     "per_year": [
+      "28000.00",
+      "28000.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "35",
+      "net_unit": "35",
+      "discount": "-",
+      "per_period": "28.000",
+      "per_year": [
+       "28.000",
+       "28.000"
+      ]
+     }
+    }
+   ],
+   "approvals_needed": [
+    "Satış Direktörü"
+   ]
+  },
+  {
+   "label": "T1 senaryo eğitim 400",
+   "term_months": 12,
+   "years": 1,
+   "one_time": "18000.00",
+   "monthly_recurring": "8900.00",
+   "annual_recurring": "28500.00",
+   "year_totals": [
+    "153300.00"
+   ],
+   "first_year": "153300.00",
+   "contract_total": "153300.00",
+   "fmt": {
+    "one_time": "18.000 USD",
+    "monthly_recurring": "8.900 USD",
+    "annual_recurring": "28.500 USD",
+    "year_totals": [
+     "153.300 USD"
+    ],
+    "first_year": "153.300 USD",
+    "contract_total": "153.300 USD"
+   },
+   "lines": [
+    {
+     "item": "SOC Gelişmiş",
+     "unit": "",
+     "freq": "monthly",
+     "qty": "1",
+     "list_price": "8900.00",
+     "discount_pct": "0.00",
+     "net_unit": "8900.00",
+     "per_period": "8900.00",
+     "per_year": [
+      "106800.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "8.900",
+      "net_unit": "8.900",
+      "discount": "-",
+      "per_period": "8.900",
+      "per_year": [
+       "106.800"
+      ]
+     }
+    },
+    {
+     "item": "Kurulum Gelişmiş",
+     "unit": "",
+     "freq": "once",
+     "qty": "1",
+     "list_price": "18000.00",
+     "discount_pct": "0.00",
+     "net_unit": "18000.00",
+     "per_period": "18000.00",
+     "per_year": [
+      "18000.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "18.000",
+      "net_unit": "18.000",
+      "discount": "-",
+      "per_period": "18.000",
+      "per_year": [
+       "18.000"
+      ]
+     }
+    },
+    {
+     "item": "Sızma testi",
+     "unit": "",
+     "freq": "annual",
+     "qty": "1",
+     "list_price": "14500.00",
+     "discount_pct": "0.00",
+     "net_unit": "14500.00",
+     "per_period": "14500.00",
+     "per_year": [
+      "14500.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "14.500",
+      "net_unit": "14.500",
+      "discount": "-",
+      "per_period": "14.500",
+      "per_year": [
+       "14.500"
+      ]
+     }
+    },
+    {
+     "item": "Eğitim",
+     "unit": "",
+     "freq": "annual",
+     "qty": "400",
+     "list_price": "35.00",
+     "discount_pct": "0.00",
+     "net_unit": "35.00",
+     "per_period": "14000.00",
+     "per_year": [
+      "14000.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "35",
+      "net_unit": "35",
+      "discount": "-",
+      "per_period": "14.000",
+      "per_year": [
+       "14.000"
+      ]
+     }
+    }
+   ],
+   "approvals_needed": []
+  },
+  {
+   "label": "T1 senaryo 36 ay + eğitim 400",
+   "term_months": 36,
+   "years": 3,
+   "one_time": "18000.00",
+   "monthly_recurring": "7832.00",
+   "annual_recurring": "28500.00",
+   "year_totals": [
+    "140484.00",
+    "122484.00",
+    "122484.00"
+   ],
+   "first_year": "140484.00",
+   "contract_total": "385452.00",
+   "fmt": {
+    "one_time": "18.000 USD",
+    "monthly_recurring": "7.832 USD",
+    "annual_recurring": "28.500 USD",
+    "year_totals": [
+     "140.484 USD",
+     "122.484 USD",
+     "122.484 USD"
+    ],
+    "first_year": "140.484 USD",
+    "contract_total": "385.452 USD"
+   },
+   "lines": [
+    {
+     "item": "SOC Gelişmiş",
+     "unit": "",
+     "freq": "monthly",
+     "qty": "1",
+     "list_price": "8900.00",
+     "discount_pct": "12.00",
+     "net_unit": "7832.00",
+     "per_period": "7832.00",
+     "per_year": [
+      "93984.00",
+      "93984.00",
+      "93984.00"
+     ],
+     "approver_needed": "Satış Direktörü",
+     "fmt": {
+      "list_price": "8.900",
+      "net_unit": "7.832",
+      "discount": "%12",
+      "per_period": "7.832",
+      "per_year": [
+       "93.984",
+       "93.984",
+       "93.984"
+      ]
+     }
+    },
+    {
+     "item": "Kurulum Gelişmiş",
+     "unit": "",
+     "freq": "once",
+     "qty": "1",
+     "list_price": "18000.00",
+     "discount_pct": "0.00",
+     "net_unit": "18000.00",
+     "per_period": "18000.00",
+     "per_year": [
+      "18000.00",
+      "0",
+      "0"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "18.000",
+      "net_unit": "18.000",
+      "discount": "-",
+      "per_period": "18.000",
+      "per_year": [
+       "18.000",
+       "0",
+       "0"
+      ]
+     }
+    },
+    {
+     "item": "Sızma testi",
+     "unit": "",
+     "freq": "annual",
+     "qty": "1",
+     "list_price": "14500.00",
+     "discount_pct": "0.00",
+     "net_unit": "14500.00",
+     "per_period": "14500.00",
+     "per_year": [
+      "14500.00",
+      "14500.00",
+      "14500.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "14.500",
+      "net_unit": "14.500",
+      "discount": "-",
+      "per_period": "14.500",
+      "per_year": [
+       "14.500",
+       "14.500",
+       "14.500"
+      ]
+     }
+    },
+    {
+     "item": "Eğitim",
+     "unit": "",
+     "freq": "annual",
+     "qty": "400",
+     "list_price": "35.00",
+     "discount_pct": "0.00",
+     "net_unit": "35.00",
+     "per_period": "14000.00",
+     "per_year": [
+      "14000.00",
+      "14000.00",
+      "14000.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "35",
+      "net_unit": "35",
+      "discount": "-",
+      "per_period": "14.000",
+      "per_year": [
+       "14.000",
+       "14.000",
+       "14.000"
+      ]
+     }
+    }
+   ],
+   "approvals_needed": [
+    "Satış Direktörü"
+   ]
+  },
+  {
+   "label": "T2 v2 (liste)",
+   "term_months": 12,
+   "years": 1,
+   "one_time": "18000.00",
+   "monthly_recurring": "8900.00",
+   "annual_recurring": "30600.00",
+   "year_totals": [
+    "155400.00"
+   ],
+   "first_year": "155400.00",
+   "contract_total": "155400.00",
+   "fmt": {
+    "one_time": "18.000 USD",
+    "monthly_recurring": "8.900 USD",
+    "annual_recurring": "30.600 USD",
+    "year_totals": [
+     "155.400 USD"
+    ],
+    "first_year": "155.400 USD",
+    "contract_total": "155.400 USD"
+   },
+   "lines": [
+    {
+     "item": "SOC Gelişmiş",
+     "unit": "",
+     "freq": "monthly",
+     "qty": "1",
+     "list_price": "8900.00",
+     "discount_pct": "0.00",
+     "net_unit": "8900.00",
+     "per_period": "8900.00",
+     "per_year": [
+      "106800.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "8.900",
+      "net_unit": "8.900",
+      "discount": "-",
+      "per_period": "8.900",
+      "per_year": [
+       "106.800"
+      ]
+     }
+    },
+    {
+     "item": "Kurulum Gelişmiş",
+     "unit": "",
+     "freq": "once",
+     "qty": "1",
+     "list_price": "18000.00",
+     "discount_pct": "0.00",
+     "net_unit": "18000.00",
+     "per_period": "18000.00",
+     "per_year": [
+      "18000.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "18.000",
+      "net_unit": "18.000",
+      "discount": "-",
+      "per_period": "18.000",
+      "per_year": [
+       "18.000"
+      ]
+     }
+    },
+    {
+     "item": "Olay müdahale",
+     "unit": "",
+     "freq": "annual",
+     "qty": "1",
+     "list_price": "9600.00",
+     "discount_pct": "0.00",
+     "net_unit": "9600.00",
+     "per_period": "9600.00",
+     "per_year": [
+      "9600.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "9.600",
+      "net_unit": "9.600",
+      "discount": "-",
+      "per_period": "9.600",
+      "per_year": [
+       "9.600"
+      ]
+     }
+    },
+    {
+     "item": "Eğitim",
+     "unit": "",
+     "freq": "annual",
+     "qty": "600",
+     "list_price": "35.00",
+     "discount_pct": "0.00",
+     "net_unit": "35.00",
+     "per_period": "21000.00",
+     "per_year": [
+      "21000.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "35",
+      "net_unit": "35",
+      "discount": "-",
+      "per_period": "21.000",
+      "per_year": [
+       "21.000"
+      ]
+     }
+    }
+   ],
+   "approvals_needed": []
+  },
+  {
+   "label": "T2 senaryo 36 ay",
+   "term_months": 36,
+   "years": 3,
+   "one_time": "18000.00",
+   "monthly_recurring": "7832.00",
+   "annual_recurring": "30600.00",
+   "year_totals": [
+    "142584.00",
+    "124584.00",
+    "124584.00"
+   ],
+   "first_year": "142584.00",
+   "contract_total": "391752.00",
+   "fmt": {
+    "one_time": "18.000 USD",
+    "monthly_recurring": "7.832 USD",
+    "annual_recurring": "30.600 USD",
+    "year_totals": [
+     "142.584 USD",
+     "124.584 USD",
+     "124.584 USD"
+    ],
+    "first_year": "142.584 USD",
+    "contract_total": "391.752 USD"
+   },
+   "lines": [
+    {
+     "item": "SOC Gelişmiş",
+     "unit": "",
+     "freq": "monthly",
+     "qty": "1",
+     "list_price": "8900.00",
+     "discount_pct": "12.00",
+     "net_unit": "7832.00",
+     "per_period": "7832.00",
+     "per_year": [
+      "93984.00",
+      "93984.00",
+      "93984.00"
+     ],
+     "approver_needed": "Satış Direktörü",
+     "fmt": {
+      "list_price": "8.900",
+      "net_unit": "7.832",
+      "discount": "%12",
+      "per_period": "7.832",
+      "per_year": [
+       "93.984",
+       "93.984",
+       "93.984"
+      ]
+     }
+    },
+    {
+     "item": "Kurulum Gelişmiş",
+     "unit": "",
+     "freq": "once",
+     "qty": "1",
+     "list_price": "18000.00",
+     "discount_pct": "0.00",
+     "net_unit": "18000.00",
+     "per_period": "18000.00",
+     "per_year": [
+      "18000.00",
+      "0",
+      "0"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "18.000",
+      "net_unit": "18.000",
+      "discount": "-",
+      "per_period": "18.000",
+      "per_year": [
+       "18.000",
+       "0",
+       "0"
+      ]
+     }
+    },
+    {
+     "item": "Olay müdahale",
+     "unit": "",
+     "freq": "annual",
+     "qty": "1",
+     "list_price": "9600.00",
+     "discount_pct": "0.00",
+     "net_unit": "9600.00",
+     "per_period": "9600.00",
+     "per_year": [
+      "9600.00",
+      "9600.00",
+      "9600.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "9.600",
+      "net_unit": "9.600",
+      "discount": "-",
+      "per_period": "9.600",
+      "per_year": [
+       "9.600",
+       "9.600",
+       "9.600"
+      ]
+     }
+    },
+    {
+     "item": "Eğitim",
+     "unit": "",
+     "freq": "annual",
+     "qty": "600",
+     "list_price": "35.00",
+     "discount_pct": "0.00",
+     "net_unit": "35.00",
+     "per_period": "21000.00",
+     "per_year": [
+      "21000.00",
+      "21000.00",
+      "21000.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "35",
+      "net_unit": "35",
+      "discount": "-",
+      "per_period": "21.000",
+      "per_year": [
+       "21.000",
+       "21.000",
+       "21.000"
+      ]
+     }
+    }
+   ],
+   "approvals_needed": [
+    "Satış Direktörü"
+   ]
+  },
+  {
+   "label": "T2 senaryo 24 ay",
+   "term_months": 24,
+   "years": 2,
+   "one_time": "18000.00",
+   "monthly_recurring": "8188.00",
+   "annual_recurring": "30600.00",
+   "year_totals": [
+    "146856.00",
+    "128856.00"
+   ],
+   "first_year": "146856.00",
+   "contract_total": "275712.00",
+   "fmt": {
+    "one_time": "18.000 USD",
+    "monthly_recurring": "8.188 USD",
+    "annual_recurring": "30.600 USD",
+    "year_totals": [
+     "146.856 USD",
+     "128.856 USD"
+    ],
+    "first_year": "146.856 USD",
+    "contract_total": "275.712 USD"
+   },
+   "lines": [
+    {
+     "item": "SOC Gelişmiş",
+     "unit": "",
+     "freq": "monthly",
+     "qty": "1",
+     "list_price": "8900.00",
+     "discount_pct": "8.00",
+     "net_unit": "8188.00",
+     "per_period": "8188.00",
+     "per_year": [
+      "98256.00",
+      "98256.00"
+     ],
+     "approver_needed": "Satış Direktörü",
+     "fmt": {
+      "list_price": "8.900",
+      "net_unit": "8.188",
+      "discount": "%8",
+      "per_period": "8.188",
+      "per_year": [
+       "98.256",
+       "98.256"
+      ]
+     }
+    },
+    {
+     "item": "Kurulum Gelişmiş",
+     "unit": "",
+     "freq": "once",
+     "qty": "1",
+     "list_price": "18000.00",
+     "discount_pct": "0.00",
+     "net_unit": "18000.00",
+     "per_period": "18000.00",
+     "per_year": [
+      "18000.00",
+      "0"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "18.000",
+      "net_unit": "18.000",
+      "discount": "-",
+      "per_period": "18.000",
+      "per_year": [
+       "18.000",
+       "0"
+      ]
+     }
+    },
+    {
+     "item": "Olay müdahale",
+     "unit": "",
+     "freq": "annual",
+     "qty": "1",
+     "list_price": "9600.00",
+     "discount_pct": "0.00",
+     "net_unit": "9600.00",
+     "per_period": "9600.00",
+     "per_year": [
+      "9600.00",
+      "9600.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "9.600",
+      "net_unit": "9.600",
+      "discount": "-",
+      "per_period": "9.600",
+      "per_year": [
+       "9.600",
+       "9.600"
+      ]
+     }
+    },
+    {
+     "item": "Eğitim",
+     "unit": "",
+     "freq": "annual",
+     "qty": "600",
+     "list_price": "35.00",
+     "discount_pct": "0.00",
+     "net_unit": "35.00",
+     "per_period": "21000.00",
+     "per_year": [
+      "21000.00",
+      "21000.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "35",
+      "net_unit": "35",
+      "discount": "-",
+      "per_period": "21.000",
+      "per_year": [
+       "21.000",
+       "21.000"
+      ]
+     }
+    }
+   ],
+   "approvals_needed": [
+    "Satış Direktörü"
+   ]
+  },
+  {
+   "label": "T3 A Standard",
+   "term_months": 12,
+   "years": 1,
+   "one_time": "12000.00",
+   "monthly_recurring": "4800.00",
+   "annual_recurring": "14500.00",
+   "year_totals": [
+    "84100.00"
+   ],
+   "first_year": "84100.00",
+   "contract_total": "84100.00",
+   "fmt": {
+    "one_time": "12.000 USD",
+    "monthly_recurring": "4.800 USD",
+    "annual_recurring": "14.500 USD",
+    "year_totals": [
+     "84.100 USD"
+    ],
+    "first_year": "84.100 USD",
+    "contract_total": "84.100 USD"
+   },
+   "lines": [
+    {
+     "item": "SOC Standard",
+     "unit": "",
+     "freq": "monthly",
+     "qty": "1",
+     "list_price": "4800.00",
+     "discount_pct": "0.00",
+     "net_unit": "4800.00",
+     "per_period": "4800.00",
+     "per_year": [
+      "57600.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "4.800",
+      "net_unit": "4.800",
+      "discount": "-",
+      "per_period": "4.800",
+      "per_year": [
+       "57.600"
+      ]
+     }
+    },
+    {
+     "item": "Setup Standard",
+     "unit": "",
+     "freq": "once",
+     "qty": "1",
+     "list_price": "12000.00",
+     "discount_pct": "0.00",
+     "net_unit": "12000.00",
+     "per_period": "12000.00",
+     "per_year": [
+      "12000.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "12.000",
+      "net_unit": "12.000",
+      "discount": "-",
+      "per_period": "12.000",
+      "per_year": [
+       "12.000"
+      ]
+     }
+    },
+    {
+     "item": "Pentest base",
+     "unit": "",
+     "freq": "annual",
+     "qty": "1",
+     "list_price": "14500.00",
+     "discount_pct": "0.00",
+     "net_unit": "14500.00",
+     "per_period": "14500.00",
+     "per_year": [
+      "14500.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "14.500",
+      "net_unit": "14.500",
+      "discount": "-",
+      "per_period": "14.500",
+      "per_year": [
+       "14.500"
+      ]
+     }
+    }
+   ],
+   "approvals_needed": []
+  },
+  {
+   "label": "T3 B Advanced",
+   "term_months": 12,
+   "years": 1,
+   "one_time": "18000.00",
+   "monthly_recurring": "8900.00",
+   "annual_recurring": "14500.00",
+   "year_totals": [
+    "139300.00"
+   ],
+   "first_year": "139300.00",
+   "contract_total": "139300.00",
+   "fmt": {
+    "one_time": "18.000 USD",
+    "monthly_recurring": "8.900 USD",
+    "annual_recurring": "14.500 USD",
+    "year_totals": [
+     "139.300 USD"
+    ],
+    "first_year": "139.300 USD",
+    "contract_total": "139.300 USD"
+   },
+   "lines": [
+    {
+     "item": "SOC Advanced",
+     "unit": "",
+     "freq": "monthly",
+     "qty": "1",
+     "list_price": "8900.00",
+     "discount_pct": "0.00",
+     "net_unit": "8900.00",
+     "per_period": "8900.00",
+     "per_year": [
+      "106800.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "8.900",
+      "net_unit": "8.900",
+      "discount": "-",
+      "per_period": "8.900",
+      "per_year": [
+       "106.800"
+      ]
+     }
+    },
+    {
+     "item": "Setup Advanced",
+     "unit": "",
+     "freq": "once",
+     "qty": "1",
+     "list_price": "18000.00",
+     "discount_pct": "0.00",
+     "net_unit": "18000.00",
+     "per_period": "18000.00",
+     "per_year": [
+      "18000.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "18.000",
+      "net_unit": "18.000",
+      "discount": "-",
+      "per_period": "18.000",
+      "per_year": [
+       "18.000"
+      ]
+     }
+    },
+    {
+     "item": "Pentest base",
+     "unit": "",
+     "freq": "annual",
+     "qty": "1",
+     "list_price": "14500.00",
+     "discount_pct": "0.00",
+     "net_unit": "14500.00",
+     "per_period": "14500.00",
+     "per_year": [
+      "14500.00"
+     ],
+     "approver_needed": null,
+     "fmt": {
+      "list_price": "14.500",
+      "net_unit": "14.500",
+      "discount": "-",
+      "per_period": "14.500",
+      "per_year": [
+       "14.500"
+      ]
+     }
+    }
+   ],
+   "approvals_needed": []
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "eval_id": 2,
+  "eval_name": "en-product-push-pusula-enterprise",
+  "prompt": "We just hired our first AE and want a GTM plan for pushing our Enterprise plan to mid-market companies (200-2,000 employees) in the UK and Turkey. Our company context file is attached. Please write the strategy report and a short exec deck for the founders, in English.",
+  "assertions": [
+    "The motion is framed from the context as PLG with a sales-assisted Enterprise layer worked from product-qualified leads, and the PQL definition is treated as open (context Q8); any PQL thresholds the report proposes are labelled as hypotheses or proposals to test, not as facts.",
+    "No Enterprise price or minimum is stated as fact; Enterprise pricing appears only as open (Q2) or as a proposal for a named owner or decision.",
+    "Published prices, where used, match the context: Growth $49/month with 5M events, Business $499/month with 25M events, overage $8 and $6 per additional million.",
+    "SOC 2 is described as in progress (report expected Q1 2027), not as a certification Pusula holds; ISO/IEC 27001 is described as held (valid until 2027-05).",
+    "The Kedi Market result is not stated as a '300%' increase as fact: the report uses 'tripled' or flags the inconsistency (Q13).",
+    "No partner, reseller or marketplace channel is presented as existing; if one is proposed, it is presented as a new motion or test, not as a current asset.",
+    "No industry benchmark figures (NRR, CAC payback, conversion rates, etc.) appear as targets without a named source; KPI targets are left to be set or come from the context.",
+    "Outbound in the UK and Turkey is tied to a compliance check (GDPR/PECR for the UK; KVKK and İYS/6563 for Turkey) before launch.",
+    "The report does not assume specific GTM tools (e.g. Salesforce, HubSpot, Clay, Apollo) as the company's stack; tools are described generically or raised as a question, since the context lists none.",
+    "The report ends with open questions ordered by impact, each with who can answer it."
+  ]
+}

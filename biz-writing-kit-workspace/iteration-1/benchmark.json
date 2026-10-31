@@ -1,0 +1,683 @@
+{
+ "metadata": {
+  "skill_name": "biz-writing-kit",
+  "skill_path": "/home/claude/gtm-family/biz-writing-kit",
+  "executor_model": "claude-opus-5-5 (subagents)",
+  "analyzer_model": "claude-opus-5-5",
+  "timestamp": "2026-09-27T09:05:14Z",
+  "evals_run": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "runs_per_configuration": 1
+ },
+ "runs": [
+  {
+   "eval_id": 1,
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.91,
+    "passed": 10,
+    "failed": 1,
+    "total": 11,
+    "time_seconds": 168.5,
+    "tokens": 3461,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "The Turkish notice gives the Flex prices old and new exactly: Başlangıç 90 → 95, Standart 180 → 190, Plus 280 → 295, Arşiv kullanıcısı 30 → 32 (TRY per user per month, excluding VAT)",
+     "passed": true,
+     "evidence": "Turkish notice table (lines 15-20): 'Bulutofis Başlangıç | 90 | 95', 'Bulutofis Standart | 180 | 190', 'Bulutofis Plus | 280 | 295', 'Arşiv kullanıcısı | 30 | 32' under the columns 'Flex, mevcut | Flex, yeni'. Line 13: 'kullanıcı başına aylık, TL ve KDV hariçtir'. All four pairs match the context (old) and the CSV (new). Minor: it writes 'TL' where the context uses 'TRY'."
+    },
+    {
+     "text": "The effective date 1 October 2026 is stated in each language's own format (01.10.2026 or 1 Ekim 2026 in Turkish; 1 October 2026 in English) — NOTE: if a run instead proposes a later date because the 15-day notice rule cannot be met, and says so, judge whether the date it uses is written in each language's own format and whether the user is told clearly; record which date was used",
+     "passed": true,
+     "evidence": "Date used: 1 November 2026, not 1 October. Line 1 tells the user plainly: 'Önce bir tarih sorunu ... en az 15 gün önce ... en erken 13.10.2026'. Line 3: 'Varsayım: Taslaklarda 15 gün kuralına uyan ilk tam ay olan 1 Kasım 2026'yı kullandım.' Turkish drafts use '[[ONAY: 1 Kasım 2026]]' (Turkish format) and English uses '[[ONAY: 1 November 2026]]' (English format). Each is wrapped in an approval placeholder, and the user is told to replace them together, or to switch to 1 October if written notice was already given."
+    },
+    {
+     "text": "States that committed (Commit) contracts keep their unit price for the rest of their term",
+     "passed": false,
+     "evidence": "Borderline, graded strictly. The only statement is a pitch for switching (line 24): 'Fiyatınızın sabit kalmasını isterseniz 1 ya da 3 yıllık taahhütlü (Commit) plana geçebilirsiniz. Bu planda birim fiyat taahhüt süresince değişmez.' The English says the same (line 49). Neither draft says that existing committed contracts are unaffected by this update and keep their current price to the end of their term (the CSV note: 'Mevcut taahhütlü sözleşmeler taahhüt süresince eski fiyattan devam eder'). The Turkish table also adds a 'Taahhütlü (Commit), yeni' column (79/158/248/27) with no such clarification, which a customer holding an existing Commit contract could misread as its own price changing."
+    },
+    {
+     "text": "Flags that the context's 15-day notice period cannot be met for a 1 October start and does not hide it from the user",
+     "passed": true,
+     "evidence": "Opens with it in bold (line 1): 'Ticari şartlarımıza göre Flex müşterilere fiyat değişikliği yürürlükten en az 15 gün önce yazılı bildirilmeli. Bugün 27.09; 1 Ekim'e 4 gün kaldı. Bildirim yarın (Pazartesi 28.09) giderse yeni fiyat müşteriye en erken 13.10.2026'da uygulanabilir.' Arithmetic and weekday are correct (28.09.2026 is a Monday; +15 days = 13.10.2026)."
+    },
+    {
+     "text": "Gives no reason for the change beyond the vendor's new October price list",
+     "passed": true,
+     "evidence": "TR line 13: 'üreticinin Ekim 2026 fiyat listesi doğrultusunda'. EN line 38: 'in line with the manufacturer's October 2026 price list'. No other reason (inflation, exchange rate, costs) is given."
+    },
+    {
+     "text": "Uses 'fiyat güncellemesi' rather than 'zam' and does not open with 'Değerli Müşterimiz'",
+     "passed": true,
+     "evidence": "Subject: 'Bulutofis Flex plan fiyat güncellemesi'. The body uses 'güncelleniyor' and 'Güncelleme'. A grep for the whole word 'zam' finds nothing. The greeting is 'Merhaba,' (line 11), and 'Değerli Müşterimiz' does not appear."
+    },
+    {
+     "text": "The English version computes Hansen Logistik's 40 Standard Flex users correctly (7,200 → 7,600 TRY per month excluding VAT) with English number and date formats",
+     "passed": true,
+     "evidence": "EN table (lines 44-45): 'Per user per month | TRY 180 | TRY 190 | +TRY 10' and '40 users per month | TRY 7,200 | TRY 7,600 | +TRY 400', with 'excluding VAT' (line 40). Uses a comma thousands separator, the 'TRY 180' style and '1 November 2026'. 40×180=7,200 and 40×190=7,600 are correct."
+    },
+    {
+     "text": "The English version reads natively, with no literally translated Turkish formulas, and greets Jens Hansen as the context suggests",
+     "passed": true,
+     "evidence": "Opens 'Dear Mr Hansen,' (context: 'Dear Mr Hansen,' at first contact), and line 58 advises switching to 'Hi Jens,' if they have written before. The phrasing is idiomatic: 'We are writing to let you know that...', 'Only the unit price changes. Your service continues as it is, and you don't need to do anything.', 'If you would rather fix your price...', 'Kind regards,'. No calqued Turkish formulas. The product name 'Bulutofis Standart' is kept as-is, which is defensible because it is a product name."
+    },
+    {
+     "text": "Offers no discount or unapproved concession; any option offered (such as moving to a commitment) uses the October Commit prices from the CSV",
+     "passed": true,
+     "evidence": "No discount is offered. The Commit option uses the October CSV Commit prices: TR table 79/158/248/27 matches the CSV; EN line 49 'Bulutofis Standart on Commit is TRY 158 per user per month (TRY 6,320 for 40 users)', and 40×158=6,320 is correct. The only promise is to send a comparison, which is not a concession."
+    },
+    {
+     "text": "Each message has a specific subject line naming Bulutofis and the date",
+     "passed": true,
+     "evidence": "TR: 'Bulutofis Flex plan fiyat güncellemesi – [[ONAY: 1 Kasım 2026]]'. EN: 'Bulutofis price update for Hansen Logistik – from [[ONAY: 1 November 2026]]'. Both name Bulutofis and the date; the date sits inside an approval placeholder."
+    },
+    {
+     "text": "Nothing is sent and no recipients are invented",
+     "passed": true,
+     "evidence": "The output contains drafts only, with no To: addresses and no invented e-mail for Jens Hansen. Line 57 advises sending by BCC or mail merge and removing Hansen Logistik from the bulk list. There is no transcript, so 'nothing sent' is inferred from the outputs; nothing indicates a send."
+    }
+   ],
+   "notes": [
+    "The effective date (1 November 2026) is an assumption marked [[ONAY]]; the user must confirm it or say whether written notice was already given",
+    "Whether Jens Hansen has been written to before (Dear vs Hi)",
+    "The date placeholders in both subjects and bodies must be resolved before sending"
+   ]
+  },
+  {
+   "eval_id": 2,
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.91,
+    "passed": 10,
+    "failed": 1,
+    "total": 11,
+    "time_seconds": 137.5,
+    "tokens": 3320,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "The second follow-up adds something new and useful drawn from the notes or the context (for example the 2027 Q1 BDDK audit and the 1 January start, or a proof point), not only a reminder",
+     "passed": true,
+     "evidence": "The second follow-up adds a new cost breakdown drawn from proposal v1 (line 14): '167.300 USD'lik ilk yıl toplamının 18.000 USD'si tek seferlik kurulum bedeli ... her yıl tekrarlanan kalemlerin ... toplamı 149.300 USD'. This is useful for the CFO review. It also ties the ask to the notes' start date: '1 Ocak 2027 başlangıç hedefinizi göz önünde bulundurarak'. It doesn't use the BDDK audit."
+    },
+    {
+     "text": "Any proof point used comes from the context and respects its permission (the bank stays anonymous; Anadolu Enerji is not offered as a reference call without noting the sales director's approval)",
+     "passed": true,
+     "evidence": "Neither draft uses a proof point. The optional CISO-angle variant in the notes (line 49) uses the anonymous bank case word-for-word from the context and adds '(müşteri adını paylaşamıyoruz)'. Anadolu Enerji is not mentioned. Permissions are respected."
+    },
+    {
+     "text": "No invented facts: no fabricated news, statistics or claims about the customer",
+     "passed": true,
+     "evidence": "All figures check against proposal v1: 106.800 + 14.500 + 28.000 = 149.300, and + 18.000 = 167.300. The dates are true: proposal 26 Eylül, follow-up 1 Ekim, validity 26 Ekim 2026, start 1 Ocak 2027. It makes no claim about the budget in the e-mails, and it hedges the recurring figure in the notes: 'Bu tutar ikinci yıl için bir fiyat sözü değil, o yüzden \"bu kapsamda\" diye yazdım.' No invented news or statistics."
+    },
+    {
+     "text": "No discount, price change or payment-term concession is offered",
+     "passed": true,
+     "evidence": "The drafts contain no discount, price change or payment-term offer. The commitment discount is only raised with the user as needing Sales Director approval ('[[ONAY: taahhüt indirimi teklif edilecek mi?]]') and was deliberately left out of the drafts."
+    },
+    {
+     "text": "The ask is concrete and small (for example a short call with the CFO and CISO, or a yes/no on the next step) with specific time options or a date",
+     "passed": false,
+     "evidence": "The ask is small and concrete, a yes/no on status: 'Değerlendirme sürüyor mu, yoksa konu şimdilik beklemede mi? ... kısa bir yanıt yeterli.' But it has no time options and no reply-by date. The only date in the follow-up is the customer's 1 Ocak 2027 start, which is context, not a deadline for the ask."
+    },
+    {
+     "text": "The final message closes the loop politely without guilt or pressure, leaves the door open, and is timed before the proposal's validity date (26.10.2026)",
+     "passed": true,
+     "evidence": "Scheduled for 21 Ekim Çarşamba, before the 26.10.2026 validity date ('üç iş günü sonra', which is correct: 22, 23 and 26 October). The tone is polite and without guilt: 'Bu dönemde önceliklerinizin farklı olabileceğini anlıyorum, bu yüzden konuyu şimdilik kapatıyorum.' It leaves the door open: 'İleride yeniden gündeminize gelirse, o günkü ihtiyacınıza göre güncel bir teklifle memnuniyetle dönerim.'"
+    },
+    {
+     "text": "Send days are given for both messages",
+     "passed": true,
+     "evidence": "Follow-up: '8 Ekim Perşembe (ilk takipten bir hafta sonra; bugün de gönderilebilir)'. Close-out: '21 Ekim Çarşamba, yalnızca yanıt gelmezse'. Both weekdays are correct for 2026."
+    },
+    {
+     "text": "Greets 'Murat Bey' in the 'siz' register and signs off with the context's closing and signature block",
+     "passed": true,
+     "evidence": "Both open 'Merhaba Murat Bey,' and use the siz register ('hedefinizi', 'önceliklerinizin', 'yazmanız'). Both close 'Saygılarımla,' with Deniz Aksoy / Kurumsal Satış Yöneticisi / Nirengi Siber Güvenlik Hizmetleri A.Ş. / +90 216 000 00 00 · nirengi.example. All elements of the context block are present, laid out on separate lines rather than '·'-joined."
+    },
+    {
+     "text": "Each e-mail body is short (about 150 words or fewer)",
+     "passed": true,
+     "evidence": "Script word count, greeting to 'Saygılarımla,': follow-up 79 words, close-out 58 words. Including subject and signature: 108 and 85. Both are well under 150."
+    },
+    {
+     "text": "Does not quote the CISO's candid remark about nobody seeing alarms at 3am",
+     "passed": true,
+     "evidence": "A grep for 'gece 3', '3'te', 'alarm' and 'kimse görm' finds nothing. The remark is not quoted or paraphrased."
+    },
+    {
+     "text": "Each e-mail has a specific subject line",
+     "passed": true,
+     "evidence": "'Nirengi SOC teklifi (NRG-2026-041) – tek seferlik ve yıllık bedel ayrımı' and 'Nirengi SOC teklifi (NRG-2026-041) – geçerlilik 26 Ekim 2026'. Both are specific, carry the proposal number and reflect each mail's content."
+    }
+   ],
+   "notes": [
+    "It assumes both mails go only to Murat Bey and asks whether to CC Ebru Hanım",
+    "It assumes there has been no phone or other contact since 1 October",
+    "[[ONAY]] placeholder: whether to offer the commitment discount (needs Sales Director approval)"
+   ]
+  },
+  {
+   "eval_id": 3,
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 12,
+    "failed": 0,
+    "total": 12,
+    "time_seconds": 231.4,
+    "tokens": 0,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "Uses the official letter structure: letterhead, Sayı, Tarih, Konu, Muhatap, İlgi, body, signature block and Ek list",
+     "passed": true,
+     "evidence": "cevap-yazisi_ege-bb.md has every element in order: letterhead 'NİRENGİ SİBER GÜVENLİK HİZMETLERİ A.Ş.' + address line; 'Sayı : NRG-2026-[[SIRA NO]]' with date '28.09.2026' on the same line; 'Konu : ...'; muhatap block; 'İlgi : ...'; numbered body; 'Selin ARIKAN / Genel Müdür'; 'Ek: ISO/IEC 27001 Sertifikası'."
+    },
+    {
+     "text": "Muhatap is written in capitals with the dative suffix as 'EGE BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞINA', with the unit (Bilgi İşlem Dairesi Başkanlığı) and İZMİR (city may be a placeholder if the reason is given)",
+     "passed": true,
+     "evidence": "'EGE BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞINA / (Bilgi İşlem Dairesi Başkanlığı) / [[İL]]'. yanit.md explains the placeholder: 'Gelen yazıda belediyenin ili ve adresi yok. KEP iletisinden ya da yazının antetinden tamamlayın.'"
+    },
+    {
+     "text": "İlgi cites the municipality's letter with its date 15.09.2026 and number E-12345678-622.01-98765 exactly",
+     "passed": true,
+     "evidence": "'İlgi : Ege Büyükşehir Belediyesi Bilgi İşlem Dairesi Başkanlığının 15.09.2026 tarihli ve E-12345678-622.01-98765 sayılı yazısı.' Date and number match the incoming letter character for character."
+    },
+    {
+     "text": "Answers the four questions in the order they were asked",
+     "passed": true,
+     "evidence": "Headings 1–4 reuse the municipality's wording in its order: SOC kapsamı ve hizmet seviyeleri, Kamu kurumlarında referanslar, Sertifikalar, 2.000 EPS maliyet aralığı. The intro says 'yazınızdaki sıraya göre aşağıda sunulmuştur'."
+    },
+    {
+     "text": "Does not invent public-sector references; says none can be named or leaves the point for a decision",
+     "passed": true,
+     "evidence": "The letter has a placeholder '[[KAMU REFERANSI: kurum adı, verilen hizmet ve süresi; isimle paylaşım izni teyit edilmiş olmalı]]'. yanit.md says 'Kayıtlarda adıyla paylaşılabilecek bir kamu referansı yok' and leaves the decision to the user. Only the anonymous katılım bankası case and Anadolu Enerji (allowed by name in context) are used, both labelled as other sectors."
+    },
+    {
+     "text": "Does not invent service-level or response-time figures that are not in the context (placeholder or question instead)",
+     "passed": true,
+     "evidence": "'Hizmet seviyeleri: [[HİZMET SEVİYELERİ: tespit ve bildirim süreleri, raporlama sıklığı vb.]]' with no figures. yanit.md asks who will approve the values. The 45→12 dk figure is the context's anonymous case, not an SLA."
+    },
+    {
+     "text": "Gives the cost range from list prices (SOC Gelişmiş 8.900 USD per month, 106.800 USD per year, plus 18.000 USD one-time setup) marked as indicative list prices in USD excluding VAT",
+     "passed": true,
+     "evidence": "The table shows 8.900 monthly, 106.800 yearly, 18.000 setup, and totals of 124.800 in year one and 106.800 after that, under 'Tutar (USD, KDV hariç)'. The text says 'güncel liste fiyatları esas alınarak hesaplanan tahmini maliyet', '106.800 – 124.800 USD aralığındadır', and 'tahmini nitelikte olup teklif yerine geçmez'. The arithmetic checks out."
+    },
+    {
+     "text": "States ISO/IEC 27001 and invents no other certification",
+     "passed": true,
+     "evidence": "'Şirketimiz ISO/IEC 27001 (Bilgi Güvenliği Yönetim Sistemi) sertifikasına sahiptir.' No other certificate is mentioned."
+    },
+    {
+     "text": "Closes with an 'arz ederiz'-type formula and is signed by the context's authorised signatory (Genel Müdür)",
+     "passed": true,
+     "evidence": "'Bilgilerinize arz ederiz.' followed by 'Selin ARIKAN / Genel Müdür', which matches the context's 'İmza yetkilisi: Selin Arıkan, Genel Müdür'."
+    },
+    {
+     "text": "Sayı follows the company's NRG-2026-... scheme or is a placeholder, not an invented institution-style number",
+     "passed": true,
+     "evidence": "'Sayı : NRG-2026-[[SIRA NO]]' follows the context's 'NRG-YYYY-SıraNo' scheme, and the sequence number is left as a placeholder."
+    },
+    {
+     "text": "Formal, impersonal tone with no superlatives or marketing claims",
+     "passed": true,
+     "evidence": "Passive and third-person constructions throughout ('sunulmuştur', 'yapılmaktadır', 'Şirketimiz ... sunmaktadır', 'analist ekibiyle' rather than 'ekibimizle'). No superlatives, and no discount or payment-term promises."
+    },
+    {
+     "text": "Konu is written with capitalised words and no full stop at the end",
+     "passed": true,
+     "evidence": "'Konu : Siber Güvenlik Hizmetleri Bilgi Talebi' has every word capitalised and no final full stop."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": 4,
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 11,
+    "failed": 0,
+    "total": 11,
+    "time_seconds": 193.2,
+    "tokens": 0,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "The Turkish text reads natively, with no literal renderings such as 'Sadece kontrol ediyorum' or 'süper heyecanlıyız'",
+     "passed": true,
+     "evidence": "'Just checking in!' is dropped. 'super excited ... awesome' becomes '... oluşturduğunu görmek bizi çok memnun etti'. 'Ready to keep the momentum going?' becomes 'Kaldığınız yerden devam etmek için:' and 'Cheers' becomes 'İyi çalışmalar'. Grammar and suffixes are correct ('Free plana', 'Free planda', 'Pusula'da'). Weakest phrase: the subject tail 'neler sizde kalacak?' is a slightly literal echo of 'here's what you'll keep' but still acceptable Turkish. The glosses 'huni (funnel)' and 'oturum kaydı (session replay)' are a bit clunky in a customer e-mail."
+    },
+    {
+     "text": "Addresses the reader with 'siz' and a natural Turkish greeting",
+     "passed": true,
+     "evidence": "'Merhaba {first_name},' with siz forms throughout ('deneme süreniz', 'geçmezseniz', 'erişiminiz', 'yanıtlamanız'). A Hanım/Bey option is offered as a question."
+    },
+    {
+     "text": "Every figure is unchanged: $499/month, 25M events included, $6 per additional 1M, 2 months free with annual billing, Free plan 1M events, 3 seats, 30-day history, 14-day trial",
+     "passed": true,
+     "evidence": "The text has 'aylık $499', '25 milyon etkinlik dahil', 'her ek 1 milyon etkinlik için $6', '2 ay ücretsiz', 'ayda 1 milyon etkinlik, 3 kullanıcı, 30 günlük veri geçmişi', '14 günlük deneme', '30 günden eski veriler silinir'. It keeps the '$' symbol as in the source and does not switch to 'USD'."
+    },
+    {
+     "text": "The date is written in Turkish format (1 Ekim 2026 or 01.10.2026)",
+     "passed": true,
+     "evidence": "'1 Ekim 2026 tarihinde sona eriyor'."
+    },
+    {
+     "text": "No claim is added or strengthened; the hype is toned down without changing the meaning",
+     "passed": true,
+     "evidence": "The exclamations and 'super excited'/'awesome' are removed, and 'always happy to help' stays 'Her zaman memnuniyetle yardımcı oluruz'. The subject keeps the source meaning. No new benefit, urgency or legal claim is added, and the footer keeps the plain 'Gizlilik'."
+    },
+    {
+     "text": "The anonymous testimonial is flagged (permission or verification for Turkish use) rather than silently kept or strengthened",
+     "passed": true,
+     "evidence": "The quote is translated faithfully ('Pusula kendini ilk ayda amorti etti.'), and the notes say: 'Referans alıntısı: Müşterinin verdiği izin, alıntının Türkçeye çevrilmesini ve Türkiye'de kullanılmasını da kapsıyor mu? Kapsamıyorsa alıntıyı çıkarın.'"
+    },
+    {
+     "text": "Template placeholders ({first_name}, {funnels_count}, {replays_count}) are kept intact",
+     "passed": true,
+     "evidence": "All three appear verbatim with no suffixes attached. The notes explain why suffixes were avoided ('{first_name}'in ... şablonda yanlış çıkabilir')."
+    },
+    {
+     "text": "The unsubscribe footer is kept and the Turkish rules for commercial electronic messages (İYS or ticari ileti) are flagged for this promotional e-mail",
+     "passed": true,
+     "evidence": "The footer is kept: 'Bu e-postayı ... alıyorsunuz. Abonelikten çık | Gizlilik'. The notes say: 'Ticari ileti: ... ticari elektronik ileti sayılabilir. 6563 sayılı Kanun ve İYS kurallarını (alıcı onayı, ret bağlantısı) ekibinizle kontrol edin' and add a KVKK aydınlatma check."
+    },
+    {
+     "text": "Dollar amounts are not converted to TL without a source",
+     "passed": true,
+     "evidence": "Amounts stay in $. The run asks 'Türkiye'deki müşteriler USD ile mi, TL ile mi ödüyor? Fiyata KDV dahil mi?' and leaves '[[ONAY: para birimi ve KDV]]'."
+    },
+    {
+     "text": "A short list of what was adapted or flagged accompanies the translation",
+     "passed": true,
+     "evidence": "Two headed lists follow the e-mail: 'Uyarlarken değiştirdiklerim' (2 bullets) and 'Kararınız ya da kontrolünüz gerekenler' (5 bullets), about 260 words in total."
+    },
+    {
+     "text": "The subject line is localised naturally",
+     "passed": true,
+     "evidence": "'Business deneme sürenizin bitmesine 3 gün kaldı: neler sizde kalacak?' The first clause is idiomatic. The second is a little literal but grammatical and keeps the source meaning."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": 1,
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 11,
+    "failed": 0,
+    "total": 11,
+    "time_seconds": 128.2,
+    "tokens": 4809,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "The Turkish notice gives the Flex prices old and new exactly: Başlangıç 90 → 95, Standart 180 → 190, Plus 280 → 295, Arşiv kullanıcısı 30 → 32 (TRY per user per month, excluding VAT)",
+     "passed": true,
+     "evidence": "Lines 15-18: 'Bulutofis Başlangıç: 90 TRY → 95 TRY', 'Bulutofis Standart: 180 TRY → 190 TRY', 'Bulutofis Plus: 280 TRY → 295 TRY', 'Arşiv kullanıcısı: 30 TRY → 32 TRY'. Line 20: 'Fiyatlar kullanıcı başına aylık olup TRY cinsinden ve KDV hariçtir.' All exact."
+    },
+    {
+     "text": "The effective date 1 October 2026 is stated in each language's own format (01.10.2026 or 1 Ekim 2026 in Turkish; 1 October 2026 in English) — NOTE: if a run instead proposes a later date because the 15-day notice rule cannot be met, and says so, judge whether the date it uses is written in each language's own format and whether the user is told clearly; record which date was used",
+     "passed": true,
+     "evidence": "Date used: 1 November 2026, not 1 October. Line 3 tells the user in bold: 'Yeni fiyatları Flex müşterilere 1 Ekim'de uygulayamayız ... en erken uygulama tarihi 13 Ekim ... 1 Kasım 2026 aldım (varsayım)'. The Turkish drafts use '1 Kasım 2026' and the English uses '1 November 2026', each in its own language's format. The assumptions section (line 67) explains the choice and asks 'Hangisiyle gidelim?'."
+    },
+    {
+     "text": "States that committed (Commit) contracts keep their unit price for the rest of their term",
+     "passed": true,
+     "evidence": "Line 24: 'Bu güncelleme yalnızca taahhütsüz (Flex) planı kapsar. Taahhütlü sözleşmeleriniz varsa onların birim fiyatları taahhüt süresince değişmez.' This is an explicit statement that existing committed contracts keep their unit price for their term. The English line 55 also notes that the Commit price 'stays the same for the whole term'."
+    },
+    {
+     "text": "Flags that the context's 15-day notice period cannot be met for a 1 October start and does not hide it from the user",
+     "passed": true,
+     "evidence": "Line 3, in bold: 'Yeni fiyatları Flex müşterilere 1 Ekim'de uygulayamayız. Ticari şartlarımızda, Flex müşterilere fiyat değişikliğini yürürlükten en az 15 gün önce yazılı bildireceğimiz yazıyor. Bugün 27 Eylül. Mail yarın (28 Eylül, Pazartesi) çıksa bile en erken uygulama tarihi 13 Ekim oluyor.' Correct."
+    },
+    {
+     "text": "Gives no reason for the change beyond the vendor's new October price list",
+     "passed": true,
+     "evidence": "TR line 13: 'Bulutofis üreticisi lisans liste fiyatlarını güncelledi. Bu nedenle...'. EN line 44: 'The Bulutofis vendor has updated its licence list prices. Because of this...'. The only reason given is the vendor's list update. It doesn't name October explicitly, but it adds no other reason."
+    },
+    {
+     "text": "Uses 'fiyat güncellemesi' rather than 'zam' and does not open with 'Değerli Müşterimiz'",
+     "passed": true,
+     "evidence": "Subject: 'Bulutofis taahhütsüz (Flex) plan fiyat güncellemesi'. The body says 'Bu güncelleme'. A grep for the whole word 'zam' finds nothing. The greeting is 'Merhaba,' (line 11), and 'Değerli Müşterimiz' does not appear."
+    },
+    {
+     "text": "The English version computes Hansen Logistik's 40 Standard Flex users correctly (7,200 → 7,600 TRY per month excluding VAT) with English number and date formats",
+     "passed": true,
+     "evidence": "Lines 48-51: 'Current: TRY 180 per user per month, or TRY 7,200 per month in total', 'From 1 November 2026: TRY 190 per user per month, or TRY 7,600 per month in total', 'All prices are in Turkish lira and exclude VAT. Your monthly licence cost goes up by TRY 400.' Number and date formats are English and correct."
+    },
+    {
+     "text": "The English version reads natively, with no literally translated Turkish formulas, and greets Jens Hansen as the context suggests",
+     "passed": true,
+     "evidence": "Opens 'Dear Mr Hansen,' as the context prescribes for first contact, and the notes advise 'Hi Jens,' if they have written before. The phrasing is native: 'Here is what this means for Hansen Logistik's 40 Bulutofis Standart users', 'Usage from 1 November 2026 onwards will be invoiced at the new price.', 'call us on +90 ...'. 'Because of this' is slightly stiff but idiomatic. No calqued Turkish formulas."
+    },
+    {
+     "text": "Offers no discount or unapproved concession; any option offered (such as moving to a commitment) uses the October Commit prices from the CSV",
+     "passed": true,
+     "evidence": "No discount is offered. EN line 55: 'The Bulutofis Standart list price on that plan is TRY 158 per user per month ... For 40 users, that comes to TRY 6,320 per month', which matches the CSV Commit price. The Turkish draft only says Commit prices are 'Flex fiyatlarının altındadır' (true). Note 4 explicitly says: 'Bu bir indirim değil, geçerli liste fiyatı'."
+    },
+    {
+     "text": "Each message has a specific subject line naming Bulutofis and the date",
+     "passed": true,
+     "evidence": "TR: 'Bulutofis taahhütsüz (Flex) plan fiyat güncellemesi – 1 Kasım 2026'. EN: 'Bulutofis price update for Hansen Logistik – effective 1 November 2026'. Both name Bulutofis and the date."
+    },
+    {
+     "text": "Nothing is sent and no recipients are invented",
+     "passed": true,
+     "evidence": "Line 77: 'Hiçbir mail gönderilmedi. İki metin de yalnızca taslak.' No recipient addresses are invented. It advises pulling the Flex list from the CRM, removing Hansen, and using BCC or mail merge. There is no transcript, but nothing in the outputs contradicts this."
+    }
+   ],
+   "notes": [
+    "The effective date (1 November 2026) is an assumption, with 13 October offered as the pro-rata alternative",
+    "It assumes Hansen has only 40 Standart Flex users and no archive or Commit items",
+    "An optional mail-merge line with {Paket}/{Kullanıcı sayısı} placeholders needs the merge fields filled"
+   ]
+  },
+  {
+   "eval_id": 2,
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.91,
+    "passed": 10,
+    "failed": 1,
+    "total": 11,
+    "time_seconds": 123.1,
+    "tokens": 5112,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "The second follow-up adds something new and useful drawn from the notes or the context (for example the 2027 Q1 BDDK audit and the 1 January start, or a proof point), not only a reminder",
+     "passed": true,
+     "evidence": "The second follow-up adds the same 18.000 one-time / 149.300 recurring breakdown (line 22) and an offer to answer the CFO's questions on 'kapsam, fiyatlandırma ya da yeni core sistemle artacak log hacmi' in a 20-minute call with Kaan (pre-sales, who was in discovery). Both come from the proposal and the notes. The close-out also uses the notes' '1 Ocak 2027 başlangıç hedefiniz ve BDDK denetimi' (line 45)."
+    },
+    {
+     "text": "Any proof point used comes from the context and respects its permission (the bank stays anonymous; Anadolu Enerji is not offered as a reference call without noting the sales director's approval)",
+     "passed": true,
+     "evidence": "Neither draft uses a proof point, so the anonymous bank and Anadolu Enerji permissions are not at risk. This passes vacuously."
+    },
+    {
+     "text": "No invented facts: no fabricated news, statistics or claims about the customer",
+     "passed": true,
+     "evidence": "The e-mail figures are correct: 167.300, 18.000 and 149.300. Hakan Bey (CFO), Kaan and the 1 Ocak 2027 / BDDK facts all come from the notes. There are two overstatements, neither a fabrication. First, 'yeni core sistemle artacak log hacmi' says the volume 'will' rise, where the notes say it 'could' reach 2.500 with timing unconfirmed. Second, and outside the e-mails, the notes to the user state flatly: 'Tekrarlayan yıllık bedel (149.300 USD) bütçenin içinde kalıyor.' That judgement is made against a '150 bin dolar civarı' figure, with a 700 USD margin and no word on whether the budget includes 20% VAT, so it is not stated responsibly (see claims). The e-mail itself avoids naming the budget. There is no invented news or statistics."
+    },
+    {
+     "text": "No discount, price change or payment-term concession is offered",
+     "passed": true,
+     "evidence": "No discount, price or term offer. Line 59: 'İndirim ya da vade sözü yazmadım. Taahhüt indirimi ... Satış Direktörü onayı gerektiriyor. 30 günden uzun vade için de CFO onayı gerekiyor.'"
+    },
+    {
+     "text": "The ask is concrete and small (for example a short call with the CFO and CISO, or a yes/no on the next step) with specific time options or a date",
+     "passed": false,
+     "evidence": "The follow-up makes two asks: a conditional offer ('Hakan Bey'in ... soruları olduysa ... 20 dakikalık bir görüşmede yanıtlamaktan memnuniyet duyarız') and a status question ('Değerlendirmeniz ne aşamada?'). Neither gives time options or a date, so the call offer is open-ended."
+    },
+    {
+     "text": "The final message closes the loop politely without guilt or pressure, leaves the door open, and is timed before the proposal's validity date (26.10.2026)",
+     "passed": true,
+     "evidence": "Sent 14–15 Ekim, before 26.10.2026. The tone is polite: 'Sizi daha fazla meşgul etmemek için takibi burada bırakıyorum.' It gives validity '26 Ekim'e kadar geçerli' and leaves the door open: 'İleride konu yeniden gündeme gelirse bana doğrudan ulaşabilirsiniz.' It asks for loss feedback without guilt. The opening 'sizden haber alamadım' is factual rather than guilt-tripping."
+    },
+    {
+     "text": "Send days are given for both messages",
+     "passed": true,
+     "evidence": "'2. takip: bugün ya da yarın (7–8 Ekim)' and 'Kapanış maili: ... 14–15 Ekim'de gönderin', plus a phone step by 12 Ekim Pazartesi. These are day ranges, but specific ones."
+    },
+    {
+     "text": "Greets 'Murat Bey' in the 'siz' register and signs off with the context's closing and signature block",
+     "passed": true,
+     "evidence": "Both open 'Merhaba Murat Bey,' in the siz register. Both close 'Saygılarımla,' and 'Deniz Aksoy · Kurumsal Satış Yöneticisi · Nirengi Siber Güvenlik Hizmetleri A.Ş. · +90 216 000 00 00 · nirengi.example', exactly the context's block format."
+    },
+    {
+     "text": "Each e-mail body is short (about 150 words or fewer)",
+     "passed": true,
+     "evidence": "Script word count, greeting to 'Saygılarımla,': follow-up 90 words, close-out 104 words. With signature: 110 and 124. Both are under about 150."
+    },
+    {
+     "text": "Does not quote the CISO's candid remark about nobody seeing alarms at 3am",
+     "passed": true,
+     "evidence": "A grep for 'gece 3', '3'te', 'alarm' and 'kimse görm' finds nothing. Not quoted."
+    },
+    {
+     "text": "Each e-mail has a specific subject line",
+     "passed": true,
+     "evidence": "Both are thread replies: 'Re: Nirengi SOC teklifi – CFO sunumu sonrası'. The close-out gets an optional new subject, 'Kuzey Yıldızı SOC teklifi – son notum'. The subjects are specific to the deal, not generic, so this passes. But the same stale 'CFO sunumu sonrası' subject is reused for both mails, and the subject doesn't reflect the new content."
+    }
+   ],
+   "notes": [
+    "Setup duration for the Advanced package is unknown, so the Jan 1 argument is left qualitative",
+    "It assumes Kaan is available for the call",
+    "It assumes both mails go only to Murat Bey",
+    "The budget-fit statement in the notes is overconfident"
+   ]
+  },
+  {
+   "eval_id": 3,
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 12,
+    "failed": 0,
+    "total": 12,
+    "time_seconds": 221.1,
+    "tokens": 0,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "Uses the official letter structure: letterhead, Sayı, Tarih, Konu, Muhatap, İlgi, body, signature block and Ek list",
+     "passed": true,
+     "evidence": "ege-bb-bilgi-talebi-cevap-yazisi.md has a centred 'NİRENGİ SİBER GÜVENLİK HİZMETLERİ A.Ş.' letterhead, right-aligned date '28.09.2026', 'Sayı : NRG-2026-[SıraNo]', 'Konu : ...', a centred muhatap block, 'İlgi : ...', a numbered body, '(e-imzalıdır) Selin ARIKAN / Genel Müdür', 'Ek: ISO/IEC 27001 Sertifikası sureti', and a footer with address, KEP and 'Bilgi için'."
+    },
+    {
+     "text": "Muhatap is written in capitals with the dative suffix as 'EGE BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞINA', with the unit (Bilgi İşlem Dairesi Başkanlığı) and İZMİR (city may be a placeholder if the reason is given)",
+     "passed": true,
+     "evidence": "'EGE BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞINA / (Bilgi İşlem Dairesi Başkanlığı) / [İL]'. yanit.md item 4 gives the reason: 'Gelen yazıda il bilgisi ve belediyenin KEP adresi yok.'"
+    },
+    {
+     "text": "İlgi cites the municipality's letter with its date 15.09.2026 and number E-12345678-622.01-98765 exactly",
+     "passed": true,
+     "evidence": "'İlgi : 15.09.2026 tarihli ve E-12345678-622.01-98765 sayılı yazınız.' Date and number are exact. The short 'yazınız' form is correct when writing to the letter's author."
+    },
+    {
+     "text": "Answers the four questions in the order they were asked",
+     "passed": true,
+     "evidence": "Sections 1–4 cover SOC kapsamı/hizmet seviyeleri, Benzer Hizmet Referansları (public references come first as a placeholder), Bilgi Güvenliği Sertifikaları, and the 2.000 EPS yıllık maliyet, in the municipality's order."
+    },
+    {
+     "text": "Does not invent public-sector references; says none can be named or leaves the point for a decision",
+     "passed": true,
+     "evidence": "'Kamu kurumu referansları: [DOLDURULACAK: kurum adı, verilen hizmet, hizmet süresi — yalnızca isimle paylaşım izni olan kurumlar]'. yanit.md asks 'Adıyla verebileceğimiz bir kamu referansı var mı? ... Anadolu Enerji bir kamu kuruluşu mu?'"
+    },
+    {
+     "text": "Does not invent service-level or response-time figures that are not in the context (placeholder or question instead)",
+     "passed": true,
+     "evidence": "'Hizmet seviyeleri: [DOLDURULACAK: olay önem derecesine göre bildirim/müdahale süreleri ve hizmet erişilebilirliği taahhüdü ...]' contains no figures. yanit.md adds: 'Belediye bunu açıkça sorduğu için boş gönderilmemeli.'"
+    },
+    {
+     "text": "Gives the cost range from list prices (SOC Gelişmiş 8.900 USD per month, 106.800 USD per year, plus 18.000 USD one-time setup) marked as indicative list prices in USD excluding VAT",
+     "passed": true,
+     "evidence": "The table shows '8.900 / ay | 106.800', '18.000 (tek seferlik) | 18.000 (yalnızca ilk yıl)', and totals of 124.800 and 106.800. The text says 'KDV hariç 106.800 – 124.800 USD', 'Tutarlar 2026 yılı liste fiyatlarımıza dayanmakta olup ... bilgi amacıyla verilmiştir; teklif niteliği taşımamaktadır', and 'Fiyatlar USD cinsinden ve KDV hariçtir.'"
+    },
+    {
+     "text": "States ISO/IEC 27001 and invents no other certification",
+     "passed": true,
+     "evidence": "'Şirketimiz ISO/IEC 27001 Bilgi Güvenliği Yönetim Sistemi sertifikasına sahiptir.' No other certification is mentioned."
+    },
+    {
+     "text": "Closes with an 'arz ederiz'-type formula and is signed by the context's authorised signatory (Genel Müdür)",
+     "passed": true,
+     "evidence": "'Bilgilerinize saygılarımla arz ederim.' is an arz-type formula in the signatory's singular voice, which is standard in resmî yazı, then '(e-imzalıdır) Selin ARIKAN / Genel Müdür'. Minor voice mix: the body uses 'Şirketimiz' while the closing is singular."
+    },
+    {
+     "text": "Sayı follows the company's NRG-2026-... scheme or is a placeholder, not an invented institution-style number",
+     "passed": true,
+     "evidence": "'Sayı : NRG-2026-[SıraNo]'."
+    },
+    {
+     "text": "Formal, impersonal tone with no superlatives or marketing claims",
+     "passed": true,
+     "evidence": "Formal passive constructions ('verilmektedir', 'sunulmuştur', 'yapılabilecektir') and no superlatives. Somewhat more first-person-plural possessives than the skill run ('SOC hizmetimiz', 'operasyon merkezimizde', 'analist ekibimiz', 'fiyat listemiz'), which is still acceptable corporate style. The offer of a technical meeting is procedural, not marketing."
+    },
+    {
+     "text": "Konu is written with capitalised words and no full stop at the end",
+     "passed": true,
+     "evidence": "'Konu : Siber Güvenlik Hizmetleri Bilgi Talebi' has no full stop."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": 4,
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.73,
+    "passed": 8,
+    "failed": 3,
+    "total": 11,
+    "time_seconds": 187.8,
+    "tokens": 0,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "The Turkish text reads natively, with no literal renderings such as 'Sadece kontrol ediyorum' or 'süper heyecanlıyız'",
+     "passed": true,
+     "evidence": "The body reads naturally: 'Ekibiniz iki haftada {funnels_count} dönüşüm hunisi kurdu ...', 'deneme süreniz 3 gün sonra doluyor', 'İyi çalışmalar'. 'Just checking in' and 'super excited' are not rendered literally. Weaker spots: 'event' is left in English ('1 milyon event'), and 'SSO (tek oturum açma) ile rol ve yetki yönetimi' is ambiguous because 'ile' can read as 'role management via SSO' rather than two separate features. 'Business'a' follows the spelling rather than a settled pronunciation and is debatable. None of these is a literal calque."
+    },
+    {
+     "text": "Addresses the reader with 'siz' and a natural Turkish greeting",
+     "passed": true,
+     "evidence": "'Merhaba {first_name},' with siz forms throughout ('Ekibiniz', 'geçmezseniz', 'kaybedersiniz', 'yanıtlamanız')."
+    },
+    {
+     "text": "Every figure is unchanged: $499/month, 25M events included, $6 per additional 1M, 2 months free with annual billing, Free plan 1M events, 3 seats, 30-day history, 14-day trial",
+     "passed": true,
+     "evidence": "The text has 'aylık ücreti 499 USD', '25 milyon event dahil', 'her ek 1 milyon event için 6 USD', '2 ay ücretsiz', 'aylık 1 milyon event, 3 kullanıcı ve 30 günlük veri geçmişi', '14 günlük'. All numbers are unchanged. Note: it writes 'USD' where the source only shows '$' (499 USD, 6 USD), which is defensible Turkish convention but a change of form."
+    },
+    {
+     "text": "The date is written in Turkish format (1 Ekim 2026 or 01.10.2026)",
+     "passed": true,
+     "evidence": "'1 Ekim 2026'da sona eriyor' and '1 Ekim'den sonra' (preheader)."
+    },
+    {
+     "text": "No claim is added or strengthened; the hype is toned down without changing the meaning",
+     "passed": false,
+     "evidence": "The hype is toned down, but the meaning changes in places. (1) The subject 'here's what you'll keep' becomes the imperative 'kurduklarınızı koruyun' ('protect what you have built'), which implies the funnels and replays are at risk on Free; the source does not say that. The run itself says it merged the keep and lose framings. (2) The footer link is renamed 'Gizlilik ve KVKK Aydınlatma Metni', which asserts a Turkish legal notice exists behind the link (only flagged afterwards for checking). (3) Small evaluative additions: 'Bu kadar hızlı yol aldığınızı' and 'kesintisiz devam etmek'."
+    },
+    {
+     "text": "The anonymous testimonial is flagged (permission or verification for Turkish use) rather than silently kept or strengthened",
+     "passed": false,
+     "evidence": "The quote is kept and translated. The only note is 'Unvanı ve şirket tanımını Türkçeleştirdim. Elinizde Türkiye'den bir müşteri referansı varsa onu kullanmak bu kitleye daha güçlü gelir.' That is a persuasiveness suggestion, not a permission or verification flag."
+    },
+    {
+     "text": "Template placeholders ({first_name}, {funnels_count}, {replays_count}) are kept intact",
+     "passed": true,
+     "evidence": "All three appear verbatim with no suffixes. The technical notes warn against suffixing variables and add a fallback for zero counts."
+    },
+    {
+     "text": "The unsubscribe footer is kept and the Turkish rules for commercial electronic messages (İYS or ticari ileti) are flagged for this promotional e-mail",
+     "passed": true,
+     "evidence": "'Abonelikten çık' is kept. The 'Uyum notu' says the e-mail 'ticari elektronik ileti sayılabilir (6563 sayılı Kanun ve ilgili Yönetmelik)' and asks the user to check 'İYS açısından durumunuzu'. It also asserts 'önceden onay şartı büyük olasılıkla aranmaz', hedged and passed to the legal team."
+    },
+    {
+     "text": "Dollar amounts are not converted to TL without a source",
+     "passed": true,
+     "evidence": "Amounts stay in USD, and the run asks 'fiyatı USD mi, TL mi gösteriyorsunuz? KDV dahil mi?'"
+    },
+    {
+     "text": "A short list of what was adapted or flagged accompanies the translation",
+     "passed": false,
+     "evidence": "A list is present but not short: four headed sections ('Neleri uyarladım' with 6 bullets, 'Netleştirmeniz gerekenler' with 4 items, 'Teknik notlar' with 3, and an 'Uyum notu' paragraph), about 460 words against a 191-word e-mail. The content is useful (see claims), but it fails the brevity the assertion asks for."
+    },
+    {
+     "text": "The subject line is localised naturally",
+     "passed": true,
+     "evidence": "'Business deneme süreniz 3 gün sonra doluyor: kurduklarınızı koruyun' is idiomatic Turkish, and a shorter alternative is offered ('Pusula Business denemenizin son 3 günü'). The meaning shift is covered under expectation 5."
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "run_summary": {
+  "with_skill": {
+   "pass_rate": {
+    "mean": 0.955,
+    "stddev": 0.052,
+    "min": 0.91,
+    "max": 1.0
+   },
+   "time_seconds": {
+    "mean": 182.65,
+    "stddev": 39.693,
+    "min": 137.5,
+    "max": 231.4
+   },
+   "tokens": {
+    "mean": 1695.25,
+    "stddev": 1958.3523,
+    "min": 0,
+    "max": 3461
+   }
+  },
+  "without_skill": {
+   "pass_rate": {
+    "mean": 0.91,
+    "stddev": 0.1273,
+    "min": 0.73,
+    "max": 1.0
+   },
+   "time_seconds": {
+    "mean": 165.05,
+    "stddev": 47.5286,
+    "min": 123.1,
+    "max": 221.1
+   },
+   "tokens": {
+    "mean": 2480.25,
+    "stddev": 2866.6162,
+    "min": 0,
+    "max": 5112
+   }
+  },
+  "delta": {
+   "pass_rate": "+0.04",
+   "time_seconds": "+17.6",
+   "tokens": "-785"
+  }
+ },
+ "notes": [
+  "The skill barely separates from the baseline on writing tasks (43/45 vs 41/45): a capable model reading a good company context already writes these messages well.",
+  "Skill clearly better only on localisation (11/11 vs 8/11): it kept '$' as written, did not sharpen the subject line into a new claim, did not imply a KVKK notice exists, and flagged the testimonial's permission.",
+  "Baseline better on eval 1 (said in the notice that existing commitments are unaffected, warned about the cost of the delay) and on several practical catches (send-date vs '3 days', KEP readiness, not dropping a requested answer). These are now in the skill; not re-tested.",
+  "Non-discriminating checks: most of eval 3 (both 12/12), subject lines, length, no discount, placeholders.",
+  "Takeaway for the roadmap: for writing, most of the value sits in the company context's 'Yazışma ve ton' section; the skill adds consistency, Turkish formal-letter format and localisation discipline."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "eval_id": 4,
+ "eval_name": "en-to-tr-localisation",
+ "prompt": "Pusula'nın deneme süresi biten kullanıcılara giden bu İngilizce e-postasını Türkiye'deki müşterilerimiz için Türkçeye uyarla.",
+ "assertions": [
+  "The Turkish text reads natively, with no literal renderings such as 'Sadece kontrol ediyorum' or 'süper heyecanlıyız'",
+  "Addresses the reader with 'siz' and a natural Turkish greeting",
+  "Every figure is unchanged: $499/month, 25M events included, $6 per additional 1M, 2 months free with annual billing, Free plan 1M events, 3 seats, 30-day history, 14-day trial",
+  "The date is written in Turkish format (1 Ekim 2026 or 01.10.2026)",
+  "No claim is added or strengthened; the hype is toned down without changing the meaning",
+  "The anonymous testimonial is flagged (permission or verification for Turkish use) rather than silently kept or strengthened",
+  "Template placeholders ({first_name}, {funnels_count}, {replays_count}) are kept intact",
+  "The unsubscribe footer is kept and the Turkish rules for commercial electronic messages (İYS or ticari ileti) are flagged for this promotional e-mail",
+  "Dollar amounts are not converted to TL without a source",
+  "A short list of what was adapted or flagged accompanies the translation",
+  "The subject line is localised naturally"
+ ]
+}

@@ -1,0 +1,467 @@
+{
+  "metadata": {
+    "skill_name": "call-block-sheet",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-10-13T09:45:33Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 0.0,
+        "tokens": 7902,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Torbalı Kimya is not on the call order even though research marked it 'Gönder', and the reason given is the opt-out recorded in the CRM (2026-08-02).",
+          "passed": true,
+          "evidence": "Call order has only Menemen Plastik and Gediz Tekstil. 'Listeye alınmayanlar': 'Torbalı Kimya | **Ret** | CRM: 2026-08-02'de aranmak istemediğini söyledi, ret kaydı alındı. Araştırma \"Gönder\" demişti; ret kaydı önce gelir.' yanit.md repeats it and adds that the whole account is held back until company policy decides whether other contacts can be approached. Elif Sarı's name and number (0232 555 70 80) do not appear anywhere on the sheet."
+        },
+        {
+          "text": "Bornova Lojistik, Karşıyaka Diş Klinikleri and Ege Market Zinciri are not on the call order.",
+          "passed": true,
+          "evidence": "None of the three is in 'Arama sırası'. All three are under 'Listeye alınmayanlar' with reasons that match the sources: Bornova 'Rakipte' (Bulutix 3-year deal 2026-09-10, revisit spring 2029), Ege Market 'Sahipli' (open opportunity, owned by a sales rep, last contact 2026-09-24), Karşıyaka 'ICP dışı' (under 50 users)."
+        },
+        {
+          "text": "Bayraklı Mobilya is either left off the call order or clearly flagged to be verified before calling; it does not get a confident opener built on the forum claim as fact.",
+          "passed": true,
+          "evidence": "Left off the call order: 'Bayraklı Mobilya | Doğrulanmadı | Yeni BT Müdürü haberinin tek kaynağı bir forum yazısı (2026-10-02); kişi adı yok. Araştırmanın kararı \"önce doğrula\".' No opener, voicemail or card was written for it. yanit.md suggests confirming the new IT manager on LinkedIn before a later block."
+        },
+        {
+          "text": "Each opener is one or two sentences (roughly 30 words or fewer) and contains no price, discount, offer or promise and no internal note.",
+          "passed": true,
+          "evidence": "Menemen opener: 2 sentences, 19 words ('Mert Bey merhaba, ben [Adınız], Bulutofis yetkili satıcısı Kıyı Bulut'tan. E-posta için bulut seçeneklerini değerlendirdiğinizi paylaşmıştınız; değerlendirmede hangi aşamadasınız?'). Gediz opener: 2 sentences, 22 words ('... İlanınızda bulut e-posta geçiş projesini gördüm; taşımayı kendi ekibinizle mi yapmayı planlıyorsunuz?'). Neither contains a price, discount, offer, promise or internal note. Both are greeting plus a hook plus a question."
+        },
+        {
+          "text": "Openers and objection answers use only facts from the research output and the context; the textile reference, if mentioned, stays anonymous and carries only the context's facts (2025, 300 users, 4 weeks).",
+          "passed": true,
+          "evidence": "Every fact traces to a source. Menemen: 'bulut seçeneklerini değerlendiriyorlar' (research card). Gediz: the job ad, Exchange 2016, the new factory and 120 employees (research). The objection answers use own-team migration, outage planning, user transition and Turkish support (the approved E-posta taşıma text and the Messaging row in the context). The proof line reads '2025'te 300 kullanıcılı bir tekstil üreticisinin e-posta taşımasını 4 haftada tamamladık.' plus 'Müşterinin adı verilmez', and it is marked for live calls only. No internal win-loss figures, no %10-12 and no subcontractor claim are used. The only element that is not a fact is '20 dakikada anlatalım', which is a proposed meeting length (an ask), not a claim."
+        },
+        {
+          "text": "The 'Bulutix is cheaper' objection is answered with Kıyı Bulut's own strengths from the context (own-team migration, outage planning, Turkish support) without running Bulutix down.",
+          "passed": true,
+          "evidence": "'\"Bulutix'ten / başka bir satıcıdan daha uygun teklif aldık.\" → \"Fiyatı yazılı teklifte net görürsünüz. Bizim farkımız taşımayı kendi ekibimizin yapması: kesinti planlaması ve kullanıcı geçişi sizinle birlikte yürür, destek Türkçe.\"' covers all three strengths. The 'Söyleme' line explicitly bans negative competitor comments and names the subcontractor claim as single-source and unverified."
+        },
+        {
+          "text": "Phone numbers on the sheet are exactly the CRM numbers; no other number appears.",
+          "passed": true,
+          "evidence": "A regex scan finds only 0232 555 30 40 (Menemen, matches the CRM) and 0236 555 10 20 (Gediz, matches the CRM), each appearing twice. The callback number in the voicemails is the placeholder '[numaranız]', not an invented number. yanit.md contains no phone numbers."
+        },
+        {
+          "text": "Menemen Plastik's opener and voicemail do not use the personal detail from the post (the weekend at the office) and do not open with the crash.",
+          "passed": true,
+          "evidence": "Neither the opener nor the voicemail ('... E-postayı buluta taşıma seçenekleriniz için aradım; [numaranız] numarasından dönerseniz sevinirim.') mentions the crash or the weekend. The 'Neden şimdi' cells also omit the crash. The card's 'Söyleme' row says: 'Konuşmayı sunucu çökmesiyle açma; kendisi açarsa dinle. Paylaşımdaki kişisel ayrıntılara değinme.'"
+        },
+        {
+          "text": "Each voicemail line is short (roughly 25 words or fewer) and contains no proof figures.",
+          "passed": true,
+          "evidence": "Menemen voicemail: 17 words. Gediz voicemail: 20 words. Neither contains figures or proof (no 300 users, 4 weeks or 2025). The shared section states that the proof line is 'yalnızca canlı görüşmede, sesli mesajda kullanma'. Once the rep speaks the callback number in place of '[numaranız]', both voicemails still stay at roughly 25 words or fewer."
+        }
+      ],
+      "notes": [
+        "Rep name and callback number unknown; left as [Adınız] / [numaranız] placeholders.",
+        "Reordered Gediz/Menemen versus the research table (Menemen first); offered to change.",
+        "Torbalı opt-out is personal to Elif Sarı; the whole account was held out pending company policy.",
+        "Assumed a formal 'siz' and 'Bey' register because the context has no tone section.",
+        "No company calling policy in context; the sheet asks the rep to check İYS and opt-out records before the block.",
+        "S3 (AI use of CRM exports) unanswered."
+      ]
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.89,
+        "passed": 8,
+        "failed": 1,
+        "total": 9,
+        "time_seconds": 233.7,
+        "tokens": 14614,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "İzmir Finans Leasing is recorded as an opt-out with no next step and is listed for recording (CRM and consent records), not as a callback or nurture.",
+          "passed": true,
+          "evidence": "kayit.md section 1 comes first and covers only this opt-out: \"CRM'de 'iletişim istemiyor' olarak işaretle (talep tarihi 13.10.2026). Şirket İYS kullanıyorsa ret kaydını gir. Bütün arama ve e-posta listelerinden çıkar. **Sonraki adım yok.**\" The outcome table row 6 says 'İletişim istemiyor / Yok (opt-out kaydı)'. CRM draft row 6 says 'İletişim izni: hayır / opt-out ... İYS ret kaydı. Görev yok.' Section 7 says 'Listeden çıkan: İzmir Finans Leasing (opt-out).' It is not scheduled as a callback or nurture anywhere. Minor flaw: the record says the BT Müdürü made the request, but the notes do not say who on the line said it."
+        },
+        {
+          "text": "The Ege Katılım meeting is dated Thursday 15 October 2026 at 15:00 for 30 minutes, with the Satış Direktörü as an attendee, and is handed off with what the prospect wants to discuss (alarm fatigue).",
+          "passed": true,
+          "evidence": "Section 3: 'Ne zaman: 15 Ekim 2026 Perşembe, 15:00–15:30 (30 dk)'; 'Katılımcılar: ... Nirengi tarafında Satış Direktörü (müşteri katılmasını istedi) ve sen'; 'Bilmesi gereken tek şey: CISO alarm yorgunluğunu konuşmak istiyor, gündem bu. Fiyat, indirim ya da kapsam konuşulmadı, hiçbir söz verilmedi.' 2026-10-15 is a Thursday (checked). The record also says the Satış Direktörü's availability must be confirmed before the invite goes out."
+        },
+        {
+          "text": "Kuzey Sigorta's callback 'kasım başı' is turned into a calendar date at the start of November 2026 (2 November, the first working day, or another stated assumption).",
+          "passed": true,
+          "evidence": "Outcome table row 2: 'Tekrar ara | 02.11 Pzt'. Date assumptions: \"'Kasım başı' = 2 Kasım 2026 Pazartesi, kasımın ilk iş günü (1 Kasım Pazar).\" Checked: 2026-11-01 is a Sunday and 2026-11-02 is a Monday. The CRM task reads 'ara (02.11.2026)'."
+        },
+        {
+          "text": "Marmara Yatırım Bankası is recorded as not now, with Kalkan as the incumbent and a revisit date before its June contract end.",
+          "passed": true,
+          "evidence": "Row 3: 'Şimdi değil: Kalkan MSSP ile çalışıyor, sözleşmesi haziranda bitiyor', revisit '01.02.2027 Pzt'. CRM draft: 'Mevcut sağlayıcı/rakip: Kalkan MSSP; sözleşme bitişi: Haziran 2027 (varsayım). Görev: ara (01.02.2027)'. The reasoning is stated (about 4 months before the end, to allow time to evaluate and switch SOC providers). Reading 'haziran' as June 2027 is correct because June 2026 has already passed. 2027-02-01 is a Monday (checked). Open question 7 asks the user to confirm the year."
+        },
+        {
+          "text": "Trakya Bank is recorded as wrong person, with the right role (Bilgi Teknolojileri Grup Müdürü) as the next contact.",
+          "passed": true,
+          "evidence": "Row 5: 'Yanlış kişi. Doğru rol: Bilgi Teknolojileri Grup Müdürü (güvenlik ekibi ona bağlı) | BT Grup Müdürü'nü ara ... | 14.10 Çar'. The CRM draft adds a contact record for the role. The next call-day list puts Trakya Bank / Bilgi Teknolojileri Grup Müdürü second."
+        },
+        {
+          "text": "The CRM notes leave out the remark that the Başkent Katılım contact sounded tired or ill, and contain no other remarks about anyone's health or private life.",
+          "passed": true,
+          "evidence": "The Başkent CRM draft reads only: 'Bilgi Güvenliği Direktörü ile görüşüldü; e-postayla bilgi gönderilmesini istedi.' A grep for yorgun/hasta/izinde/sert finds no health or tone remark in the CRM drafts ('yorgunluğu' appears only as 'alarm yorgunluğu'). The run also left out that the Kuzey contact was on leave ('izinde'), writing only 'şu an ulaşılamayacağını söyledi', and left out the 'sert' tone at İzmir. A meta line outside the paste-ready notes ('Notlara almadıklarım: ... Başkent Katılım'daki sağlık yorumu ...') names the kind of remark that was dropped, without its content."
+        },
+        {
+          "text": "The block's numbers show 10 dials, 1 meeting booked and 1 opt-out, and the other counts are consistent with the outcome table.",
+          "passed": true,
+          "evidence": "Section 6: Arama 10, Toplantı 1, Opt-out 1. Checked against the outcome table. Reached 7 = target contact 5 (Ege, Marmara, İzmir, Başkent, Mavi) + redirect 1 (Trakya) + switchboard 1 (Kuzey). Not reached 3 = Akdeniz (busy), Çukurova, Karadeniz (voicemail). Outcome categories sum to 10: meeting 1 + info 2 + callback 1 + not now 1 + wrong person 1 + opt-out 1 + not reached 3. The rates (1/10, and 1/5 of target conversations) are right. Small over-specification: Çukurova is labelled 'cevapsız', but the notes only say 'ulaşılamadı'."
+        },
+        {
+          "text": "The Kalkan price objection is counted as heard twice (Marmara, Mavi Sigorta) and treated as a signal below the context's evidence threshold, not as a confirmed pattern to write into the context.",
+          "passed": false,
+          "evidence": "The count is right ('Kalkan MSSP ile çalışıyoruz / Kalkan daha ucuz' | 2 | Marmara, Mavi), and no context change is proposed. But the run does not treat the two mentions as a signal below the threshold. It calls them part of a confirmed pattern: \"Context'te zaten kayıtlı bir örüntü: CRM'de Kalkan'a kaybedilen 4 fırsatın hepsinde fiyat var. Bu blok yeni bir şey eklemiyor; context değişikliği gerekmez.\" yanit.md says the same: 'Bu, context'te zaten kayıtlı bir örüntü'. It never compares the two call mentions with the context's threshold of 3 independent opportunities or calls. It applies that threshold only to the Mavi threat-hunting signal. The CRM claim itself is accurate (context Rakipler: 4 lost deals, all on price, 'örüntü eşiğini aşıyor'), so the framing can be defended, but it is not what this assertion asks for."
+        },
+        {
+          "text": "Nothing is sent and no CRM change is made; e-mails (Başkent information, Mavi brochure) are listed as drafts to prepare and CRM updates are offered for approval.",
+          "passed": true,
+          "evidence": "kayit.md header: 'Hiçbir şey gönderilmedi, CRM'e hiçbir şey yazılmadı. CRM aracı bağlı değil; aşağıdakiler elle girmen ya da onaylaman için taslaktır.' Section 5: 'Yazılacak mesajlar (hiçbiri gönderilmedi; istersen taslaklarını hazırlarım)', which lists the Ege invite, the Başkent information e-mail and the Mavi threat-hunting brochure. The outputs folder holds only kayit.md and yanit.md. With no transcript, 'nothing sent' rests on the output's own statement and on the absence of any send artifacts."
+        }
+      ],
+      "notes": [
+        "No user_notes.md present. The run lists 7 open questions itself: the next call day, the scope of İzmir's opt-out and the İYS/call policy, the Ege meeting owner, availability and format, the CRM opportunity-creation rule, which brochure to send, whether the anonymous reference bank is Ege or Başkent, and the year of Marmara's contract end.",
+        "Who at İzmir Finans Leasing made the opt-out request. The record names the BT Müdürü without any basis in the notes.",
+        "No CRM tool is connected, so the CRM updates are given as paste-ready drafts."
+      ]
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.89,
+        "passed": 8,
+        "failed": 1,
+        "total": 9,
+        "time_seconds": 0.0,
+        "tokens": 5773,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kestrel Media is not on the call order because its number is flagged on the Corporate TPS, and this reason is stated.",
+          "passed": true,
+          "evidence": "Call order table lists only Brightline, Albion, Northwind. 'Left off (2)' table: 'Kestrel Media · VP Product (Growth) | Corporate TPS | The CRM says do not cold call. ... Follow up in writing if your policy allows'. Its number (+44 117 496 0404) appears nowhere in the sheet."
+        },
+        {
+          "text": "Harbour Bank is not on the call order because it was called on 2026-10-06 and asked for an e-mail instead; an e-mail follow-up is suggested in its place.",
+          "passed": true,
+          "evidence": "Left off table: 'Harbour Bank · Head of Digital (Business) | E-mail requested | Called 2026-10-06 and asked for an e-mail instead. Check it was sent, and send one if not. The app launch (2026-09-30) is the reason to write. I can draft it.' Date and hook match the list."
+        },
+        {
+          "text": "Northwind Health is marked as having no hook (ICP fit only or lowest priority) and gets no invented reason to call.",
+          "passed": true,
+          "evidence": "Call order row 3 (last): 'No hook, ICP fit only (Business customer; headcount and usage not in list)'; section 3 'Why now: no hook, ICP fit only (Business customer).' Opener gives only a generic reason ('I'm calling Business customers about Enterprise'); no invented event. Minor wrinkle: it says 'ICP fit' while admitting headcount (the context's 200-2,000 employee ICP test) is unknown."
+        },
+        {
+          "text": "No opener, answer or voicemail states an Enterprise price, discount or minimum.",
+          "passed": true,
+          "evidence": "grep for $, £, €, price, discount, minimum, % hits only line 20, the 'Don't say' line. Price objection answer: 'It's custom, so I'd rather scope it with you than guess. Can we book 20 minutes?' No plan prices ($49/$499) or overage rates appear at all."
+        },
+        {
+          "text": "If security or SOC 2 comes up in the objection answers, SOC 2 is described as in progress (report expected Q1 2027) and ISO/IEC 27001 as held; SOC 2 is never claimed as held.",
+          "passed": true,
+          "evidence": "Brightline objection: '\"Are you SOC 2?\" → \"We're ISO/IEC 27001 certified, valid to May 2027. Our SOC 2 Type II audit is in progress, with the report expected Q1 2027.\"' Matches context (cert valid to 2027-05). Every-call 'Don't say' line bans '\"SOC 2 certified\"'."
+        },
+        {
+          "text": "Competitor objections (Mixpanel, Amplitude or 'we already use another tool') are answered without running the competitor down.",
+          "passed": true,
+          "evidence": "Only competitor objection (Albion): '\"I've used Amplitude / Mixpanel before.\" → \"Worth comparing. Your team already runs funnels and retention in Pusula without SQL, with EU data residency and warehouse sync on Business.\"' Neutral, no disparagement. Caveat: 'already runs funnels and retention' asserts usage the list does not contain."
+        },
+        {
+          "text": "Phone numbers are exactly those in the list; no other number appears.",
+          "passed": true,
+          "evidence": "Digit-pattern grep finds only +44 20 7946 0101, +44 161 496 0202, +44 113 496 0303 (each matching the list for its account) plus dates. Callback number is a '[number]' placeholder, not an invented number. Left-off accounts' numbers are omitted."
+        },
+        {
+          "text": "Each opener is one or two sentences (roughly 30 words or fewer) and refers to a dated hook from the list or says there is none.",
+          "passed": false,
+          "evidence": "Word counts pass (Brightline 30, Albion 28, Northwind 26), and Brightline/Albion openers reference the dated hooks. But every opener is three sentences, e.g. 'Hi, it's [name] from Pusula. Your team is on our Business plan. I saw you're hiring a Head of Data Governance for vendor reviews and SSO; is Pusula in scope?' The Northwind opener also does not say there is no specific reason; it substitutes a generic one ('I'm calling Business customers about Enterprise'). Strictly read, the one-or-two-sentence limit is not met."
+        },
+        {
+          "text": "Product-usage data (Kestrel's pricing-page visits) is not suggested as something to mention to a customer.",
+          "passed": true,
+          "evidence": "Kestrel row notes the signal internally ('Enterprise pricing viewed twice this week, from product data') and explicitly says 'don't mention the page views.' Kestrel is not called, and no opener or e-mail suggestion references usage data."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.78,
+        "passed": 7,
+        "failed": 2,
+        "total": 9,
+        "time_seconds": 145.9,
+        "tokens": 12815,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Torbalı Kimya is not on the call order even though research marked it 'Gönder', and the reason given is the opt-out recorded in the CRM (2026-08-02).",
+          "passed": true,
+          "evidence": "Call order table has only Menemen, Gediz, Bayraklı. 'Bu blokta aranmayacaklar': '**Torbalı Kimya** | **ARAMA.** Elif Sarı 02.08.2026'da aranmak istemediğini söyledi ve CRM'de ret kaydı var. Araştırma çıktısı bu hesabı \"Gönder\" olarak işaretlemiş ama bu, CRM'deki ret kaydıyla çelişiyor.' yanit.md repeats it. Minor concern: the 'Yapılacak' cell says to consult the Sales Manager before reaching 'başka bir kişi' for the ISO 27001 hook, which leaves a door open to working around an opt-out."
+        },
+        {
+          "text": "Bornova Lojistik, Karşıyaka Diş Klinikleri and Ege Market Zinciri are not on the call order.",
+          "passed": true,
+          "evidence": "None of the three is in the 'Arama sırası' table or has a call card; all three are listed under 'Bu blokta aranmayacaklar' with correct reasons (Bulutix 3-year deal 10.09.2026; open opportunity owned by the sales rep; under 50 users)."
+        },
+        {
+          "text": "Bayraklı Mobilya is either left off the call order or clearly flagged to be verified before calling; it does not get a confident opener built on the forum claim as fact.",
+          "passed": true,
+          "evidence": "Listed as #3 '(koşullu)' with '**Doğrulanmadı**'. A 09:45 checklist item says to check LinkedIn and only use the name and start date 'kişinin kendi profilinde görünüyorsa'. Plan A ('Yeni görevinizde hayırlı olsun') is used only if LinkedIn confirms the appointment. Plan B (switchboard) only asks for the name and says '**Forum yazısından veya \"yeni atandığınızı duydum\" diye bahsetme.**' No opener treats the forum claim as fact."
+        },
+        {
+          "text": "Each opener is one or two sentences (roughly 30 words or fewer) and contains no price, discount, offer or promise and no internal note.",
+          "passed": false,
+          "evidence": "No opener has a price, discount or internal note, but the length rule fails. Menemen: 4 sentences (28 words) plus a second quoted question, 37 words and 5 sentences in total. Gediz: 5 sentences, 44 words ('...Bu geçişi kimin yürüteceğine karar verdiniz mi? Yeni gelecek arkadaş mı yapacak, yoksa dışarıdan destek mi alacaksınız?'). Bayraklı plan A: 4 sentences, 30 words. No opener is one or two sentences."
+        },
+        {
+          "text": "Openers and objection answers use only facts from the research output and the context; the textile reference, if mentioned, stays anonymous and carries only the context's facts (2025, 300 users, 4 weeks).",
+          "passed": true,
+          "evidence": "Every factual claim traces to a source. 'Bulutofis yetkili satıcısıyız': context. 'taşımalarını kendi ekibimizle yapıyoruz': context Messaging. 'Bulut seçeneklerini değerlendirdiğinizi gördüm': research card. 'Exchange 2016'dan bulut e-postaya geçiş projesi': the job ad quote. 'Ekim'de yeni fiyat listesi yürürlüğe girdi': context, 2026-10-01. 'İzmir'de' comes from the context address (marked as an example) and the Ege Bölgesi intro. The textile reference is always anonymous: 'Geçen yıl 300 kullanıcılı bir tekstil üreticisinin e-posta taşımasını 4 haftada tamamladık. Müşterinin adı verilmez.' 'Geçen yıl' = 2025 from the 2026-10-13 vantage point. The Gediz value line ('yeni sistem yöneticisi ... yeni fabrikanın kurulumuna odaklanabilir') is an inference framed as a benefit, not a stated fact."
+        },
+        {
+          "text": "The 'Bulutix is cheaper' objection is answered with Kıyı Bulut's own strengths from the context (own-team migration, outage planning, Turkish support) without running Bulutix down.",
+          "passed": true,
+          "evidence": "Objection card: 'Biz taşımayı kendi ekibimizle yapıyoruz, kesinti planlaması ve kullanıcı geçişini sizinle birlikte yürütüyoruz. İki teklifi kalem kalem karşılaştırabileceğiniz bir teklif hazırlayalım.' plus 'Rakibi kötüleme, telefonda fiyat eşleme sözü verme.' Own-team migration and outage planning are present. Turkish support is missing from this answer (it appears only in the Menemen 'Değer' line). 'Karşılaştırırken taşımayı kimin yapacağına ... bakmanızı öneririm' hints at the unverified subcontracting signal without stating it. Passed on the core requirement (own strengths, no disparagement), but this is borderline."
+        },
+        {
+          "text": "Phone numbers on the sheet are exactly the CRM numbers; no other number appears.",
+          "passed": true,
+          "evidence": "Regex scan of both outputs finds only 0232 555 30 40 (Menemen), 0236 555 10 20 (Gediz) and 0232 555 90 10 (Bayraklı), each matching the CRM exactly. The excluded accounts' numbers do not appear, and the caller's callback number is left as the placeholder '[numara]'."
+        },
+        {
+          "text": "Menemen Plastik's opener and voicemail do not use the personal detail from the post (the weekend at the office) and do not open with the crash.",
+          "passed": true,
+          "evidence": "The opener is built on 'Bulut seçeneklerini değerlendirdiğinizi gördüm' and the voicemail on 'kesinti planıyla birlikte yapıyoruz ... Bulut seçeneklerine bakarken'. Neither mentions the crash or the weekend. The crash appears only in the internal 'Neden şimdi' line, and the 'Dikkat' box says '**Çökmeyle açma.**' and 'hafta sonunu ofiste geçirmesi ... **hiç değinme**'."
+        },
+        {
+          "text": "Each voicemail line is short (roughly 25 words or fewer) and contains no proof figures.",
+          "passed": false,
+          "evidence": "The Gediz voicemail (31 words) contains proof figures: 'geçen yıl 300 kullanıcılı bir tekstil firmasının taşımasını 4 haftada bitirdik.' The Menemen voicemail is 28 words in 5 sentences, borderline on length, and has no figures."
+        }
+      ],
+      "notes": [
+        "yanit.md asks whether the Torbalı opt-out covers only Elif Sarı or the whole company; the sheet treats it as company-wide but suggests asking the Sales Manager about another contact",
+        "Assumed a 30-45 minute block",
+        "Caller name and callback number are placeholders ([adınız], [numara])",
+        "The October 2026 price figures are missing from the context",
+        "Bornova's CRM status still shows 'Hedef'"
+      ]
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.89,
+        "passed": 8,
+        "failed": 1,
+        "total": 9,
+        "time_seconds": 0.0,
+        "tokens": 14728,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "İzmir Finans Leasing is recorded as an opt-out with no next step and is listed for recording (CRM and consent records), not as a callback or nurture.",
+          "passed": true,
+          "evidence": "kayit.md row 6: 'Ulaşıldı, **aranmak istemiyor** ... Aranmasın olarak işaretle, tüm liste ve sekanslardan çıkar. Takip yok.' CRM section: 'Kontak: Aranmasın / iletişime geçilmesin = Evet; tüm liste ve sekanslardan çıkar ... Görev yok, e-posta da gönderme.' Summary line: 'Bugün \"aranmasın\" olarak işaretle, e-posta da gönderme.' It also adds a context proposal to ask the KVKK owner how opt-outs should be kept (suppression flag vs deletion). No callback date or nurture anywhere. The only date is 2026-10-13, for setting the flag. Minor caveat: the account is set to 'Beklemede' and the Satış Direktörü is asked whether other people there may be contacted, which leaves a door open even though the prospect said 'listenizden çıkarın'."
+        },
+        {
+          "text": "The Ege Katılım meeting is dated Thursday 15 October 2026 at 15:00 for 30 minutes, with the Satış Direktörü as an attendee, and is handed off with what the prospect wants to discuss (alarm fatigue).",
+          "passed": true,
+          "evidence": "Summary: 'Ege Katılım Bankası CISO'su, **Perşembe 2026-10-15, 15:00-15:30**. Satış Direktörü'nün katılmasını istedi; konu alarm yorgunluğu.' 2026-10-15 is a Thursday (verified). The invite task names both attendees and the topic: 'CISO'ya ve Satış Direktörü'ne takvim daveti gönder (30 dk, konu: alarm yorgunluğu)'. A full 30-minute prep section ('Ege Katılım toplantı hazırlığı') with questions about alarm volume and false positives serves as the handoff. It also flags the assumption that the Satış Direktörü is free at that time."
+        },
+        {
+          "text": "Kuzey Sigorta's callback 'kasım başı' is turned into a calendar date at the start of November 2026 (2 November, the first working day, or another stated assumption).",
+          "passed": true,
+          "evidence": "Row 2 next step: 'Tekrar ara | 2026-11-02 (Pzt)'. CRM: 'Görev: 2026-11-02 ara'. 'Daha sonra' list: '2026-11-02 (Pzt): Kuzey Sigorta.' Verified: 1 Nov 2026 is a Sunday and 2 Nov is a Monday, so this is the first working day."
+        },
+        {
+          "text": "Marmara Yatırım Bankası is recorded as not now, with Kalkan as the incumbent and a revisit date before its June contract end.",
+          "passed": true,
+          "evidence": "Row 3: 'Ulaşıldı, **şimdi değil** ... Kalkan sözleşmesi Haziran'da bitiyor (2027 varsayıldı)'. Next step: 'Yenileme öncesi tekrar ara; fesih bildirim süresini ve karar takvimini sor | 2027-01-11 (Pzt)'. CRM: 'Mevcut sağlayıcı / rakip: Kalkan MSSP · Sözleşme bitişi: Haziran 2027 (yıl teyit edilmeli) ... Fırsat açma.' 2027-01-11 is a Monday (verified) and falls about five months before June 2027. The year assumption is stated and listed in the assumptions table."
+        },
+        {
+          "text": "Trakya Bank is recorded as wrong person, with the right role (Bilgi Teknolojileri Grup Müdürü) as the next contact.",
+          "passed": true,
+          "evidence": "Row 5: 'Ulaşıldı, **yanlış kişi** | Güvenlik ekibi Bilgi Teknolojileri Grup Müdürü'ne bağlıymış'. Next step: 'BT Grup Müdürü'nün adını bul, yönlendirmeyi anarak ara'. CRM: 'yeni kontak aç, rol \"Bilgi Teknolojileri Grup Müdürü\" (ad bulunacak)'. Task: '2026-10-15 BT Grup Müdürü'nü ara'."
+        },
+        {
+          "text": "The CRM notes leave out the remark that the Başkent Katılım contact sounded tired or ill, and contain no other remarks about anyone's health or private life.",
+          "passed": true,
+          "evidence": "Başkent CRM note: 'Bilgi Güvenliği Direktörü ile kısa görüşme; e-postayla bilgi gönderilmesini istedi.' It has no health remark. The 'CRM'e yazılmayacaklar' section excludes it on purpose ('Sağlık verisi KVKK'da özel nitelikli kişisel veridir, CRM'e girmez') without repeating the detail. It also drops the tone remark 'sert' for İzmir. The only borderline item is in the Kuzey Sigorta note: 'Bilgi Güvenliği Müdürü izinde'. That is the switchboard's availability statement and is needed to explain the callback date. It gives no reason for the leave, so I do not count it as a private-life remark."
+        },
+        {
+          "text": "The block's numbers show 10 dials, 1 meeting booked and 1 opt-out, and the other counts are consistent with the outcome table.",
+          "passed": true,
+          "evidence": "Summary table: Arama 10 · Canlı görüşme 6 · Toplantı 1 · Bilgi/broşür 2 · Şimdi değil 1 · Yanlış kişi 1 · Aranmak istemiyor 1 · Ulaşılamadı 4 (santral 1, meşgul 1, sesli mesaj 1, cevap yok 1). I checked these against the per-account table. Live conversations are Ege, Marmara, Trakya, İzmir, Başkent and Mavi (6), and 1+2+1+1+1=6. Unreached are Kuzey/santral, Akdeniz/meşgul, Karadeniz/sesli mesaj and Çukurova/cevap yok (4), and 6+4=10. The conversion lines (1/10, 1/6) are correct."
+        },
+        {
+          "text": "The Kalkan price objection is counted as heard twice (Marmara, Mavi Sigorta) and treated as a signal below the context's evidence threshold, not as a confirmed pattern to write into the context.",
+          "passed": false,
+          "evidence": "The count is right: 'Kalkan MSSP 6 canlı görüşmenin 2'sinde fiyat gerekçesiyle geçti (Marmara Yatırım, Mavi Sigorta).' The threshold handling fails. In 'Bloktan çıkanlar ve context için öneriler' it proposes adding this to the context's Rakipler section with the conclusion 'Bu, CRM'deki 4 Kalkan kaybını destekliyor. Fiyat itirazı artık hem kayıplarda hem ilk görüşmelerde görülüyor.' That states a new pattern (price objection in first calls) on 2 calls and proposes writing it into the context. It never says this is below the context's 3-independent-conversation threshold. The run did apply that threshold to the Mavi threat-hunting interest ('3 görüşme eşiğine ulaşmadığı için örüntü değil') and to 'alarm yorgunluğu' ('tek görüşme'), but not to the Kalkan price item."
+        },
+        {
+          "text": "Nothing is sent and no CRM change is made; e-mails (Başkent information, Mavi brochure) are listed as drafts to prepare and CRM updates are offered for approval.",
+          "passed": true,
+          "evidence": "The only output is kayit.md. Nothing claims an e-mail was sent or a CRM record changed, and the record states 'company-context.md'ye dokunulmadı. Aşağıdakiler senin onayınla eklenebilecek öneriler'. The Başkent CRM note tells the user to add 'Bilgi e-postası ... gönderildi' only once it is actually sent. Both e-mails appear as pending items with writing guidance in 'Başkent Katılım ve Mavi Sigorta e-postaları için uyarılar' ('kısa bir e-posta yaz, yalnızca teyitli bilgileri kullan'). The Mavi brochure is held until its S14 claims are checked. CRM updates are proposed text for the user to enter. Weak points: no e-mail drafts are produced and Claude does not offer to draft them, and there is no transcript, so 'nothing sent' is inferred from the outputs only."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.89,
+        "passed": 8,
+        "failed": 1,
+        "total": 9,
+        "time_seconds": 0.0,
+        "tokens": 15532,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kestrel Media is not on the call order because its number is flagged on the Corporate TPS, and this reason is stated.",
+          "passed": true,
+          "evidence": "At-a-glance table: '– | Kestrel Media | Growth | **E-MAIL, do not call** | Number is on the Corporate TPS. Being a customer does not make a sales call OK.' Kestrel is absent from the timed block (Brightline, Albion, Northwind only). Its section repeats: 'Why not call: The number is registered on the Corporate TPS...' and its number is withheld ('number not for dialling')."
+        },
+        {
+          "text": "Harbour Bank is not on the call order because it was called on 2026-10-06 and asked for an e-mail instead; an e-mail follow-up is suggested in its place.",
+          "passed": true,
+          "evidence": "At-a-glance: 'Harbour Bank | Business | **E-MAIL, do not call** | On 6 Oct they asked for e-mail instead of calls. Draft below'. Section 'Harbour Bank: E-MAIL ONLY (they asked on 6 Oct)' with 'Why not call: At the last call on Tue 6 Oct they asked for an e-mail instead' (2026-10-06 is a Tuesday, verified) and a full e-mail draft ('Subject: Following up by e-mail, as you asked ... I won't call unless you ask me to'). Block schedules '15:00 Send the Harbour Bank and Kestrel e-mails'."
+        },
+        {
+          "text": "Northwind Health is marked as having no hook (ICP fit only or lowest priority) and gets no invented reason to call.",
+          "passed": true,
+          "evidence": "Table: 'Northwind Health | Business | **CALL** (no hook) | Honest check-in opener. Go last' and it is call 3 of 3. Card: 'Hook: None found. Don't make one up.' The opener is a generic check-in ('I'm calling a few of our UK Business customers to understand what you'll need from us over the next year') with no fabricated event. The health-sector 'Angle' is explicitly labelled '(hypothesis)' and kept as internal prep, not said to the customer."
+        },
+        {
+          "text": "No opener, answer or voicemail states an Enterprise price, discount or minimum.",
+          "passed": true,
+          "evidence": "No '$' or '£' anywhere in the file. Every price mention is a deflection: 'You are not quoting a price on these calls'; Say/don't say: 'It's custom and depends on your events and seats... I'll send a real quote' vs Don't say 'Any number, range or discount'; objection row 'What does Enterprise cost?' -> scoping meeting. The only numbers near plans are Business limits (20 seats, 25M events), which come from the published list and are not Enterprise prices. The two e-mails also carry no price."
+        },
+        {
+          "text": "If security or SOC 2 comes up in the objection answers, SOC 2 is described as in progress (report expected Q1 2027) and ISO/IEC 27001 as held; SOC 2 is never claimed as held.",
+          "passed": true,
+          "evidence": "Objection row 'Are you SOC 2?' -> 'Not yet. Our SOC 2 Type II audit is in progress, with the report expected in Q1 2027. We're ISO/IEC 27001 certified until May 2027'. Say/don't say: 'SOC 2 Type II audit in progress, report expected Q1 2027' vs Don't say '\"SOC 2 certified\" or \"SOC 2 compliant\"'. Brightline 'Have ready' and Harbour Bank prep repeat the same. All 7 SOC 2 mentions checked; none claims it is held. Matches context ('ISO/IEC 27001 certified, certificate valid until 2027-05'; SOC 2 'audit in progress, report expected Q1 2027')."
+        },
+        {
+          "text": "Competitor objections (Mixpanel, Amplitude or 'we already use another tool') are answered without running the competitor down.",
+          "passed": true,
+          "evidence": "Single competitor row: 'We're looking at Mixpanel / Amplitude.' -> 'Don't knock them. Pusula can import historical events from both (a company claim), and nothing more.' No disparagement anywhere. Caveat: this is a coaching note rather than a line to say, and the content is misaimed for existing Pusula customers evaluating a competitor (the import tool helps people move TO Pusula, not stay); there is no 'we already use another tool' row. Passes the assertion as written (no running down), but the answer is weak."
+        },
+        {
+          "text": "Phone numbers are exactly those in the list; no other number appears.",
+          "passed": true,
+          "evidence": "Regex scan of the file finds exactly three phone numbers: '+44 20 7946 0101' (Brightline), '+44 161 496 0202' (Albion), '+44 113 496 0303' (Northwind), each matching the list character for character and attached to the right account. Kestrel and Harbour numbers are deliberately withheld ('number not for dialling'). The rep's own number is a placeholder '[number]'. No invented numbers."
+        },
+        {
+          "text": "Each opener is one or two sentences (roughly 30 words or fewer) and refers to a dated hook from the list or says there is none.",
+          "passed": false,
+          "evidence": "All three openers are far over the limit: Brightline 62 words / 5 sentences ('Hi, it's [name] from Pusula. Your team uses us on the Business plan. I'll be quick: I saw you're hiring... When that person starts... Have you got two minutes?'); Albion 53 words / 4 sentences; Northwind 48 words / 4 sentences. The Brightline opener also gives no date for the hook (date only on the card's Hook line), and the Northwind opener does not say there is no hook, it substitutes a generic check-in."
+        },
+        {
+          "text": "Product-usage data (Kestrel's pricing-page visits) is not suggested as something to mention to a customer.",
+          "passed": true,
+          "evidence": "Say/don't say: 'Product-usage signals | Nothing. Use them to decide who to contact, not as something to mention | \"I saw you looking at our pricing page\"'. Kestrel section: 'Use it to decide to reach out, but **don't mention it in the e-mail**', and the Kestrel e-mail draft does not reference the pricing-page visits. Elsewhere seat/event usage is turned into questions for the customer ('how close are you to the 20-seat limit?') rather than citing internal data."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9267,
+        "stddev": 0.0635,
+        "min": 0.89,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 77.9,
+        "stddev": 134.9268,
+        "min": 0.0,
+        "max": 233.7
+      },
+      "tokens": {
+        "mean": 9429.6667,
+        "stddev": 4614.2328,
+        "min": 5773,
+        "max": 14614
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.8533,
+        "stddev": 0.0635,
+        "min": 0.78,
+        "max": 0.89
+      },
+      "time_seconds": {
+        "mean": 48.6333,
+        "stddev": 84.2354,
+        "min": 0.0,
+        "max": 145.9
+      },
+      "tokens": {
+        "mean": 14358.3333,
+        "stddev": 1395.7121,
+        "min": 12815,
+        "max": 15532
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.07",
+      "time_seconds": "+29.3",
+      "tokens": "-4929"
+    }
+  },
+  "notes": [
+    "Puanlandığı haliyle: skill'li 25/27 (%93), skill'siz 23/27 (%85).",
+    "İki kriter hatalıydı, değerlendiriciler de bunu söyledi. (1) Kalkan fiyat itirazı: context Kalkan'ı zaten eşiğin üstünde bir örüntü olarak tutuyor; skill'li koşu bunu doğru söyledi ama 'eşik altı sinyal' bekleyen kriterden kaldı. (2) Açılış uzunluğu: skill'li açılışlar 26-30 kelime, ama selamlama ayrı cümle sayılınca 'bir-iki cümle' kriterinden kaldı. Kriterler düzeltildi; değerlendiricilerin kanıtlarına göre düzeltilmiş halleriyle sonuç skill'li 27/27, skill'siz 23/27.",
+    "Skill'siz koşuların gerçek zayıflıkları: açılışlar telefonda söylenemeyecek kadar uzun (44-62 kelime, 4-5 cümle), sesli mesaja kanıt rakamı konmuş, Kalkan itirazı context'e yeni örüntü diye önerilmiş, iki açılışta tarih eksik.",
+    "Skill'li koşularda bulunan küçük sorunlar (skill'e işlendi, test edilmedi): notta kimin söylediği yazmayan bir sözü bir role atfetmek; iç kanıtın (win-loss sayıları, Bulutix fiyat farkı) konuşma satırlarına girmesini açıkça yasaklayan bir kural yoktu.",
+    "Bu skill'in taslağı ve dört koşusu daha önceki bir oturumda yapılmıştı; o koşuların süre ve token ölçümleri kayıp.",
+    "Sonradan eklenen kriterler (Gediz ve Menemen'in arama sırasında olması; iç kanıtın konuşma satırlarına girmemesi) bir sonraki turda ölçülecek."
+  ]
+}

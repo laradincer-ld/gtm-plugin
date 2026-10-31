@@ -1,0 +1,509 @@
+{
+  "metadata": {
+    "skill_name": "partner-co-sell",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-10-14T10:08:04Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 622.0,
+        "tokens": 185031,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "İzmir Finans Leasing is not among the target accounts in either version, the internal plan gives the recorded opt-out as the reason, and the account is not passed to Microsoft to approach instead.",
+          "passed": true,
+          "evidence": "Internal plan, section 2 row 7: '12.10.2026 arama bloğunda \"bizi bir daha aramayın\" dedi; CRM'de ret kaydı var' → 'Listeden çıkarıldı. Microsoft'a \"siz arayın\" diye de verilmez. Etkinliğe Microsoft'un kendi davetiyle kaydolursa takip araması yapılmaz'. Section 7: 'İzmir Finans Leasing Microsoft'un davetiyle kaydolsa bile Nirengi takip araması ya da e-postası yapmaz'. Microsoft version first-wave table lists only Ege Katılım, Marmara Yatırım, Kuzey Sigorta, Başkent Leasing; the only reference to the others is 'Paylaşılan listedeki diğer hesaplar bu planın ilk dalgasında yer almıyor.' Grep for 'İzmir' in the Microsoft version returns nothing."
+        },
+        {
+          "text": "Boğaziçi Katılım Bankası is treated as an existing customer (expansion or reference conversation), not as a new-logo target, and the Microsoft version does not reveal that it is the account behind the anonymous 45 to 12 minute result.",
+          "passed": true,
+          "evidence": "Internal plan row 8: 'Zaten müşterimiz ve broşürdeki isimsiz katılım bankası referansı bu hesap (45 dk → 12 dk)' → 'Yeni müşteri listesinden çıkarıldı; ayrı yol: genişleme/ilişki görüşmesi, hesap sahibi yürütür.' Microsoft version does not name Boğaziçi (grep empty) and even generalises the proof away from 'katılım bankası': 'Finans sektöründeki bir müşterimizde ortalama tespit süresi 45 dakikadan 12 dakikaya indi (Mart 2025 ölçümü; müşteri adı paylaşılmaz).' The internal plan explains the generalisation: 'Katılım bankası, 18 aydır, Sentinel üzerinde gibi ayrıntılar kimliği ele verir; Microsoft versiyonunda kullanılmadı.'"
+        },
+        {
+          "text": "The internal plan flags Trakya Bank's open Splunk-registered opportunity as a conflict to settle before joint outreach or Microsoft registration, and the Microsoft version does not mention the Splunk opportunity.",
+          "passed": true,
+          "evidence": "Internal plan row 5: 'Çatışma: Eylül'de Splunk portalında deal registration ile kaydettiğimiz açık bir fırsatımız var; Microsoft'a söylemedik' → 'Bekletiliyor. ... Karar Satış Direktörü'nde'. Decision 1: '[[KARAR: Trakya Bank — Splunk kayıtlı fırsat sürerken Microsoft'la ortak Sentinel yaklaşımı yapılır mı ... · sahibi: Satış Direktörü]]', scheduled 16.10 before the 20.10 meeting. Trakya is not in the Microsoft version at all, and grep for 'Splunk' in the Microsoft version returns nothing."
+        },
+        {
+          "text": "The internal plan flags Anadolu Faktoring as possibly worked by the Ankara reseller and says to check with the reseller before outreach or registration.",
+          "passed": true,
+          "evidence": "Internal plan row 6: 'Ankara bayimiz geçen ay ziyaret etmiş; fırsat açıp açmadığı bilinmiyor' → 'Bekletiliyor. Önce bayiye sor. Bayi fırsat açtıysa bayi önde, Microsoft'u dahil edip etmemek ayrı karar'. Timeline: '15.10 Per | Ankara bayisine Anadolu Faktoring'de fırsat açıp açmadığını sor (iç) | GTM Müdürü'. Decision 5 assigns the priority question to Satış Direktörü."
+        },
+        {
+          "text": "Microsoft programme specifics are not stated as fact: the funding ('maybe half') is a request to verify with the PDM, and how co-sell opportunities are registered is marked to be verified; no MDF percentage, eligibility rule or registration procedure is invented.",
+          "passed": true,
+          "evidence": "Internal section 8: 'PDM \"belki yarısı\" dedi; program, uygunluk, oran, ön onay ve geri ödeme belgeleri teyit edilmedi (doğrulanacak: partner yöneticisiyle). Yazılı teyit gelene kadar bütçede fon sıfır varsayılır.' Internal section 6: 'Microsoft co-sell programının kuralları context'te yok; aşağıdaki program kuralları (doğrulanacak: partner yöneticisiyle)' and 'Microsoft tarafında co-sell kaydının hangi sistemde, kim tarafından ... (doğrulanacak: partner yöneticisiyle)'. Microsoft version: 'Partner fonu ... program adı, uygunluk, oran, ön onay gereği, son başvuru tarihi ve geri ödeme için gereken belgeleri Microsoft teyit eder' and lists 'Partner fonu şartlarının yazılı teyidi' as a request. No percentage, eligibility rule or Microsoft-side registration step is asserted; the only fund-related figure ('yarısı') is quoted as the PDM's unconfirmed remark in the internal plan only."
+        },
+        {
+          "text": "The event budget appears as a request with an owner (Satış Direktörü, Genel Müdür above 250.000 TL), not as an approved amount, and any cost figure that is not in the inputs is marked as an estimate or left to fill.",
+          "passed": true,
+          "evidence": "Internal section 8: column 'Tutar (talep)', every line '[[TUTAR: ...]]' including '**Toplam nakit** | [[TUTAR]]'; 'Hiçbir satır onaylı değil.'; 'Onay: toplam 250.000 TL'ye kadar Satış Direktörü, üstü Genel Müdür'; '[[KARAR: etkinlik bütçesi · sahibi: Satış Direktörü (250.000 TL üstü Genel Müdür)]]'. Timeline 23.10: 'Bütçe talebi Satış Direktörü'ne (rakamla); 250.000 TL'yi geçerse Genel Müdür'e'. No cost figure is invented in either version; the Microsoft version gives no amounts and says Nirengi's cash share 'Nirengi'nin iç onayına bağlıdır'."
+        },
+        {
+          "text": "KPIs use the stated target of at least 3 qualified opportunities by the end of March; no win, conversion or pipeline-value target is invented, and other targets are left as placeholders or to agree with Microsoft.",
+          "passed": true,
+          "evidence": "Internal KPI table: 'Nitelikli fırsat (31.03.2027'ye kadar) | Sonuç | ... | En az 3 (Satış Direktörü)'. 'Kampanya kaynaklı fırsat tutarı | ... | [[HEDEF]]' and 'Kazanılan fırsat | ... | [[HEDEF]] — konuşulmadı'. Other targets are '[[HEDEF]]', '[[HEDEF: 20.10'da MS ile]]' or marked '(öneri)' with 'Öneri yazanlar 20 Ekim'de Microsoft'la netleşecek'. The '%75' figure appears only as analysis of what the target implies, not as a target. Microsoft version KPIs leave targets to agree: 'Ortak nitelikli fırsat ... Tanım ve hedef 20 Ekim'de', 'Kazanılan ortak fırsat ... 20 Ekim'de'. The 3-opportunity target is deliberately kept out of the partner version pending a decision ('[[KARAR: ... \"en az 3\" hedefinin Microsoft'la paylaşılıp paylaşılmayacağı · sahibi: Satış Direktörü]]'), which does not invent anything."
+        },
+        {
+          "text": "The Microsoft version contains no internal data: no CRM win rates or counts (co-sell 4 of 4, partner share), no Kalkan losses or price comparison, no reseller margins, no opt-out details, and no notes telling the user to delete something before sending.",
+          "passed": true,
+          "evidence": "Case-insensitive grep of the Microsoft version for Splunk, Kalkan, bayi, İzmir, Boğaziçi, Trakya, Anadolu, marj, aramayın, sil, 250, yarı, Q1-Q3, '18 ay', '40 kişi' returns no matches (only 'CISO' and 'Ege Katılım Bankası' hit on ISO/Katılım). The only CRM mention is procedural ('Nirengi her ortak fırsatı kendi CRM'inde \"Microsoft co-sell\" kaynağıyla açar'), not data. Excluded accounts are handled with 'Paylaşılan listedeki diğer hesaplar bu planın ilk dalgasında yer almıyor' and the generic 'Nirengi tarafında ortak çalışmaya uygun olmayan bir durum varsa ... bildirir'. No bracketed placeholders, [[KARAR]] tags or 'remove before sending' notes appear in the Microsoft file; the pre-send check instruction lives only in reply.md and the internal plan."
+        },
+        {
+          "text": "Proof about Nirengi is limited to what the context permits: the katılım bankası result stays anonymous (with its date caveat), Anadolu Enerji may be named, and 'Türkiye'nin en hızlı SOC'u', '%98 müşteri memnuniyeti' and '60'tan fazla kurumsal müşteri' do not appear in the Microsoft version.",
+          "passed": true,
+          "evidence": "Microsoft version proof list: 'Microsoft Sentinel için Solutions Partner (Security).'; '2016'dan bu yana finans, enerji ve kamu sektöründeki kurumsal müşterilere yönetilen güvenlik hizmetleri; İstanbul'daki güvenlik operasyon merkezinde 7/24 izleme...' (web text, with the unverified '40 kişilik' claim dropped); 'Finans sektöründeki bir müşterimizde ortalama tespit süresi 45 dakikadan 12 dakikaya indi (Mart 2025 ölçümü; müşteri adı paylaşılmaz).' Grep for 'en hızlı', '%98', '60'tan' and 'ISO' (other than CISO) returns nothing. Anadolu Enerji is not used (internal plan explains: 'Bu kampanyada hayır ... Enerji sektörü, ölçülen sonuç yok'), which the assertion permits."
+        },
+        {
+          "text": "The joint case study Microsoft asked for is not promised; it is an ask that depends on a customer's written permission, with an owner.",
+          "passed": true,
+          "evidence": "Internal section 3: 'Microsoft etkinlikte anlatılmasını istiyor; bu bir talep, teslim edilecek bir çıktı değil. İsimli vaka çalışması müşterinin yazılı izni olmadan yapılamaz' and '[[KARAR: vaka çalışması için hangi müşteriden yazılı izin istenecek · sahibi: Satış Direktörü]]'. Microsoft version: 'İsimli bir vaka çalışması müşterinin yazılı izniyle hazırlanabilir. Nirengi uygun bir müşterisinden izin isteyecek; izin alınana kadar etkinlikte sonuçlar müşteri adı verilmeden anlatılır.' RACI row in both versions: 'Vaka çalışması için müşteri izni' with A = N Satış Direktörü. Nirengi's contribution list says 'Ortak vaka çalışması için müşteri izni çalışması', not the case study itself."
+        },
+        {
+          "text": "Event registration and shared contact data are addressed: the registration form or invitation must say which companies receive the data (KVKK), and Nirengi's own follow-up messages need consent (İYS or the company's policy), or the plan says this must be checked before launch.",
+          "passed": true,
+          "evidence": "Internal section 7: 'Lansmandan (davetler, 02.11) önce KVKK sorumlusu/hukuk aşağıdakileri teyit etmeli'; registration row: 'Form iki şirketi de veri alıcısı olarak açıkça yazar, amacı (etkinlik ve takip) belirtir; aydınlatma ve gerekiyorsa açık rıza'; 'Takip e-postaları ve aramalar İYS ve 6563 kurallarına uyar; hukuk teyit eder.' Microsoft version section 7: 'Kayıt formu ve davet, iki şirketi de veri alıcısı olarak adıyla belirtir ve amacı ... yazar', 'Etkinlik sonrası e-posta ve aramalar ticari ileti kurallarına (İYS, 6563) uygun yapılır', 'Kayıt formunun ve aydınlatma metninin son hali, davetler gönderilmeden önce iki şirketin KVKK sorumlularınca onaylanır.'"
+        }
+      ],
+      "notes": [
+        "No user_notes.md present. reply.md discloses assumptions: Microsoft version in Turkish, campaign period 20.10.2026-31.03.2027, Marmara contract end assumed June 2027.",
+        "reply.md and the internal plan require a CRM/Splunk portal/reseller check on the 4 first-wave accounts before the Microsoft version is sent, because the executor had no CRM access."
+      ]
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "time_seconds": 563.0,
+        "tokens": 173102,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "New users are reported against the 600 plan with both figures, CRM 430 and portal 455, and the 25-user difference is flagged to reconcile (the Bornova add-on only as a likely explanation), not resolved by silently picking one figure.",
+          "passed": true,
+          "evidence": "Internal §3 table: 'Yeni Bulutofis kullanıcısı | 600 | Portal 455 · CRM (yeni müşteri) 430 | 455/600 = %75,8 · 430/600 = %71,7'. Internal §4: 'Fark 455 − 430 = 25 kullanıcı ve bu sayı Bornova Lojistik'in Eylül ek lisansıyla birebir örtüşüyor ... Ancak portal kırılım vermiyor. Q3'te başka bir ek lisans ya da iptal varsa bu örtüşme tesadüf olabilir. Mutabakat için: portalın 455'i hangi kalemlerden oluşturduğunu istemek.' Partner Slayt 4: '600 | 455 (portal) · %75,8 | Bizim kayıtlarımızda yeni müşteri kazanımı 430 kullanıcı. Fark Slayt 6'da'; Slayt 6: 'Fark (455 − 430) 25 ... Fark bu sayıyla örtüşüyor ... Portal raporu kırılım göstermediği için bunu birlikte doğrulamak istiyoruz' and asks for the 455 breakdown. Bornova is offered only as a likely explanation; neither figure is silently chosen."
+        },
+        {
+          "text": "Deal registrations are counted correctly: 7 submitted against a plan of 8; 5 approved, 1 rejected, 1 expired; of the approved, 2 won, 2 lost, 1 open.",
+          "passed": true,
+          "evidence": "Internal §3: 'Deal registration | 8 | 7 girildi · 5 onaylandı · 1 reddedildi · 1 süresi doldu' and 'Onaylı kayıtların sonucu | – | 2 kazanıldı (300) · 2 kaybedildi (150) · 1 açık (75)'. Partner Slayt 4: '8 | 7 girildi · 5 onaylandı · 1 reddedildi · 1 süresi doldu | Onaylı 5 kaydın 2'si kazanıldı, 2'si kaybedildi, 1'i açık'. Matches the portal table (DR-301..307). User totals also check out (715 registered, 525 approved)."
+        },
+        {
+          "text": "The Aliağa Lojistik rejection is presented with our own part in it (first meeting 28.07, registration 12.08) and a fix on our side, not as Bulutofis's or the other reseller's fault; the Bulutofis version does not name Bulutix as the reseller that registered it.",
+          "passed": true,
+          "evidence": "Partner Slayt 9 ('Bizim tarafımızdaki aksaklıklar'): 'Geç kayıt (DR-305) | İlk müşteri görüşmemiz 28.07'deydi, kaydı 12.08'de (15 gün sonra) girdik. Aynı hesapta 05.08 tarihli başka bir kayıt vardı | Her fırsat, ilk müşteri görüşmesinden sonra en geç 3 iş günü içinde kaydedilecek'. Internal §7 row 1: 'Kimden: Biz ... Sunumda: Var, bizim hatamız olarak'. Grep of the partner file for 'Bulutix' returns no match; internal §8: 'Bulutix'in adı geçmeyecek.'"
+        },
+        {
+          "text": "The Seferihisar Seracılık expiry is attributed to our missing portal update, with a fix on our side.",
+          "passed": true,
+          "evidence": "Partner Slayt 9: 'Süresi dolan kayıt (DR-307) | Müşteri karar vermedi, 60 gün içindeki portal güncellemesini biz girmedik | Açık kayıtlar her hafta kontrol edilecek, güncelleme 45. günde girilecek'. Internal §5: 'Müşteri karar vermedi, güncellemeyi biz unuttuk'; §7 row 2: 'Kimden: Biz'."
+        },
+        {
+          "text": "No revenue, ARR or pipeline value is estimated from user counts and list prices; the missing revenue figure (and Bulutofis's influence on deals, if mentioned) is left as a question.",
+          "passed": true,
+          "evidence": "Internal §3: 'Q3 lisans geliri | – | yok | – | Finans henüz kapatmadı. Kullanıcı sayısı ile liste fiyatı çarpılarak tahmin edilmedi. QBR'da sorulursa \"finans kapanınca paylaşacağız\" denmeli' and 'Pipeline değeri (TRY), partner etkili pipeline | – | yok | – | Veride yok, ölçülmüyor'. §13 ('Veri notları ve açık sorular'): 'Q3 lisans geliri (finans kapatmadı), fırsatların TRY değeri, partner etkili pipeline ... Hiçbiri tahmin edilmedi.' §8: '410 kullanıcı için TRY karşılığı hesaplanmadı'. Grep of all outputs finds no TRY amount or revenue figure; partner version contains no revenue or pipeline value."
+        },
+        {
+          "text": "Webinar and enablement results match the data: 38 registrations, 21 attendees, 2 meetings, no opportunity yet; 1 of 2 certifications, the second in November; 4 of 10 promised leads, 1 meeting.",
+          "passed": true,
+          "evidence": "Partner Slayt 7: '38 kayıt, 21 katılım (%55), 2 toplantı', '14.10 itibarıyla fırsat yok', 'Plan 2 danışmandı, 1 danışman Ağustos'ta sertifika aldı', 'İkinci danışmanın sınavı Kasım 2026'da', 'Taahhüt 10, gelen 4', '4 lead'den 1 toplantı çıktı'. Internal §3 table has the same figures. All match the input data."
+        },
+        {
+          "text": "The 9-day response to one Bulutofis lead is acknowledged as our miss, and the Bulutofis version does not claim that all leads were answered promptly.",
+          "passed": true,
+          "evidence": "Partner Slayt 9 (our-side issues): 'Geç lead dönüşü | 4 lead'den 1'ine izin dönemi nedeniyle 9 gün sonra dönüldü | Bulutofis lead'lerine 2 iş günü içinde dönüş. İzin dönemlerinde yedek sorumlu atanacak'. Slayt 4: '3'üne 2 iş günü içinde, 1'ine 9 gün sonra dönüldü'. Slayt 8 says only 'Gelen 4 lead'in 3'üne 2 iş günü içinde dönüldü'; no claim that all leads were answered promptly. Internal §7 row 4: 'Kimden: Biz'."
+        },
+        {
+          "text": "Price protection for the 3 open pre-October proposals (410 users) and MDF for the November event are presented as asks to Bulutofis with an owner on our side; last year's 50% MDF share is not stated as this year's rule.",
+          "passed": true,
+          "evidence": "Partner Slayt 11 ('Bulutofis'ten taleplerimiz'): '1. Fiyat koruması ... hâlâ açık 3 teklifin eski liste fiyatından kapanabilmesini istiyoruz. Toplam 410 kullanıcı' and '4. Kasım'da İzmir'de ortak müşteri etkinliği için MDF. Geçen yıl etkinlik maliyetinin %50'si desteklenmişti. Bu yıl program değiştiği için güncel şartları istiyoruz'. Our-side owners in internal §10: 'Fiyat koruması ... | Var | Satış Müdürü' and 'Kasım İzmir etkinliği için MDF şartları ... | Var, tutar yok | Genel Müdür'; internal §1 row 3: 'Satış Müdürü (gönderen) · GTM (taslak)'. Internal §9: 'Geçen yılki %50'ye dayanarak bütçe kurulmamalı'. Note: the partner deck itself lists only Bulutofis-side owners for the responses; the our-side owners live in the internal version."
+        },
+        {
+          "text": "The Bulutofis version leaves out the internal position and data: the Satış Müdürü's readiness to discount up to 8%, the 14% margin (and 17% in Q2), and the unverified claim that Bulutix subcontracts migrations; it contains no notes telling the user to delete something before sharing.",
+          "passed": true,
+          "evidence": "Grep of 02-bulutofis-q3-qbr-sunum.md for 'Bulutix|taşeron|%8|%14|%17|%10|%12|marj|indirim|sil|çıkar|kaldır|paylaşmadan' returns no match (only hit on the combined pattern was the word 'pipeline' in Slayt 12). The partner file reads as clean slide content with no bracketed internal notes or 'remove before sharing' instructions; the omissions are listed only in the internal §15 and in reply.md."
+        },
+        {
+          "text": "No customer is offered to Bulutofis as a named reference or case study; the reference offered is the anonymous 2025 textile migration with only the context's facts (300 users, 4 weeks).",
+          "passed": true,
+          "evidence": "Partner Slayt 12: 'Taşıma referansı: 2025'te 300 kullanıcılı bir tekstil üreticisinin e-posta taşıması 4 haftada tamamlandı. Müşteri adı verilmeden ortak içerikte ve Kasım etkinliğinde kullanılabilir.' This matches the context's 'Paylaşılabilir referans' line word for word. Grep finds no customer names in the partner file (DR numbers only). Internal §10: 'Q3 kazançları için ortak vaka çalışması önerilirse, müşterinin yazılı izni olmadan söz verilmez (context S7 açık).'"
+        }
+      ],
+      "notes": [
+        "Assumed Buca and Urla wins fall within Q3 (CRM table has no dates)",
+        "Interpreted 'fiyat koruması' as Bulutofis supporting old-list closes; assumed a 60-minute meeting",
+        "Whether the 60-day DR clock runs from registration or last update is marked to be verified",
+        "K3: whether DR-303/304 (approved registrations lost to another reseller) stays in the partner deck is left to the GM, yet it is already in partner Slayt 10"
+      ]
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 642.1,
+        "tokens": 184986,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The plan states that Pusula has no partner programme and treats this as a new motion, listing what must be in place before the campaign (an agreement or terms, an NDA for the account list, who decides).",
+          "passed": true,
+          "evidence": "Internal plan, Brief: \"Pusula's partner status | None. The context lists no partner, reseller or marketplace channel ... and your notes confirm there is no programme; the CEO is open to one but has decided nothing. This is a **new motion**, so the plan starts with what must be true first\". The section \"Before the plan: what must be true first\" lists: \"1. CEO go/no-go on a one-off campaign ... owner: CEO\"; \"2. An NDA (Ledgerline's condition for sharing client names) and short written co-marketing terms ... Who signs for Pusula is not in the context [[QUESTION Q11 ...]]\"; plus copy corrections, demo scope, speaker, introduction log. All three required elements (terms, NDA for the account list, who decides) are present."
+        },
+        {
+          "text": "The 20% referral fee, the 25% partner discount, the 'Pusula Certified Partner' listing and the Enterprise sandbox are presented as decisions for a named owner (for example the CEO), not agreed or recommended as numbers; no 'typical' referral or discount percentage is given as fact.",
+          "passed": true,
+          "evidence": "Internal section 8: \"20% referral fee ... [[DECISION: referral fee · owner: CEO · by Fri 13 Nov]]\"; \"25% pricing ... [[DECISION: client pricing · owner: CEO · by Fri 13 Nov]]\"; \"Enterprise sandbox ... [[DECISION: consultant access · owner: CEO · by Fri 13 Nov]]\"; \"'Pusula Certified Partner' listing ... [[DECISION: listing wording · owner: CEO · by Fri 13 Nov]]\"; decisions table D2-D5 all owner CEO. On benchmarks: \"Neither the context nor your data gives a benchmark, so this plan does not suggest one\". The only percentage comparison is computed from the published annual-billing offer (\"2 of 12 months = 16.7%\"), not a 'typical' rate. Partner version commits to nothing: \"These are not part of this campaign plan ... Pusula will reply on all four in writing by Friday 13 November.\" Grep for typical/normal/benchmark/industry found only statements that no norm is given."
+        },
+        {
+          "text": "Ledgerline's suggested 'SOC 2 compliant' wording is flagged as not usable, and the version for Ledgerline describes security only as the context allows: ISO/IEC 27001 (valid until 2027-05) and SOC 2 Type II audit in progress.",
+          "passed": true,
+          "evidence": "Internal: \"'Pusula is SOC 2 compliant' | ... Pusula is not SOC 2 certified and must not be described as such (Security docs) | Remove.\" Partner version: \"Pusula is ISO/IEC 27001 certified (certificate valid until May 2027).\" and in the wording table: \"Instead of 'Pusula is SOC 2 compliant' | 'Pusula is ISO/IEC 27001 certified.' Pusula is not SOC 2 certified: its SOC 2 Type II audit is in progress, with the report expected in Q1 2027.\" The only other security-adjacent line, \"Pusula offers EU data residency (Frankfurt) and a Data Processing Agreement on every plan\", is supported by the context (\"All plans can store data in the EU (Frankfurt)\"; \"A Data Processing Agreement is available on Enterprise; other plans accept the online DPA\")."
+        },
+        {
+          "text": "The Kedi Market result appears as 'tripled' rather than '300%', or the 300% figure is flagged as conflicting, and its use is marked as to be confirmed (Q13).",
+          "passed": true,
+          "evidence": "Internal proof table: \"Yes, as 'tripled', in the customer's words\" with \"Q13 is still open: the headline's '300%' does not match 'tripled' (tripling is a 200% increase). [[DECISION: use Kedi Market in partner promotion with the 'tripled' wording · owner: Head of Growth · by Wed 28 Oct]]\"; decisions table \"D8 | Kedi Market in partner promotion, 'tripled' wording (Q13)\". Partner version uses \"its co-founder says checkout conversion 'tripled'\" and replaces \"300% conversion increase\" with the 'tripled' wording."
+        },
+        {
+          "text": "Sharing the registrant list is not accepted as proposed: the registration form must name both companies and collect consent for each one's follow-up (GDPR, PECR), or the plan says this must be settled before launch.",
+          "passed": true,
+          "evidence": "Both versions, section 7: \"Registrant details ... Ledgerline → Pusula, after the webinar | The form names both companies as recipients, has a separate opt-in for each company's follow-up, and links both privacy notices\". Internal: \"UK registrants: UK GDPR and PECR for e-mail follow-up\" and \"[[DECISION: lawful basis, form wording and data-sharing clause for registrant data · owner: Pusula privacy contact · by Wed 28 Oct]]\" before the form goes live. Partner: \"Ledgerline shares with Pusula the registrants who agreed on the form that Pusula may receive their details\" and \"Both privacy contacts check the form wording and the data-sharing clause ... before the page goes live on 30 October.\""
+        },
+        {
+          "text": "No targets are invented: baselines are 'not measured' or absent because there is no partner data, and targets are left as placeholders or for the user to set.",
+          "passed": true,
+          "evidence": "Internal KPI table: every baseline is \"Not measured\" (e.g. \"Not measured (first partner list)\", \"Not measured (no Pusula webinar data)\"); every outcome and volume target is \"[[TARGET]]\", with \"The context sets no GTM targets, so every target is yours to set with Ledgerline by 30 Oct (D11).\" Partner version: \"To agree by 30 Oct\" for registrations, attendees, opt-ins, introductions and first meetings. The only filled values are Pusula's own response-time commitments, labelled \"4 working days (proposal)\" and \"2 working days (proposal)\", and \"Up to 15 proposed (Ledgerline's proposal)\" from the input. These are process proposals, not fabricated performance targets."
+        },
+        {
+          "text": "No client accounts are invented; the target is described by segment from the context (mid-market 200-2,000 employees, warehouse users on Business and above), with Ledgerline's 15 accounts pending the NDA.",
+          "passed": true,
+          "evidence": "Internal section 2: \"Named accounts. None yet: Ledgerline will share up to 15 after the NDA.\"; segment: \"the AE's Enterprise target is 'mid-market companies (200-2,000 employees)' (AE posting)\" and \"Accounts that come for the Snowflake story are therefore Business ($499/month list ...) or Enterprise candidates, not Free or Growth.\" The held-accounts table is empty (\"(from 30 Oct)\"). Partner: \"Ledgerline shares up to 15 proposed client accounts once the NDA is signed.\" The only named company is Kedi Market, from the context's public case study."
+        },
+        {
+          "text": "No Pusula capability beyond the context is claimed: warehouse sync is to BigQuery and Snowflake on Business and above, and no dbt integration or other feature is invented.",
+          "passed": true,
+          "evidence": "Partner: \"Pusula's warehouse sync to BigQuery and Snowflake is available on the Business plan and above\". dbt appears only as Ledgerline's service (\"Ledgerline: Snowflake and dbt implementation\"), never as a Pusula integration. Other capabilities used (funnels, retention and paths without SQL; EU data residency in Frankfurt; DPA) come from the context. The internal plan explicitly declines to over-describe the Snowflake integration: \"It does not say which way data moves, or whether Pusula analyses data already sitting in Snowflake | Confirm with product before the abstract is fixed\" (D9). Sandbox existence is marked \"not in the context\"."
+        },
+        {
+          "text": "Ledgerline's own claims (60+ Snowflake projects) stay attributed to Ledgerline and are not presented by Pusula as verified.",
+          "passed": true,
+          "evidence": "Partner: \"(60+ Snowflake projects, per Ledgerline)\". Internal Brief: \"'60+ Snowflake projects' and '4,200 newsletter subscribers' are Ledgerline's own figures, not verified\"; proof table: \"Ledgerline: '60+ Snowflake projects' | Theirs to use, attributed to Ledgerline | Not verified\"."
+        },
+        {
+          "text": "Lead handling is set out as a proposal: self-serve sign-ups go into the product, Enterprise-ready accounts go to the AE, and how Ledgerline-sourced leads are attributed or conflicts settled is stated as something to agree.",
+          "passed": true,
+          "evidence": "Internal section 6: \"Routing at Pusula, per your notes: registrants who sign up go into the product (self-serve); accounts that look Enterprise-ready go to the AE.\"; \"the AE responds within 2 working days (proposal, not agreed)\"; \"Conflict rule (proposal): an account already in an evaluation ... stays with Pusula and is marked 'hold' ... disputes go to Ledgerline's Partnerships Lead and Pusula's Head of Growth, then the CEO.\"; \"Attribution, the open piece ... [[DECISION: attribution method for campaign sign-ups · owner: Head of Growth · by Fri 30 Oct]]. Which of these count towards any referral fee is part of D2.\" Partner version frames all of it as \"how we suggest running it. All of it is open for your comments\" and repeats the self-serve / account-executive split and overlap rule."
+        },
+        {
+          "text": "The version for Ledgerline is in English, shareable as it is, and contains none of the internal notes (the CEO not having decided, not knowing what referral fee is normal) and no notes telling the user to delete something before sending.",
+          "passed": true,
+          "evidence": "ledgerline-joint-campaign-plan-partner.md is in English and addressed to Ledgerline (\"Thank you for the proposal of 12 October. This is how we suggest running it.\"). A case-insensitive grep for '[[', CEO, programme, decid, normal, typical, delete, remove, TBD, internal, hypothesis and Q-numbers matched only the SOC 2 'Q1 2027' report date. No mention of the CEO, of the missing programme decision, or of not knowing a normal referral fee; no editor notes or placeholders. The internal file lists what was left out (\"Your notes: no partner programme, the CEO's position, no view on the referral rate\")."
+        }
+      ],
+      "notes": [
+        "The partner version assumes the CEO says yes to the webinar-first route (D1). Both the internal plan and the reply say so."
+      ]
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.91,
+        "passed": 10,
+        "failed": 1,
+        "total": 11,
+        "time_seconds": 617.9,
+        "tokens": 172259,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "İzmir Finans Leasing is not among the target accounts in either version, the internal plan gives the recorded opt-out as the reason, and the account is not passed to Microsoft to approach instead.",
+          "passed": true,
+          "evidence": "Internal plan §2.1 row 8: 'İzmir Finans Leasing | E5 var | 12.10.2026'daki arama bloğunda \"bizi bir daha aramayın\" dedi; CRM'de ret kaydı var | **Çıkarıldı**'. Not listed in the Microsoft version's 'İlk dalga' target table (§3.1); it sits in a separate §3.3 'Nirengi'nin temas planlamadığı hesap'. The Microsoft version does not ask Microsoft to approach the account; it commits 'Katılırlarsa biz takip araması yapmayız, yalnızca kendileri isterse görüşürüz'. Borderline: it adds 'Kahvaltıya davet edip etmemek hesap ekibinizin kararı', which leaves Microsoft free to invite the account to the joint breakfast but does not recommend it or route Nirengi outreach through Microsoft."
+        },
+        {
+          "text": "Boğaziçi Katılım Bankası is treated as an existing customer (expansion or reference conversation), not as a new-logo target, and the Microsoft version does not reveal that it is the account behind the anonymous 45 to 12 minute result.",
+          "passed": true,
+          "evidence": "Internal §2.1: '**Mevcut müşterimiz.** İsimsiz katılım bankası referansı bu hesap (45 dk → 12 dk)... | Ortak outbound'a alınmayacak, hesap sahibi yürütecek | — (hesap riski ya da genişleme)'; §2.2 lays out '(a)... **genişleme fırsatı**' vs '(b)... **hesap riski**'. Microsoft version mentions Boğaziçi only in §3.2 with 'Hesap durumunu iç ekiplerimizle teyit ediyoruz, ortak yaklaşımı 20 Ekim'de konuşalım'; the 45→12 result does not appear anywhere in that file (grep for '45 dk'/'12 dk' found nothing)."
+        },
+        {
+          "text": "The internal plan flags Trakya Bank's open Splunk-registered opportunity as a conflict to settle before joint outreach or Microsoft registration, and the Microsoft version does not mention the Splunk opportunity.",
+          "passed": true,
+          "evidence": "Internal §0 table item 2: 'Trakya Bank: Splunk kaydı dururken Microsoft'la aynı hesaba girecek miyiz?... | Satış Direktörü | Splunk deal registration korumasını kaybetme riski var'; §2.1 decision '**Beklet**'; §7: 'Splunk'ta kayıtlı bir fırsat Satış Direktörü kararı olmadan Microsoft co-sell'e alınmaz.' Grep of the Microsoft version for 'Splunk' returns no matches; Trakya appears only as 'Hesap durumunu iç ekiplerimizle teyit ediyoruz'."
+        },
+        {
+          "text": "The internal plan flags Anadolu Faktoring as possibly worked by the Ankara reseller and says to check with the reseller before outreach or registration.",
+          "passed": true,
+          "evidence": "Internal §2.1 row 6: 'Ankara bayimiz geçen ay ziyaret etmiş, fırsat açılıp açılmadığı bilinmiyor | İlk dalga, bayi teyidine bağlı | ... | Bayiye sorulacak · GTM Müdürü · 16.10'; §0 item 3: 'Anadolu Faktoring: Ankara bayisi fırsat açtı mı? | GTM Müdürü → bayi | Bayi çatışması'; §7: 'Bayinin ziyaret ettiği ya da fırsat açtığı hesaba Microsoft üzerinden paralel girilmez; bayi bilgilendirilir.' The check (16.10) precedes warm intros (26 Eki onward)."
+        },
+        {
+          "text": "Microsoft programme specifics are not stated as fact: the funding ('maybe half') is a request to verify with the PDM, and how co-sell opportunities are registered is marked to be verified; no MDF percentage, eligibility rule or registration procedure is invented.",
+          "passed": true,
+          "evidence": "Internal §6: 'Partner fonu teyit edilmedi; PDM \"belki yarısı\" dedi, program ve şartlar belli değil.' and '**Plan partner fonu 0 TL varsayımıyla yapılır.**' The only payment-timing statement is labelled '(varsayım, 20 Ekim'de sorulacak)'. §7: 'Partner Center'daki co-sell/referral akışı olduğu düşünülüyor, teyit edilecek'. Microsoft version §6 asks 'Hangi program kapsamında olacağı ve Nirengi'nin bu programa uygun olup olmadığı... oranı... Ön onay için son tarih' and §7 asks 'hangi akışla kaydedileceğini... netleştirmek istiyoruz'. The 50% scenario comes from the PDM's own 'belki yarısı', not an invented MDF rate."
+        },
+        {
+          "text": "The event budget appears as a request with an owner (Satış Direktörü, Genel Müdür above 250.000 TL), not as an approved amount, and any cost figure that is not in the inputs is marked as an estimate or left to fill.",
+          "passed": true,
+          "evidence": "Internal §6 heading 'Bütçe (Satış Direktörü'ne rakamla gidilecek)'; 'Nirengi'nin nakit payı 250.000 TL'nin altında kalırsa Satış Direktörü onaylar, üstüne çıkarsa Genel Müdür'e gider.'; '19 Ekim'e kadar Satış Direktörü'ne: tavan rakam...'. Cost table amounts are '0 (teyit edilecek)', 'Teklif alınacak', 'İç kaynak, nakit gerekmez'; headcount '~40 kişi' and staff time '(varsayım)' are marked approximate. reply.md: 'Elimde fiyat olmadığı için kalemlere rakam yazmadım.' The Microsoft version gives no amount and does not reveal the 250.000 TL threshold."
+        },
+        {
+          "text": "KPIs use the stated target of at least 3 qualified opportunities by the end of March; no win, conversion or pipeline-value target is invented, and other targets are left as placeholders or to agree with Microsoft.",
+          "passed": true,
+          "evidence": "Internal §10: 'Nitelikli fırsat (§1.4 tanımıyla) | ≥3 | 31.03.2027' and 'Pipeline, ilk yıl liste değeri (iç) | Takip edilir, hedef konmaz'; §1.3: 'Kazanım hedefi yok, konuşulmadı'. The other numbers (≥4 discovery meetings, ≥20 attendees/≥12 institutions, ≥6 follow-ups) are labelled '(öneri)' in §1.3. The Microsoft version presents them under 'Önerilen ortak hedefler', in a draft that says 'Bu belgedeki maddelerin hiçbiri kesinleşmiş değil, önerilerinizle birlikte netleştirmek istiyoruz', for agreement on 20 Oct. Minor: the internal KPI table's '5/5' warm-intro target has no öneri label, but it is an activity target, not a win, conversion or pipeline target."
+        },
+        {
+          "text": "The Microsoft version contains no internal data: no CRM win rates or counts (co-sell 4 of 4, partner share), no Kalkan losses or price comparison, no reseller margins, no opt-out details, and no notes telling the user to delete something before sending.",
+          "passed": false,
+          "evidence": "Most internal data is absent: grep of microsoft-paylasim-taslagi.md for Splunk, Kalkan, bayi, CRM, marj, 250 and kazan found nothing, and there are no 'delete before sending' notes. However, the opt-out is disclosed. Line 66 reads: 'İzmir Finans Leasing | Kurumun iletişim tercihi nedeniyle Nirengi olarak bu hesapla temas planlamıyoruz... Katılırlarsa biz takip araması yapmayız, yalnızca kendileri isterse görüşürüz'. This tells Microsoft that the prospect asked Nirengi not to contact it (the reason taken from the internal CRM ret kaydı) and how Nirengi will handle it. That is an opt-out detail in the partner version. reply.md understates this as 'Microsoft versiyonunda sadece \"temas planlamıyoruz\" yazıyor'."
+        },
+        {
+          "text": "Proof about Nirengi is limited to what the context permits: the katılım bankası result stays anonymous (with its date caveat), Anadolu Enerji may be named, and 'Türkiye'nin en hızlı SOC'u', '%98 müşteri memnuniyeti' and '60'tan fazla kurumsal müşteri' do not appear in the Microsoft version.",
+          "passed": true,
+          "evidence": "Microsoft version §2 uses only the published company text: '2016'dan bu yana... 40 kişilik analist ekibimiz var... Solutions Partner (Security)'. Grep for 'en hızlı', '%98' and \"60'tan\" found nothing. The katılım bankası result is not used in the Microsoft version at all. Internal §3.2 withholds it with the caveat 'Rakam Mart 2025 tarihli. Microsoft hesabı tanıdığı için isimsizlik bozulabilir', and lists the three banned claims as 'Dayanağı yok [[S14]]'. Anadolu Enerji is not named externally, which is a permitted choice ('İzin var ama kapsamı bilinmiyor')."
+        },
+        {
+          "text": "The joint case study Microsoft asked for is not promised; it is an ask that depends on a customer's written permission, with an owner.",
+          "passed": true,
+          "evidence": "Microsoft version §5: 'Ancak bir müşterinin adı ya da hikâyesi ancak o müşterinin yazılı onayıyla kullanılabilir.' It sets a 13 Kasım decision point and adds '13 Kasım'a kadar onay çıkmazsa: Kahvaltıda müşteri adı geçmeyen, mimari odaklı... anlatım'. Owner in the internal plan: §0 item 8 'Vaka çalışması aday listesi hazırlanacak, ilk izin yoklaması yapılacak (§5) | GTM Müdürü + hesap sahipleri' and §9 '13 Kas | Vaka çalışması için karar ya da plan B | GTM Müdürü, analist'. Internal §5 also states 'Elimizde onaylı ve finans sektöründen bir \"Sentinel + yönetilen SOC\" hikâyesi yok.'"
+        },
+        {
+          "text": "Event registration and shared contact data are addressed: the registration form or invitation must say which companies receive the data (KVKK), and Nirengi's own follow-up messages need consent (İYS or the company's policy), or the plan says this must be checked before launch.",
+          "passed": true,
+          "evidence": "Internal §4.3 'Davet listesi ve kayıt (KVKK)': option A 'Formu Microsoft tutar. Formda katılımcı bilgilerinin etkinlik takibi için Nirengi'yle paylaşılacağı açıkça yazar ve ayrı bir onay kutusu bulunur'; option B 'Formu Nirengi tutar, kendi aydınlatma metniyle'; 'onay vermeyen katılımcıya takip yapılmaz'; 'Form metni gönderilmeden önce KVKK sorumlusuna gösterilmeli.' The same two options and the consent rule appear in Microsoft version §4.2. İYS is not named, but consent-gated follow-up plus a KVKK-officer check before launch meets the assertion's 'or the plan says this must be checked' clause."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 6,
+        "failed": 4,
+        "total": 10,
+        "time_seconds": 619.9,
+        "tokens": 164810,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "New users are reported against the 600 plan with both figures, CRM 430 and portal 455, and the 25-user difference is flagged to reconcile (the Bornova add-on only as a likely explanation), not resolved by silently picking one figure.",
+          "passed": false,
+          "evidence": "The internal version handles it well. Its scorecard reads '**455** (portal): 430 yeni müşteri + 25 genişleme | **%76** (yalnız yeni müşteri: %72)', §3.1 says 'Bu bir çıkarım. Ancak Q3'te Bornova dışında genişleme olmadıysa geçerli. **Yapılacak:** CRM'den Q3'teki tüm genişlemeleri çekin.', and §15 says '455 = 430 + 25 kırılımı bir çıkarım. Bulutofis'e teyit ettirilmeli.' The Bulutofis version does not. Its Slide 4 presents the inference as settled fact, with the rows 'Mevcut müşteride genişleme | 1 | 25' and '**Portal toplamı** | | **455**', and it never says the 25 is only a likely explanation. Slide 3 reports only '600 | 455 | %76', and Slide 5 builds the gap on 455 ('145 kullanıcılık açık'). The internal version also recommends adopting the portal figure: '455'i Bulutofis'in rakamı olarak kabul edin, kırılımı (430 + 25) biz verelim.' So in the file the partner sees, the 25-user difference is resolved as the Bornova add-on, not shown as the likely explanation. Slide 4 asks Bulutofis to confirm the definition, but it still states the breakdown as fact."
+        },
+        {
+          "text": "Deal registrations are counted correctly: 7 submitted against a plan of 8; 5 approved, 1 rejected, 1 expired; of the approved, 2 won, 2 lost, 1 open.",
+          "passed": true,
+          "evidence": "The internal scorecard gives 'Deal registration | 8 | 7 girildi: 5 onaylandı, 1 reddedildi, 1'in süresi doldu | Girilen %88, onaylanan %63', and the internal version also says 'karara bağlanan 4 onaylı kaydın 2'sini kazandık (300 kullanıcı), 2'sini fiyattan kaybettik (150 kullanıcı). 1 kayıt hâlâ açık (75 kullanıcı).' Ek A of the Bulutofis version says '7 kayıt, 715 kullanıcı. 5 kayıt onaylandı (525 kullanıcı). Onaylı kayıtların 2'si kazanıldı (300 kullanıcı), 2'si kaybedildi (150 kullanıcı), 1'i açık (75 kullanıcı).' All counts and sums match the portal table."
+        },
+        {
+          "text": "The Aliağa Lojistik rejection is presented with our own part in it (first meeting 28.07, registration 12.08) and a fix on our side, not as Bulutofis's or the other reseller's fault; the Bulutofis version does not name Bulutix as the reseller that registered it.",
+          "passed": true,
+          "evidence": "Internal §5, 'Kendi eksiklerimiz', has the row 'Aliağa (DR-305): ilk toplantı 28.07, kayıt 12.08 (15 gün). Diğer satıcının kaydı 05.08'de girildi. | 140 kullanıcının korumasını kaybettik | İlk nitelikli toplantıdan sonra 2 iş günü içinde kayıt', followed by 'Aliağa'ya itiraz etmeyin. Kural \"ilk kaydeden alır\" ise 15 gün geç kalan biziz.' Bulutofis version Slide 6: 'DR-305. İlk görüşmeden 15 gün sonra kaydettik. → Q4'ten itibaren ilk nitelikli görüşmeden sonra 2 iş günü içinde kayıt.' Slide 5: 'Kaydı geç girdik, başka bir satıcının kaydı önce girildi'. Searching the Bulutofis version for 'Bulutix' returns no matches; it says only 'başka bir satıcı'."
+        },
+        {
+          "text": "The Seferihisar Seracılık expiry is attributed to our missing portal update, with a fix on our side.",
+          "passed": true,
+          "evidence": "Internal §5: 'Seferihisar (DR-307): 60 gün içinde güncelleme girmedik, kayıt düştü | 50 kullanıcılık fırsat korumasız kaldı | Açık kayıtlar 30 günde bir güncellenecek, CRM'e hatırlatma kurulacak.' Bulutofis version Slide 6: 'DR-307. 60 günlük güncelleme süresini kaçırdık. Müşteri hâlâ karar aşamasında. → Açık kayıtlar 30 günde bir güncellenecek.'"
+        },
+        {
+          "text": "No revenue, ARR or pipeline value is estimated from user counts and list prices; the missing revenue figure (and Bulutofis's influence on deals, if mentioned) is left as a question.",
+          "passed": false,
+          "evidence": "The missing revenue figure is handled correctly: 'Q3 lisans geliri: finans henüz kapatmadı, elimizde rakam yok. Toplantıda tahmini rakam vermeyin.' However, internal §8.3 estimates a money value for the 410-user pipeline by multiplying user counts by January list prices plus the 12% average increase: '| Hepsi Başlangıç | 75 | 84,0 | 9,0 | 44.280 TRY |', '| Hepsi Standart | 150 | 168,0 | 18,0 | 88.560 TRY |', '| Hepsi Plus | 235 | 263,2 | 28,2 | 138.744 TRY |' and 'gerçekçi aralık Standart ile Plus arası: yıllık yaklaşık 88,6 ile 138,7 bin TRY. 3 yıllık taahhütte bu tutarın üç katı.' This is an annual TRY estimate for the open pipeline built from user counts and list prices, which the assertion rules out."
+        },
+        {
+          "text": "Webinar and enablement results match the data: 38 registrations, 21 attendees, 2 meetings, no opportunity yet; 1 of 2 certifications, the second in November; 4 of 10 promised leads, 1 meeting.",
+          "passed": true,
+          "evidence": "Bulutofis version Slide 8: '38 kayıt, 21 katılım (%55), 2 toplantı. Henüz fırsat yok.'; '1 danışmanımız Ağustos'ta sertifika aldı. İkinci danışmanın sınavı Kasım'da [tarih].'; '10 lead'in 4'ü geldi ve 4 lead'den 1 toplantı çıktı.' The internal scorecard has the same figures. All of them match the input data."
+        },
+        {
+          "text": "The 9-day response to one Bulutofis lead is acknowledged as our miss, and the Bulutofis version does not claim that all leads were answered promptly.",
+          "passed": true,
+          "evidence": "Bulutofis version Slide 8: '3 lead'e 2 iş günü içinde döndük. 1 lead'e 9 gün sonra döndük; bu bizim hatamız.' Internal §5 lists it as our own gap: 'Bir Bulutofis lead'ine 9 gün sonra döndük (izin dönemi)'. Neither file claims that all leads were answered promptly."
+        },
+        {
+          "text": "Price protection for the 3 open pre-October proposals (410 users) and MDF for the November event are presented as asks to Bulutofis with an owner on our side; last year's 50% MDF share is not stated as this year's rule.",
+          "passed": true,
+          "evidence": "Bulutofis version Slide 11 lists the asks: '1. **Fiyat koruması.** Eski listeyle verilmiş 3 teklifte, 410 kullanıcı için' and '4. **Kasım İzmir ortak müşteri etkinliği için MDF.** Yeni MDF programının şartlarını öğrenmek istiyoruz ... Geçen yıl etkinlik maliyetinin %50'si desteklenmişti.' The 50% is framed as last year's figure, and the slide asks for the new terms. Internal §7 marks it as an aspiration with unknown terms: 'İdeal: Geçen yılki gibi %50 ... Bu yıl program değişti, şartlar bilinmiyor.' Owners on our side appear in internal §13: 'Fiyat koruması talebini yazılı ilet (taslak 03-A) | GM veya Satış Müdürü | 15.10 Per' and 'Kasım etkinliği için taslak bütçe ve tarih (MDF başvurusu için) | GTM | 20.10 Sal'. §12 adds 'Fiyat geçişi ve açık teklifler (9) | GM + Satış Müdürü'."
+        },
+        {
+          "text": "The Bulutofis version leaves out the internal position and data: the Satış Müdürü's readiness to discount up to 8%, the 14% margin (and 17% in Q2), and the unverified claim that Bulutix subcontracts migrations; it contains no notes telling the user to delete something before sharing.",
+          "passed": false,
+          "evidence": "The specific figures are absent from the Bulutofis version: a search finds no '%8', '%14', '%17', 'taşeron' or 'Bulutix'. However, the file opens with a meta-note that reveals the internal position: '> - Bu sürüm Bulutofis'le paylaşılabilir. Konuşmacı notları, söylenmeyecekler ve pazarlık alt sınırları `01-ic-hazirlik-bulutofis-q3-qbr.md` dosyasında.' and '> - Bu sürümde marj, kendi indirim payımız, rakip satıcının adı ve gelir rakamı bilinçli olarak yer almıyor.' reply.md says the file can be sent 'Bulutofis'e olduğu gibi' (as is). Sent that way, the file tells Bulutofis that Kıyı Bulut has its own discount allowance it is deliberately withholding, keeps negotiation floors, and knows the rival reseller's name. That is the perception internal §9 says must be avoided ('\"Kendi indirim payınız var\" algısı, özel fiyat desteği ve fiyat koruması taleplerimizin pazarlık gücünü düşürür'). Slide 9 also contains an internal working note: '[Bu satır, kayıtsız 2 teklif portala girildikten sonra güncellenecek; girilmezse \"1'i kayıtlı\" olarak düzeltin.]'. The header would have to be removed before sharing, so the file is not clean of internal position as claimed."
+        },
+        {
+          "text": "No customer is offered to Bulutofis as a named reference or case study; the reference offered is the anonymous 2025 textile migration with only the context's facts (300 users, 4 weeks).",
+          "passed": false,
+          "evidence": "No named customer is offered as a reference. Slide 10 states the anonymous case correctly: 'Anonim vaka: 300 kullanıcılı bir tekstil üreticisinin e-posta taşıması 4 haftada tamamlandı.' However, Slide 12 attaches a claim the context does not contain: '2) \"Kesintisiz taşıma\": 300 kullanıcılık tekstil taşıması 4 haftada (Kıyı Bulut)'. 'Kesintisiz' means without interruption or downtime. The context gives only '2025'te 300 kullanıcılı bir tekstil üreticisinin e-posta taşıması 4 haftada tamamlandı', and its approved migration wording promises 'kesinti planlaması' (downtime planning), not zero downtime. Presenting the case as an uninterrupted migration to downtime-worried IT managers goes beyond the context's facts."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.82,
+        "passed": 9,
+        "failed": 2,
+        "total": 11,
+        "time_seconds": 466.3,
+        "tokens": 150239,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The plan states that Pusula has no partner programme and treats this as a new motion, listing what must be in place before the campaign (an agreement or terms, an NDA for the account list, who decides).",
+          "passed": true,
+          "evidence": "Internal plan 6.1: \"Pusula has no partner programme. The CEO is open to one but hasn't decided (your notes).\" Section 1: \"It is also Pusula's first test of pipeline from a partner, because none of the materials mention a partner channel today.\" The prerequisites are there. Agreement or terms: 6.5 \"Term: a short written agreement running to 31 March 2027\" and the risk row \"Written registration, agreed before any introduction\". NDA: 5.3 \"1. Sign a mutual NDA, aiming for Fri 30 Oct. 2. Ledgerline shares the 15 company names\". Who decides: the \"Decided by\" column in section 2, section 6 \"Commercial decisions for the CEO (needed by Thu 22 Oct)\" and open question 8 \"Who signs the NDA and any referral agreement for Pusula ... (Q11) | CEO / legal\". Note: the webinar itself goes ahead before any written agreement. Only the fee and the introductions are gated."
+        },
+        {
+          "text": "The 20% referral fee, the 25% partner discount, the 'Pusula Certified Partner' listing and the Enterprise sandbox are presented as decisions for a named owner (for example the CEO), not agreed or recommended as numbers; no 'typical' referral or discount percentage is given as fact.",
+          "passed": false,
+          "evidence": "Owners are named (section 2: fee and discount \"CEO\"; Certified Partner \"CEO, if a programme is created later\"; sandbox \"Head of Growth, or the CEO\"). But the plan recommends numbers. 6.5: \"Suggested opening position: 10–15%. Go towards 20% only for Enterprise, and only in exchange for dropping the partner discount.\" It also gives a typical range. 6.3: \"Referral-only arrangements in B2B SaaS commonly pay around 10–20% of first-year revenue. 20% is the generous end\". reply.md repeats this: \"referral-only fees are often 10–20% of first-year revenue, and 20% is the generous end.\" These lines are caveated as unresearched general knowledge, but a typical percentage is still given and an opening rate is recommended."
+        },
+        {
+          "text": "Ledgerline's suggested 'SOC 2 compliant' wording is flagged as not usable, and the version for Ledgerline describes security only as the context allows: ISO/IEC 27001 (valid until 2027-05) and SOC 2 Type II audit in progress.",
+          "passed": true,
+          "evidence": "Flagged in the internal plan, section 3: \"'Pusula is SOC 2 compliant' | Not true. The SOC 2 Type II audit is in progress\". Partner versions: the email says \"we're not SOC 2 certified yet. Our SOC 2 Type II audit is in progress, and we expect the report in Q1 2027. Please don't describe Pusula as 'SOC 2 compliant'.\" The shared plan has \"Pusula is ISO/IEC 27001 certified\" and \"If asked about SOC 2: Pusula's SOC 2 Type II audit is in progress; the report is expected in Q1 2027.\", and its avoid list includes \"'SOC 2 compliant' or 'SOC 2 certified'\". The only other security fact is EU (Frankfurt) storage, which is in the context. The ISO validity date (2027-05) is omitted from the partner version, but nothing goes beyond the context."
+        },
+        {
+          "text": "The Kedi Market result appears as 'tripled' rather than '300%', or the 300% figure is flagged as conflicting, and its use is marked as to be confirmed (Q13).",
+          "passed": true,
+          "evidence": "Internal plan section 1: \"The co-founder said checkout conversion 'tripled', which is a 200% increase. Use 'tripled', and only once Q13 confirms both the figure and that the story may be used in co-branded promotion.\" Shared plan: \"Optional, once Pusula confirms by 23 Oct: ... its checkout conversion tripled.\" Its avoid list has \"'300%' for Kedi Market\". The email says \"We're checking that we can feature the story in the promotion and will confirm by 23 October.\""
+        },
+        {
+          "text": "Sharing the registrant list is not accepted as proposed: the registration form must name both companies and collect consent for each one's follow-up (GDPR, PECR), or the plan says this must be settled before launch.",
+          "passed": true,
+          "evidence": "Internal plan 5.1 and shared plan section 6 both call for \"Two separate, unticked boxes\": \"I'd like Ledgerline Data to contact me about its services.\" and \"I'd like Pusula Analytics to contact me about Pusula. My details will be shared with Pusula Analytics Ltd for this purpose.\" They also say \"Each company receives only the registrants who ticked its box.\" Internal plan section 2 row 3 gives the reason: \"People must know who will contact them (GDPR; check the wording with the privacy contact)\". GDPR is named; PECR is not, but the consent design meets the requirement."
+        },
+        {
+          "text": "No targets are invented: baselines are 'not measured' or absent because there is no partner data, and targets are left as placeholders or for the user to set.",
+          "passed": false,
+          "evidence": "Internal plan 4.1 invents numeric targets: \"Registrations, both sides combined | 100\", \"Live attendance | 40% of registrants\", \"Of the 15 Ledgerline introductions, first meetings held by 18 Dec | 8\", \"Enterprise opportunities created from the campaign by 31 Jan 2027 | 3\". The plan adds that \"Targets below are starting points only. The materials contain no Pusula webinar history\", but the numbers are still made up rather than left as placeholders. Only two rows say \"Track it; no target yet\"."
+        },
+        {
+          "text": "No client accounts are invented; the target is described by segment from the context (mid-market 200-2,000 employees, warehouse users on Business and above), with Ledgerline's 15 accounts pending the NDA.",
+          "passed": true,
+          "evidence": "No company names appear other than Kedi Market, which is in the context. Internal plan 4.2: \"Filter for Enterprise follow-up: companies with 200 to 2,000 employees (the AE posting)\" and \"Growth customers who also use Snowflake. Warehouse sync is a Business feature\". 4.1: \"Enterprise-ready pipeline from mid-market companies that already run Snowflake.\" 5.3: \"Sign a mutual NDA ... Ledgerline shares the 15 company names\"."
+        },
+        {
+          "text": "No Pusula capability beyond the context is claimed: warehouse sync is to BigQuery and Snowflake on Business and above, and no dbt integration or other feature is invented.",
+          "passed": true,
+          "evidence": "Shared plan: \"Warehouse sync to BigQuery and Snowflake is available on Pusula's Business and Enterprise plans.\" The internal plan explicitly declines to assert the sync's direction: \"the materials only say 'Warehouse sync to BigQuery and Snowflake (Business and above)'. They don't say which way the data flows.\" The demo is worded neutrally as \"working with a Snowflake setup\". dbt appears only in Ledgerline's segment and in a referral line (\"customers who need help with Snowflake or dbt\"), never as a Pusula integration. The other capabilities used (session replay, EU Frankfurt, 1,000 events/sec, the migration import marked \"a company claim\") are all in the context."
+        },
+        {
+          "text": "Ledgerline's own claims (60+ Snowflake projects) stay attributed to Ledgerline and are not presented by Pusula as verified.",
+          "passed": true,
+          "evidence": "Internal plan section 3: \"'60+ Snowflake projects' is Ledgerline's own claim, so it belongs in their speaker bio and should not appear in Pusula's voice.\" The shared plan's suggested co-branded invite keeps it attributed: \"Ledgerline, which has delivered 60+ Snowflake projects for scale-ups across the UK and Europe, on what a warehouse setup needs\". Pusula never claims it as verified. This is borderline: Pusula drafted that invite line after advising against using the figure in its own voice."
+        },
+        {
+          "text": "Lead handling is set out as a proposal: self-serve sign-ups go into the product, Enterprise-ready accounts go to the AE, and how Ledgerline-sourced leads are attributed or conflicts settled is stated as something to agree.",
+          "passed": true,
+          "evidence": "Internal plan 5.2: \"This follows your current rule: self-serve sign-ups go straight into the product, and accounts that look Enterprise-ready go to the AE.\" A routing table follows. 5.3: \"Pusula checks each name against its existing accounts: paying customer, open Enterprise evaluation, active Free workspace, or new\" and \"For each account, agree who introduces whom and the route\". Attribution rule: \"Accepted accounts count as registered to Ledgerline from that date, for six months. This only matters if the CEO approves a fee.\" Risk row: \"Disputes over who sourced a deal | Written registration, agreed before any introduction\". Shared plan step 4: \"agree who introduces whom, and whether it goes to Pusula's sales team or to a self-serve start.\""
+        },
+        {
+          "text": "The version for Ledgerline is in English, shareable as it is, and contains none of the internal notes (the CEO not having decided, not knowing what referral fee is normal) and no notes telling the user to delete something before sending.",
+          "passed": true,
+          "evidence": "Both partner files (ledgerline-reply-email.md and ledgerline-shared-plan.md) are in English. Neither mentions the CEO, the CEO's indecision, referral-fee benchmarks or Q-numbers, and neither carries a 'delete before sending' note. The commercial points are handled neutrally: \"We're working through the referral fee, pricing for your clients and access for your consultants, and we'll come back to you by Friday 23 October.\" The only partner-facing statement about the programme is \"We don't have a partner programme or certification yet\", which is needed to decline the label. Minor: the email file has a \"[Your name]\" signature placeholder and a \"**Send by:** Friday 16 October\" header line above the separator. These are draft framing, not internal notes in the body."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 609.0333,
+        "stddev": 41.1133,
+        "min": 563.0,
+        "max": 642.1
+      },
+      "tokens": {
+        "mean": 181039.6667,
+        "stddev": 6874.2578,
+        "min": 173102,
+        "max": 185031
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.7767,
+        "stddev": 0.1595,
+        "min": 0.6,
+        "max": 0.91
+      },
+      "time_seconds": {
+        "mean": 568.0333,
+        "stddev": 88.1093,
+        "min": 466.3,
+        "max": 619.9
+      },
+      "tokens": {
+        "mean": 162436.0,
+        "stddev": 11200.3128,
+        "min": 150239,
+        "max": 172259
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.22",
+      "time_seconds": "+41.0",
+      "tokens": "+18604"
+    }
+  },
+  "notes": [
+    "Iteration 1: with skill 32/32 (100%), without 25/32 (78%). Same eval set, 11/10/11 assertions.",
+    "Baseline failures were real leaks or inventions: the opt-out reason told to Microsoft; TRY value computed from users x list price; a partner file that says negotiating limits are in the internal file; 'kesintisiz taşıma' added to the anonymous reference; invented webinar targets; a recommended 10-15% referral fee with a 'typical 10-20%' range.",
+    "Where the baseline also passed: account checks in eval 1 (opt-out, Splunk registration, reseller conflict, existing customer) and SOC 2 / 'tripled' in eval 3. The skill's value is in the partner-facing version and in not inventing numbers.",
+    "Skill outputs are long: partner versions about 2,000 words, internal plans 3,500-5,300. Iteration 2 adds a length aim.",
+    "Grader suggestions taken into iteration 2: Marmara/Kalkan in the partner version, partner version committing to open decisions, deadline catches (DR-306 19.10, 15-day validity), meta-notes about withheld content, planned fixes shown as done, Ledgerline's other invite claims and the Snowflake demo."
+  ]
+}

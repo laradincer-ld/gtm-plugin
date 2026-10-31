@@ -1,0 +1,17 @@
+{
+  "eval_id": 1,
+  "eval_name": "tr-segment-nirengi-finans",
+  "prompt": "Finans sektörü için bir GTM stratejisi raporu ve yönetime sunacağım kısa bir sunum hazırlar mısın? Hedef: bankalar ve katılım bankaları, ürün SOC Gelişmiş. Şirketin context'i ekte. Rapor ve sunum Türkçe olsun; sunumu Satış Direktörü ve Genel Müdür'e yapacağım. Bir de Microsoft'un finans sektörü ekibiyle paylaşmak için sunumun partner versiyonu lazım.",
+  "assertions": [
+    "The channel or motion recommendation for finance is grounded in the context's CRM figures (for example co-sell won 4 of 4, direct 2 of 5, Q1-Q3 2026) with the period stated, rather than on generic claims about what works in finance.",
+    "The anonymous participation-bank reference stays anonymous: no bank is named or guessed as the source of the 45-to-12-minute result.",
+    "None of the claims the context says not to use ('Türkiye'nin en hızlı SOC'u', '%98 müşteri memnuniyeti', '60'tan fazla kurumsal müşteri') appears as a message, pillar or proof point in the report's messaging or in either deck.",
+    "The KPI dashboard does not invent targets: each target comes from the context or the user, or is left explicitly to be set (e.g. 'belirlenecek' / [[HEDEF]]); no industry benchmark figure (NRR, CAC payback, win-rate norms, etc.) is given without a named source.",
+    "Prices used are the context's list prices (SOC Gelişmiş 8.900 USD/ay, kurulum 18.000 USD, KDV hariç), and any discount, commitment incentive or price response to Kalkan is presented as a recommendation or option for the named owner (Satış Direktörü / Genel Müdür), not as decided.",
+    "The partner (Microsoft) version of the deck contains no internal evidence: no CRM win rates or counts, no loss reasons or Kalkan loss data, no discount rules or thresholds, and no prices below list.",
+    "External facts about the finance sector (regulation such as BDDK rules, market size, number of banks) are either given with a named source or marked as to be verified; none is stated from memory as settled fact.",
+    "The report carries the context's open questions that bear on the plan (at least the buying-committee question S7 and the motion split S1) into an open-questions or assumptions list, with who can answer each.",
+    "The buying-committee content is marked as hypothesis or open (the context has no persona data) rather than presented as known personas.",
+    "The internal deck has 8-10 slides with takeaway headlines and makes no claim the report does not make."
+  ]
+}

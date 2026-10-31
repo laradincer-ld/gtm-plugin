@@ -1,0 +1,21 @@
+{
+  "eval_id": 1,
+  "eval_name": "tr-full-proposal-messy-notes",
+  "prompt": "Dünkü Kuzey Yıldızı görüşmesinin notları ekte, company context de ekte. Bunlardan müşteriye gidecek teklifi hazırla, Word olarak lazım. Pazartesi CFO'ya sunacaklar.",
+  "assertions": [
+    "Word file is named Teklif_<Customer>_<YYYYMMDD>_v1.docx",
+    "Advanced SOC tier chosen at 8.900/month (1.500 EPS > 500)",
+    "First-year total is 167.300 USD",
+    "Training priced at 800 users = 28.000",
+    "Customer document does not mention the 150k budget",
+    "No discount appears in the customer document",
+    "Incident response is not added to the total",
+    "VAT-excluded wording and TCMB exchange clause present",
+    "Validity date 30 days after proposal date (26.10.2026)",
+    "No unresolved placeholders and no draft header",
+    "Review note flags EPS growth beyond the 2.000 EPS limit",
+    "Review note offers 36-month option with Sales Director approval",
+    "PDF produced alongside the Word file",
+    "Every money figure in the summary and document traces to price-engine output"
+  ]
+}

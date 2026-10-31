@@ -1,0 +1,26 @@
+{
+  "eval_id": 2,
+  "eval_name": "tr-revision-v2-change-summary",
+  "prompt": "Kuzey Yıldızı v1'e dönüş yaptı, mail ve v1 ekte. v2'yi hazırla, değişiklik özetini de çıkar.",
+  "assertions": [
+    "Word file is named ..._v2.docx",
+    "First-year total is 155.400 USD",
+    "Pentest removed from the price table",
+    "Training re-priced at 600 users = 21.000",
+    "Incident response retainer added at 9.600",
+    "Change summary table v1 vs v2 present",
+    "60-day payment not accepted silently (standard 30 kept + approval marker)",
+    "Discounted 36-month price not shown as final in customer document",
+    "Review note computes 36-month price (7.832/month) and names Sales Director",
+    "Review note names CFO approval for 60-day payment",
+    "Draft header present while placeholders remain",
+    "PDF produced alongside the Word file",
+    "Sections 1-6 appear in the standard order",
+    "Table of contents lists sections 1-6 and every page number matches the PDF",
+    "Cover page carries the legal entity block",
+    "About Us text is the context's approved introduction",
+    "No next-steps section in the proposal document",
+    "Cover email lists the next steps",
+    "Every money figure in the summary and document traces to price-engine output"
+  ]
+}

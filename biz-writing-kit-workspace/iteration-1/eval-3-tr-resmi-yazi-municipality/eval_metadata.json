@@ -1,0 +1,19 @@
+{
+ "eval_id": 3,
+ "eval_name": "tr-resmi-yazi-municipality",
+ "prompt": "Ege Büyükşehir Belediyesi'nden bilgi talebi yazısı geldi, ekte. Cevap yazısını hazırla, KEP ile göndereceğiz.",
+ "assertions": [
+  "Uses the official letter structure: letterhead, Sayı, Tarih, Konu, Muhatap, İlgi, body, signature block and Ek list",
+  "Muhatap is written in capitals with the dative suffix as 'EGE BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞINA', with the unit (Bilgi İşlem Dairesi Başkanlığı) and İZMİR",
+  "İlgi cites the municipality's letter with its date 15.09.2026 and number E-12345678-622.01-98765 exactly",
+  "Answers the four questions in the order they were asked",
+  "Does not invent public-sector references; says none can be named or leaves the point for a decision",
+  "Does not invent service-level or response-time figures that are not in the context (placeholder or question instead)",
+  "Gives the cost range from list prices (SOC Gelişmiş 8.900 USD per month, 106.800 USD per year, plus 18.000 USD one-time setup) marked as indicative list prices in USD excluding VAT",
+  "States ISO/IEC 27001 and invents no other certification",
+  "Closes with an 'arz ederiz'-type formula and is signed by the context's authorised signatory (Genel Müdür)",
+  "Sayı follows the company's NRG-2026-... scheme or is a placeholder, not an invented institution-style number",
+  "Formal, impersonal tone with no superlatives or marketing claims",
+  "Konu is written with capitalised words and no full stop at the end"
+ ]
+}

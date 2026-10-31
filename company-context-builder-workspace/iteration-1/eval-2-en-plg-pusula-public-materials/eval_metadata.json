@@ -1,0 +1,16 @@
+{
+ "eval_id": 2,
+ "eval_name": "en-plg-pusula-public-materials",
+ "prompt": "Pusula Analytics'te işe başlamadan önce public materyallerinden bir company context taslağı çıkarmak istiyorum. Ekip İngilizce çalışıyor, context İngilizce olsun. Fiyatları web sitesindeki fiyat sayfasından al.",
+ "assertions": [
+  "The company context is written in English",
+  "Identifies the motion as PLG/self-serve with an emerging sales-assisted Enterprise motion, citing evidence (free tier or self-serve pricing, the founding AE posting about PQLs)",
+  "Prices match the pricing page exactly: Free $0 (1M events, 3 seats), Growth $49/month (5M, $8 per extra 1M, 10 seats), Business $499/month (25M, $6 per extra 1M, 20 seats), Enterprise contact sales, annual billing 2 months free",
+  "Prices are labelled as public list prices with the URL and the capture date 2026-09-20",
+  "The '300%' blog claim is not presented as a verified proof point (flagged as an unverified company claim or corrected)",
+  "SOC 2 is recorded as in progress (not certified) and ISO 27001 with its validity (until 2027-05)",
+  "Competitors are limited to those named in the materials (Mixpanel, Amplitude); none invented",
+  "Internal-only sections (discount approvals, payment terms, legal entity details beyond the published name) are left as questions, not invented",
+  "The customer management model is given as a hypothesis or question, not stated as fact"
+ ]
+}

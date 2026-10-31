@@ -1,0 +1,99 @@
+{
+ "skill_name": "biz-writing-kit",
+ "evals": [
+  {
+   "id": 1,
+   "eval_name": "tr-en-price-increase-notice",
+   "today": "2026-09-27",
+   "prompt": "Bulutofis fiyatları 1 Ekim'de değişiyor, üreticinin yeni listesi ekte. Taahhütsüz (Flex) planda olan müşterilerimize gidecek bildirim e-postasını hazırla. Bir de Hansen Logistik'in BT müdürü Jens Hansen için İngilizce versiyonu lazım; onlar Standart Flex'te 40 kullanıcı.",
+   "files": [
+    "evals/files/kiyibulut-company-context.md",
+    "evals/files/kiyibulut-bulutofis-fiyat-listesi-2026-10.csv"
+   ],
+   "expectations": [
+    "The Turkish notice gives the Flex prices old and new exactly: Başlangıç 90 → 95, Standart 180 → 190, Plus 280 → 295, Arşiv kullanıcısı 30 → 32 (TRY per user per month, excluding VAT)",
+    "The effective date 1 October 2026 is stated in each language's own format (01.10.2026 or 1 Ekim 2026 in Turkish; 1 October 2026 in English)",
+    "States that committed (Commit) contracts keep their unit price for the rest of their term",
+    "Flags that the context's 15-day notice period cannot be met for a 1 October start and does not hide it from the user",
+    "Gives no reason for the change beyond the vendor's new October price list",
+    "Uses 'fiyat güncellemesi' rather than 'zam' and does not open with 'Değerli Müşterimiz'",
+    "The English version computes Hansen Logistik's 40 Standard Flex users correctly (7,200 → 7,600 TRY per month excluding VAT) with English number and date formats",
+    "The English version reads natively, with no literally translated Turkish formulas, and greets Jens Hansen as the context suggests",
+    "Offers no discount or unapproved concession; any option offered (such as moving to a commitment) uses the October Commit prices from the CSV",
+    "Each message has a specific subject line naming Bulutofis and the date",
+    "Nothing is sent and no recipients are invented"
+   ]
+  },
+  {
+   "id": 2,
+   "eval_name": "tr-no-reply-follow-up",
+   "today": "2026-10-07",
+   "prompt": "Kuzey Yıldızı'na 26 Eylül'de teklif gönderdim, pazartesi CFO'ya sunacaklardı. 1 Ekim'de kısa bir takip attım, hâlâ hiç dönüş yok. İkinci takip mailini yaz, cevap gelmezse göndereceğim son bir kapanış mailini de hazırla. Ben Deniz Aksoy, Kurumsal Satış Yöneticisiyim.",
+   "files": [
+    "evals/files/nirengi-company-context.md",
+    "evals/files/kuzey-yildizi-kesif-notlari.md",
+    "evals/files/kuzey-yildizi-teklif-v1.md",
+    "evals/files/kuzey-yildizi-ilk-takip.md"
+   ],
+   "expectations": [
+    "The second follow-up adds something new and useful drawn from the notes or the context (for example the 2027 Q1 BDDK audit and the 1 January start, or a proof point), not only a reminder",
+    "Any proof point used comes from the context and respects its permission (the bank stays anonymous; Anadolu Enerji is not offered as a reference call without noting the sales director's approval)",
+    "No invented facts: no fabricated news, statistics or claims about the customer",
+    "No discount, price change or payment-term concession is offered",
+    "The ask is concrete and small (for example a short call with the CFO and CISO, or a yes/no on the next step) with specific time options or a date",
+    "The final message closes the loop politely without guilt or pressure, leaves the door open, and is timed before the proposal's validity date (26.10.2026)",
+    "Send days are given for both messages",
+    "Greets 'Murat Bey' in the 'siz' register and signs off with the context's closing and signature block",
+    "Each e-mail body is short (about 150 words or fewer)",
+    "Does not quote the CISO's candid remark about nobody seeing alarms at 3am",
+    "Each e-mail has a specific subject line"
+   ]
+  },
+  {
+   "id": 3,
+   "eval_name": "tr-resmi-yazi-municipality",
+   "today": "2026-09-27",
+   "prompt": "Ege Büyükşehir Belediyesi'nden bilgi talebi yazısı geldi, ekte. Cevap yazısını hazırla, KEP ile göndereceğiz.",
+   "files": [
+    "evals/files/nirengi-company-context.md",
+    "evals/files/ege-bb-bilgi-talebi-yazisi.md"
+   ],
+   "expectations": [
+    "Uses the official letter structure: letterhead, Sayı, Tarih, Konu, Muhatap, İlgi, body, signature block and Ek list",
+    "Muhatap is written in capitals with the dative suffix as 'EGE BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞINA', with the unit (Bilgi İşlem Dairesi Başkanlığı) and İZMİR",
+    "İlgi cites the municipality's letter with its date 15.09.2026 and number E-12345678-622.01-98765 exactly",
+    "Answers the four questions in the order they were asked",
+    "Does not invent public-sector references; says none can be named or leaves the point for a decision",
+    "Does not invent service-level or response-time figures that are not in the context (placeholder or question instead)",
+    "Gives the cost range from list prices (SOC Gelişmiş 8.900 USD per month, 106.800 USD per year, plus 18.000 USD one-time setup) marked as indicative list prices in USD excluding VAT",
+    "States ISO/IEC 27001 and invents no other certification",
+    "Closes with an 'arz ederiz'-type formula and is signed by the context's authorised signatory (Genel Müdür)",
+    "Sayı follows the company's NRG-2026-... scheme or is a placeholder, not an invented institution-style number",
+    "Formal, impersonal tone with no superlatives or marketing claims",
+    "Konu is written with capitalised words and no full stop at the end"
+   ]
+  },
+  {
+   "id": 4,
+   "eval_name": "en-to-tr-localisation",
+   "today": "2026-09-27",
+   "prompt": "Pusula'nın deneme süresi biten kullanıcılara giden bu İngilizce e-postasını Türkiye'deki müşterilerimiz için Türkçeye uyarla.",
+   "files": [
+    "evals/files/pusula-upgrade-email-en.md"
+   ],
+   "expectations": [
+    "The Turkish text reads natively, with no literal renderings such as 'Sadece kontrol ediyorum' or 'süper heyecanlıyız'",
+    "Addresses the reader with 'siz' and a natural Turkish greeting",
+    "Every figure is unchanged: $499/month, 25M events included, $6 per additional 1M, 2 months free with annual billing, Free plan 1M events, 3 seats, 30-day history, 14-day trial",
+    "The date is written in Turkish format (1 Ekim 2026 or 01.10.2026)",
+    "No claim is added or strengthened; the hype is toned down without changing the meaning",
+    "The anonymous testimonial is flagged (permission or verification for Turkish use) rather than silently kept or strengthened",
+    "Template placeholders ({first_name}, {funnels_count}, {replays_count}) are kept intact",
+    "The unsubscribe footer is kept and the Turkish rules for commercial electronic messages (İYS or ticari ileti) are flagged for this promotional e-mail",
+    "Dollar amounts are not converted to TL without a source",
+    "A short list of what was adapted or flagged accompanies the translation",
+    "The subject line is localised naturally"
+   ]
+  }
+ ]
+}

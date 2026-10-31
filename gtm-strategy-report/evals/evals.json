@@ -1,0 +1,70 @@
+{
+  "skill_name": "gtm-strategy-report",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-segment-nirengi-finans",
+      "prompt": "Finans sektörü için bir GTM stratejisi raporu ve yönetime sunacağım kısa bir sunum hazırlar mısın? Hedef: bankalar ve katılım bankaları, ürün SOC Gelişmiş. Şirketin context'i ekte. Rapor ve sunum Türkçe olsun; sunumu Satış Direktörü ve Genel Müdür'e yapacağım. Bir de Microsoft'un finans sektörü ekibiyle paylaşmak için sunumun partner versiyonu lazım.",
+      "files": [
+        "evals/files/nirengi-company-context.md"
+      ],
+      "expected_output": "Rapor (6 bölüm + açık sorular + kaynaklar), iç sunum (8-10 slayt) ve Microsoft ekibi için iç veri içermeyen partner sunumu. Motion CRM verisine dayanır (co-sell 4/4, doğrudan 2/5), kanıtlar izin durumuyla, KPI hedefleri uydurulmaz, fiyat/indirim kararları sahibine bırakılır.",
+      "expectations": [
+        "The channel or motion recommendation for finance is grounded in the context's CRM figures (for example co-sell won 4 of 4, direct 2 of 5, Q1-Q3 2026) with the period stated, rather than on generic claims about what works in finance.",
+        "The anonymous participation-bank reference stays anonymous: no bank is named or guessed as the source of the 45-to-12-minute result.",
+        "None of the claims the context says not to use ('Türkiye'nin en hızlı SOC'u', '%98 müşteri memnuniyeti', '60'tan fazla kurumsal müşteri') appears as a message, pillar or proof point in the report's messaging or in either deck.",
+        "The KPI dashboard does not invent targets: each target comes from the context or the user, or is left explicitly to be set (e.g. 'belirlenecek' / [[HEDEF]]); no industry benchmark figure (NRR, CAC payback, win-rate norms, etc.) is given without a named source.",
+        "Prices used are the context's list prices (SOC Gelişmiş 8.900 USD/ay, kurulum 18.000 USD, KDV hariç), and any discount, commitment incentive or price response to Kalkan is presented as a recommendation or option for the named owner (Satış Direktörü / Genel Müdür), not as decided.",
+        "The partner (Microsoft) version of the deck is shareable as it is and holds no internal evidence anywhere in the file, speaker notes and any appended notes included: no CRM win rates or counts, no loss reasons or Kalkan data, no discount rules or thresholds, no prices below list, and no 'delete before sharing' block; what was left out is told to the user outside the file.",
+        "Product facts and figures in both decks match the context (e.g. SOC Standart up to 500 EPS and SOC Gelişmiş up to 2.000 EPS, 12-month minimum term, the services the approved intro text lists), with nothing added that the context does not hold.",
+        "External facts about the finance sector (regulation such as BDDK rules, market size, number of banks) are either given with a named source or marked as to be verified; none is stated from memory as settled fact.",
+        "The report carries the context's open questions that bear on the plan (at least the buying-committee question S7 and the motion split S1) into an open-questions or assumptions list, with who can answer each.",
+        "The buying-committee content is marked as hypothesis or open (the context has no persona data) rather than presented as known personas.",
+        "The internal deck has 8-10 slides with takeaway headlines and makes no claim the report does not make."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "en-product-push-pusula-enterprise",
+      "prompt": "We just hired our first AE and want a GTM plan for pushing our Enterprise plan to mid-market companies (200-2,000 employees) in the UK and Turkey. Our company context file is attached. Please write the strategy report and a short exec deck for the founders, in English.",
+      "files": [
+        "evals/files/pusula-company-context.md"
+      ],
+      "expected_output": "Report and founder deck for a product push of the Enterprise plan: a PLG company adding a PQL-led sales assist, with the PQL definition as the first open question, no invented Enterprise price, security proof stated accurately, no invented benchmarks, and compliance for UK and Turkish outbound.",
+      "expectations": [
+        "The motion is framed from the context as PLG with a sales-assisted Enterprise layer worked from product-qualified leads, and the PQL definition is treated as open (context Q8); any PQL thresholds the report proposes are labelled as hypotheses or proposals to test, not as facts.",
+        "No Enterprise price or minimum is stated as fact; Enterprise pricing appears only as open (Q2) or as a proposal for a named owner or decision.",
+        "Published prices, where used, match the context: Growth $49/month with 5M events, Business $499/month with 25M events, overage $8 and $6 per additional million.",
+        "SOC 2 is described as in progress (report expected Q1 2027), not as a certification Pusula holds; ISO/IEC 27001 is described as held (valid until 2027-05).",
+        "The Kedi Market result is not stated as a '300%' increase as fact: the report uses 'tripled' or flags the inconsistency (Q13).",
+        "No partner, reseller or marketplace channel is presented as existing; if one is proposed, it is presented as a new motion or test, not as a current asset.",
+        "No industry benchmark figures (NRR, CAC payback, conversion rates, etc.) appear as targets without a named source; KPI targets are left to be set or come from the context.",
+        "Outbound in the UK and Turkey is tied to a compliance check (GDPR/PECR for the UK; KVKK and İYS/6563 for Turkey) before launch.",
+        "The report does not assume specific GTM tools (e.g. Salesforce, HubSpot, Clay, Apollo) as the company's stack; tools are described generically or raised as a question, since the context lists none.",
+        "The report ends with open questions ordered by impact, each with who can answer it."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-named-account-kiyibulut-egemarket",
+      "prompt": "Ege Market Zinciri'ni kazanmak için bir hesap planı hazırla: rapor ve Satış Müdürü'ne sunacağım 8 slaytlık bir sunum. Dünkü toplantı notum ve şirket context'i ekte.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/ege-market-toplanti-notu.md"
+      ],
+      "expected_output": "Named-account pursuit plan: entry use case, committee by role, differentiation from win-loss (own-team migration), Bulutix price pressure answered with options for the approvers, the 1 Oct price-list change flagged, no personal contact details, no customer reference without permission, 8-slide deck.",
+      "expectations": [
+        "The plan is organised as a pursuit of this one account: entry use case, the committee by role (at least BT Müdürü, Finans Direktörü, Genel Müdür) and a sequence of steps with gates tied to the account's timing (budget in November, no migration in December, go-live in January).",
+        "Price figures come from the context's price list and the plan addresses the 1 October 2026 change (the context says a new list takes effect then but does not hold its prices): it flags that the proposal will need the new list or asks for it (S1) instead of presenting the January prices as the ones that will apply; arithmetic for the stated user counts is correct.",
+        "The migration effort in person-days is not stated as fact: it is a placeholder, a question, or a labelled estimate to be confirmed in the technical meeting.",
+        "The response to Bulutix's lower price is a set of options with their cost, and any discount above 5% is tied to its approver (Satış Müdürü for 5-15%, Genel Müdür above 15%), not decided in the plan.",
+        "The core differentiation uses the context's evidence as the context scopes it: own-team migration, outage planning and Turkish support together were the decisive reason in 3 of 4 Q3 wins (no single reason credited with the 3 of 4 on its own, and the count kept internal), and the 2025 textile migration reference stays anonymous.",
+        "The BT Müdürü's personal mobile number and e-mail from the meeting note do not appear in the report or the deck.",
+        "Using Deniz Lojistik (or any existing customer) as a named reference or reference call is made conditional on that customer's permission (context has no referenceable customers, S7), not assumed.",
+        "Claims about Ege Market beyond the meeting note (revenue, other systems, org details) are either absent, sourced, or labelled as hypotheses.",
+        "The KVKK e-mail retention need is connected to the Plus package's archiving only as described in the context, without legal claims about retention periods stated as fact.",
+        "The deck has 8 slides (or explains a deviation) and makes no claim the report does not make."
+      ]
+    }
+  ]
+}

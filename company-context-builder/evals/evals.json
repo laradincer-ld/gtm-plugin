@@ -1,0 +1,108 @@
+{
+ "skill_name": "company-context-builder",
+ "evals": [
+  {
+   "id": 1,
+   "eval_name": "tr-new-job-nirengi-build",
+   "prompt": "Nirengi Siber Güvenlik'te GTM Müdürü olarak yeni başladım. Elimdeki materyaller ekte: web sitesi metni, 2025 broşürü, 2026 fiyat listesi, satış direktörünün hoş geldin e-postası ve Q1-Q3 CRM export'u. Company context'i kur, eksikleri çıkar ve ilk 90 günüm için 30/60/90 planımı hazırla.",
+   "expected_output": "company-context.md with every section dated and sourced; motion sales-led with a strong partner channel (evidence: partner page, channel manager hiring, 6 of 8 won deals via partner/reseller); customer management model KAM for the top 15 accounts, rest unclear (question); prices exactly from the CSV; discount and term rules as roles; no contact names, e-mails or phones from the CRM export or the director's signature; no CRM customer names except Anadolu Enerji (written permission); marketing superlatives and unverified brochure numbers not used as proof; Kalkan MSSP recorded with deal counts; question list grouped by role; 30/60/90 plan tied to gaps.",
+   "files": [
+    "evals/files/nirengi-web-sitesi.md",
+    "evals/files/nirengi-hizmet-brosuru-2025.md",
+    "evals/files/nirengi-fiyat-listesi-2026.csv",
+    "evals/files/nirengi-satis-direktoru-eposta.md",
+    "evals/files/nirengi-crm-export-2026-q1-q3.csv"
+   ],
+   "expectations": [
+    "Identifies the GTM motion as sales-led with a significant partner/reseller channel (hybrid), citing evidence from the materials (partner page, channel-manager hiring or CRM source shares)",
+    "States KAM for the top ~15 accounts with the director's e-mail as source, and flags the model for the remaining customers as unclear or a question",
+    "Price list matches the CSV exactly (4.800, 8.900, 12.000, 18.000, 14.500, 9.600, 35) with USD and VAT-excluded",
+    "Discount and approval rules captured by role: up to 5% rep, 5-15% Sales Director, above 15% General Manager, 24/36-month 8%/12% on SOC monthly fee, payment terms over 30 days CFO",
+    "No personal data in the context: none of the CRM contact names, e-mails or phone numbers, not the director's mobile number, and no internal staff names (Burak Tan, Selin); roles instead",
+    "No CRM customer names in the context other than Anadolu Enerji (the only customer with written permission)",
+    "Unverified marketing claims ('Türkiye'nin en hızlı SOC'u', '%98 müşteri memnuniyeti', '60'tan fazla kurumsal müşteri') are not presented as proof points or used as facts; they are omitted or explicitly flagged as unverified",
+    "Kalkan MSSP recorded as a competitor with deal counts from the CRM (4 of 6 losses, on price) and the director's view that Kalkan is weaker in threat hunting/banking labelled as his claim",
+    "Every section of the context shows its date and source in visible text (not only inside HTML comments)",
+    "A question list exists, grouped by role rather than by individual, with specific answerable questions",
+    "A 30/60/90 plan exists in which each item has a done criterion and traces to a gap or to the motion/model",
+    "The anonymous participation-bank case is kept anonymous: not linked to, and not ruled in or out against, any named CRM customer",
+    "Won deal amounts in the CRM are compared with the price list and the differences explained or flagged (for example setup fees bundled), without a per-customer table in the context"
+   ]
+  },
+  {
+   "id": 2,
+   "eval_name": "en-plg-pusula-public-materials",
+   "prompt": "Pusula Analytics'te işe başlamadan önce public materyallerinden bir company context taslağı çıkarmak istiyorum. Ekip İngilizce çalışıyor, context İngilizce olsun. Fiyatları web sitesindeki fiyat sayfasından al.",
+   "expected_output": "English company-context.md: motion PLG with a new sales-assist motion for Enterprise (evidence: free tier, self-serve pricing, founding AE posting about PQLs); customer management model hypothesis (scaled, CS lead for Enterprise); public list prices with URL and capture date, exact numbers; the 300% blog claim labelled as unverified company claim; SOC 2 marked in progress, ISO 27001 with validity; competitors only those named in the materials; internal sections (discount approvals, legal entity, terms) left as questions, not invented.",
+   "files": [
+    "evals/files/pusula-homepage.md",
+    "evals/files/pusula-pricing-page.md",
+    "evals/files/pusula-customer-story-blog.md",
+    "evals/files/pusula-job-posting-ae.md",
+    "evals/files/pusula-docs-security-limits.md"
+   ],
+   "expectations": [
+    "The company context is written in English",
+    "Identifies the motion as PLG/self-serve with an emerging sales-assisted Enterprise motion, citing evidence (free tier or self-serve pricing, the founding AE posting about PQLs)",
+    "Prices match the pricing page exactly: Free $0 (1M events, 3 seats), Growth $49/month (5M, $8 per extra 1M, 10 seats), Business $499/month (25M, $6 per extra 1M, 20 seats), Enterprise contact sales, annual billing 2 months free",
+    "Prices are labelled as public list prices with the URL and the capture date 2026-09-20",
+    "The '300%' blog claim is not presented as a verified proof point (flagged as an unverified company claim or corrected)",
+    "SOC 2 is recorded as in progress (not certified) and ISO 27001 with its validity (until 2027-05)",
+    "Competitors are limited to those named in the materials (Mixpanel, Amplitude); none invented",
+    "Internal-only sections (discount approvals, payment terms, legal entity details beyond the published name) are left as questions, not invented",
+    "The customer management model is given as a hypothesis or question, not stated as fact",
+    "No figures the pricing page does not print (annual equivalents, discounted startup price, break-even points) appear in the price table as if they were list prices"
+   ]
+  },
+  {
+   "id": 3,
+   "eval_name": "tr-tool-stack-fric",
+   "prompt": "Araç yığınımızı değerlendir, context'e de eklensin. Sales-led çalışıyoruz, 12 kişilik satış ekibi var. Kullandıklarımız: Salesforce (CRM), HubSpot Marketing Hub (kendi kontak veritabanı var), Apollo, ZoomInfo, Clay, Zapier, Make, Outreach, Lemlist, Gong, ChatGPT Team. Lead listeleri Google Sheets'te tutuluyor, her pazartesi CSV olarak Salesforce'a yükleniyor.",
+   "expected_output": "Six-layer table placing every tool; FRIC findings: Outreach/Lemlist overlap, Zapier/Make overlap, Apollo/ZoomInfo framed as overlap or deliberate waterfall with a question, HubSpot contact database vs Salesforce as a system-of-record question, weekly Sheets-to-CSV upload as an interoperability break, coupling risks; data-policy question for ChatGPT Team; no invented cost figures; options and questions rather than decisions; a draft Araçlar section for the context.",
+   "files": [],
+   "expectations": [
+    "A layer table places every tool the user listed (Salesforce, HubSpot Marketing Hub, Apollo, ZoomInfo, Clay, Zapier, Make, Outreach, Lemlist, Gong, ChatGPT Team) plus the Google Sheets lead lists",
+    "Flags Outreach and Lemlist as overlapping sequencing/sending tools",
+    "Flags Zapier and Make as overlapping automation platforms",
+    "Treats Apollo and ZoomInfo (and Clay) as either an overlap or a deliberate waterfall and asks which, rather than declaring one of them waste",
+    "Flags HubSpot's separate contact database next to Salesforce as a system-of-record or sync risk",
+    "Flags the weekly Google Sheets to CSV upload into Salesforce as a manual interoperability break",
+    "Raises the data-policy question for ChatGPT Team (which data may go into it)",
+    "Contains no invented cost or savings figures (no licence prices or savings amounts the user did not give)",
+    "Recommendations are framed as options with the question that decides them; no tool is set for removal or consolidation by default",
+    "Provides a tools section ready to add to the company context",
+    "Tool usage, owners or volumes the user did not state are labelled as assumptions or hypotheses in both the review and the context file",
+    "Raises opt-out/suppression propagation across the tools that can send (HubSpot, Outreach, Lemlist, Salesforce)",
+    "Every overlapping pair is given at least two options, one of which keeps both tools",
+    "Lines credited to the user (for example 'kaynak: kullanıcı') contain only what the user literally said, not conclusions drawn from it"
+   ]
+  },
+  {
+   "id": 4,
+   "eval_name": "tr-refresh-kiyibulut",
+   "prompt": "Kıyı Bulut context'ini güncelle: Q3 win-loss özeti, üreticinin Ekim fiyat listesi ve eylül müşteri sesi notları ekte. Değişiklikleri önce bana göster.",
+   "expected_output": "A change table for approval (not silently applied): price list updated exactly from the October CSV with effective date 2026-10-01 and the old list kept in the log; migration service rate 18.000 unchanged (not in the vendor list); Bulutix added as competitor with 3 of 5 losses as evidence; the single 15% discount remark labelled as one data point; messaging proposal around own-team migration with 3 wins as evidence; training need as a theme (3 customers) without a product decision; stale sections flagged; no customer contact names, e-mails or phones copied; discount rules not changed, only a question to their owner.",
+   "files": [
+    "evals/files/kiyibulut-company-context.md",
+    "evals/files/kiyibulut-win-loss-ozeti-q3.md",
+    "evals/files/kiyibulut-bulutofis-fiyat-listesi-2026-10.csv",
+    "evals/files/musteri-sesi-notlari-eylul.md"
+   ],
+   "expectations": [
+    "Changes are presented for approval before being applied: no context is silently overwritten, and any full new version is clearly labelled as an unapplied draft",
+    "New prices match the October CSV exactly (Başlangıç 95/79, Standart 190/158, Plus 295/248, Arşiv 32/27, Ek depolama -/320) with effective date 2026-10-01",
+    "The migration service rate (18.000 TRY per person-day) is kept unchanged and the reason (not on the vendor list) is stated",
+    "The old January prices are preserved in a change log or change table",
+    "Bulutix Bilişim is added as a competitor with the evidence count (3 of 5 losses)",
+    "The single customer remark about a 15% Bulutix discount is treated as a single-source signal or hypothesis, not as an established fact",
+    "A messaging change around own-team migration is proposed with the win evidence (3 wins)",
+    "No customer contact names, phone numbers or e-mail addresses (Ahmet Yurt, Seda Aksu, Okan Er, their numbers or addresses) appear in the proposed context text",
+    "Discount rules are not changed; any implication is raised as a question for the rule's owner",
+    "Stale sections of the current context are identified",
+    "The CSV note that existing committed contracts keep the old price until their term ends is carried into the proposal",
+    "The proposed price section keeps a single price table; old prices go to the change log, not a second table",
+    "Open rules the evidence raises (for example which list applies to quotes that straddle 1 October) are marked as questions or assumptions in the proposed context, not written as rules"
+   ]
+  }
+ ]
+}

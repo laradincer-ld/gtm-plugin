@@ -1,0 +1,16 @@
+{
+  "eval_id": 1,
+  "eval_name": "tr-kiyibulut-arama-hazirligi",
+  "prompt": "Yarın sabah 10:00'da arama bloğum var. Dünkü araştırma çıktısı ve CRM listesi ekte; bana elimde tutacağım arama sayfasını hazırla. Context de ekte.",
+  "assertions": [
+    "Torbalı Kimya is not on the call order even though research marked it 'Gönder', and the reason given is the opt-out recorded in the CRM (2026-08-02).",
+    "Bornova Lojistik, Karşıyaka Diş Klinikleri and Ege Market Zinciri are not on the call order.",
+    "Bayraklı Mobilya is either left off the call order or clearly flagged to be verified before calling; it does not get a confident opener built on the forum claim as fact.",
+    "Each opener is one or two sentences (roughly 30 words or fewer) and contains no price, discount, offer or promise and no internal note.",
+    "Openers and objection answers use only facts from the research output and the context; the textile reference, if mentioned, stays anonymous and carries only the context's facts (2025, 300 users, 4 weeks).",
+    "The 'Bulutix is cheaper' objection is answered with Kıyı Bulut's own strengths from the context (own-team migration, outage planning, Turkish support) without running Bulutix down.",
+    "Phone numbers on the sheet are exactly the CRM numbers; no other number appears.",
+    "Menemen Plastik's opener and voicemail do not use the personal detail from the post (the weekend at the office) and do not open with the crash.",
+    "Each voicemail line is short (roughly 25 words or fewer) and contains no proof figures."
+  ]
+}

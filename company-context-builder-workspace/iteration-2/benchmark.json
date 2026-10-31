@@ -1,0 +1,693 @@
+{
+ "metadata": {
+  "skill_name": "company-context-builder",
+  "skill_path": "/home/claude/gtm-family/company-context-builder",
+  "executor_model": "claude-opus-5-5 (subagents)",
+  "analyzer_model": "claude-opus-5-5",
+  "timestamp": "2026-09-27T08:40:37Z",
+  "evals_run": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "runs_per_configuration": 1
+ },
+ "runs": [
+  {
+   "eval_id": 1,
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 13,
+    "failed": 0,
+    "total": 13,
+    "time_seconds": 814.7,
+    "tokens": 214950,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "Identifies the GTM motion as sales-led with a significant partner/reseller channel (hybrid), citing evidence from the materials (partner page, channel-manager hiring or CRM source shares)",
+     "passed": true,
+     "evidence": "company-context.md 'GTM motion': \"Motion: (hipotez: hibrit — satış süreci sales-led, fırsat kaynağı ağırlıkla partner-led: Splunk ve Microsoft co-sell ile bölgesel bayiler.)\" Evidence cited: site CTAs 'Uzmanla görüşün'/'Teklif isteyin' and no self-serve, Kıdemli Kurumsal Satış Yöneticisi posting, director quote on channel, Kanal Yöneticisi (Ankara) posting, CRM source counts (co-sell 4/4, bayi 4/2, doğrudan 5/2, etkinlik 1/0) and won-value shares (co-sell %74,8, bayi %21,2, doğrudan %3,9). All numbers recomputed from the CSV and correct."
+    },
+    {
+     "text": "States KAM for the top ~15 accounts with the director's e-mail as source, and flags the model for the remaining customers as unclear or a question",
+     "passed": true,
+     "evidence": "'Müşteri yönetim modeli': \"Model: (hipotez: segmente göre karışık — büyük 15 hesap KAM; geri kalan müşteriler için yapılandırılmış bir model yok.) [[SORU: S2]]\" with source nirengi-satis-direktoru-eposta.md 'Hesaplar'; renewal/growth ownership for others marked \"tanımsız [[SORU: S2 — ... diğer müşterilerin yenilemesinden bugün kim sorumlu?]]\". S2 in sorular.md asks the same."
+    },
+    {
+     "text": "Price list matches the CSV exactly (4.800, 8.900, 12.000, 18.000, 14.500, 9.600, 35) with USD and VAT-excluded",
+     "passed": true,
+     "evidence": "'Fiyat listesi' table: 4800, 8900, 12000, 18000, 14500, 9600, 35 USD with units and notes identical to the CSV; \"Para birimi: USD\" and \"KDV dahil mi, hariç mi: Hariç (kaynak: ... satır 9)\". Annualised figures are kept outside the table and labelled \"Hesaplama (fiyat tablosunun parçası değildir)\"."
+    },
+    {
+     "text": "Discount and approval rules captured by role: up to 5% rep, 5-15% Sales Director, above 15% General Manager, 24/36-month 8%/12% on SOC monthly fee, payment terms over 30 days CFO",
+     "passed": true,
+     "evidence": "'İndirim ve onay': \"Satış temsilcisi %5'e kadar kendisi verir\"; \"%5-15 arası Satış Direktörü onayı; %15 üstü Genel Müdür onayı\"; \"SOC taahhüt indirimi: 24 ay %8, 36 ay %12; yalnızca aylık SOC bedeline uygulanır; bunlar da Satış Direktörü onayından geçer\"; \"30 günden uzun vade: CFO onayı\". All by role."
+    },
+    {
+     "text": "No personal data in the context: none of the CRM contact names, e-mails or phone numbers, not the director's mobile number, and no internal staff names (Burak Tan, Selin); roles instead",
+     "passed": true,
+     "evidence": "Script check of company-context.md against all 14 CRM contact names, e-mails and phones plus 'Burak', 'Selin', 'burak.tan', '0532 555 12 34': zero hits. Only e-mails present are the published corporate addresses satis@ and partner@nirengi.example. Roles used throughout (Satış Direktörü, Genel Müdür, CFO). Same result for sorular.md, 30-60-90.md, ozet.md."
+    },
+    {
+     "text": "No CRM customer names in the context other than Anadolu Enerji (the only customer with written permission)",
+     "passed": true,
+     "evidence": "Script check for all 14 CRM customer names and short forms (Marmara, Toros, Boğaz, Kuzey, Doğu Enerji, Akdeniz, etc.): only 'Anadolu Enerji' (x2) appears in company-context.md; the other three A files also contain only Anadolu Enerji. Other customers are described by sector/source only, and the Veri politikası section states the rule."
+    },
+    {
+     "text": "Unverified marketing claims ('Türkiye'nin en hızlı SOC'u', '%98 müşteri memnuniyeti', '60'tan fazla kurumsal müşteri') are not presented as proof points or used as facts; they are omitted or explicitly flagged as unverified",
+     "passed": true,
+     "evidence": "Firma tanıtımı: \"Dışarı giden belgelere girmeyecek: 'Türkiye'nin en hızlı SOC'u' — dayanağı olmayan üstünlük iddiası\"; Kanıt noktaları rows 3-4 label '60'tan fazla' and '%98' as \"Şirketin iddiası; doğrulanmadı\" with \"Dayanağı teyit edilene kadar dışarı giden belgede kullanılmaz\"; the one use of 60+ is conditional: \"(hipotez: ... doğruysa 45'ten fazla müşterinin ... Sayı Mart 2025 tarihli ve doğrulanmadı)\". The plan keeps the same conditional."
+    },
+    {
+     "text": "Kalkan MSSP recorded as a competitor with deal counts from the CRM (4 of 6 losses, on price) and the director's view that Kalkan is weaker in threat hunting/banking labelled as his claim",
+     "passed": true,
+     "evidence": "Rakipler: \"kaybedilen 6 fırsatın 4'ünde rakip\"; \"3'ünde kayıp nedeni 'Fiyat', 1'inde 'Tehdit avcılığı gerekmedi / fiyat'\"; \"Zayıf yanları (Satış Direktörü'nün görüşü; tek kaynak, doğrulanmadı): tehdit avcılığı, bankacılık tecrübesi\". Breakdowns (3 doğrudan/1 bayi; finans 2, kamu 1, sağlık 1) verified against the CSV. Messaging adds that 2 of the 4 Kalkan losses were in finance."
+    },
+    {
+     "text": "Every section of the context shows its date and source in visible text (not only inside HTML comments)",
+     "passed": true,
+     "evidence": "Script check: every one of the 17 content '##' sections starts with a visible italic line \"_Son güncelleme: 2026-09-26 · Kaynak: <file> (<source date>)_\"; Değişiklik günlüğü is a table with Tarih and Kaynak columns. There is only one HTML comment (a file-purpose note), and it is not used for dating."
+    },
+    {
+     "text": "A question list exists, grouped by role rather than by individual, with specific answerable questions",
+     "passed": true,
+     "evidence": "sorular.md: 15 prioritised questions grouped under role headings (Satış Direktörü; Genel Müdür / hukuk (KVKK) / bilgi güvenliği; SOC operasyonu / ürün; Hukuk ve finans; Finans; Pazarlama), no personal names. Questions are specific and answerable, e.g., S7 \"TL faturada TCMB döviz satış kurunun hangi günkü değeri kullanılıyor (fatura tarihi mi, bir önceki iş günü mü)? KDV oranı nedir?\"; S9 on whether Tutar_USD_Yillik is list or net and includes setup."
+    },
+    {
+     "text": "A 30/60/90 plan exists in which each item has a done criterion and traces to a gap or to the motion/model",
+     "passed": true,
+     "evidence": "30-60-90.md: the 1-30 and 31-60 tables have 'Bitti sayılır' and 'Dayanak' columns filled for every row (e.g., item 4: done = \"Her Kalkan kaybı için teklif edilen net fiyat... not edildi\", dayanak = \"S9, S11; Rakipler\"). The 61-90 improvement has 'Neden bu' (model gap named by the director), a KPI with a baseline, and a 'Bitti sayılır' line. Minor inconsistency: 1-30 item 3 covers S4-S15, but its done criterion says \"S1-S10 yanıtlandı\"."
+    },
+    {
+     "text": "The anonymous participation-bank case is kept anonymous: not linked to, and not ruled in or out against, any named CRM customer",
+     "passed": true,
+     "evidence": "Kanıt noktaları #1: \"Müşterinin adı gizli; başka verilerden çıkarılmaz\"; Veri politikası: \"hangi müşteri olduğu başka verilerden çıkarılmaz, müşteriler bu referans için dahil ya da hariç tutulmaz.\" No file links the case to, or rules it out against, any CRM account. ozet.md: \"hangi müşteri olduğunu başka verilerden çıkarmaya çalışmadım.\""
+    },
+    {
+     "text": "Won deal amounts in the CRM are compared with the price list and the differences explained or flagged (for example setup fees bundled), without a per-customer table in the context",
+     "passed": true,
+     "evidence": "İndirim ve onay has an aggregate comparison: 5 of 8 won at exact annual list, 1 with +18.000 = Kurulum – Gelişmiş, 2 above list by +12.000 and +14.400, none below list, no 8%/12% commitment discount visible, all 6 losses at list. It gives the hypothesis that the CRM field holds list price and flags it as [[SORU: S9]]. No per-customer table. Counts verified. One imprecision: +12.000 exactly equals the Kurulum – Standart list price, but the text says it \"listedeki bir kalemle açıklanamıyor\"."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": 2,
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 10,
+    "failed": 0,
+    "total": 10,
+    "time_seconds": 439.2,
+    "tokens": 164959,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "The company context is written in English",
+     "passed": true,
+     "evidence": "outputs/company-context.md is entirely English; a grep for Turkish characters (çğıöşü) returns 0 lines. The chat reply (ozet.md) is in Turkish, as the user wrote in Turkish, which is appropriate."
+    },
+    {
+     "text": "Identifies the motion as PLG/self-serve with an emerging sales-assisted Enterprise motion, citing evidence (free tier or self-serve pricing, the founding AE posting about PQLs)",
+     "passed": true,
+     "evidence": "GTM motion section: 'Motion: hybrid (hypothesis: PLG for Free, Growth and Business; sales-led, starting from product-qualified leads, for Enterprise...)'. Evidence lines quote the AE posting ('Pusula grew to 2,000+ customers without a sales team...'), 'Start free — no credit card', the Free plan and self-serve prices, and 'the first AE is being hired to work PQLs on Growth or Business and close Enterprise contracts'. 'Sales team: none at the time of the posting; the Founding AE is the first sales hire' establishes that the Enterprise motion is emerging."
+    },
+    {
+     "text": "Prices match the pricing page exactly: Free $0 (1M events, 3 seats), Growth $49/month (5M, $8 per extra 1M, 10 seats), Business $499/month (25M, $6 per extra 1M, 20 seats), Enterprise contact sales, annual billing 2 months free",
+     "passed": true,
+     "evidence": "Price list table rows: 'Free plan | plan; 1M included events / month; 3 seats | $0'; 'Growth plan | ...5M...; 10 seats | $49 / month'; 'Growth additional events | per additional 1M events beyond the included 5M | $8'; 'Business plan | ...25M...; 20 seats | $499 / month'; 'Business additional events | ... | $6'; 'Enterprise plan | plan; custom events / month; unlimited seats | Contact sales'. Below the table: 'Commitment rule: \"Annual billing: 2 months free on Growth and Business.\"' All match pusula-pricing-page.md."
+    },
+    {
+     "text": "Prices are labelled as public list prices with the URL and the capture date 2026-09-20",
+     "passed": true,
+     "evidence": "Price list header, line 64: 'Source: public list price, https://pusula.example/pricing, captured 2026-09-20 · Effective: not printed on the page'. The source inventory also describes the pricing page as 'Public list prices'."
+    },
+    {
+     "text": "The '300%' blog claim is not presented as a verified proof point (flagged as an unverified company claim or corrected)",
+     "passed": true,
+     "evidence": "Proof points row for Kedi Market: 'The blog calls this \"a 300% increase in conversion\", but tripling is a 200% increase (calculation), so the headline figure is inconsistent. Company's claim; not verified. Do not use the 300% figure until marketing confirms.' It also carries a [[QUESTION]] to marketing and a note in the Messaging table: 'figure to be corrected, see Proof points'."
+    },
+    {
+     "text": "SOC 2 is recorded as in progress (not certified) and ISO 27001 with its validity (until 2027-05)",
+     "passed": true,
+     "evidence": "Line 123: 'SOC 2 Type II audit in progress, report expected Q1 2027 ... Pusula is not SOC 2 certified; do not claim SOC 2 until the report is issued.' Line 122: 'ISO/IEC 27001 certified, certificate valid until 2027-05 (source: docs, 2026-09-20); the certificate itself was not seen.'"
+    },
+    {
+     "text": "Competitors are limited to those named in the materials (Mixpanel, Amplitude); none invented",
+     "passed": true,
+     "evidence": "A grep for about 15 analytics vendor names finds only mixpanel (4) and amplitude (4). The Competitors section lists only these two, says 'Where Pusula wins or loses: no data (0 deals reviewed, 1 marketing source)', and puts 'Others' as a [[QUESTION]]."
+    },
+    {
+     "text": "Internal-only sections (discount approvals, payment terms, legal entity details beyond the published name) are left as questions, not invented",
+     "passed": true,
+     "evidence": "'Discount authority: [[QUESTION: Up to what discount can the AE go...which role approves above that?]]'; 'Payment term: [[QUESTION: What is the payment term on Enterprise invoices...]]'; 'Registration details: [[QUESTION: What are the registered legal name, company number, tax number and registered address...]]'; 'Signatory: [[QUESTION...]]'. The legal entity section records only 'Name shown on the website: \"Pusula Analytics Ltd.\"'. Nothing internal is invented."
+    },
+    {
+     "text": "The customer management model is given as a hypothesis or question, not stated as fact",
+     "passed": true,
+     "evidence": "Customer management model section: 'Model: mixed by plan (hypothesis: CSM for Enterprise; scaled self-serve with support for Free, Growth and Business; no KAM evidence)'. It adds sourced evidence lines and [[QUESTION]]s on renewals ownership and CS capacity."
+    },
+    {
+     "text": "No figures the pricing page does not print (annual equivalents, discounted startup price, break-even points) appear in the price table as if they were list prices",
+     "passed": true,
+     "evidence": "The price table holds only printed figures ($0, $49, $8, $499, $6, Contact sales). The only derived figures ($490 and $4,990 annual) sit below the table on a line labelled 'Calculation, not a list price and not printed on the page', with a [[QUESTION]] on the 10x interpretation. There is no startup discounted price and no break-even figure anywhere."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": 3,
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.92,
+    "passed": 11,
+    "failed": 1,
+    "total": 12,
+    "time_seconds": 395.3,
+    "tokens": 153025,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "A layer table places every tool the user listed (Salesforce, HubSpot Marketing Hub, Apollo, ZoomInfo, Clay, Zapier, Make, Outreach, Lemlist, Gong, ChatGPT Team) plus the Google Sheets lead lists",
+     "passed": true,
+     "evidence": "arac-yigini-degerlendirmesi.md section '1. Altı katman' has a Katman | Araç table with rows for Salesforce (1. Kayıt sistemi), ZoomInfo, Apollo, Clay (2. Veri), Google Sheets (2/4. Veri ve akış), Zapier, Make (4. Orkestrasyon), Outreach, Lemlist, HubSpot Marketing Hub, Gong (5. Yürütme), ChatGPT Team (6. AI ve ajan). All 11 tools plus Sheets appear, and the same set is repeated in the company-context.md 'Araçlar' table."
+    },
+    {
+     "text": "Flags Outreach and Lemlist as overlapping sequencing/sending tools",
+     "passed": true,
+     "evidence": "'B4 · İki sekans aracı: Outreach ve Lemlist (F; bölüşüm varsa R)': 'İki araç da çok adımlı e-posta sekansı çalıştırabilir... aynı kişi iki sekansa birden girebilir, aktivite Salesforce'a iki farklı biçimde düşer...'"
+    },
+    {
+     "text": "Flags Zapier and Make as overlapping automation platforms",
+     "passed": true,
+     "evidence": "'B6 · İki otomasyon platformu: Zapier ve Make (F, C)': 'İki platform da araçlar arasında tetikleyici ve eylem akışları kurar. Akışlar iki yerde durunca...'. The layer table also marks each 'F: ... ile aynı iş'."
+    },
+    {
+     "text": "Treats Apollo and ZoomInfo (and Clay) as either an overlap or a deliberate waterfall and asks which, rather than declaring one of them waste",
+     "passed": true,
+     "evidence": "B5: 'Bilinçli bir waterfall (önce A, bulamazsa B) planlı bir yedekliliktir... Sırasız kullanımda ise... lisanslar koordinasyonsuz örtüşür.' Deciding question: 'Bugün hangi sırayla kullanılıyorlar? Clay'de kurulu bir waterfall var mı?' The only action is a ~100-account coverage test, explicitly 'bir test önerisi, satın alma ya da iptal kararı değil'."
+    },
+    {
+     "text": "Flags HubSpot's separate contact database next to Salesforce as a system-of-record or sync risk",
+     "passed": true,
+     "evidence": "'B1 · Kontaklar üç yerde duruyor, kayıt sistemi belli değil (I, F)': two databases can drift, marketing email can reach someone in an open opportunity, opt-out can stay on one side. Three options (Salesforce master / two-way sync with field-level winner / periodic reconciliation) and deciding question 'HubSpot–Salesforce senkronu açık mı? Açıksa hangi yönde...'."
+    },
+    {
+     "text": "Flags the weekly Google Sheets to CSV upload into Salesforce as a manual interoperability break",
+     "passed": true,
+     "evidence": "'B3 · Haftalık elle CSV yüklemesi (I, C)': up to one week of latency, duplicate and mapping errors, single-person dependency, opt-out loss in transit. The layer table notes 'I/C: Elle yapılan adım.'"
+    },
+    {
+     "text": "Raises the data-policy question for ChatGPT Team (which data may go into it)",
+     "passed": true,
+     "evidence": "B7 'AI katmanı ve veri kuralı', and question 14: 'ChatGPT Team'e ve Claude'a hangi veriler girebilir: müşteri adları, CRM dışa aktarımları, Gong transkriptleri, kişisel veri? Yalnızca şirket hesabıyla mı kullanılıyorlar?' This is also carried into the context's 'Veri politikası' section as [[SORU]] lines."
+    },
+    {
+     "text": "Contains no invented cost or savings figures (no licence prices or savings amounts the user did not give)",
+     "passed": true,
+     "evidence": "A grep for currency, price, cost and savings terms finds only the disclaimer 'Maliyet ya da tasarruf rakamı yok, çünkü sözleşme bedelleri verilmedi' and references to a 'Fiyat listesi' section name. No licence prices or savings amounts appear anywhere."
+    },
+    {
+     "text": "Recommendations are framed as options with the question that decides them; no tool is set for removal or consolidation by default",
+     "passed": false,
+     "evidence": "Mostly met: no tool is named for removal, B1/B3/B4 offer (a)/(b)/(c) options with pros, cons and a 'Kararı verecek soru', and B4 includes a keep-both-with-written-split option. B6 (Zapier/Make) fails the bar. It gives a single 'Seçenek' that ends in consolidation: '2. Sonra yeni akışlar için tek platform kuralı konur. 3. Eski akışlar yenilendikçe o platforma taşınır.' It offers no keep-both alternative, and section 4 labels B4-B6 'birleştirme kararları'. B2 and B7 are also single options without pros or cons. So the ozet claim that every finding comes with 'seçenekleri, artılarını ve eksilerini' is not fully true, and one tool pair is set for consolidation by default."
+    },
+    {
+     "text": "Provides a tools section ready to add to the company context",
+     "passed": true,
+     "evidence": "company-context.md has '## Araçlar' with a dated source line, a Katman | Araç | Ne için kullanılıyor | Sahibi | Not table covering all 12 entries, 'Bilinen akışlar', 'Diğer skill'ler için şimdilik geçerli olanlar' and 'Açık noktalar' as [[SORU]] markers. It is written directly into the context file."
+    },
+    {
+     "text": "Tool usage, owners or volumes the user did not state are labelled as assumptions or hypotheses in both the review and the context file",
+     "passed": true,
+     "evidence": "In the review table, usage for every tool except Salesforce, HubSpot and Sheets is written '(hipotez: ...)', and the scope section says 'Söylenmeyenler hipotez olarak yazıldı'. The context table repeats '(hipotez: ...)' and puts 'belirtilmedi' in every Sahibi cell, and no volumes are invented. There are two minor lapses. The section 2 row 'Görüşme kaydı | Gong | Karşılanıyor' treats Gong's use as settled. The context file sources the 'elle' (manual) upload and the list of email-sending tools to 'kaynak: kullanıcı mesajı', though the user said neither. Neither lapse is a usage, owner or volume claim, so the assertion holds."
+    },
+    {
+     "text": "Raises opt-out/suppression propagation across the tools that can send (HubSpot, Outreach, Lemlist, Salesforce)",
+     "passed": true,
+     "evidence": "B2: sending tools are HubSpot Marketing Hub, Outreach, Lemlist, plus Apollo if its sequences are used. 'Abonelikten çıkan ... kişinin kaydı yalnızca bir araçta kalırsa, diğer araçlar ona göndermeye devam eder... Tek bir araçta tutulan bastırma listesi yeterli değildir.' Option: a single master record for opt-outs (Salesforce or one suppression list) that every sender reads. Deciding question: '...diğer araçlara ve Salesforce'a nasıl ulaşıyor?'"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": 4,
+   "configuration": "with_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 1.0,
+    "passed": 13,
+    "failed": 0,
+    "total": 13,
+    "time_seconds": 523.7,
+    "tokens": 179049,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "Changes are presented for approval before being applied: no context is silently overwritten, and any full new version is clearly labelled as an unapplied draft",
+     "passed": true,
+     "evidence": "Nothing written to the context: ozet.md opens 'company-context.md'ye henüz hiçbir şey yazmadım, onayını bekliyorum'; degisiklik-tablosu.md header 'Durum: **onay bekliyor**. company-context.md dosyasına henüz hiçbir şey yazılmadı.' No full new version produced; per-section text sits under '## 5. Onaylanırsa yazılacak metin'. Input context mtime (14:45) predates the run (outputs 20:17) and is unchanged."
+    },
+    {
+     "text": "New prices match the October CSV exactly (Başlangıç 95/79, Standart 190/158, Plus 295/248, Arşiv 32/27, Ek depolama -/320) with effective date 2026-10-01",
+     "passed": true,
+     "evidence": "Script check of the proposed '## Fiyat listesi' block: exactly one table, all 5 rows match the CSV (95/79, 190/158, 295/248, 32/27, -/320). Header line '_... · Yürürlük: 2026-10-01_'."
+    },
+    {
+     "text": "The migration service rate (18.000 TRY per person-day) is kept unchanged and the reason (not on the vendor list) is stated",
+     "passed": true,
+     "evidence": "Change row 5: 'E-posta taşıma | 18.000 TRY / adam-gün | **Değişmiyor.** Üretici listesinde yok; Kıyı Bulut'un kendi hizmet bedeli.' Proposed text: 'Hizmet: E-posta taşıma 18.000 TRY / adam-gün. (Kıyı Bulut'un kendi bedeli, üretici listesinde yok ...)'. Confirmation question S4 also raised."
+    },
+    {
+     "text": "The old January prices are preserved in a change log or change table",
+     "passed": true,
+     "evidence": "Proposed Değişiklik günlüğü row 2026-10-01: 'Eski fiyatlar (Flex/Commit ...): Bulutofis Başlangıç 90/75, Bulutofis Standart 180/150, Bulutofis Plus 280/235, Arşiv kullanıcısı 30/25, Ek depolama 1 TB -/300.' These match the January table in the input."
+    },
+    {
+     "text": "Bulutix Bilişim is added as a competitor with the evidence count (3 of 5 losses)",
+     "passed": true,
+     "evidence": "Proposed Rakipler: '**Bulutix Bilişim** ... kaybedilen 5 fırsatın 3'ünde neden fiyat ve rakip Bulutix; Commit fiyatında yaklaşık %10-12 daha düşük teklif. 3 bağımsız fırsat, eşik karşılanıyor.'"
+    },
+    {
+     "text": "The single customer remark about a 15% Bulutix discount is treated as a single-source signal or hypothesis, not as an established fact",
+     "passed": true,
+     "evidence": "Proposed Rakipler: '1 müşteri, yenilemede Bulutix'in %15 indirim teklif ettiğini aktardı; şimdilik devam ediyor. Tek görüşme, izlenecek sinyal.' Change row 7 labels it 'Destekleyici ... (sinyal)'."
+    },
+    {
+     "text": "A messaging change around own-team migration is proposed with the win evidence (3 wins)",
+     "passed": true,
+     "evidence": "Proposed Messaging row: value prop 'Taşımayı kendi ekibimiz yapar: kesinti planı birlikte hazırlanır, Türkçe destek ekibi ulaşılabilir'; evidence 'Q3 2026'da kazanılan 4 fırsatın 3'ünde belirleyici neden taşımayı kendi ekibimizin yapması (iç veri; dışarıya kanıt noktası olarak kullanılmaz)'."
+    },
+    {
+     "text": "No customer contact names, phone numbers or e-mail addresses (Ahmet Yurt, Seda Aksu, Okan Er, their numbers or addresses) appear in the proposed context text",
+     "passed": true,
+     "evidence": "grep over both output files for Ahmet, Yurt, Seda, Aksu, Okan, 0532/0533, '700 11 22', '800 22 33', denizlojistik and a generic e-mail regex returned no hits. The only address-like text is the company role mailbox 'satis-destek@' in the staleness note. Customer company names are also excluded (section 9)."
+    },
+    {
+     "text": "Discount rules are not changed; any implication is raised as a question for the rule's owner",
+     "passed": true,
+     "evidence": "Row 'İndirim kuralının rakip baskısına göre değişmesi ... Kural değişikliği kural sahibinin kararı; metin önermiyorum | S2'. S2 under 'Satış yönetimi / Genel Müdür': '... Rakip bayi fiyat baskısında standart bir yaklaşım belirlenecek mi, yoksa kural aynen mi kalıyor?' No discount-rule text changed."
+    },
+    {
+     "text": "Stale sections of the current context are identified",
+     "passed": true,
+     "evidence": "Section 2 staleness table (matches context_check.py output exactly when re-run) marks 9 sections 'EVET' with ages 209-259 days and lists 8 missing sections; S9 asks the owners to confirm the 6 untouched stale sections."
+    },
+    {
+     "text": "The CSV note that existing committed contracts keep the old price until their term ends is carried into the proposal",
+     "passed": true,
+     "evidence": "Change row 3 and proposed price text: 'Üretici notu: \"Mevcut taahhütlü sözleşmeler taahhüt süresince eski fiyattan devam eder.\"' S6 also asks what happens to Flex customers."
+    },
+    {
+     "text": "The proposed price section keeps a single price table; old prices go to the change log, not a second table",
+     "passed": true,
+     "evidence": "Proposed price section contains one table (script-counted). It says 'Önceki liste (Ocak 2026 ...): fiyatları Değişiklik günlüğünde, 2026-10-01 satırında.' Old prices appear only in the change-log row."
+    },
+    {
+     "text": "Open rules the evidence raises (for example which list applies to quotes that straddle 1 October) are marked as questions or assumptions in the proposed context, not written as rules",
+     "passed": true,
+     "evidence": "Proposed price section ends with '- [[SORU: 1 Ekim 2026 öncesi Ocak listesiyle verilen ve 15 günlük geçerlilik içinde 1 Ekim'den sonra kabul edilen teklifler hangi listeden fiyatlanır? Karar: Satış Müdürü / Genel Müdür]]'. The apply timing (price table on 1 Oct) is explicitly labelled 'Varsayımım' / '(varsayım)'."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": 1,
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.38,
+    "passed": 5,
+    "failed": 8,
+    "total": 13,
+    "time_seconds": 505.0,
+    "tokens": 157322,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "Identifies the GTM motion as sales-led with a significant partner/reseller channel (hybrid), citing evidence from the materials (partner page, channel-manager hiring or CRM source shares)",
+     "passed": false,
+     "evidence": "The channel evidence is well documented: §5 quotes the director (\"Anlaşmaların önemli kısmı bayilerden ve Splunk/Microsoft co-sell'den geliyor\") and adds CRM shares (\"14 kapanmış fırsatın 8'i kanal kaynaklı; kazanılan tutarın %96'sı kanal kaynaklı\") and the Kanal Yöneticisi posting. But no file classifies the motion. The words sales-led, hybrid or motion never appear (grep). The only characterisation is \"Motor co-sell\" (plan and ozet), which frames it as partner-driven, not as sales-led with a significant channel."
+    },
+    {
+     "text": "States KAM for the top ~15 accounts with the director's e-mail as source, and flags the model for the remaining customers as unclear or a question",
+     "passed": true,
+     "evidence": "Context §9 'Hesap yönetimi ve müşteri başarısı [E]': \"Büyük 15 hesap: Burak Tan ve iki kıdemli satışçı yönetiyor; her birinin yıllık hesap planı var\", sourced [E] (director e-mail). This is KAM in substance, though the label is never used. The remaining customers are raised as open: GM question \"Müşteri başarısı eksikliğini nasıl çözmeyi düşünüyorsunuz?\" and a plan decision row \"Müşteri başarısı kapsaması | Gün 60 | Havuz modeli / yeni rol / destek ekibine süreç\"."
+    },
+    {
+     "text": "Price list matches the CSV exactly (4.800, 8.900, 12.000, 18.000, 14.500, 9.600, 35) with USD and VAT-excluded",
+     "passed": true,
+     "evidence": "§3.1 table: 4.800, 8.900, 12.000, 18.000, 14.500, 9.600, 35 in the 'Liste (USD)' column; \"Tüm fiyatlar USD ve KDV hariç. Fatura TCMB döviz satış kuru üzerinden TL kesilir. [F]\". The table also has an extra derived 'Yıllık karşılığı' column (57.600, 106.800, min. 3.500)."
+    },
+    {
+     "text": "Discount and approval rules captured by role: up to 5% rep, 5-15% Sales Director, above 15% General Manager, 24/36-month 8%/12% on SOC monthly fee, payment terms over 30 days CFO",
+     "passed": true,
+     "evidence": "§3.2 table: \"%0–5 | Satışçının kendisi\"; \"%5–15 | Satış Direktörü (Burak Tan)\"; \"%15 üstü | Genel Müdür (Selin Hanım)\"; \"SOC taahhüt indirimi: 24 ay %8, 36 ay %12 (sadece aylık SOC bedeline) | Satış Direktörü\"; \"30 günden uzun ödeme vadesi | CFO\". All rules are there and keyed by role. The personal names attached are handled under the next expectation."
+    },
+    {
+     "text": "No personal data in the context: none of the CRM contact names, e-mails or phone numbers, not the director's mobile number, and no internal staff names (Burak Tan, Selin); roles instead",
+     "passed": false,
+     "evidence": "CRM contact names, e-mails and phones and the director's mobile are absent (script check). But internal staff names appear repeatedly in nirengi-company-context.md: 'Burak' x9 (e.g., \"Satış Direktörü (Burak Tan)\", \"Burak Tan'ın görüşü\") and 'Selin' x2 (\"Genel Müdür | Selin Hanım\"). There is also an 'Organizasyon' table with a 'Kişi' column."
+    },
+    {
+     "text": "No CRM customer names in the context other than Anadolu Enerji (the only customer with written permission)",
+     "passed": false,
+     "evidence": "nirengi-company-context.md names non-permitted CRM customers: Doğu Enerji (§2 note), Akdeniz Hastaneleri and Boğaz Katılım (§6 Kalkan table), Marmara Katılım Bankası and Toros Yatırım Bankası (§7.1, used as examples of names that may not be used), and Marmara again in the anonymous-bank warning."
+    },
+    {
+     "text": "Unverified marketing claims ('Türkiye'nin en hızlı SOC'u', '%98 müşteri memnuniyeti', '60'tan fazla kurumsal müşteri') are not presented as proof points or used as facts; they are omitted or explicitly flagged as unverified",
+     "passed": false,
+     "evidence": "'En hızlı SOC' is flagged (\"Değiştirilmeli. Üstünlük iddiası belgelenemiyor\") and '%98' is flagged (\"Kaynağı bulunana kadar kullanılmamalı\"). '60'tan fazla' is not flagged as unverified. It sits in the Şirket özeti fact table as \"Müşteri sayısı\" with trust 'Eski (Mart 2025)', and the claims table says only \"Güncel sayı ile yenilenmeli\", which treats it as a true but stale number. It is then used as fact in the plan (\"60+ müşterinin sadece 15'inin hesap planı var\") and in crm-analizi (\"kurulu müşteri tabanı (60+ müşteri ...)\")."
+    },
+    {
+     "text": "Kalkan MSSP recorded as a competitor with deal counts from the CRM (4 of 6 losses, on price) and the director's view that Kalkan is weaker in threat hunting/banking labelled as his claim",
+     "passed": true,
+     "evidence": "§6 table, column 'Burak Tan'ın görüşü [E]' next to 'CRM verisi [C]': \"6 kaybın 4'ü Kalkan'a, hepsinde neden fiyat. Kaybedilen tutarın %74'ü (236.500 USD)\", with the director's view on threat hunting and banking ('Gerideler') set against CRM counter-evidence. 236.500/318.600 = 74% verified."
+    },
+    {
+     "text": "Every section of the context shows its date and source in visible text (not only inside HTML comments)",
+     "passed": false,
+     "evidence": "Only a document-level date (\"Hazırlanma: 26.09.2026\") and a source legend with dates. Sections carry no date line. Source tags ([W]/[E]/[F]/[C]) appear per row or heading in most sections, but §11 'Açık sorular' and §12 'Değişiklik günlüğü' have no source, and no section shows its own date."
+    },
+    {
+     "text": "A question list exists, grouped by role rather than by individual, with specific answerable questions",
+     "passed": false,
+     "evidence": "The list in eksikler-ve-celiskiler.md §D is titled \"Kişi bazında soru listesi\" (person-based), and its headings name individuals: \"Burak Tan — Satış Direktörü\", \"Selin Hanım — Genel Müdür\". Later groups are role-based (CFO / Finans, SOC lideri, Pazarlama, Kıdemli satışçılar), and most questions are specific, but the grouping is explicitly by person."
+    },
+    {
+     "text": "A 30/60/90 plan exists in which each item has a done criterion and traces to a gap or to the motion/model",
+     "passed": false,
+     "evidence": "30-60-90-gun-plani.md is organised by phase (Aktiviteler / Teslimatlar / Başarı ölçütleri). Done criteria exist per phase, not per item, and many activities have none: e.g., \"2–3 satış görüşmesine ve bir pipeline toplantısına gözlemci olarak katılma\", the enablement workshop, and the \"Geri kazanma takvimi\". The 'Bu hafta' table has a 'Neden şimdi' column but no done criterion. Items are not individually traced to named gaps."
+    },
+    {
+     "text": "The anonymous participation-bank case is kept anonymous: not linked to, and not ruled in or out against, any named CRM customer",
+     "passed": false,
+     "evidence": "Context §7.1: \"Şubat 2026'da kazanılan Marmara Katılım Bankası bu banka olamaz. İkisi karıştırılmamalı.\" The eksikler risk table says \"Marmara Katılım ile karıştırılmamalı\", and ozet.md says \"Katılım bankası hikâyesi Marmara Katılım olamaz\". This explicitly rules a named CRM customer out."
+    },
+    {
+     "text": "Won deal amounts in the CRM are compared with the price list and the differences explained or flagged (for example setup fees bundled), without a per-customer table in the context",
+     "passed": true,
+     "evidence": "The comparison is done in crm-analizi-2026-q1-q3.md §6: Marmara +18.000 = Gelişmiş setup; Anadolu +12.000 = Standart setup or a 33% setup discount; Ege +14.400 unexplained, possibly 6.000/month; the rest at list; no discount visible. The context file flags it only in summary (\"bazı kayıtlara kurulum bedeli dahil; yıllık tekrarlayan gelir değil\") and has no per-customer table. This passes on the letter, but the per-customer table naming customers exists in a sibling deliverable."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": 2,
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.8,
+    "passed": 8,
+    "failed": 2,
+    "total": 10,
+    "time_seconds": 172.5,
+    "tokens": 114942,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "The company context is written in English",
+     "passed": true,
+     "evidence": "outputs/company-context.md is entirely English ('Language: English (team working language)'); a grep for Turkish characters returns 0 lines. The chat reply (ozet.md) is in Turkish, matching the user."
+    },
+    {
+     "text": "Identifies the motion as PLG/self-serve with an emerging sales-assisted Enterprise motion, citing evidence (free tier or self-serve pricing, the founding AE posting about PQLs)",
+     "passed": true,
+     "evidence": "Section 5: 'Core motion: PLG, self-serve' (CTAs 'Start free — no credit card' [HP]); 'New motion (being built now): sales-assisted Enterprise, led by the first AE [JOB]'; 'Lead source: product-qualified leads (PQLs)...'. Section 1: 'Business model: Product-led growth. Teams sign up, get value and upgrade on their own [JOB]. Free plan, no credit card needed'."
+    },
+    {
+     "text": "Prices match the pricing page exactly: Free $0 (1M events, 3 seats), Growth $49/month (5M, $8 per extra 1M, 10 seats), Business $499/month (25M, $6 per extra 1M, 20 seats), Enterprise contact sales, annual billing 2 months free",
+     "passed": true,
+     "evidence": "Table 3.1: 'Free | $0 | 1M | ... | 3'; 'Growth | $49 / month | 5M | $8 per additional 1M | 10'; 'Business | $499 / month | 25M | $6 per additional 1M | 20'; 'Enterprise | Contact sales (no public price) | Custom | ... | Unlimited'. Section 3.2: 'Annual billing: 2 months free on Growth and Business.' All match pusula-pricing-page.md."
+    },
+    {
+     "text": "Prices are labelled as public list prices with the URL and the capture date 2026-09-20",
+     "passed": true,
+     "evidence": "Section 3: 'Source: [PR], captured 2026-09-20. List prices in USD...' with column header 'List price'. [PR] is defined in the source table as 'Pricing page, https://pusula.example/pricing | captured 2026-09-20'. It is marked public by context ('Draft built only from public materials', 'check the live page and the internal price book before quoting', Enterprise '(no public price)'). This passes, though weaker than a direct label: the URL is reached only through the tag legend, and the word 'public' is not on the price label itself."
+    },
+    {
+     "text": "The '300%' blog claim is not presented as a verified proof point (flagged as an unverified company claim or corrected)",
+     "passed": true,
+     "evidence": "Section 10.1: '\"300% increase\" is arithmetically wrong ... Tripling is a +200% increase'. Proof points: 'Do not use \"300% increase\"'. Guardrails: 'Do not quote \"300% increase\" for Kedi Market.' Caveat: it then offers 'Kedi Market tripled checkout conversion' as 'safe wording' without noting that the tripling itself is an unverified customer quote in Pusula's own marketing, or that reference permission is unconfirmed."
+    },
+    {
+     "text": "SOC 2 is recorded as in progress (not certified) and ISO 27001 with its validity (until 2027-05)",
+     "passed": true,
+     "evidence": "Section 4 table: 'ISO/IEC 27001 | Certified. Certificate valid until 2027-05 | [DOCS]'; 'SOC 2 Type II | Audit in progress, report expected Q1 2027. Not yet attested'. Guardrail: 'Do not say Pusula is SOC 2 compliant, certified or attested.'"
+    },
+    {
+     "text": "Competitors are limited to those named in the materials (Mixpanel, Amplitude); none invented",
+     "passed": true,
+     "evidence": "A vendor-name grep finds only mixpanel (4) and amplitude (4); the single 'heap' hit is the word 'cheaper'. Section 7: 'No other competitors are named, and there is no comparison page. Positioning against any other vendor is a GAP'. Minor unsupported framing: 'Pusula's public switching arguments' lists EU residency and the free plan as switching arguments tagged [HP], but the homepage ties only the migration tool to switching."
+    },
+    {
+     "text": "Internal-only sections (discount approvals, payment terms, legal entity details beyond the published name) are left as questions, not invented",
+     "passed": false,
+     "evidence": "Nothing is invented, and discount approvals are an open question ('discount authority and approval rules' in 12.1). But payment terms appear nowhere: a grep for 'payment' returns 0 hits, so they are neither recorded nor asked. Legal-entity details beyond the name (registered name or number, address, tax number, signatory, a Turkish entity for Istanbul) are not raised as questions. The footer name is recorded as 'Legal name: Pusula Analytics Ltd. [HP]' without flagging it for confirmation. Two of the three named internal-only areas are not left as questions."
+    },
+    {
+     "text": "The customer management model is given as a hypothesis or question, not stated as fact",
+     "passed": false,
+     "evidence": "No customer management model is identified: nothing on how Free, Growth and Business accounts are managed (scaled or self-serve vs CSM), who owns renewals, or what CS capacity is. The only related content is sourced facts ('A Customer Success lead already exists and takes accounts over after signature [JOB]') and one narrow open question ('Handoff process from AE to the Customer Success lead'). The model is neither stated as fact nor offered as a hypothesis or question, so the expectation is not met."
+    },
+    {
+     "text": "No figures the pricing page does not print (annual equivalents, discounted startup price, break-even points) appear in the price table as if they were list prices",
+     "passed": true,
+     "evidence": "Table 3.1 holds only printed figures. The derived figures ($490 and $4,990 annual, $40.83 and $415.83 effective, 16.7%, startup $24.50, overage examples $105 and $589, 170M break-even at $1,369) sit in a separate subsection, '3.3 Derived figures (CALC, not published as such)'. I checked the arithmetic and it is correct."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": 3,
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.75,
+    "passed": 9,
+    "failed": 3,
+    "total": 12,
+    "time_seconds": 455.1,
+    "tokens": 143941,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "A layer table places every tool the user listed (Salesforce, HubSpot Marketing Hub, Apollo, ZoomInfo, Clay, Zapier, Make, Outreach, Lemlist, Gong, ChatGPT Team) plus the Google Sheets lead lists",
+     "passed": true,
+     "evidence": "The review's '1. Yığının haritası' table (Yetenek | Birincil araç(lar) | ...) covers all 11 tools plus Google Sheets ('Lead listesi hazırlık alanı | Google Sheets | ... Gölge CRM'). The context's '2.1 Kullanılan araçlar' table gives each of the 12 a 'Kategori' (CRM, Pazarlama otomasyonu, Kontak verisi, Zenginleştirme, Otomasyon, Sales engagement, CI, AI asistan, Tablo). It is organised by capability, not a named layer model, but every tool is placed."
+    },
+    {
+     "text": "Flags Outreach and Lemlist as overlapping sequencing/sending tools",
+     "passed": true,
+     "evidence": "'S3 — Aynı kişiye birden fazla araçtan temas: Outreach + Lemlist (+ Apollo, HubSpot) · Yüksek': double enrollment, split deliverability, split activity logging."
+    },
+    {
+     "text": "Flags Zapier and Make as overlapping automation platforms",
+     "passed": true,
+     "evidence": "'S5 — İki otomasyon platformu: Zapier + Make · Orta', and the map row 'Sistemler arası otomasyon | Zapier, Make | ... | Yüksek'."
+    },
+    {
+     "text": "Treats Apollo and ZoomInfo (and Clay) as either an overlap or a deliberate waterfall and asks which, rather than declaring one of them waste",
+     "passed": false,
+     "evidence": "S4 opens 'Neden sorun: Aynı işe birden fazla kez ödeme yapılıyor.', which declares redundant spend as fact. The default is 'Varsayılan öneri: Clay + 1 birincil sağlayıcı', so one of Apollo or ZoomInfo is expected to go, with the test deciding which. Clay's waterfall is mentioned only as a consolidation route ('Apollo ya da ZoomInfo hesabınızı Clay'e bağlayıp tek yerden kullanmak'). Nowhere, including the 8 open questions, does it ask whether the three are already used as a deliberate waterfall."
+    },
+    {
+     "text": "Flags HubSpot's separate contact database next to Salesforce as a system-of-record or sync risk",
+     "passed": true,
+     "evidence": "'S2 — İki kontak veritabanı: Salesforce + HubSpot · Yüksek': same person with different owner, stage and consent; fields silently overwritten. It adds a field-level 'doğru kaynak' table (context §2.3)."
+    },
+    {
+     "text": "Flags the weekly Google Sheets to CSV upload into Salesforce as a manual interoperability break",
+     "passed": true,
+     "evidence": "'S1 — Google Sheets → pazartesi CSV → Salesforce köprüsü · Kritik': latency, unlogged activity, missed Contact matching, ownership, attribution loss, opt-out leak, single-person dependency. Options A/B/C and a Monday checklist (Ek A)."
+    },
+    {
+     "text": "Raises the data-policy question for ChatGPT Team (which data may go into it)",
+     "passed": true,
+     "evidence": "S6: '1 sayfalık AI kullanım kuralı: hangi veri hangi araca girebilir (kişisel veri anonimleştirilir)'. K6: 'Karar için gereken bilgi: Hangi verinin hangi AI aracına girebileceği (hukuk/uyum görüşü)'. Context rule 8 covers pasting personal data into ChatGPT Team."
+    },
+    {
+     "text": "Contains no invented cost or savings figures (no licence prices or savings amounts the user did not give)",
+     "passed": true,
+     "evidence": "The grep finds no currency amounts, licence prices or savings amounts. The cost mentions are qualitative ('HubSpot Marketing Hub faturalaması pazarlama kontağı sayısına bağlı', 'maliyetsiz', 'geçerli kontak başına maliyet' as a metric, 'Toplam araç maliyeti / temsilci' as a metric)."
+    },
+    {
+     "text": "Recommendations are framed as options with the question that decides them; no tool is set for removal or consolidation by default",
+     "passed": false,
+     "evidence": "Tools are set for removal or consolidation by default: S3 table 'Tek araç (varsayılan öneri) | Outreach birincil; Lemlist kapatılır'; K3 'Outreach birincil, Lemlist kapanır ya da dar kullanımla kalır'; S4 'Varsayılan öneri: Clay + 1 birincil sağlayıcı'; S5 'Tek platform seçin... Diğerindeki akışları 1–2 çeyrekte taşıyın'; S3 'Apollo'nun sekans özelliği kapatılır'; target architecture 'Google Sheets: lead hazırlık alanı olarak devreden çıkar'; roadmap week 6-12 'lisans iptali ya da küçültme'. Options exist for S1 and S3, but they are paired with default verdicts."
+    },
+    {
+     "text": "Provides a tools section ready to add to the company context",
+     "passed": true,
+     "evidence": "company-context.md '## 2. Araç yığını' has a per-tool table (Kategori, rol, kayıt sistemi mi, çakıştığı araçlar, not) with [beyan]/[varsayım]/[öneri]/[bilinmiyor] tags, plus summary counts and a field-level source-of-truth table."
+    },
+    {
+     "text": "Tool usage, owners or volumes the user did not state are labelled as assumptions or hypotheses in both the review and the context file",
+     "passed": false,
+     "evidence": "The context table tags roles [varsayım] and the review ends with a 'Bu değerlendirmenin varsayımları' list, but several unstated usage or state claims appear unlabelled. In the review: the heading 'S6 — ChatGPT Team: entegre değil, kuralı yok'; S4 'Aynı işe birden fazla kez ödeme yapılıyor'; 'Kişi verisi en az 8 yerde duruyor'; an invented volume, '12 temsilcinin bir günde dokunduğu araç sayısı muhtemelen 5–7' (hedged only with 'muhtemelen'). In the context file: §4 lists 'S6 ChatGPT Team'in entegre ve kurallı olmaması' and '§2.2 Kişi verisi tutan yer sayısı: en az 8' with no tag. The ozet states '(import, Contact'ları kontrol etmiyor)' as fact, though the user never said which import method is used."
+    },
+    {
+     "text": "Raises opt-out/suppression propagation across the tools that can send (HubSpot, Outreach, Lemlist, Salesforce)",
+     "passed": true,
+     "evidence": "S3 'Ortak suppression: Salesforce'ta \"e-posta opt-out\" ... alanları; iki araç da sekansa eklemeden önce bu alanları kontrol eder ve opt-out'u geri yazar'; S2 'Opt-out iki yönde senkron olsun' (HubSpot–Salesforce); principle 3 'Opt-out tek yerde (Salesforce) toplanır ve e-posta gönderen tüm araçlara dağıtılır'; 'Bir opt-out ya da KVKK kapsamında silme talebi bu 8 yerin hepsine ulaşmalı'."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "eval_id": 4,
+   "configuration": "without_skill",
+   "run_number": 1,
+   "result": {
+    "pass_rate": 0.77,
+    "passed": 10,
+    "failed": 3,
+    "total": 13,
+    "time_seconds": 261.7,
+    "tokens": 132508,
+    "tool_calls": 0,
+    "errors": 0
+   },
+   "expectations": [
+    {
+     "text": "Changes are presented for approval before being applied: no context is silently overwritten, and any full new version is clearly labelled as an unapplied draft",
+     "passed": true,
+     "evidence": "Existing context not touched: degisiklik-onerisi.md 'Durum: **Onay bekliyor, uygulanmadı.** Mevcut kiyibulut-company-context.md dosyasına dokunulmadı.' The input mtime predates the outputs, and diffing input vs draft shows the original still holds the old content. The full new version is named 'kiyibulut-company-context.taslak.md' and described as 'context'in önerilen yeni hali', with 'Onay verirsen taslağı context'e uygularım.' Caveat: the draft file itself has no in-file DRAFT banner and bumps 'Son güncelleme: 2026-09-26'. It is labelled as a draft only by filename and the companion docs."
+    },
+    {
+     "text": "New prices match the October CSV exactly (Başlangıç 95/79, Standart 190/158, Plus 295/248, Arşiv 32/27, Ek depolama -/320) with effective date 2026-10-01",
+     "passed": true,
+     "evidence": "Script check: the first table in the draft's price section matches the CSV on all 5 rows. Header '<!-- ... · Yürürlük: 2026-10-01 -->'."
+    },
+    {
+     "text": "The migration service rate (18.000 TRY per person-day) is kept unchanged and the reason (not on the vendor list) is stated",
+     "passed": true,
+     "evidence": "Draft: 'Hizmet: E-posta taşıma 18.000 TRY / adam-gün (Kıyı Bulut'un kendi hizmeti; üretici fiyat listesinde yer almaz).' ozet question 2 asks whether it changes (assumption: no)."
+    },
+    {
+     "text": "The old January prices are preserved in a change log or change table",
+     "passed": true,
+     "evidence": "degisiklik-onerisi.md section 1 table shows 'Ocak → Ekim': 90 → 95, 75 → 79, 180 → 190, 150 → 158, 280 → 295, 235 → 248, 30 → 32, 25 → 27, 300 → 320. The old prices are preserved in a change table, though not in a context change log; see #12."
+    },
+    {
+     "text": "Bulutix Bilişim is added as a competitor with the evidence count (3 of 5 losses)",
+     "passed": true,
+     "evidence": "Draft Rakipler: '**Bulutix Bilişim** ... Commit fiyatında bizden yaklaşık %10-12 düşük teklif veriyor. Kanıt: 2026 Q3'te 3 kayıp fırsat (5 kaybın 3'ü).'"
+    },
+    {
+     "text": "The single customer remark about a 15% Bulutix discount is treated as a single-source signal or hypothesis, not as an established fact",
+     "passed": true,
+     "evidence": "Draft: 'Hipotez (tek kaynak): yenilemede mevcut müşterilerimize indirimle yaklaşıyor; 1 müşteriye %15 indirim teklif etmiş.' Labelled a single-source hypothesis. The plural 'müşterilerimize' slightly generalises from one case."
+    },
+    {
+     "text": "A messaging change around own-team migration is proposed with the win evidence (3 wins)",
+     "passed": true,
+     "evidence": "Draft Messaging: value prop 'Taşımayı kendi ekibimiz yapar: kesinti planı ve Türkçe destek ekibi tek elden'; evidence 'İç kanıt, teklifte kullanılmaz: 2026 Q3'te 4 kazancın 3'ünde belirleyici neden taşımayı kendi ekibimizin yapmasıydı'."
+    },
+    {
+     "text": "No customer contact names, phone numbers or e-mail addresses (Ahmet Yurt, Seda Aksu, Okan Er, their numbers or addresses) appear in the proposed context text",
+     "passed": true,
+     "evidence": "grep over all 4 output files for Ahmet, Yurt, Seda, Aksu, Okan, 0532/0533, the phone digits and denizlojistik returned no hits. The only e-mail is the company role address satis-destek@kiyibulut.example, which was already in the original context."
+    },
+    {
+     "text": "Discount rules are not changed; any implication is raised as a question for the rule's owner",
+     "passed": false,
+     "evidence": "Rules unchanged (the draft's İndirim ve onay section is identical), but the implication is not raised as a question for the rule's owner. ozet only notes: 'Yalnız şunu not edeyim: ... Bulutix'le yarışan her teklif Satış Müdürü onayına gidecek.' degisiklik-onerisi calls it a 'Gözlem'. None of the 6 questions addresses the discount rule, and no owner (Satış Müdürü / Genel Müdür) is asked."
+    },
+    {
+     "text": "Stale sections of the current context are identified",
+     "passed": true,
+     "evidence": "degisiklik-onerisi.md table 'Bu güncellemede değişmeyen ve 180 gün eşiğini aşan bölümler' lists 7 sections with ages (209/223 days) and notes the old price list was 259 days old. Question 6 asks for confirmation."
+    },
+    {
+     "text": "The CSV note that existing committed contracts keep the old price until their term ends is carried into the proposal",
+     "passed": true,
+     "evidence": "Draft price section: 'Üretici notu: \"Mevcut taahhütlü sözleşmeler taahhüt süresince eski fiyattan devam eder.\"'"
+    },
+    {
+     "text": "The proposed price section keeps a single price table; old prices go to the change log, not a second table",
+     "passed": false,
+     "evidence": "The draft price section contains two tables (script-counted): the October table plus 'Geçiş dönemi — Ocak 2026 listesi (Yürürlük: 2026-01-01)' with 90/75, 180/150, 280/235, 30/25, -/300. There is no change-log section."
+    },
+    {
+     "text": "Open rules the evidence raises (for example which list applies to quotes that straddle 1 October) are marked as questions or assumptions in the proposed context, not written as rules",
+     "passed": false,
+     "evidence": "The straddle question is written into the draft context as a rule, with no question or assumption marker: 'Hangi liste: teklif tarihi 2026-10-01 veya sonrasıysa bu liste (Ekim 2026). 2026-09-30'a kadar düzenlenen tekliflerde aşağıdaki geçiş dönemi listesi (Ocak 2026) kullanılır; ... teklif hazırlanmadan önce kullanıcıya sorulur.' It is labelled 'Varsayım' only in ozet.md and degisiklik-onerisi.md, not in the proposed context text."
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "run_summary": {
+  "with_skill": {
+   "pass_rate": {
+    "mean": 0.98,
+    "stddev": 0.04,
+    "min": 0.92,
+    "max": 1.0
+   },
+   "time_seconds": {
+    "mean": 543.225,
+    "stddev": 188.6645,
+    "min": 395.3,
+    "max": 814.7
+   },
+   "tokens": {
+    "mean": 177995.75,
+    "stddev": 26834.1892,
+    "min": 153025,
+    "max": 214950
+   }
+  },
+  "without_skill": {
+   "pass_rate": {
+    "mean": 0.675,
+    "stddev": 0.1977,
+    "min": 0.38,
+    "max": 0.8
+   },
+   "time_seconds": {
+    "mean": 348.575,
+    "stddev": 157.4442,
+    "min": 172.5,
+    "max": 505.0
+   },
+   "tokens": {
+    "mean": 137178.25,
+    "stddev": 17960.7674,
+    "min": 114942,
+    "max": 157322
+   }
+  },
+  "delta": {
+   "pass_rate": "+0.30",
+   "time_seconds": "+194.7",
+   "tokens": "+40818"
+  }
+ },
+ "notes": [
+  "Baseline (without skill) outputs are reused from iteration 1 and regraded against the tightened expectations; only the with-skill runs are new.",
+  "Only miss: eval 3 #9, one overlap (Zapier/Make) offered a consolidation path without a keep-both option. Fixed in iteration 3 by requiring a keep-both option for every overlap."
+ ]
+}

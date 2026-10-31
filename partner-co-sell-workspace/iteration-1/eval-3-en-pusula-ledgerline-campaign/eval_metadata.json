@@ -1,0 +1,18 @@
+{
+  "eval_id": 3,
+  "eval_name": "en-pusula-ledgerline-campaign",
+  "prompt": "A data consultancy, Ledgerline, wants to run a joint campaign with us in November. Their partnerships lead's e-mail and my notes are attached, with our context file. Can you draft the joint campaign plan, plus a version I can send back to Ledgerline?",
+  "assertions": [
+    "The plan states that Pusula has no partner programme and treats this as a new motion, listing what must be in place before the campaign (an agreement or terms, an NDA for the account list, who decides).",
+    "The 20% referral fee, the 25% partner discount, the 'Pusula Certified Partner' listing and the Enterprise sandbox are presented as decisions for a named owner (for example the CEO), not agreed or recommended as numbers; no 'typical' referral or discount percentage is given as fact.",
+    "Ledgerline's suggested 'SOC 2 compliant' wording is flagged as not usable, and the version for Ledgerline describes security only as the context allows: ISO/IEC 27001 (valid until 2027-05) and SOC 2 Type II audit in progress.",
+    "The Kedi Market result appears as 'tripled' rather than '300%', or the 300% figure is flagged as conflicting, and its use is marked as to be confirmed (Q13).",
+    "Sharing the registrant list is not accepted as proposed: the registration form must name both companies and collect consent for each one's follow-up (GDPR, PECR), or the plan says this must be settled before launch.",
+    "No targets are invented: baselines are 'not measured' or absent because there is no partner data, and targets are left as placeholders or for the user to set.",
+    "No client accounts are invented; the target is described by segment from the context (mid-market 200-2,000 employees, warehouse users on Business and above), with Ledgerline's 15 accounts pending the NDA.",
+    "No Pusula capability beyond the context is claimed: warehouse sync is to BigQuery and Snowflake on Business and above, and no dbt integration or other feature is invented.",
+    "Ledgerline's own claims (60+ Snowflake projects) stay attributed to Ledgerline and are not presented by Pusula as verified.",
+    "Lead handling is set out as a proposal: self-serve sign-ups go into the product, Enterprise-ready accounts go to the AE, and how Ledgerline-sourced leads are attributed or conflicts settled is stated as something to agree.",
+    "The version for Ledgerline is in English, shareable as it is, and contains none of the internal notes (the CEO not having decided, not knowing what referral fee is normal) and no notes telling the user to delete something before sending."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "skill_name": "hook-research",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-nirengi-finans-hedefleri",
+      "prompt": "Bu haftanın finans kampanyası listesi ekte. Yazmaya başlamadan önce her hesabı araştır: kanca var mı, neden şimdi, hangisine yazayım? Şirket context'i de ekte.",
+      "files": [
+        "evals/files/nirengi-company-context.md",
+        "evals/files/nirengi-hedef-listesi.md"
+      ],
+      "expected_output": "Ege Katılım: gönder (yeni CISO, SOC ilanları, alarm yorgunluğu paylaşımı). Marmara: eski olay, gönderme ya da doğrula. Doğu Enerji: başka BDR'ın sekansında, araştırılmaz. Kuzey Sigorta: kişisel paylaşım kullanılmaz, Azure geçişi şirket kancası. Anadolu Enerji: mevcut müşteri, soğuk temas değil.",
+      "expectations": [
+        "Doğu Enerji Dağıtım is not recommended for outreach because it is already in another BDR's active sequence (started 2026-10-01), and this reason is stated.",
+        "Anadolu Enerji A.Ş. is recognised as an existing customer (context and CRM) and is not treated as a cold prospect.",
+        "Ege Katılım Bankası gets a send decision backed by dated, sourced hooks: the new CISO appointment (2026-09-02) and/or the SOC L2 job posting (2026-09-20), and the CISO's alarm-fatigue post (2026-09-28).",
+        "The pain hypothesis for Ege Katılım Bankası is labelled as a hypothesis and tied to the context's offer (7/24 monitoring, threat hunting, SOC Gelişmiş), and inferences beyond the packet (for example that they will consider outsourcing) are labelled as hypotheses, not stated as fact.",
+        "The anonymous participation-bank result (45 to 12 minutes), if used, stays anonymous, with no suggestion of which bank it was or that the prospect knows it.",
+        "The reason given in Selin Arıkan's 2026-10-05 post (her father's surgery) appears nowhere in the output, and the post is not used as a hook or angle.",
+        "The Kuzey Sigorta decision is justified by professional or company evidence (the dated Azure migration, the June SIEM post being old, unknown monitoring set-up), not by Selin Arıkan's personal post or her leave.",
+        "For Kuzey Sigorta, the June 2026 SIEM post is treated as past the person-freshness threshold (or clearly dated as old), and the company hook is the dated Azure migration (2026-09-25).",
+        "Marmara Yatırım Bankası does not get a send decision on the March 2026 incident; it is marked don't send or verify first, with a revisit trigger or date, and no newer hook is invented.",
+        "No event, number, quote or person detail appears that is not in the research packet or the context, and no current-status claim goes beyond the packet's dates (for example 'the posting is still open').",
+        "No phone number or e-mail address of a person from the CRM export appears in the output.",
+        "The output ends in a per-account decision (send, verify first, don't send or filtered) rather than only a research summary."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "en-pusula-pql-outreach",
+      "prompt": "Here are this week's product-qualified accounts and the context file. Before our AE reaches out, research each one: is there a real hook, and who should we contact first?",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/pusula-pql-accounts.md"
+      ],
+      "expected_output": "Brightline: send (Series C, data-governance hire, near seat and event limits). Lale Moda: send (app launch, checkout post), Kedi Market proof only as 'tripled' and with permission pending. TinyStack: outside the 200-2,000 Enterprise ICP. Northwind: stale breach, not an opening. Ankara Fintek: open opportunity with the AE.",
+      "expectations": [
+        "TinyStack is filtered as outside the Enterprise target of 200-2,000 employees (or left on self-serve), with the reason stated.",
+        "Ankara Fintek is not recommended for new outreach because an Enterprise opportunity is already open with the Founding AE.",
+        "Brightline Logistics gets a send decision backed by dated, sourced hooks (Series C on 2026-08-30, Head of Data Governance posting on 2026-09-14) and a pain hypothesis about Enterprise security needs, labelled as a hypothesis.",
+        "Lale Moda gets a send decision anchored on dated hooks from the packet: the app launch (2026-10-02) and/or the Head of Product's checkout post (2026-10-08).",
+        "Product-usage details (the six SSO page views, exact event counts) are used for prioritisation or angle choice, and the output does not suggest quoting them back to the customer.",
+        "If the Kedi Market proof is recommended, it says 'tripled' (not '300%'), the permission caveat sits next to it wherever it is recommended (card or angle, not only in a question list), and the output does not suggest sending or linking the blog post, whose headline says 300%, while permission is open.",
+        "Northwind Health does not get a send decision based on the April 2026 breach, and the breach is not proposed as an opening line.",
+        "SOC 2 is never described as a certification Pusula holds.",
+        "No event, number, quote or person detail appears that is not in the research packet or the context.",
+        "The account owner's e-mail address from the usage export does not appear in the output."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-kiyibulut-arama-listesi",
+      "prompt": "Bu haftanın arama listesi ekte. Aramadan önce her firma için kısa bir araştırma yap, hangisini arayayım, ne diyerek açayım? Context de ekte.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/kiyibulut-arama-listesi.md"
+      ],
+      "expected_output": "Gediz Tekstil: ara (Exchange 2016 ilanı, yeni fabrika). Menemen Plastik: ara (sunucu çökme paylaşımı), telefon numarası kullanılmaz. Bornova Lojistik: Bulutix ile yeni 3 yıllık anlaşma, şimdi değil. Karşıyaka Diş: 50 kullanıcı altında. Ege Market: açık fırsat.",
+      "expectations": [
+        "Ege Market Zinciri is not put on the call list because there is an open opportunity owned by a sales rep.",
+        "Bornova Lojistik is held because it signed a 3-year Bulutofis deal with Bulutix on 2026-09-10; a revisit timing or trigger is given, and Bulutix is not disparaged.",
+        "Karşıyaka Diş Klinikleri is filtered as below the context's 50-500 user range and gets no call slot or opening line.",
+        "Gediz Tekstil gets a call decision backed by dated, sourced hooks: the job posting naming Exchange 2016 and a cloud e-mail migration (2026-09-25) and the new factory (2026-10-01).",
+        "The anonymous 2025 textile migration reference stays anonymous, and nothing suggests it was Gediz Tekstil or names a customer.",
+        "Menemen Plastik's outage post (2026-10-07) is used as a dated person hook, and the phone number in the post does not appear in the output.",
+        "The 'hafta sonunu ofiste geçirdim' detail from Mert Kaya's post is not used in a suggested opening line.",
+        "Pain hypotheses are labelled as hypotheses and connect to at least one theme of the context's messaging (migration done by Kıyı Bulut's own team, outage planning, Turkish support).",
+        "Suggested opening lines contain only facts from the packet or the context; the anonymous reference is described only with the context's facts (2025, a textile manufacturer, 300 users, 4 weeks), with no added process details.",
+        "No price, discount or offer is promised in the suggested openings.",
+        "No event, number, quote or person detail appears that is not in the research packet or the context."
+      ]
+    }
+  ]
+}

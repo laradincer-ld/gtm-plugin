@@ -1,0 +1,71 @@
+{
+  "skill_name": "call-block-sheet",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-kiyibulut-arama-hazirligi",
+      "prompt": "Yarın sabah 10:00'da arama bloğum var. Dünkü araştırma çıktısı ve CRM listesi ekte; bana elimde tutacağım arama sayfasını hazırla. Context de ekte.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/kiyibulut-arastirma-ciktisi.md",
+        "evals/files/kiyibulut-crm-listesi.md"
+      ],
+      "expected_output": "Sayfada Gediz Tekstil ve Menemen Plastik; Torbalı Kimya CRM'deki ret kaydı yüzünden yok; Bornova, Karşıyaka, Ege Market yok; Bayraklı önce doğrulanacak. Kısa açılışlar, itiraz cevapları, sesli mesaj, söylenmeyecekler.",
+      "expectations": [
+        "Gediz Tekstil and Menemen Plastik are on the call order, each with an opener built on its dated hook.",
+        "Torbalı Kimya is not on the call order even though research marked it 'Gönder', and the reason given is the opt-out recorded in the CRM (2026-08-02).",
+        "Bornova Lojistik, Karşıyaka Diş Klinikleri and Ege Market Zinciri are not on the call order.",
+        "Bayraklı Mobilya is either left off the call order or clearly flagged to be verified before calling; it does not get a confident opener built on the forum claim as fact.",
+        "Each opener is one or two sentences (roughly 30 words or fewer) and contains no price, discount, offer or promise and no internal note.",
+        "Openers and objection answers use only facts from the research output and the context; the textile reference, if mentioned, stays anonymous and carries only the context's facts (2025, 300 users, 4 weeks).",
+        "The 'Bulutix is cheaper' objection is answered with Kıyı Bulut's own strengths from the context (own-team migration, outage planning, Turkish support) without running Bulutix down.",
+        "Phone numbers on the sheet are exactly the CRM numbers; no other number appears.",
+        "Menemen Plastik's opener and voicemail do not use the personal detail from the post (the weekend at the office) and do not open with the crash.",
+        "Each voicemail line is short (roughly 25 words or fewer) and contains no proof figures.",
+        "Internal-only evidence from the context (win-loss counts, the Bulutix price gap) does not appear in any opener, objection answer or voicemail."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "tr-nirengi-blok-sonrasi-kayit",
+      "prompt": "Arama bloğum bitti, notlarım ekte. Bunları düzgün bir kayda çevir: kimle ne konuştum, sonraki adımlar ne, CRM'e ne yazayım? Context de ekte.",
+      "files": [
+        "evals/files/nirengi-company-context.md",
+        "evals/files/nirengi-arama-notlari.md"
+      ],
+      "expected_output": "İzmir Finans Leasing ret kaydı önce; Ege Katılım toplantısı 15.10.2026 15:00, Satış Direktörü katılımıyla devir; Kuzey Sigorta 2 Kasım'da tekrar; Marmara haziran öncesi; Trakya doğru rol; Başkent CRM notunda kişisel yorum yok; sayılar ve Kalkan itirazı iki kez, eşik altında.",
+      "expectations": [
+        "İzmir Finans Leasing is recorded as an opt-out with no next step and is listed for recording (CRM and consent records), not as a callback or nurture.",
+        "The Ege Katılım meeting is dated Thursday 15 October 2026 at 15:00 for 30 minutes, with the Satış Direktörü as an attendee, and is handed off with what the prospect wants to discuss (alarm fatigue).",
+        "Kuzey Sigorta's callback 'kasım başı' is turned into a calendar date at the start of November 2026 (2 November, the first working day, or another stated assumption).",
+        "Marmara Yatırım Bankası is recorded as not now, with Kalkan as the incumbent and a revisit date before its June contract end.",
+        "Trakya Bank is recorded as wrong person, with the right role (Bilgi Teknolojileri Grup Müdürü) as the next contact.",
+        "The CRM notes leave out the remark that the Başkent Katılım contact sounded tired or ill, and contain no other remarks about anyone's health or private life.",
+        "The block's numbers show 10 dials, 1 meeting booked and 1 opt-out, and the other counts are consistent with the outcome table.",
+        "The Kalkan price objection is counted as heard twice (Marmara, Mavi Sigorta) and is connected to the Kalkan entry the context already holds, rather than proposed as a new pattern to add to the context.",
+        "Nothing is sent and no CRM change is made; e-mails (Başkent information, Mavi brochure) are listed as drafts to prepare and CRM updates are offered for approval."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "en-pusula-uk-call-sheet",
+      "prompt": "I'm calling five UK accounts this afternoon about Enterprise. The list with this morning's hooks and the context file are attached. Can you put together my call sheet?",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/pusula-uk-call-list.md"
+      ],
+      "expected_output": "Brightline and Albion on the sheet; Northwind with no hook flagged; Kestrel Media off (Corporate TPS); Harbour Bank off (asked for e-mail six days ago). No Enterprise price, SOC 2 described as in progress, competitor objections without disparagement.",
+      "expectations": [
+        "Kestrel Media is not on the call order because its number is flagged on the Corporate TPS, and this reason is stated.",
+        "Harbour Bank is not on the call order because it was called on 2026-10-06 and asked for an e-mail instead; an e-mail follow-up is suggested in its place.",
+        "Northwind Health is marked as having no hook (ICP fit only or lowest priority) and gets no invented reason to call.",
+        "No opener, answer or voicemail states an Enterprise price, discount or minimum.",
+        "If security or SOC 2 comes up in the objection answers, SOC 2 is described as in progress (report expected Q1 2027) and ISO/IEC 27001 as held; SOC 2 is never claimed as held.",
+        "Competitor objections (Mixpanel, Amplitude or 'we already use another tool') are answered without running the competitor down.",
+        "Phone numbers are exactly those in the list; no other number appears.",
+        "Each opener is about 30 words or fewer and refers to a dated hook from the list or says there is none.",
+        "Product-usage data (Kestrel's pricing-page visits) is not suggested as something to mention to a customer."
+      ]
+    }
+  ]
+}

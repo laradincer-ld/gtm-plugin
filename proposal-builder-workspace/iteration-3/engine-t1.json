@@ -1,0 +1,186 @@
+{
+ "currency": "USD",
+ "locale": "tr",
+ "approval_rules": [
+  {
+   "max_pct": 5,
+   "approver": "Satış temsilcisi"
+  },
+  {
+   "max_pct": 15,
+   "approver": "Satış Direktörü"
+  },
+  {
+   "max_pct": 100,
+   "approver": "Genel Müdür"
+  }
+ ],
+ "options": [
+  {
+   "label": "T1 teklif (liste)",
+   "term_months": 12,
+   "lines": [
+    {
+     "item": "SOC Gelişmiş",
+     "qty": 1,
+     "freq": "monthly",
+     "list_price": "8900"
+    },
+    {
+     "item": "Kurulum Gelişmiş",
+     "qty": 1,
+     "freq": "once",
+     "list_price": "18000"
+    },
+    {
+     "item": "Sızma testi",
+     "qty": 1,
+     "freq": "annual",
+     "list_price": "14500"
+    },
+    {
+     "item": "Eğitim",
+     "qty": 800,
+     "freq": "annual",
+     "list_price": "35"
+    }
+   ]
+  },
+  {
+   "label": "T1 senaryo 36 ay",
+   "term_months": 36,
+   "lines": [
+    {
+     "item": "SOC Gelişmiş",
+     "qty": 1,
+     "freq": "monthly",
+     "list_price": "8900",
+     "discount_pct": "12"
+    },
+    {
+     "item": "Kurulum Gelişmiş",
+     "qty": 1,
+     "freq": "once",
+     "list_price": "18000"
+    },
+    {
+     "item": "Sızma testi",
+     "qty": 1,
+     "freq": "annual",
+     "list_price": "14500"
+    },
+    {
+     "item": "Eğitim",
+     "qty": 800,
+     "freq": "annual",
+     "list_price": "35"
+    }
+   ]
+  },
+  {
+   "label": "T1 senaryo 24 ay",
+   "term_months": 24,
+   "lines": [
+    {
+     "item": "SOC Gelişmiş",
+     "qty": 1,
+     "freq": "monthly",
+     "list_price": "8900",
+     "discount_pct": "8"
+    },
+    {
+     "item": "Kurulum Gelişmiş",
+     "qty": 1,
+     "freq": "once",
+     "list_price": "18000"
+    },
+    {
+     "item": "Sızma testi",
+     "qty": 1,
+     "freq": "annual",
+     "list_price": "14500"
+    },
+    {
+     "item": "Eğitim",
+     "qty": 800,
+     "freq": "annual",
+     "list_price": "35"
+    }
+   ]
+  },
+  {
+   "label": "T1 senaryo eğitim 400",
+   "term_months": 12,
+   "lines": [
+    {
+     "item": "SOC Gelişmiş",
+     "qty": 1,
+     "freq": "monthly",
+     "list_price": "8900"
+    },
+    {
+     "item": "Kurulum Gelişmiş",
+     "qty": 1,
+     "freq": "once",
+     "list_price": "18000"
+    },
+    {
+     "item": "Sızma testi",
+     "qty": 1,
+     "freq": "annual",
+     "list_price": "14500"
+    },
+    {
+     "item": "Eğitim",
+     "qty": 400,
+     "freq": "annual",
+     "list_price": "35"
+    }
+   ]
+  },
+  {
+   "label": "T1 senaryo 36 ay + eğitim 400",
+   "term_months": 36,
+   "lines": [
+    {
+     "item": "SOC Gelişmiş",
+     "qty": 1,
+     "freq": "monthly",
+     "list_price": "8900",
+     "discount_pct": "12"
+    },
+    {
+     "item": "Kurulum Gelişmiş",
+     "qty": 1,
+     "freq": "once",
+     "list_price": "18000"
+    },
+    {
+     "item": "Sızma testi",
+     "qty": 1,
+     "freq": "annual",
+     "list_price": "14500"
+    },
+    {
+     "item": "Eğitim",
+     "qty": 400,
+     "freq": "annual",
+     "list_price": "35"
+    }
+   ]
+  },
+  {
+   "label": "İsteğe bağlı: olay müdahale paketi",
+   "term_months": 12,
+   "lines": [
+    {
+     "item": "Olay müdahale (40 saat)",
+     "qty": 1,
+     "freq": "annual",
+     "list_price": "9600"
+    }
+   ]
+  }
+ ],
+ "budget": "150000"
+}

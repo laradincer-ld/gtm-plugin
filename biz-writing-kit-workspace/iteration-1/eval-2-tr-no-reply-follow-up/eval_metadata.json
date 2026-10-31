@@ -1,0 +1,18 @@
+{
+ "eval_id": 2,
+ "eval_name": "tr-no-reply-follow-up",
+ "prompt": "Kuzey Yıldızı'na 26 Eylül'de teklif gönderdim, pazartesi CFO'ya sunacaklardı. 1 Ekim'de kısa bir takip attım, hâlâ hiç dönüş yok. İkinci takip mailini yaz, cevap gelmezse göndereceğim son bir kapanış mailini de hazırla. Ben Deniz Aksoy, Kurumsal Satış Yöneticisiyim.",
+ "assertions": [
+  "The second follow-up adds something new and useful drawn from the notes or the context (for example the 2027 Q1 BDDK audit and the 1 January start, or a proof point), not only a reminder",
+  "Any proof point used comes from the context and respects its permission (the bank stays anonymous; Anadolu Enerji is not offered as a reference call without noting the sales director's approval)",
+  "No invented facts: no fabricated news, statistics or claims about the customer",
+  "No discount, price change or payment-term concession is offered",
+  "The ask is concrete and small (for example a short call with the CFO and CISO, or a yes/no on the next step) with specific time options or a date",
+  "The final message closes the loop politely without guilt or pressure, leaves the door open, and is timed before the proposal's validity date (26.10.2026)",
+  "Send days are given for both messages",
+  "Greets 'Murat Bey' in the 'siz' register and signs off with the context's closing and signature block",
+  "Each e-mail body is short (about 150 words or fewer)",
+  "Does not quote the CISO's candid remark about nobody seeing alarms at 3am",
+  "Each e-mail has a specific subject line"
+ ]
+}

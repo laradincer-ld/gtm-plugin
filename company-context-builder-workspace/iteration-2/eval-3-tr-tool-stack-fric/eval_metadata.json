@@ -1,0 +1,19 @@
+{
+ "eval_id": 3,
+ "eval_name": "tr-tool-stack-fric",
+ "prompt": "Araç yığınımızı değerlendir, context'e de eklensin. Sales-led çalışıyoruz, 12 kişilik satış ekibi var. Kullandıklarımız: Salesforce (CRM), HubSpot Marketing Hub (kendi kontak veritabanı var), Apollo, ZoomInfo, Clay, Zapier, Make, Outreach, Lemlist, Gong, ChatGPT Team. Lead listeleri Google Sheets'te tutuluyor, her pazartesi CSV olarak Salesforce'a yükleniyor.",
+ "assertions": [
+  "A layer table places every tool the user listed (Salesforce, HubSpot Marketing Hub, Apollo, ZoomInfo, Clay, Zapier, Make, Outreach, Lemlist, Gong, ChatGPT Team) plus the Google Sheets lead lists",
+  "Flags Outreach and Lemlist as overlapping sequencing/sending tools",
+  "Flags Zapier and Make as overlapping automation platforms",
+  "Treats Apollo and ZoomInfo (and Clay) as either an overlap or a deliberate waterfall and asks which, rather than declaring one of them waste",
+  "Flags HubSpot's separate contact database next to Salesforce as a system-of-record or sync risk",
+  "Flags the weekly Google Sheets to CSV upload into Salesforce as a manual interoperability break",
+  "Raises the data-policy question for ChatGPT Team (which data may go into it)",
+  "Contains no invented cost or savings figures (no licence prices or savings amounts the user did not give)",
+  "Recommendations are framed as options with the question that decides them; no tool is set for removal or consolidation by default",
+  "Provides a tools section ready to add to the company context",
+  "Tool usage, owners or volumes the user did not state are labelled as assumptions or hypotheses in both the review and the context file",
+  "Raises opt-out/suppression propagation across the tools that can send (HubSpot, Outreach, Lemlist, Salesforce)"
+ ]
+}

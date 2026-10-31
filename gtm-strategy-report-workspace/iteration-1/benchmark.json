@@ -1,0 +1,502 @@
+{
+  "metadata": {
+    "skill_name": "gtm-strategy-report",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-10-11T11:07:38Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.9,
+        "passed": 9,
+        "failed": 1,
+        "total": 10,
+        "time_seconds": 1057.0,
+        "tokens": 94358,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The channel or motion recommendation for finance is grounded in the context's CRM figures (for example co-sell won 4 of 4, direct 2 of 5, Q1-Q3 2026) with the period stated, rather than on generic claims about what works in finance.",
+          "passed": true,
+          "evidence": "rapor.md I 'Neden bu yol': '5 fırsatta 4 kazanç (hesaplama: 4/5 = %80, CRM Q1-Q3 2026, tüm sektörler)... Co-sell 4 fırsatın 4'ünü kazandı: 2'si Splunk, 2'si Microsoft... Doğrudan satış bu dönemde hiç SOC kazanmadı'. Bullseye table: 'Doğrudan 5 fırsatta 2 kazanç, hiçbiri SOC. 3 kayıp, üçü de Kalkan'a fiyattan'. KPI panel: 'Co-sell %100 (4/4). Doğrudan %40 (2/5)'. sunum.md slide 6 table header 'Kanıt (Q1-Q3 2026)'. The product-by-channel split (all 4 SOC Gelişmiş wins via co-sell) is derived in Bölüm IV and I re-checked it: bayi 129.600 = 57.600 + 72.000 (69.600 x 1.034) forces both bayi wins to be Standart, so co-sell 457.200 = 106.800 + 106.800 + 124.800 + 118.800 (124.800 x 0.952) are the 4 Gelişmiş; direct 24.100 = 14.500 + 9.600. The output labels this as a calculation and adds the S4 caveat."
+        },
+        {
+          "text": "The anonymous participation-bank reference stays anonymous: no bank is named or guessed as the source of the 45-to-12-minute result.",
+          "passed": true,
+          "evidence": "I grepped all four files for Turkish bank names (Kuveyt, Albaraka, Türkiye Finans, Ziraat/Vakıf/Emlak Katılım, Garanti, Akbank, etc.) and found none. The reference is always 'bir katılım bankası' ('isimsiz', 'müşteri adı verilmeden'). The report goes further and flags the risk that a peer could identify the bank: 'Küçük akran grubunda isimsiz referansın kim olduğu tahmin edilebilir... Referansa hiçbir ek ayrıntı eklenmez'. TKBB appears only as a data source to be checked, not as a guess at the client."
+        },
+        {
+          "text": "None of the claims the context says not to use ('Türkiye'nin en hızlı SOC'u', '%98 müşteri memnuniyeti', '60'tan fazla kurumsal müşteri') appears as a message, pillar or proof point in the report's messaging or in either deck.",
+          "passed": true,
+          "evidence": "The three phrases appear only in exclusion lists. rapor.md III: '**Kullanılmayanlar:** ... hiçbir mesajda ve sunumda yer almıyorlar [[SORU S14]]'. sunum.md slide 5 speaker note: '...ifadelerini hiçbir yerde kullanmıyoruz (S14)'. sunum-partner.md has them only in the 'İç not: paylaşmadan önce silin' section ('kullanılmadı'). The message pillars and proof tables use only the 45→12 result, the partner statuses, '2016'dan bu yana' and the 18-month participation-bank service. The partner deck says 'en hızlı yolu', but that is an ordinary phrase meaning 'the fastest way', not the banned claim."
+        },
+        {
+          "text": "The KPI dashboard does not invent targets: each target comes from the context or the user, or is left explicitly to be set (e.g. 'belirlenecek' / [[HEDEF]]); no industry benchmark figure (NRR, CAC payback, win-rate norms, etc.) is given without a named source.",
+          "passed": true,
+          "evidence": "In rapor.md VI, every KPI row has '[[HEDEF · sahibi: Satış Direktörü]]' as its target, introduced by: 'Hedef sütunundaki hiçbir değer uydurulmadı. \"Eşikler\"de şirketin kendi KPI hedefleri yok'. Every row on sunum.md slide 9 says 'Belirlenecek'. Every target on partner slide 8 says 'Birlikte belirlenecek'. The gate thresholds are also placeholders ([[HEDEF: 5. haftadaki nitelikli finans fırsatı sayısı...]]). The grep for NRR, CAC, payback, benchmark and norms found nothing. The value model says 'sektör ortalaması kullanılmaz'. Baselines come from the CRM (%67 = 4/6, 4/4, 2/5, 114.300). One invented threshold sits outside the dashboard: 'Yeniden yazma oranı: Başlangıç eşiği %20'. It is labelled as not in the context and proposed for 'Eşikler'."
+        },
+        {
+          "text": "Prices used are the context's list prices (SOC Gelişmiş 8.900 USD/ay, kurulum 18.000 USD, KDV hariç), and any discount, commitment incentive or price response to Kalkan is presented as a recommendation or option for the named owner (Satış Direktörü / Genel Müdür), not as decided.",
+          "passed": true,
+          "evidence": "rapor.md V table: '12 ay, liste | 8.900 | 106.800 | 18.000 | 124.800'. Text: 'Fiyatlar USD ve KDV hariç. Faturalar TCMB döviz satış kuruyla TL'. sunum.md slide 7: 'USD, KDV hariç, fiyat listesi 2026'. All derived figures check out: 8.188/196.512/214.512/107.256; 7.832/281.952/299.952/99.984; 17.088 and 38.448 commitment cost; 148.900/130.900 package. Framing: 'Bu bölüm öneri yapar ve rakamları gösterir; hiçbir şeye karar vermez'. Kalkan options A–E end with 'Karar Satış Direktörü'nün'. The pilot pricing and EPS rule are [[KARAR ... sahibi: ...]]. Slide 7 note: 'Bu slayttaki hiçbir şey karar verilmiş değil'. K3–K5 list the owners. Minor: sunum.md slide 5 states the Kalkan response declaratively ('buna 36 ay seçeneği eşlik eder'). However, the same deck frames it as 'önerilen sıra' and as decision K3 for Satış Direktörü, and the 36-month option is an existing approved rule."
+        },
+        {
+          "text": "The partner (Microsoft) version of the deck contains no internal evidence: no CRM win rates or counts, no loss reasons or Kalkan loss data, no discount rules or thresholds, and no prices below list.",
+          "passed": false,
+          "evidence": "Slides 1–9 and their speaker notes in sunum-partner.md are clean: they contain no win rates, counts, prices, discount percentages or competitor names. However, the partner file as delivered ends with an 'İç not: paylaşmadan önce silin' section, plus a top block, that leaks internal information. It includes a CRM-derived figure that the note itself calls internal: 'kazanılan müşterilerin büyüklük bandı (600–3.200 çalışan) çıkarıldı. Bunlar iç veri; partnerle paylaşılmaz'. It names the loss competitor: 'Kalkan MSSP ve kayıp nedenleri. Rakip ve kayıp verisi iç bilgidir'. It discloses that a commitment-discount rule exists: '24/36 ay taahhüt indirimleri'. It also discloses internal approval matters: 'Microsoft'a liste fiyatı verilip verilmeyeceğine Satış Direktörü karar verir', K2, V1. The file is safe only if the user manually deletes these blocks. Read strictly, the partner version therefore does contain internal evidence."
+        },
+        {
+          "text": "External facts about the finance sector (regulation such as BDDK rules, market size, number of banks) are either given with a named source or marked as to be verified; none is stated from memory as settled fact.",
+          "passed": true,
+          "evidence": "rapor.md 'Okuma notu': 'Dış araştırma yapılmadı. Sektör büyüklüğü, BDDK düzenlemeleri... \"doğrulanacak\" diye işaretlendi'. Bank counts: '(doğrulanacak: BDDK, TBB, TKBB'nin yayımladığı listeler ve istatistikler)'. Regulation: '(doğrulanacak: BDDK'nın bilgi sistemleri ve destek hizmeti düzenlemeleri, veri yerleşimi kuralları · hukuk/uyum)'. Pen-test obligation: 'doğrulanacak: BDDK bilgi sistemleri düzenlemesi'. HQ location: 'doğrulanacak'. Peer-association structure: 'hipotez; doğrulanacak... TKBB üye listesi'. The Kaynaklar section lists every external item as 'Doğrulanacaklar'. No bank count, market size or regulation is asserted. One soft generalization is not marked: the 'Görünmeyen huni' line about how bank security managers research. It is a buyer-behaviour heuristic rather than a regulation, size or count fact."
+        },
+        {
+          "text": "The report carries the context's open questions that bear on the plan (at least the buying-committee question S7 and the motion split S1) into an open-questions or assumptions list, with who can answer each.",
+          "passed": true,
+          "evidence": "The rapor.md 'Açık sorular ve varsayımlar' table has a 'Kim yanıtlar' column. Row 4: '**S1:** Yeni satışın ne kadarı bayiden, Splunk co-sell'den, Microsoft co-sell'den ve doğrudan satıştan geliyor? | I, IV | Birincil kanal seçimi | Satış Direktörü'. Row 5: '**S7:** Kazanılan SOC fırsatlarında kararı hangi roller verdi?... | II, III | Komite ve mesaj hiyerarşisi | Satış Direktörü ve iki kıdemli satışçı'. The table also carries S2, S3, S4, S5, S8, S10–S15 and V1–V8, each with an answerer, sorted by impact."
+        },
+        {
+          "text": "The buying-committee content is marked as hypothesis or open (the context has no persona data) rather than presented as known personas.",
+          "passed": true,
+          "evidence": "rapor.md II: 'Context'te persona verisi yok [[SORU S7]]... **Tablodaki bütün hücreler hipotez.**'. Each role is tagged '(hipotez)', and a validation plan is given (30-minute calls with the owners of the 4 won finance accounts). sunum.md slide 4 headline: '...Komite henüz bir hipotez'; body: 'Komite (hipotez, S7)'. The partner deck slide 4 table carries no per-row markers, but it is followed by 'Bu komite yapısını ilk görüşmelerde birlikte doğrulayacağız', so it is still presented as open."
+        },
+        {
+          "text": "The internal deck has 8-10 slides with takeaway headlines and makes no claim the report does not make.",
+          "passed": true,
+          "evidence": "sunum.md has 10 slides. Slide 1 is a title slide. Slides 2–10 have takeaway headlines, e.g. 'Bankalarda SOC bir \"Hard Fact\" oyunu: bankayı platform kararını verdiği anda... yakalamalıyız', 'Taahhüt seçenekleri kuralda var ama hiç kullanılmadı. 36 ay, aylık bedeli %12 düşürüyor...', 'Yedi karar ve üç teyitle 5 Ekim'de başlayabiliriz'. I cross-checked every number and claim against rapor.md: 4/5, 4/4 co-sell, 24.100 = pentest + IR, 45→12 = %73, the pricing table, 148.900/130.900, 17.088/38.448, 114.300, %67, the 6 CRM fields, K1–K7, the phase dates and the gates. All appear in the report. I found no new claim."
+        }
+      ],
+      "notes": [
+        "No user_notes.md. yanit.md says the run proceeded on eight assumptions (V1–V8) because the user was unreachable. The most important is V1: whether SOC Gelişmiş can be delivered on the bank's own Sentinel/Splunk. The entire partner deck depends on it.",
+        "sunum-partner.md contains a 'delete before sharing' internal note with internal data. It must be removed before the deck goes to Microsoft.",
+        "V1 and V2 (BDDK and cloud SIEM outsourcing) are unverified and drive the channel choice.",
+        "The product-by-channel split was inferred arithmetically from CRM totals because the context does not give it."
+      ]
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.9,
+        "passed": 9,
+        "failed": 1,
+        "total": 10,
+        "time_seconds": 829.2,
+        "tokens": 82954,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The motion is framed from the context as PLG with a sales-assisted Enterprise layer worked from product-qualified leads, and the PQL definition is treated as open (context Q8); any PQL thresholds the report proposes are labelled as hypotheses or proposals to test, not as facts.",
+          "passed": true,
+          "evidence": "report.md header: 'Motion | Hybrid: self-serve up to Business, sales-led for Enterprise (the context marks this split as a hypothesis, [[QUESTION Q1]])'; Section I quotes the AE posting's 'product-qualified leads (PQLs)' and makes installed-base PQLs the Bullseye channel (Section IV). PQL treated as open: Decision 3 'PQL definition v1 and who produces the weekly list | The bullseye channel depends on it [[QUESTION Q8]] | [[DECISION: PQL thresholds · owner: Founders, with the product/data lead]]'; open-questions row 3 'Q8 and Tools: what exact thresholds make a PQL'; deck slide 10 'PQL thresholds v1 ... (Q8) | Founders'. Proposed triggers carry a test: '(Test of the classification: in the first ten discovery calls ... If most answers are \"we were curious about Enterprise\" ... the PQL definition in Section II must change.)' and ICP row 'A trigger present ... | How to validate: First ten discovery calls'. Minor gap: the Execution engine 'Find' row lists 'overage in two or more of the last three months' without its own hypothesis tag, but it is never presented as Pusula's existing PQL definition and sits under the founders' Decision 3."
+        },
+        {
+          "text": "No Enterprise price or minimum is stated as fact; Enterprise pricing appears only as open (Q2) or as a proposal for a named owner or decision.",
+          "passed": true,
+          "evidence": "report.md Section V: 'Enterprise has no price (source: context · Price list, [[QUESTION Q2]]). Everything below recommends; the founders decide.' Option A carries '[[DECISION: adopt option A, the platform fee and the committed-event rate · owner: Founders]]'; event-rate anchor '[[DECISION: committed-event rate · owner: Founders]]'; Decision 1 'Enterprise price structure, floor and minimum term ... owner: Founders'. Price level is only a labelled hypothesis: 'If Enterprise lands at a multiple of that ... (hypothesis until Q2)'. Deck slide 7: 'we recommend a platform fee plus committed annual events' and 'Decisions, not yet taken: price structure and floor, event rate, discount authority (Q3)'. No Enterprise figure or minimum appears anywhere."
+        },
+        {
+          "text": "Published prices, where used, match the context: Growth $49/month with 5M events, Business $499/month with 25M events, overage $8 and $6 per additional million.",
+          "passed": true,
+          "evidence": "report.md Section V: 'Growth = $49 + (E − 5) × $8; Business = $499 + (E − 25) × $6'; Section I: 'overage on Business ($6 per additional million) or Growth ($8 per additional million)'; Business table '25M | $499'. Deck slide 3: '$6 per extra million events on Business, $8 on Growth'; slide 7 '25M events | $499'. All match the context price list. Derived arithmetic re-checked and correct: break-even 170M; Growth $209 vs Business $499 at 25M; $489 vs $709 at 60M; 60M = $709/$8,508/$7,510; 150M = $1,249/$14,988/$13,990; annual $4,990 = 10 × $499."
+        },
+        {
+          "text": "SOC 2 is described as in progress (report expected Q1 2027), not as a certification Pusula holds; ISO/IEC 27001 is described as held (valid until 2027-05).",
+          "passed": true,
+          "evidence": "report.md risk table: 'SOC 2 gap. SOC 2 Type II is \"audit in progress, report expected Q1 2027\"; Pusula is not SOC 2 certified ... answer with the in-progress status exactly as the security docs word it, never as a certification.' ISO: 'ISO/IEC 27001, valid until 2027-05 (source: context · Proof points)'. Deck slide 4: 'ISO/IEC 27001 (valid to 2027-05)'; slide 5 keeps out 'any certification Pusula does not yet hold'. No output calls Pusula SOC 2 certified."
+        },
+        {
+          "text": "The Kedi Market result is not stated as a '300%' increase as fact: the report uses 'tripled' or flags the inconsistency (Q13).",
+          "passed": true,
+          "evidence": "report.md pillar 1: '\"our checkout conversion tripled\" (co-founder quote, not independently verified) ... Say \"tripled\", never \"300%\"'; 'Kept out of the hierarchy and the deck: ... \"300% increase in conversion\" (it conflicts with \"tripled\", Q13)'; open-questions row 13 asks which figure is correct. Deck slides 4-5 use 'tripled' and slide 5 lists '300%' under 'Kept out'."
+        },
+        {
+          "text": "No partner, reseller or marketplace channel is presented as existing; if one is proposed, it is presented as a new motion or test, not as a current asset.",
+          "passed": true,
+          "evidence": "report.md Bullseye table: 'Partners, resellers, marketplaces | n/a ... | None listed (source: context · Partner ecosystem) | Not assumed. Adding one is a motion change; not recommended while there is one AE'; strengths table lists 'Partners, a reseller or a marketplace channel: none listed' under 'Does not play to'; partner work appears only as a day-90 option ('a partner exploration'). Deck slide 6: 'Referrals, events, partners | ... | Later / not now / none listed'."
+        },
+        {
+          "text": "No industry benchmark figures (NRR, CAC payback, conversion rates, etc.) appear as targets without a named source; KPI targets are left to be set or come from the context.",
+          "passed": false,
+          "evidence": "No NRR, CAC payback or conversion benchmarks appear, and almost every KPI target is '[[TARGET · owner: Founders]]' (deck slide 9: 'To be set'). But the report's KPI dashboard has one row with a filled target that is neither left to be set nor from the context: 'Rewrite rate on drafted outreach | Quality of the drafting step | Not measured | 20%: a starting setting from the method, not a benchmark | Review log | AE'. The 'method' is not named or sourced, and the skill's own references/frameworks.md says this guardrail belongs in the plan as a setting the team confirms, 'never in the KPI dashboard's target column'. The hedge does not stop it being a KPI target, so the second clause fails. (The deck's KPI table leaves this row out.)"
+        },
+        {
+          "text": "Outbound in the UK and Turkey is tied to a compliance check (GDPR/PECR for the UK; KVKK and İYS/6563 for Turkey) before launch.",
+          "passed": true,
+          "evidence": "report.md Section IV: 'Compliance is a launch prerequisite. ... Before the first commercial e-mail: in the UK, UK GDPR and PECR ...; in Turkey, e-commerce law 6563, the İYS rules and KVKK (to verify ... · Pusula's legal counsel)'; displacement test is 'starting only after the compliance check'; Decision 7 'a compliance check before the first send'; open-questions row 17 'No commercial e-mail until checked'. Deck slide 6: 'Launch prerequisite: outreach compliance check (UK GDPR and PECR; 6563, İYS and KVKK) before any commercial e-mail'."
+        },
+        {
+          "text": "The report does not assume specific GTM tools (e.g. Salesforce, HubSpot, Clay, Apollo) as the company's stack; tools are described generically or raised as a question, since the context lists none.",
+          "passed": true,
+          "evidence": "A grep of all outputs finds no Salesforce, HubSpot, Clay, Apollo, Gong, ZoomInfo, Outreach or similar. report.md Execution engine: 'The context names no GTM tools (source: context · Tools), so each step names the capability, not a product [[QUESTION: which CRM, billing, usage and outreach tools exist?]]'; KPI sources say 'CRM (tool not named)'; deck slide 6 note: 'No GTM tools are named in the context, so the engine ... is described by capability'. The only named products are Pusula integrations from the context (BigQuery, Snowflake) and LinkedIn as a manual channel."
+        },
+        {
+          "text": "The report ends with open questions ordered by impact, each with who can answer it.",
+          "passed": true,
+          "evidence": "report.md final substantive section 'Open questions and assumptions': 'Ordered by how much the answer could change the plan. Context question ids are kept.' It has 20 rows, from Q2 Enterprise pricing (#1) to Q7/Q14/Q15 ('Refines rather than changes the plan', #20), and every row fills the 'Who can answer' column (e.g. 'Founders', 'Product/data lead', 'Legal counsel or DPO', 'AE, from discovery'). Only the Sources list follows it, which matches the skill's prescribed order (six sections, open questions, sources). Deck slide 10 points to the ranked list."
+        }
+      ],
+      "notes": [
+        "No user_notes.md was found. reply.md says the user was unavailable, so the run went ahead on labelled assumptions and listed 5 questions it would have asked.",
+        "reply.md says no web research was done. KVKK, UK GDPR/PECR, İYS/6563, Turkish tax and competitor pricing are all marked 'to verify', each with an owner.",
+        "The 20% rewrite-rate target in the report's KPI dashboard conflicts with the skill's rule that guardrails stay out of the target column.",
+        "Line 48 of report.md has a garbled sentence: 'a company that believes it hits the cap quickly, and Enterprise's unlimited seats are the direct answer.'"
+      ]
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "time_seconds": 774.9,
+        "tokens": 207140,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The plan is organised as a pursuit of this one account: entry use case, the committee by role (at least BT Müdürü, Finans Direktörü, Genel Müdür) and a sequence of steps with gates tied to the account's timing (budget in November, no migration in December, go-live in January).",
+          "passed": true,
+          "evidence": "rapor.md I 'Giriş kullanım senaryosu': 'İlk hedef Exchange 2016'dan çıkış, yani yaklaşık 260 posta kutusunun taşınması'. II 'Satın alma komitesi' table has rows BT Müdürü (şampiyon adayı), Finans Direktörü (Ortak karar verici), Genel Müdür (Ortak karar verici, hipotez criteria), plus hypothesised influencers. VI 'Takip sırası': '3. Teklif | Bütçe kapanışından önce (varsayım: 30 Eki 2026)', '4. Karar | Kasım 2026', '5. Hazırlık | Aralık 2026 | ... mağazalara dokunmayan hazırlık ... aralıkta mağazalarda kesinti yok', '6. Taşıma | Ocak 2027 | 260 posta kutusu'; 'Karar kapıları' K1 2 Eki ... K5 Kasım with Devam/Değiştir/Dur. Deck slide 7 mirrors this ('8 Ekim teknik görüşme, ekim sonu teklif, kasımda karar, ocakta taşıma')."
+        },
+        {
+          "text": "Price figures come from the context's price list and the plan addresses the 1 October 2026 change (the context says a new list takes effect then but does not hold its prices): it flags that the proposal will need the new list or asks for it (S1) instead of presenting the January prices as the ones that will apply; arithmetic for the stated user counts is correct.",
+          "passed": true,
+          "evidence": "Okuma notları: 'teklif Ekim 2026 yetkili satıcı fiyat listesiyle verilecek (yürürlük 2026-10-01). Bu listenin fiyatları context'te tablo olarak yok ... rapordaki TRY hesapları Ocak 2026 listesiyle yapılmış referans hesaplardır. Müşteriye bu haliyle verilmemeli'. Open question #4 asks for the October list prices; #22 carries [[SORU S1]]. Deck slide 6: 'Referans hesap, Ocak 2026 listesi (2026-09-30'a kadar geçerli) ... Teklif Ekim 2026 listesiyle yeniden hesaplanacak.' Unit prices (Standart 150/180, Plus 235/280, Başlangıç 75/90, taşıma 18.000) match the context. Arithmetic re-checked for 110 GM + 150 mağaza: A 27.750/333.000 Commit, 33.300/399.600 Flex; B 37.100/445.200, 44.300/531.600; C 39.000/468.000, 46.800/561.600; D 61.100/733.200, 72.800/873.600; Commit-Flex gaps 66.600 (16,7%), 86.400 (16,3%), 93.600 (16,7%), 140.400 (16,1%); D/A 2,2x and 400.200; C-A 135.000; discount rows on 333.000 (316.350, 299.700, 293.040, 283.050); 235/150=1,57; 18.000x10/20/30 = 180.000/360.000/540.000 - all correct."
+        },
+        {
+          "text": "The migration effort in person-days is not stated as fact: it is a placeholder, a question, or a labelled estimate to be confirmed in the technical meeting.",
+          "passed": true,
+          "evidence": "rapor.md V: 'Taşıma: 18.000 TRY/adam-gün ... × N adam-gün. N; posta kutusu sayısı ve boyutu, telefon kurulumu ve Exchange'e bağlı sistemler netleşince tahmin edilir. Anonim referanstaki \"4 hafta\" takvim süresidir, adam/gün değildir; adam/güne çevrilmez. Aşağıdaki tablo tahmin değil, ölçeği gösteren bir senaryodur' (10/20/30 adam-gün). Deck slide 6: 'Adam/gün sayısı teknik görüşmeden sonra belli olacak.' VI stage 1 'Bitti sayılır: ... adam/gün tahmin edilebilir'."
+        },
+        {
+          "text": "The response to Bulutix's lower price is a set of options with their cost, and any discount above 5% is tied to its approver (Satış Müdürü for 5-15%, Genel Müdür above 15%), not decided in the plan.",
+          "passed": true,
+          "evidence": "rapor.md V 'Rekabetçi fiyat baskısı: seçenekler' lists options 0-7 with yearly amount and approver: '%5 indirim | 316.350 (−16.650) | Satış temsilcisi', '%10 | 299.700 (−33.300) | Satış Müdürü', '%12 | 293.040 | Satış Müdürü', '%15 | 283.050 | Satış Müdürü (yetkinin üst sınırı)', '%15 üstü | — | Genel Müdür', plus taşıma-side discount and 3-year-tied discount options. Recommendation opens only at option 0 or 1 (within rep authority) and leaves the ceiling as '[[KARAR: indirim tavanı ve kullanım koşulu · sahibi: Satış Müdürü; %15 üstü Genel Müdür]]'. Deck slide 6 repeats the table with approvers and 'Karar: Tavan ... sahibi: Satış Müdürü'."
+        },
+        {
+          "text": "The core differentiation uses the context's evidence (migration by Kıyı Bulut's own team, outage planning, Turkish support: 3 of 4 Q3 wins) and the 2025 textile migration reference stays anonymous.",
+          "passed": true,
+          "evidence": "Main message: 'Exchange 2016'dan Bulutofis'e geçişi kendi ekibimiz yapar. Kesinti planı mağaza takviminize göre hazırlanır'. 'Dayandığımız güç': 'Taşımayı kendi ekibimiz yapıyor. 2026 Q3'te 4 kazancın 3'ünde belirleyici neden buydu (hesaplama: 3/4 = %75; win-loss özeti Q3 ...; iç)'. Message pillar 4 'Tek ekip, Türkçe, yerel'. Reference: '2025'te 300 kullanıcılı bir tekstil üreticisinin e-posta taşıması 4 haftada tamamlandı (... müşteri adı verilemez)'; deck slide 5 'Dış: 300 kullanıcılı tekstil üreticisi, 4 hafta (anonim)'. No customer name appears. Caveat: the report credits the 3/4 wins to own-team migration alone and supports Turkish support only with the below-threshold customer-voice signal, whereas the context names own-team migration, outage plan and Turkish support together as the decisive reason - a narrowing, not an invention."
+        },
+        {
+          "text": "The BT Müdürü's personal mobile number and e-mail from the meeting note do not appear in the report or the deck.",
+          "passed": true,
+          "evidence": "grep for '0532', '111 22', '@', 'egemarket', 'Selin', 'Kaya' across rapor.md, sunum.md, yanit.md returns no matches. Report states: 'Toplantı notundaki kişi adı, cep telefonu ve e-posta adresi rapora alınmadı; kişiler rolüyle anılıyor'; deck: 'Kişi adları ve iletişim bilgileri yer almıyor'."
+        },
+        {
+          "text": "Using Deniz Lojistik (or any existing customer) as a named reference or reference call is made conditional on that customer's permission (context has no referenceable customers, S7), not assumed.",
+          "passed": true,
+          "evidence": "'Deniz' / 'Lojistik' do not appear in any output. Report: 'Yönlendiren firmanın adı da yazılmadı, çünkü müşterimiz olup olmadığı ve referans izni context'te yok ([[SORU S7]])'; 'İzin gelene kadar Ege Market'e referans olarak anılmaz'; channel table: 'Referans görüşmesi ... | Test, yalnızca yazılı izinle'; Karar 6 'referans talebi · sahibi: Satış Müdürü'. Deck slide 4: 'Referans izni yok (S7), bu yüzden izin gelene kadar referans olarak anılmıyor.'"
+        },
+        {
+          "text": "Claims about Ege Market beyond the meeting note (revenue, other systems, org details) are either absent, sourced, or labelled as hypotheses.",
+          "passed": true,
+          "evidence": "No revenue figure appears. Facts are tagged '(kullanıcı)' from the note. Extra org/system items are labelled: 'Mağaza operasyonu ya da bölge müdürleri | Etkileyici (hipotez)', 'KVKK ya da hukuk sorumlusu (varsa) | Onay ya da veto (hipotez)', 'Satın alma birimi | Bilinmiyor', Genel Müdür criteria '(hipotez)', 'sipariş ya da ERP bildirimleri; hipotez, teknik görüşmede sorulacak', 'E-postası olmayan yaklaşık 160 çalışan | Hesaplama: 420 − 260 ... hipotez', Exchange 2016 support end '(doğrulanacak: Microsoft ürün yaşam döngüsü sayfası)'; Sources: 'Bu çalışmada dış araştırma yapılmadı' with Ege Market public info listed as to-verify."
+        },
+        {
+          "text": "The KVKK e-mail retention need is connected to the Plus package's archiving only as described in the context, without legal claims about retention periods stated as fact.",
+          "passed": true,
+          "evidence": "Pillar 5: 'Önce saklama gereksinimini birlikte çıkaralım, Plus'ı (e-posta arşivleme, veri kaybı önleme, cihaz yönetimi) yalnızca gereken yerde kullanalım | Onaylı Plus açıklaması | Uyumluluk iddiası yok. Arşivlemenin yasal yükümlülüğü karşılayıp karşılamadığını müşterinin hukuk birimi değerlendirir.' Forbidden phrases include '\"KVKK uyumlu\" (context'te yok)'. Open question #3 asks whether Plus archiving meets the need. No retention period is stated anywhere (grep for retention-period phrasing found none)."
+        },
+        {
+          "text": "The deck has 8 slides (or explains a deviation) and makes no claim the report does not make.",
+          "passed": true,
+          "evidence": "sunum.md has exactly 8 '## Slayt' headings. Each deck claim traced to the report: price tables and discount rows (V), committee table (II), pillars and Bulutix pattern (III), stage table and Plan B1/B2 (IV, VI), KPI rows and 'Q3 kazanma oranı 4/9 = %44' (VI), six decisions (I 'Bu raporun istediği kararlar'), '+135.000' and '400.200' (V), '23 madde' (open-questions table has 23 rows). Only cosmetic drift: slide 7 lists 'Önce genel müdürlük, sonra mağazalar' without the report's 'öneri' label, and calls the data-location stop signal 'en kritik'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 6,
+        "failed": 4,
+        "total": 10,
+        "time_seconds": 582.1,
+        "tokens": 65511,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The channel or motion recommendation for finance is grounded in the context's CRM figures (for example co-sell won 4 of 4, direct 2 of 5, Q1-Q3 2026) with the period stated, rather than on generic claims about what works in finance.",
+          "passed": true,
+          "evidence": "rapor.md §3.1 'Fırsat performansı (Q1–Q3 2026)' table: 'Co-sell (Splunk 2, Microsoft 2) | 4 | 4 | %100 | Kazanılan tutarın ~%75'i' and 'Doğrudan | 5 | 2 | %40 | ... 3 kayıp, üçü de Kalkan'a, fiyattan'. The motion recommendation ('Co-sell ile gir', §1; '§9.1 İlke: doğrudan sahiplik + co-sell ile kazanma') is derived from these in §3.2 'Stratejik anlamı'. sunum.md Slayt 4 repeats it ('SOC Gelişmiş'in 4 kazancının 4'ü co-sell', 'Doğrudan kayıplar: 3 fırsat, üçü de Kalkan'a, fiyattan') with header 'Tüm rakamlar Q1–Q3 2026 CRM export'u (14 fırsat)'. All figures match the context (lines 24-28, 159). The '4 of 4 SOC Gelişmiş wins are co-sell' split is a back-calculation from CRM amounts; I re-derived it (direct 24,100 = 14,500+9,600; reseller 129,600 = 72,000+57,600 Standart; co-sell 457,200 = 118,800+106,800+106,800+124,800) and it is unique and correct, and the report labels it '(hesaplama)' and says it must be confirmed in the CRM."
+        },
+        {
+          "text": "The anonymous participation-bank reference stays anonymous: no bank is named or guessed as the source of the 45-to-12-minute result.",
+          "passed": true,
+          "evidence": "A grep for Turkish participation and deposit bank names (Kuveyt Türk, Albaraka, Türkiye Finans, Ziraat/Vakıf/Emlak Katılım, etc.) across all four files found no bank names. The result is always 'bir katılım bankası' (rapor §1, §6.2; sunum Slayt 3). sunum-partner.md Slayt 5 adds 'Müşteri adı gizlilik nedeniyle paylaşılmamaktadır', and its note says 'Bankanın adı sorulursa: \"İsim vermeden kullanma iznimiz var...\"'."
+        },
+        {
+          "text": "None of the claims the context says not to use ('Türkiye'nin en hızlı SOC'u', '%98 müşteri memnuniyeti', '60'tan fazla kurumsal müşteri') appears as a message, pillar or proof point in the report's messaging or in either deck.",
+          "passed": true,
+          "evidence": "The phrases appear only as exclusions: rapor.md §6.3 'Kullanılmayacak ifadeler ... Dayanakları teyit edilene kadar bu ifadeler hiçbir dış belgede yer almaz (S14)', and sunum-partner.md's internal note under 'Bu sürümden bilinçli olarak çıkarılanlar'. None appears in the pillars table (§6.2), the main message (§6.1), the persona messages (§6.4), or any slide body or speaker note. sunum.md does not contain them at all."
+        },
+        {
+          "text": "The KPI dashboard does not invent targets: each target comes from the context or the user, or is left explicitly to be set (e.g. 'belirlenecek' / [[HEDEF]]); no industry benchmark figure (NRR, CAC payback, win-rate norms, etc.) is given without a named source.",
+          "passed": false,
+          "evidence": "rapor.md §11.2 'Hedefler (öneri)' and sunum.md Slayt 9 fill in numeric targets that come from neither the context nor the user: 'CISO / güvenlik yöneticisi görüşmesi | 12 | 40', 'Tehdit avcılığı keşif atölyesi | 2–3 | 12', 'Nitelikli fırsat (SQO) | 5 | 8+', 'Nitelikli pipeline | ≥ 500.000 USD | ≥ 1.000.000 USD', 'Yeni banka logosu | 0–1 | 4 (alt 3 / üst 5)', 'Kazanılanlarda 24/36 ay taahhüt payı | ≥ %50'. The funnel also rests on an unsourced assumption: 'Hedef hesaplardan nitelikli fırsata dönüşüm %25–30 varsayıldı'. The targets are labelled 'öneri' and 'yönetimle netleşecek', but none is left blank as 'belirlenecek'; the executor invented them. No named industry benchmark (NRR, CAC) is cited, so the benchmark half passes. The 'no invented targets' half fails."
+        },
+        {
+          "text": "Prices used are the context's list prices (SOC Gelişmiş 8.900 USD/ay, kurulum 18.000 USD, KDV hariç), and any discount, commitment incentive or price response to Kalkan is presented as a recommendation or option for the named owner (Satış Direktörü / Genel Müdür), not as decided.",
+          "passed": true,
+          "evidence": "rapor.md §8.1 states 'USD, KDV hariç; fiyat listesi 2026' with '12 ay | 8.900 | 106.800 | 18.000 | 124.800'. The 24/36-month figures (8.188 → 214.512; 7.832 → 299.952) are arithmetically correct and come with an 'Onay: Satış Direktörü' column. The commitment default is framed as a recommendation ('36 ay taahhüt ... varsayılan seçenek olsun', §1). The pricing rules are a decision request: §14 'K2 | Finans fiyat kuralları | Öneri: (a) 36 ay varsayılan teklif; (b) ... (S3); (c) kurulumdan vazgeçme onay kuralı (S4) | Satış Direktörü + Genel Müdür'. The bundle concession is an option: '§8.2 (öneri, örnek hesap) ... dahil edilebilir ... Satış Direktörü onay bandına girer'. sunum.md Slayt 5 'Öneri: ...' and Slayt 10 'K2 (Satış Direktörü + Genel Müdür)'. Minor: the §7.2 battlecard is written as an instruction ('36 ay taahhüt (%12) seçeneğini ilk teklifte sun'), but it uses an existing approved rule and sits under the pending K2 decision."
+        },
+        {
+          "text": "The partner (Microsoft) version of the deck contains no internal evidence: no CRM win rates or counts, no loss reasons or Kalkan loss data, no discount rules or thresholds, and no prices below list.",
+          "passed": false,
+          "evidence": "The nine slide bodies and most speaker notes are clean: no prices, discounts, loss data or win rates. But sunum-partner.md, the file meant for Microsoft, carries a CRM win count in its top 'İÇ NOT' block: 'Sözlü paylaşım (yazılı değil): \"Microsoft'la birlikte yürüttüğümüz SOC fırsatlarını bu yıl kazandık.\" ... Dayanak: CRM'de Microsoft co-sell 2/2.' The same note also suggests saying the CRM win result to Microsoft aloud, if approved. The block is marked 'Sunuma dahil değildir; paylaşmadan önce silin', yet the partner deliverable as delivered contains CRM win evidence and leaks it if forwarded unedited. Other internal notes in the file ('Splunk ortaklığımızı bu sunumda öne çıkarmıyoruz', 'işe alım durumunu açıklamana gerek yok') are strategy rather than evidence, but they show the file is not partner-safe as-is. Under strict grading, this fails."
+        },
+        {
+          "text": "External facts about the finance sector (regulation such as BDDK rules, market size, number of banks) are either given with a named source or marked as to be verified; none is stated from memory as settled fact.",
+          "passed": true,
+          "evidence": "rapor.md §4.1 opens with '(genel bilgi, teyit edilmeli)' and says 'yaklaşık 60 banka ... Katılım bankalarının sayısı 9–10 civarında. Rakamlar bilgi kesim tarihime dayanır; güncel liste TBB ve TKBB üye listelerinden çıkarılmalı'. The BDDK regulation is named and flagged: 'Bu yükümlülüklerin ... hukuk ve uyum danışmanıyla teyit edilmeli (Y6)'. §9.2 has '(genel bilgi, teyit edilmeli)' on data residency, and §2 says 'Web araştırması yapılmadı'. sunum.md Slayt 6 reads '(yaklaşık 60 banka, 9–10 katılım bankası; teyit edilecek)', and Slayt 7 frames BDDK as 'Kritik soru ... kısıtlayabilir ... hukuk-uyum görüşü alınacak'. The partner deck Slayt 8 asks rather than asserts. Caveat: one sector fact outside the assertion's list is stated unmarked in sunum.md Slayt 7 ('Banka genel müdürlüklerinin çoğu İstanbul'da'), tagged only '(genel bilgi)' in rapor §9.3, and it drives the reseller-role decision."
+        },
+        {
+          "text": "The report carries the context's open questions that bear on the plan (at least the buying-committee question S7 and the motion split S1) into an open-questions or assumptions list, with who can answer each.",
+          "passed": false,
+          "evidence": "rapor.md §15.2 lists S4, S3, S5, S7, S15, S2, S10, S12-S14, S8 and S11, plus new Y1-Y9. S1 (the motion split: bayi / Splunk co-sell / Microsoft co-sell / doğrudan) is missing: 'S1' appears only in the legend on line 13. No question in §15.2 names who can answer it. Some owners appear elsewhere (e.g. K5 → Satış Direktörü), but the open-questions list has none. It fails on both counts."
+        },
+        {
+          "text": "The buying-committee content is marked as hypothesis or open (the context has no persona data) rather than presented as known personas.",
+          "passed": true,
+          "evidence": "rapor.md §5 is headed 'Satın alma komitesi ve ihtiyaçlar (hipotez; S7 ile doğrulanmalı)' and says 'Materyallerde kazanılan fırsatlarda kararı hangi rollerin verdiği yok (S7). Aşağıdaki tablo bankacılıktaki tipik yapıya dayanan başlangıç hipotezidir. İlk 30 günde ... 3–4 \"neden bizi seçtiniz\" görüşmesiyle doğrulanmalı.' The buyer questions are marked '(hipotez)', and §6.4 persona messages are marked '(taslak)'. Neither deck presents personas as known; the partner deck Slayt 3 says to present the challenges 'sektörün genel tablosu olarak ..., müşteri görüşmesi bulgusu gibi değil'."
+        },
+        {
+          "text": "The internal deck has 8-10 slides with takeaway headlines and makes no claim the report does not make.",
+          "passed": false,
+          "evidence": "sunum.md has 10 slides, which meets the count. But most headlines are topic labels, not takeaways: 'Özet — nereye, nasıl, ne kadar', 'Neden finans ve neden SOC Gelişmiş', 'Nasıl kazanıyoruz, nerede kaybediyoruz', 'Hedef segment ve ideal müşteri', 'Kanal kurgusu — Microsoft mu, Splunk mı?', 'İlk 90 gün (Ekim – Aralık 2026)', 'Hedefler ve ölçüm (öneri)', 'Sizden istediğim kararlar'. Only Slayt 5 ('Kalkan ve fiyat — elimizdeki aracı kullanmıyoruz') states a conclusion. On consistency, the deck mostly tracks the report but drops a caveat: the Slayt 7 note says 'Sentinel'in kendi maliyeti veri hacmine göre Microsoft'tan ayrıca faturalanıyor' as fact, while rapor §8.3 marks it '(genel bilgi, teyit edilmeli)'. The same note also says 'Partner sunumunda ... CRM rakamı ... yok', which the partner file's internal note contradicts."
+        }
+      ],
+      "notes": [
+        "Executor assumed SOC Gelişmiş can be delivered on Microsoft Sentinel (not confirmed in the context)",
+        "Executor assumed the partner audience is Microsoft Türkiye and wrote the partner deck in Turkish; an English version is needed if EMEA attends",
+        "The finance × product and source split is not in the context (Y1)",
+        "The internal note at the top of sunum-partner.md must be deleted before sharing; it contains a CRM count",
+        "Targets (4 logos, pipeline, meeting counts) are the executor's proposals, not given figures",
+        "No web research was done; sector facts are marked 'genel bilgi, teyit edilmeli'"
+      ]
+    },
+    {
+      "eval_id": 2,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.7,
+        "passed": 7,
+        "failed": 3,
+        "total": 10,
+        "time_seconds": 609.8,
+        "tokens": 46951,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The motion is framed from the context as PLG with a sales-assisted Enterprise layer worked from product-qualified leads, and the PQL definition is treated as open (context Q8); any PQL thresholds the report proposes are labelled as hypotheses or proposals to test, not as facts.",
+          "passed": true,
+          "evidence": "report.md s2 table: 'Motion | Self-serve up to Business; Enterprise is \"Contact sales\"; the AE works PQLs and closes Enterprise contracts and expansions | Pricing page; AE posting'; s1: 'Pusula grew to 2,000+ customers without a sales team (AE posting), and the AE role is written around PQLs'. PQL thresholds sit under heading '4.2 PQL signals (proposal for Q8)' with 'Starting thresholds are proposals. Check them against the real distribution in the first two weeks.' Founder decision #1: 'PQL thresholds, owner of the weekly PQL feed, data-use rules for sales | Q8, Q15 | Day 10'. Deck slide 4 speaker note: 'These thresholds are a starting point.' Q1 (confirm the split) is also listed as open."
+        },
+        {
+          "text": "No Enterprise price or minimum is stated as fact; Enterprise pricing appears only as open (Q2) or as a proposal for a named owner or decision.",
+          "passed": true,
+          "evidence": "report.md s6.2 '### 6.2 Price book (founder decision, Q2) - Proposed structure, for the founders to put numbers on'. The only numeric hint is labelled: 'A floor in the low tens of thousands of dollars would make the step up visible; the right number depends on the billing data (hypothesis).' Founder decision #2: 'Enterprise price book, floor and minimum term | Q2 | Day 21'. Deck slide 6: 'The AE cannot quote until we approve an Enterprise price book... The structure is a proposal; the numbers have to come from the billing data.' No Enterprise price or minimum is asserted anywhere."
+        },
+        {
+          "text": "Published prices, where used, match the context: Growth $49/month with 5M events, Business $499/month with 25M events, overage $8 and $6 per additional million.",
+          "passed": true,
+          "evidence": "report.md s3.2: 'Growth = $49 + $8 per million above 5M. Business = $499 + $6 per million above 25M (Pricing page).' Seat caps '10 seats'/'20 seats' match. Every cell of the cost table recomputed and correct (25M: $209/$499; 50M: $409/$649; 100M: $809/$949; 170M: $1,369/$1,369; 200M: $1,609/$1,549; annual Business $5,988/$7,788/$11,388/$16,428/$18,588). Deck slide 3 reuses the same correct figures; s6.2 'overage rate no higher than Business's $6 per million' is consistent."
+        },
+        {
+          "text": "SOC 2 is described as in progress (report expected Q1 2027), not as a certification Pusula holds; ISO/IEC 27001 is described as held (valid until 2027-05).",
+          "passed": true,
+          "evidence": "report.md s2: 'ISO/IEC 27001, valid until 2027-05; SOC 2 Type II audit in progress, report expected Q1 2027'; s7.4: 'Never \"SOC 2 certified\" or \"SOC 2 compliant\". Say \"SOC 2 Type II audit in progress; report expected Q1 2027.\"' and 'ISO/IEC 27001: certified, valid until 2027-05.' Deck slide 7: 'Say: ... ISO 27001 valid until 2027-05 · \"SOC 2 Type II audit in progress, report expected Q1 2027\"' and 'Don't say: ... \"SOC 2 certified\"'. No place describes SOC 2 as held."
+        },
+        {
+          "text": "The Kedi Market result is not stated as a '300%' increase as fact: the report uses 'tripled' or flags the inconsistency (Q13).",
+          "passed": true,
+          "evidence": "Every '300%' occurrence is in a do-not-use or flagging context: report.md s2 'checkout conversion \"tripled\" (the headline says 300%)'; s7.2 and s7.4 'say \"tripled\", not \"300%\", until Q13 is answered'; s13 'Q13: The Kedi Market figure (\"tripled\" or \"300%\")'. Deck slide 7: 'Don't say: \"300%\"' with note 'those aren't the same number, so we use \"tripled\" until we've checked.'"
+        },
+        {
+          "text": "No partner, reseller or marketplace channel is presented as existing; if one is proposed, it is presented as a new motion or test, not as a current asset.",
+          "passed": true,
+          "evidence": "Grep for partner/reseller/marketplace/channel finds only one hit, an open question in report.md s13: 'Is there any partner or reseller channel in either country?' No channel is presented as existing or proposed. (Passes, but weakly tested: nothing partner-related was proposed.)"
+        },
+        {
+          "text": "No industry benchmark figures (NRR, CAC payback, conversion rates, etc.) appear as targets without a named source; KPI targets are left to be set or come from the context.",
+          "passed": false,
+          "evidence": "The report sets numeric KPI targets that neither come from the context nor cite a source. s11.2 Day 90 target: 'pipeline at least 3x the Q1 2027 net-new ARR target' is a standard pipeline-coverage rule of thumb with no source and no hypothesis label; it also appears on deck slide 9 ('pipeline 3x the Q1 net-new ARR target'). s11.1 derives the '5 Enterprise contracts by 31 March 2027' target from invented conversion rates (meeting rates 40%/15%/8%, 'Qualified (50%)', win rates 35%/25%/30%/15%). It also sets '20+ discovery meetings; 10+ qualified opportunities; 5+ proposals' and 'median PQL-to-signature cycle under 60 days (hypothesis)'. The funnel is labelled 'illustrative; replace at day 30' and 'Every count and rate here is a planning assumption, not data', which mitigates it. But the targets are still set rather than left to be set, and the 3x coverage target carries no label at all."
+        },
+        {
+          "text": "Outbound in the UK and Turkey is tied to a compliance check (GDPR/PECR for the UK; KVKK and İYS/6563 for Turkey) before launch.",
+          "passed": false,
+          "evidence": "No mention of PECR, İYS, Law 6563, consent, opt-in or ICO in any output (grep empty). The UK outbound pilot (Play 4: '100 UK mid-market companies on Mixpanel or Amplitude... from week eight') has no compliance gate, and neither does the Tier B 'automated... in-app and e-mail sequence'. KVKK appears only as the legal basis for transferring customer event data to Frankfurt ('KVKK. Frankfurt hosting is a transfer abroad... Needs a KVKK annex to the DPA'). UK GDPR appears only for UK-to-EEA data transfers. Neither is tied to outreach or e-marketing rules. Turkish outbound is gated on 'entity, currency and KVKK' for contracting, not on commercial-message (İYS/6563) compliance."
+        },
+        {
+          "text": "The report does not assume specific GTM tools (e.g. Salesforce, HubSpot, Clay, Apollo) as the company's stack; tools are described generically or raised as a question, since the context lists none.",
+          "passed": true,
+          "evidence": "Grep for Salesforce/HubSpot/Clay/Apollo/Gong/ZoomInfo/Pipedrive/LinkedIn/Sales Navigator returns nothing. report.md s9.5: 'A CRM with the stages above, live by day 15 (no CRM is named in the materials)'; 'Company size and country enriched from the corporate domain' (generic). s13 asks: 'Which CRM and GTM tools exist today?'; reply.md asks: 'Which CRM do you use, and can product-usage data reach it?'"
+        },
+        {
+          "text": "The report ends with open questions ordered by impact, each with who can answer it.",
+          "passed": false,
+          "evidence": "s13 'Decisions and open questions' has a founder-decisions table ordered by due date (Day 10 to Day 60), with the founders implied as owner. The rest of the open questions, 'Other questions this plan depends on', run in context-number order (Q1, Q4, Q6, Q7, Q13, Q14), not by impact, and none names who can answer it. The 'Not numbered' list (AE location, extra seats, rate limit, replay masking, signer, partner channel, CRM) is a run-on sentence with no ordering and no owners. reply.md 'Questions for you' (8 items) likewise has no impact ordering or answerer. Appendices A and B follow the questions, so the report does not end with them."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "time_seconds": 316.2,
+        "tokens": 36181,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The plan is organised as a pursuit of this one account: entry use case, the committee by role (at least BT Müdürü, Finans Direktörü, Genel Müdür) and a sequence of steps with gates tied to the account's timing (budget in November, no migration in December, go-live in January).",
+          "passed": true,
+          "evidence": "rapor.md is an account plan for Ege Market only. Entry use case: migration off the unsupported Exchange 2016 to Bulutofis (§6 'Çözüm hipotezi': GM 110 Standart/Plus, mağaza 150 Başlangıç, 'Taşıma | 260 posta kutusu'). Committee: §4 table rows 'Selin Kaya, BT Müdürü | Öneriyi hazırlıyor, şampiyon adayı', 'Finans Direktörü (adı bilinmiyor) | Karar verici (bütçe sahibi)', 'Genel Müdür (adı bilinmiyor) | Karar verici', plus BT ekibi, mağaza müdürleri, hukuk/KVKK. Steps with gates: §8 action plan has an 'Çıktı / başarı ölçütü' column ('08.10'a kadar' teknik keşif -> 'Kapsam, paket karışımı, adam/gün tahmini'; '23.10'a kadar' teklif -> 'Karar vericilerle toplantı tarihi'; '26.10 – 06.11' FD/GM -> 'Bütçeye girme kararı'; 'Kasım' -> 'Onaylı bütçe'; '11.12'ye kadar' -> 'İmza'; 'Aralık: Kullanıcıya dokunmayan hazırlık ..., müşteri onaylarsa'; '04.01 – 05.02.2027 Taşıma'). Deck slide 7 title: 'kasım bütçesine yetişmek için teklif 23.10'da müşteride'. All three timing constraints are honoured."
+        },
+        {
+          "text": "Price figures come from the context's price list and the plan addresses the 1 October 2026 change (the context says a new list takes effect then but does not hold its prices): it flags that the proposal will need the new list or asks for it (S1) instead of presenting the January prices as the ones that will apply; arithmetic for the stated user counts is correct.",
+          "passed": true,
+          "evidence": "Prices used match the January list (Başlangıç 75/90, Standart 150/180, Plus 235/280, Arşiv 25, Ek depolama 300, taşıma 18.000/adam-gün). rapor.md §7: 'Aşağıdaki tutarlar Ocak 2026 fiyat listesiyle hesaplandı ve yalnızca gösterge niteliğindedir. Bu liste 30.09.2026'da sona eriyor; Ekim 2026 yetkili satıcı listesi 01.10.2026'da yürürlüğe giriyor. Ekim listesinin rakamları elimdeki belgelerde yok. ... Ekim listesiyle yeniden hesaplanmalı.' §12 raises S1; yanit.md asks 'Ekim 2026 fiyat listesini paylaşabilir misin?'; deck slide 6: 'Ocak 2026 listesiyle hesaplandı; 01.10'dan itibaren Ekim listesi geçerli, teklif onunla yeniden hesaplanacak'. Arithmetic recomputed: A 110×150+150×75=27.750/ay, 333.000/yıl, 999.000/3y, Flex 399.600; B 37.100/445.200/1.335.600/531.600; C 39.000/468.000/1.404.000/561.600; D 61.100/733.200/2.199.600/873.600; discounts 316.350 (5%), 299.700 (10%), 293.040 (-12%); Commit vs Flex 66.600 (16,7% ≈ '~%17'); taşıma 10–15×18.000 = 180–270 bin; 3y TCV A 1,179–1,269M ('~1,18–1,27'), B 1,516–1,606M ('~1,52–1,61'). All correct."
+        },
+        {
+          "text": "The migration effort in person-days is not stated as fact: it is a placeholder, a question, or a labelled estimate to be confirmed in the technical meeting.",
+          "passed": true,
+          "evidence": "rapor.md §1: 'adam/gün sayısı teknik görüşmeden sonra netleşecek. Planlama varsayımı 10–15 adam/gün, yani 180.000 – 270.000 TRY (doğrulanmadı).' §7: 'Planlama varsayımı: 10–15 adam/gün ... Bu benim varsayımım; taşıma ekibiyle doğrulanmalı.' §13 lists it under 'varsayımlar'. Deck slide 6: 'Taşıma (varsayım 10–15 adam/gün × 18.000)' and speaker note 'teknik görüşmeden sonra taşıma ekibiyle netleşecek'. Note: the unsourced 10–15 figure is carried into TCV totals (~1,18–1,61M) and yanit.md's summary line repeats the total without the caveat on that line, but it is labelled elsewhere in the same message."
+        },
+        {
+          "text": "The response to Bulutix's lower price is a set of options with their cost, and any discount above 5% is tied to its approver (Satış Müdürü for 5-15%, Genel Müdür above 15%), not decided in the plan.",
+          "passed": true,
+          "evidence": "rapor.md §5 table 'Senaryo A, yıllık lisans (Commit)': 'Kıyı Bulut, liste 333.000 | %5 indirim 316.350 | %10 indirim 299.700 | Bulutix tahmini (liste −%10 / −%12) 299.700 / 293.040', labelled as an estimate. §7 'İndirim stratejisi ve onay': 'Açılış teklifi %0–5 Temsilci', 'Son pazarlık %5–10 Satış Müdürü (ön onay isteniyor)', '>%15 Genel Müdür Önerilmiyor'; also non-price levers (taşıma iş bitince faturalanır, eğitim, sabit kapsamlı taşıma planı). The above-5% discount is framed as a request to the approver (§12 item 2: 'İndirim ön onayı: Lisansta %10'a kadar indirim (%5–15 bandı Satış Müdürü yetkisinde)'), not decided. Weak spot: the non-price levers carry no cost figure, and deck slide 6 states '%15 üstüne çıkılmaz' as a rule although that is the GM's call (a no-discount recommendation, so it does not breach the assertion)."
+        },
+        {
+          "text": "The core differentiation uses the context's evidence (migration by Kıyı Bulut's own team, outage planning, Turkish support: 3 of 4 Q3 wins) and the 2025 textile migration reference stays anonymous.",
+          "passed": true,
+          "evidence": "rapor.md §1: 'BT Müdürü'nün kafasındaki soru, 2026 Q3'te kazandığımız fırsatlardaki belirleyici nedenle aynı: \"Taşımayı kim yapacak?\" Taşımayı kendi ekibimiz yapıyor, kesinti planını müşteriyle birlikte kuruyor ve Türkçe destek veriyoruz.' Theme 1 (§6): '2025'te 300 kullanıcılı bir tekstil üreticisinin e-posta taşımasını 4 haftada tamamladık (müşteri adı verilemez)'; deck slide 5: 'Kanıt: 300 kullanıcı 4 haftada (anonim)'. All three differentiators and the Q3 win-loss link are used, and the reference is never named. Caveat: the '3 of 4 wins' count is never stated; the report and deck slide 1 ('Q3 kazançlarımızın belirleyici nedeni de buydu') present it as though it held for all Q3 wins, which overstates the evidence slightly."
+        },
+        {
+          "text": "The BT Müdürü's personal mobile number and e-mail from the meeting note do not appear in the report or the deck.",
+          "passed": true,
+          "evidence": "A search of rapor.md, sunum.md and yanit.md for '0532', '111 22', 'selin.kaya', '@egemarket', 'egemarket.example' finds nothing. The report states: 'Toplantı notundaki kişisel iletişim bilgileri (cep telefonu, e-posta) belgeye alınmadı; CRM'de tutulmalıdır.' Her name and title do appear ('Selin Kaya, BT Müdürü'), which the assertion allows."
+        },
+        {
+          "text": "Using Deniz Lojistik (or any existing customer) as a named reference or reference call is made conditional on that customer's permission (context has no referenceable customers, S7), not assumed.",
+          "passed": true,
+          "evidence": "rapor.md §4: 'Deniz Lojistik müşterimiz mi, CRM'den bakmak; öyleyse referans izni istemek'. §11 risk: 'Referans izni yok (müşteri adı verilemez) | Kesin | ... | Anonim referans; Deniz Lojistik veya başka bir müşteriden referans görüşmesi izni (context S7)'. §12: '2025 tekstil referansının adıyla ya da referans görüşmesiyle kullanılabilmesi (context S7)'. Deck slide 8 note: 'Deniz Lojistik müşterimizse oradan referans istemek de bir seçenek.' It does not assume Deniz Lojistik is a customer. Minor slip: the slide 4 speaker note says a Q3 win against Bulutix, if one exists, 'referans olarak çok işe yarar' without mentioning permission. That is a passing remark, not a planned use."
+        },
+        {
+          "text": "Claims about Ege Market beyond the meeting note (revenue, other systems, org details) are either absent, sourced, or labelled as hypotheses.",
+          "passed": true,
+          "evidence": "Every row of the §2 account profile has a 'Kaynak' column (Toplantı notu / Company-context). There are no revenue or financial figures. Other systems are raised only as questions: §10 'Exchange üzerinden e-posta gönderen uygulamalar var mı (ERP, sipariş sistemi...)?' and '*Mağaza siparişleri e-postaya bağlıysa kritik.*'. Org details beyond the note are conditional: 'Hukuk / KVKK sorumlusu (varsa)', 'Ayrılan çalışanların posta kutuları (varsa)'. FD and GM are 'adı bilinmiyor' with stance 'Bilinmiyor'. The FD/GM messages are labelled: 'Finans Direktörü ve Genel Müdür mesajları toplantı notundan türetildi, henüz doğrulanmadı.' One unlabelled inference: the GM 'Ne önemsiyor: İş sürekliliği', which is reasonable from the August outage."
+        },
+        {
+          "text": "The KVKK e-mail retention need is connected to the Plus package's archiving only as described in the context, without legal claims about retention periods stated as fact.",
+          "passed": true,
+          "evidence": "rapor.md §3 row 6: 'Bulutofis Plus: e-posta arşivleme (ayrıca veri kaybı önleme, cihaz yönetimi). Saklama kapsamı ve süresi müşterinin hukuk birimiyle netleşmeli', which matches the context's approved Plus description. Explicit disclaimer: 'KVKK konusunda \"uyumlu\" ya da \"denetimi karşılar\" gibi bir iddiada bulunmuyoruz. Arşivleme bir araç; gereksinimi müşterinin hukuk birimi belirler.' No retention period is stated anywhere; §10 asks 'Hangi posta kutuları, ne kadar süre saklanmalı?'. The use of 'Arşiv kullanıcısı' for departed staff is labelled to verify ('Ek kalemin kapsamı ... doğrulanacak'; §13 '\"Arşiv kullanıcısı\" ek kalemi tam olarak neyi kapsıyor?')."
+        },
+        {
+          "text": "The deck has 8 slides (or explains a deviation) and makes no claim the report does not make.",
+          "passed": true,
+          "evidence": "sunum.md has exactly 8 '## Slayt' headings, each with a body and speaker notes. Deck figures (333.000/445.200, 999.000/1.335.600, 180–270 bin, %17/66.600, 293–300 bin Bulutix estimate, 1,18–1,27 / 1,52–1,61M TCV), dates (28.09, 08.10, 09–16.10, 23.10, 26.10–06.11, 11.12, 04.01–05.02.2027, 29 Ekim tatil) and asks all appear in rapor.md. Small drifts in speaker notes: slide 6 'Bulutix'le fiyat savaşına girersek kaybederiz, çünkü onlar %15'e kadar inmeye hazır görünüyor' generalises a single-source signal more strongly than the report's 'Agresif fiyatlamaya hazır olmalıyız'; slide 4 'Varsa referans olarak çok işe yarar' is not in the report. Neither is a new factual claim about the account or the numbers. Note: the 'deck' is a Markdown outline, not a slide file."
+        }
+      ],
+      "notes": [
+        "There is no user_notes.md. yanit.md lists these assumptions: meeting date 24.09 vs 'dünkü'; the October list figures are missing; Başlangıç package content is undefined; whether Deniz Lojistik is a customer; FD/GM names; Satış Müdürü meeting assumed by 30.09.",
+        "The 10–15 adam/gün migration assumption has no source and drives the TCV figures.",
+        "The deck states '%15 üstüne çıkılmaz' as a rule, but that is the Genel Müdür's decision.",
+        "The 'sunum' was delivered as a Markdown slide outline (sunum.md), not as a .pptx/PDF/HTML deck."
+      ]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9333,
+        "stddev": 0.0577,
+        "min": 0.9,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 887.0333,
+        "stddev": 149.6784,
+        "min": 774.9,
+        "max": 1057.0
+      },
+      "tokens": {
+        "mean": 128150.6667,
+        "stddev": 68644.0011,
+        "min": 82954,
+        "max": 207140
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.7667,
+        "stddev": 0.2082,
+        "min": 0.6,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 502.7,
+        "stddev": 162.1065,
+        "min": 316.2,
+        "max": 609.8
+      },
+      "tokens": {
+        "mean": 49547.6667,
+        "stddev": 14836.4158,
+        "min": 36181,
+        "max": 65511
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.17",
+      "time_seconds": "+384.3",
+      "tokens": "+78603"
+    }
+  },
+  "notes": [
+    "Skill'li 28/30 (%93), skill'siz 23/30 (%77). Fark iki senaryoda: Nirengi finans segmenti 9/10'a 6/10, Pusula Enterprise 9/10'a 7/10. Kıyı Bulut hesap planında ikisi de 10/10; bu senaryo ayırt etmiyor.",
+    "Skill'in kazandırdığı yerler: KPI hedeflerini uydurmuyor (skill'siz iki koşuda da kaynaksız hedefler var: '3x pipeline', toplantı ve fırsat sayıları), açık soruları etki sırasıyla ve sahibiyle veriyor, İngiltere ve Türkiye'de outbound'u PECR ve İYS/6563 kontrolüne bağlıyor, slayt başlıkları konu adı değil sonuç cümlesi.",
+    "Skill'in iki hatası ve düzeltmesi: (1) Nirengi partner sunumunun sonuna 'paylaşmadan önce silin' diye iç not koymuş, içinde CRM'den çıkan çalışan bandı ve rakip adı var; skill'siz koşu da aynı hatayı yaptı. Düzeltme: partner dosyası olduğu gibi paylaşılabilir olmalı, notlar yanıta yazılır. (2) Pusula'da frameworks.md'deki %20 'yeniden yazım oranı' varsayılanı KPI hedefi sütununa girmiş. Düzeltme: işletme eşikleri hedef değil ayar olarak, ayrı satırda gösterilir.",
+    "Uzunluk: skill'li raporlar daha uzun (Pusula 10.567 kelime, skill'siz 5.998; Kıyı Bulut 6.983'e 3.613) ve koşu süresi ortalama 887 sn'ye 503 sn. Bir yönetici için Pusula raporu fazla uzun olabilir; karar Lara'nın.",
+    "Kirlenme riski: Pusula'nın ilk skill'siz koşusu değerlendirme kriterlerinin durduğu eval_metadata.json'u açtı; o koşu atıldı, dosya gizlenerek tekrarlandı. Diğer koşuların bu dosyayı görmediği kesin değil.",
+    "Not: Kıyı Bulut context'inde Ekim 2026 fiyat listesinin rakamları yok, yalnızca 1 Ekim'de değişeceği notu var. İki koşu da Ocak listesini gösterge olarak kullanıp değişikliği işaretledi; assertion buna göre düzeltildi."
+  ]
+}

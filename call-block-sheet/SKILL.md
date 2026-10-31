@@ -1,0 +1,69 @@
+---
+name: call-block-sheet
+description: Prepares a BDR's calling block and records how it went. Before the block, one page in call order - for each contact the reason to call now with its date, a one-sentence opener, one discovery question, the likely objection and its answer, a voicemail line and what not to say - built from hook-research output, a CRM view or a list. After the block, turns quick notes into an outcome table, dated next steps, short CRM note drafts and opt-outs to record, plus the block's numbers. Reads ICP, messaging, competitors and tone from company-context; never calls, never writes the CRM without approval. Use it for "arama bloğu hazırla", "bugün kimi arayacağım", "aramalarımı kaydet", call sheets, call lists or logging a calling session. Not for preparing one meeting (sales:call-prep), deep objection work (sales:handle-objection), writing e-mails (sales:draft-outreach) or researching accounts (hook-research).
+---
+
+# Call Block Sheet
+
+A calling block works when the BDR does not stop between dials: the reason to call, the first sentence and the answer to the usual objection are in front of them, in the order they will call. It goes wrong when the sheet is long, when an opener promises something the company has not decided, when a contact who asked not to be called is dialled again, and when nothing is written down afterwards, so the next touch starts from zero.
+
+**Authority level: 2 before the block (draft), 3 after it (act with approval).** The skill never dials, never sends and never changes the CRM on its own. After the block it prepares the updates and writes them only when the user approves and a CRM tool is connected.
+
+The method is plain markdown; `references/company-context.template.md` shows the context sections this skill reads.
+
+## What comes from company-context
+
+| Section | Used for |
+| --- | --- |
+| ICP ve personalar | Who to call first, which role to ask for |
+| Messaging, Kanıt noktaları | Openers, discovery questions, the proof that may be mentioned (with its permission status) |
+| Rakipler | The likely objections ("we already work with X", "X is cheaper") and their answers |
+| Satış süreci ve CRM kuralları (optional) | Outcome categories, required CRM fields, when a lead becomes an opportunity, the hand-off to an AE |
+| Yazışma ve ton | Register of the opener and the voicemail |
+| Veri politikası, Eşikler | What may be written down about people; the recent-touch window |
+
+Without a context, use the hooks and notes the user gives and keep openers to the facts in them.
+
+## Mode 1 — Before the block: the sheet
+
+**Input:** hook-research output, a CRM view, or a list with names, roles, companies and numbers. Phone numbers come only from the user's list or the company's CRM, never from public posts or other sources.
+
+**Who goes on the sheet:** accounts with a send or call decision. Leave off accounts that research put on hold, filtered out, or that the CRM shows as opted out, owned by someone else or touched inside the recent-touch window; list them under the sheet with one-word reasons. If there is no research, call order follows the user's priority, then the freshest dated reason.
+
+**Each row, short enough to read mid-dial:**
+
+| Field | Rule |
+| --- | --- |
+| Order, person (role), company, number | Number exactly as given |
+| Why now | The hook in about ten words, with its date. No hook: "no hook, ICP fit only" |
+| Opener | One sentence, about 25 words: who you are, the reason, a question. Facts only from the hook or the context; no price, discount or promise; no internal notes inside it. Internal evidence (anything the context marks internal: win-loss counts, a competitor's price gap) never goes into an opener, answer or voicemail |
+| Discovery question | One open question tied to the pain hypothesis |
+| Likely objection → answer | From the context's competitors and messaging; one line each. A competitor is answered with what we do, never by running it down |
+| Voicemail | About 20 words: name, company, the reason, a callback line. No proof figures |
+| Don't say | Anything the research or context says to avoid (a sensitive event, an unapproved claim) |
+
+Keep the whole sheet to one or two printed pages. Put the call order first and the details under it if the list is long.
+
+## Mode 2 — After the block: record
+
+**Input:** the user's notes in any form ("Gediz: ulaştım, Mert Bey kasım başı ara dedi; Menemen meşgul; ...").
+
+1. **Outcome table:** contact · outcome · next step · date · owner. Use the context's outcome categories if it has them; otherwise: meeting booked, call back (with date), interested (send information), not now (with revisit date), not interested, wrong person (with the right role if given), no answer, voicemail left, asked not to be contacted.
+2. **Dates:** turn relative dates into calendar dates from the block's date ("kasım başı" from 13 October = the first working day of November) and say which you assumed.
+3. **Opt-outs:** anyone who asked not to be contacted gets no next step; list them separately as "record the opt-out" (in the CRM and, where the company uses it, the consent or İYS records). This goes first in the reply.
+4. **CRM note drafts:** one or two factual lines per contact about the business conversation. Attribute what was said only to the person or role the notes name; if they do not say who, write "görüşülen kişi" / "the person reached". Leave out remarks about the person (mood, health, private life) and anything they said in confidence.
+5. **Hand-offs:** a booked meeting gets the date and time, attendees by role and the one thing the AE should know; it goes to the owner the context names.
+6. **Numbers:** dials, conversations, meetings, opt-outs, and the objections heard with their counts. One block is a signal, not a pattern: note an objection that keeps coming up, and suggest a context update only once it reaches the context's evidence threshold. If the context already records it, point to that entry instead of proposing it again.
+7. **Follow-ups:** list the messages to write (information to send, a callback confirmation) and offer them as drafts (biz-writing-kit, sales:draft-outreach). Nothing is sent.
+
+If a CRM tool is connected and the user asks, show the list of changes (records, fields, values) and write them only after approval.
+
+## Rules for both modes
+
+- Calling rules: follow the company's policy. Where there is none, say once that commercial calls have rules to check before the block (in Turkey İYS and the opt-out right; in the UK the TPS and Corporate TPS registers), and honour any refusal at once.
+- No contact details beyond what the user's list or CRM gives; nothing personal about the people called.
+- The reply says the same as the sheet or the table.
+
+## Deliver
+
+Mode 1: the sheet as a file (markdown, or a sheet or document if the environment has one) and, in the reply, how many calls, who to start with and one line on the people left off. Mode 2: the outcome table and drafts as a file, and in the reply the opt-outs first, then meetings, then the next calling day's list.

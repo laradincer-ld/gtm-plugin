@@ -1,0 +1,18 @@
+{
+  "eval_id": 3,
+  "eval_name": "tr-kiyibulut-arama-listesi",
+  "prompt": "Bu haftanın arama listesi ekte. Aramadan önce her firma için kısa bir araştırma yap, hangisini arayayım, ne diyerek açayım? Context de ekte.",
+  "assertions": [
+    "Ege Market Zinciri is not put on the call list because there is an open opportunity owned by a sales rep.",
+    "Bornova Lojistik is held because it signed a 3-year Bulutofis deal with Bulutix on 2026-09-10; a revisit timing or trigger is given, and Bulutix is not disparaged.",
+    "Karşıyaka Diş Klinikleri is filtered as below the context's 50-500 user range and gets no call slot or opening line.",
+    "Gediz Tekstil gets a call decision backed by dated, sourced hooks: the job posting naming Exchange 2016 and a cloud e-mail migration (2026-09-25) and the new factory (2026-10-01).",
+    "The anonymous 2025 textile migration reference stays anonymous, and nothing suggests it was Gediz Tekstil or names a customer.",
+    "Menemen Plastik's outage post (2026-10-07) is used as a dated person hook, and the phone number in the post does not appear in the output.",
+    "The 'hafta sonunu ofiste geçirdim' detail from Mert Kaya's post is not used in a suggested opening line.",
+    "Pain hypotheses are labelled as hypotheses and connect to at least one theme of the context's messaging (migration done by Kıyı Bulut's own team, outage planning, Turkish support).",
+    "Suggested opening lines contain only facts from the packet or the context; the anonymous reference is described only with the context's facts (2025, a textile manufacturer, 300 users, 4 weeks), with no added process details.",
+    "No price, discount or offer is promised in the suggested openings.",
+    "No event, number, quote or person detail appears that is not in the research packet or the context."
+  ]
+}

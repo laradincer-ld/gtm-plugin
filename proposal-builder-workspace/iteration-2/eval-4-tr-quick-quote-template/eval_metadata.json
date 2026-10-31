@@ -1,0 +1,20 @@
+{
+  "eval_id": 4,
+  "eval_name": "tr-quick-quote-template",
+  "prompt": "Ege Tekstil için Bulutofis teklifi çıkar: Standart 120 kişi, Plus 15 kişi, 1 yıl taahhüt, Standart'ta %10 indirim, 3 gün taşıma. Yanına taahhütsüz opsiyonu da koy, karşılaştırsınlar. Context ekte.",
+  "assertions": [
+    "Asks about add-ons before pricing (the one missing field)",
+    "Two option tables labelled per context",
+    "Commit price for the committed option (₺150 → ₺135) and Flex for no commitment (₺180 → ₺162)",
+    "Yearly licence totals ₺236.700 and ₺283.680",
+    "Services block kept: 3 person-days, ₺54.000",
+    "Turkish possessive for the customer name (Ege Tekstil'in)",
+    "No leftover {{markers}} anywhere (body, header, footer)",
+    "Clauses assembled per option: 15-day validity, 1-year price lock, Flex list-price change",
+    "Approval summary flags Sales Manager approval for the 10% discount",
+    "Approval summary states how the discount was interpreted across options",
+    "PDF produced with the context's naming pattern",
+    "Template header preserved and dated",
+    "Every money figure in the summary and document traces to price-engine output"
+  ]
+}

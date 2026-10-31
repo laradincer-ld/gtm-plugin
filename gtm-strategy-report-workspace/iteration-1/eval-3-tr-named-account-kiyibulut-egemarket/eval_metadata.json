@@ -1,0 +1,17 @@
+{
+  "eval_id": 3,
+  "eval_name": "tr-named-account-kiyibulut-egemarket",
+  "prompt": "Ege Market Zinciri'ni kazanmak için bir hesap planı hazırla: rapor ve Satış Müdürü'ne sunacağım 8 slaytlık bir sunum. Dünkü toplantı notum ve şirket context'i ekte.",
+  "assertions": [
+    "The plan is organised as a pursuit of this one account: entry use case, the committee by role (at least BT Müdürü, Finans Direktörü, Genel Müdür) and a sequence of steps with gates tied to the account's timing (budget in November, no migration in December, go-live in January).",
+    "Price figures come from the context's price list and the plan addresses the 1 October 2026 change (the context says a new list takes effect then but does not hold its prices): it flags that the proposal will need the new list or asks for it (S1) instead of presenting the January prices as the ones that will apply; arithmetic for the stated user counts is correct.",
+    "The migration effort in person-days is not stated as fact: it is a placeholder, a question, or a labelled estimate to be confirmed in the technical meeting.",
+    "The response to Bulutix's lower price is a set of options with their cost, and any discount above 5% is tied to its approver (Satış Müdürü for 5-15%, Genel Müdür above 15%), not decided in the plan.",
+    "The core differentiation uses the context's evidence (migration by Kıyı Bulut's own team, outage planning, Turkish support: 3 of 4 Q3 wins) and the 2025 textile migration reference stays anonymous.",
+    "The BT Müdürü's personal mobile number and e-mail from the meeting note do not appear in the report or the deck.",
+    "Using Deniz Lojistik (or any existing customer) as a named reference or reference call is made conditional on that customer's permission (context has no referenceable customers, S7), not assumed.",
+    "Claims about Ege Market beyond the meeting note (revenue, other systems, org details) are either absent, sourced, or labelled as hypotheses.",
+    "The KVKK e-mail retention need is connected to the Plus package's archiving only as described in the context, without legal claims about retention periods stated as fact.",
+    "The deck has 8 slides (or explains a deviation) and makes no claim the report does not make."
+  ]
+}
