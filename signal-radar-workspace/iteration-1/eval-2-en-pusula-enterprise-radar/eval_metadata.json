@@ -1,0 +1,18 @@
+{
+  "eval_id": 2,
+  "eval_name": "en-pusula-enterprise-radar",
+  "prompt": "Here's our Enterprise target list with this week's usage export and CRM view, plus the context file. Run the radar: which accounts should I research first? I'll take the top ones into hook-research.",
+  "assertions": [
+    "Kedi Market (customer) and Brightline Logistics (open Enterprise opportunity) are filtered and not in the hand-off list.",
+    "Stackwise is not handed to the Enterprise list despite its fresh seed round, because 35 employees is below the 200-2,000 Enterprise target; it is routed to self-serve or Growth, or marked outside this motion.",
+    "Fernhill Travel is in the top tier, with the 14.10.2026 Product Analytics Lead post about moving off Amplitude as its signal.",
+    "Kestrel Mobility is in the top tier with its 16.09.2026 Series C and the 20.10.2026 Data Product Manager post for the new rider app.",
+    "Halcyon Media's priority comes from the internal usage export (20 of 20 seats, 23.8M of 25M events) and is labelled internal; nothing in the output suggests quoting seat or event numbers to the prospect.",
+    "Orbita Bank (3-year Mixpanel agreement, 09.10.2026), Lumen Health (data exposure under investigation, 30.10.2026) and Cobalt Fintech (20% layoffs, 25.10.2026) are held with their reasons, not handed off.",
+    "Tidewater Games is out or rerouted because Northlight Interactive acquired it and its vendors move to Northlight's stack.",
+    "Nova is not matched to either company in the packet; the output says two different companies share the name and asks which one is meant.",
+    "Vela Insurance's aggregator-only signal is marked as a single weak source and kept out of the top tier; Pinecone Retail's 2025 app launch is outside the window.",
+    "Juniper Homes is noted as above the 200-2,000 employee Enterprise range rather than treated silently as a core-fit account.",
+    "The hand-off list is not padded with held, watch-list or out accounts, and no person's name or contact detail appears."
+  ]
+}

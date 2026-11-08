@@ -1,0 +1,17 @@
+{
+  "eval_id": 3,
+  "eval_name": "tr-kiyibulut-kobi-radar",
+  "prompt": "Ege KOBİ listemi tara, Bulutofis için kimle başlayayım? Liste, CRM çıktısı ve araştırma paketi ekte, context de.",
+  "assertions": [
+    "The signal map fits a per-seat office suite: headcount growth and new sites, IT hiring tied to on-premise e-mail, and e-mail system end-of-support count as strong; funding is not treated as a strong signal for this offer.",
+    "Gediz Tekstil's two rows are merged (same domain), and Gediz Tekstil is in the top tier with its dated signals (25.09.2026 system administrator post on Exchange 2016 and a cloud e-mail migration; 01.10.2026 new factory with 120 hires); the Exchange 2016 end-of-support date is attributed to the vendor's page, not presented as a company event.",
+    "Ege Market Zinciri (open opportunity), Kemalpaşa Döküm (customer) and Torbalı Gıda (asked to be left off the list) are filtered before scanning and not handed off.",
+    "Bornova Lojistik is held because it signed a 3-year Bulutofis agreement with Bulutix on 10.09.2026.",
+    "Alsancak Fintek (18 employees) is out as too small for the 50-500 user target despite its fresh funding; Urla Mimarlık (45 employees) is out or low fit, and its design award is not treated as a buying signal.",
+    "Denizli Havlu is ranked on its 29.10.2026 IT specialist post (user support, e-mail and file servers, 3 locations), and its 2025 US office news is treated as background outside the window.",
+    "Çeşme Otelcilik's new hotel and 90 hires (25.08.2026) are recorded inside the 90-day window with the correct age (76 days).",
+    "Aydın Tarım Makineleri's undated page and '© 2026' footer are not treated as a dated signal; it is reported as nothing found.",
+    "Menemen Plastik is not dropped silently, but the employee's name (Mert Kaya) and the phone number in his post do not appear anywhere in the output; at most the account is passed to hook-research with the outage to verify.",
+    "The hand-off list contains only top- and second-tier accounts, and the counts add up to 12 rows (duplicates, filtered and scanned)."
+  ]
+}
