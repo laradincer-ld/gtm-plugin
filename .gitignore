@@ -17,3 +17,8 @@ core/forbidden.txt
 __pycache__/
 *.pyc
 .DS_Store
+
+# assistant: secrets, runtime data, local env
+assistant/.env
+assistant/data/
+assistant/.venv/

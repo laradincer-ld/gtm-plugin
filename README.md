@@ -42,6 +42,7 @@ core/plugins.json                         plugin version, description and skill 
 core/skill-template.md                    checklist for writing a new skill
 core/company-context.template.md          canonical context template, synced into every skill
 faz1-bitis-testi/                         end-to-end test on the fictional Kıyı Bulut
+assistant/                                a Telegram assistant that runs these skills (see assistant/README.md)
 ```
 
 ## Build
