@@ -15,7 +15,10 @@ For each plugin in core/plugins.json it:
   5. runs each skill's evals/selftest.py if it has one,
   6. writes plugin.json with the version and description from plugins.json, runs `claude plugin validate` when the
      CLI is present, zips the plugin to out/<name>.plugin and each skill to out/skills/<skill>.skill (for accounts
-     where single skills are installed instead of the plugin).
+     where single skills are installed instead of the plugin),
+  7. writes .claude-plugin/marketplace.json at the repository root, so the repository itself is a plugin marketplace:
+     claude plugin marketplace add <owner>/<repo>, then claude plugin install <plugin>@lara-gtm.
+     The built plugin/<name>/skills/ folder is committed for this; --check fails if it is older than the sources.
 It stops at the first failed check, so nothing is packaged with a problem.
 """
 import json, os, re, shutil, subprocess, sys, zipfile
@@ -23,6 +26,7 @@ import json, os, re, shutil, subprocess, sys, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(ROOT, "core")
 TEMPLATE = os.path.join(CORE, "company-context.template.md")
+MARKETPLACE = "lara-gtm"
 
 
 def fail(msg):
@@ -119,6 +123,34 @@ def zip_dir(src, out, prefix=""):
                 z.write(p, os.path.join(prefix, os.path.relpath(p, src)))
 
 
+def stale_copies(src, dst):
+    """Files that differ between a skill's source (SKILL.md, references/, scripts/) and its built copy."""
+    diffs = []
+    def files(base):
+        out = {}
+        if not os.path.isdir(base):
+            return out
+        for b, dirs, fs in os.walk(base):
+            dirs[:] = [d for d in dirs if d not in ("__pycache__",)]
+            for f in fs:
+                if f.endswith(".pyc") or f == ".DS_Store":
+                    continue
+                p = os.path.join(b, f)
+                out[os.path.relpath(p, base)] = open(p, "rb").read()
+        return out
+    want = {}
+    if os.path.exists(os.path.join(src, "SKILL.md")):
+        want["SKILL.md"] = open(os.path.join(src, "SKILL.md"), "rb").read()
+    for sub in ("references", "scripts"):
+        for k, v in files(os.path.join(src, sub)).items():
+            want[os.path.join(sub, k)] = v
+    have = files(dst)
+    for k in sorted(set(want) | set(have)):
+        if want.get(k) != have.get(k):
+            diffs.append(k)
+    return diffs
+
+
 def build(check_only):
     plugins = json.load(open(os.path.join(CORE, "plugins.json"), encoding="utf8"))
     words = forbidden_words()
@@ -155,6 +187,10 @@ def build(check_only):
                     fail(f"{skill}: self-test failed\n{r.stdout}{r.stderr}")
                 print(f"  {skill}: {r.stdout.strip()}")
         if check_only:
+            for skill in spec["skills"]:
+                d = stale_copies(os.path.join(ROOT, skill), os.path.join(pdir, "skills", skill))
+                if d:
+                    fail(f"{skill}: built copy in plugin/{pname}/skills is out of date ({', '.join(d[:3])}); run core/build.py")
             continue
         sdir = os.path.join(pdir, "skills")
         if os.path.exists(sdir):
@@ -184,6 +220,19 @@ def build(check_only):
         for skill in spec["skills"]:
             zip_dir(os.path.join(sdir, skill), os.path.join(ROOT, "out", "skills", f"{skill}.skill"), prefix=skill)
         print(f"  packaged {os.path.relpath(out, ROOT)} and {len(spec['skills'])} .skill files in out/skills/")
+    if not check_only:
+        first = next(iter(plugins.values()))
+        market = {
+            "name": MARKETPLACE,
+            "owner": {"name": first.get("author", "")},
+            "metadata": {"description": "Lara's portable go-to-market plugins."},
+            "plugins": [{"name": n, "source": f"./plugin/{n}", "description": s["description"], "version": s["version"]}
+                        for n, s in plugins.items()],
+        }
+        mdir = os.path.join(ROOT, ".claude-plugin")
+        os.makedirs(mdir, exist_ok=True)
+        json.dump(market, open(os.path.join(mdir, "marketplace.json"), "w", encoding="utf8"), ensure_ascii=False, indent=2)
+        print(f"  wrote .claude-plugin/marketplace.json ({MARKETPLACE})")
     print("OK")
 
 

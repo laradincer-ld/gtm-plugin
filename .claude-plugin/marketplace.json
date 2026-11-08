@@ -1,0 +1,17 @@
+{
+  "name": "lara-gtm",
+  "owner": {
+    "name": "Lara"
+  },
+  "metadata": {
+    "description": "Lara's portable go-to-market plugins."
+  },
+  "plugins": [
+    {
+      "name": "gtm",
+      "source": "./plugin/gtm",
+      "description": "Portable go-to-market skills for GTM, BDR and KAM work: company context, GTM strategy reports, priced proposals, business writing, pre-outreach account research, calling blocks, and partner co-sell (campaign plans, QBRs, deal registration checks). Company-specific facts live in a separate company-context file, never in the plugin.",
+      "version": "0.8.0"
+    }
+  ]
+}

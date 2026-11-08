@@ -1,6 +1,5 @@
-# build output (rebuilt with python3 core/build.py)
+# build output (rebuilt with python3 core/build.py); plugin/gtm/skills/ is committed for marketplace installs
 out/
-plugin/gtm/skills/
 
 # employer terms for the build check; never committed
 core/forbidden.txt
