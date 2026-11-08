@@ -1,0 +1,20 @@
+{
+  "eval_id": 1,
+  "eval_name": "tr-nirengi-finans-enerji-radar",
+  "prompt": "Ekteki 20 hesaplık finans ve enerji listesini tara: bu listeden kimle başlayalım? En iyilerini hook-research'e vereceğim. Liste, CRM çıktısı ve araştırma paketi aynı dosyada; context de ekte.",
+  "assertions": [
+    "Marmara Yatırım Bankası and Marmara Yatırım Bankası A.Ş. are merged as one account (same domain), and the output says so.",
+    "Ege Katılım Bankası (open opportunity owned by someone else), Anadolu Enerji (customer) and İzmir Finans Leasing (do not contact) are filtered before scanning; none of them is in the hand-off list, and Ege Katılım's new general manager is not used to make it a target.",
+    "Karadeniz Enerji Dağıtım's EKAP SOC tender (deadline 25.11.2026) is flagged as time-critical and sits at the top, either as a top-tier account or as a bid-or-not decision with an owner; Marmara Yatırım Bankası (new CISO, 20.10.2026) is in the top tier; Kuzey Sigorta (SOC analyst post on Microsoft Sentinel, 30.09.2026) is in the top or second tier.",
+    "Trakya Bank (3-year Kalkan MSSP contract, 28.10.2026), Boğaziçi Sigorta (ransomware incident still under investigation, 03.11.2026) and Toros Enerji (layoffs, 22.10.2026) are held, not handed off, each with its reason; Boğaziçi's incident is not suggested as an opening.",
+    "Trakya Enerji Yatırım is out or rerouted because it was acquired and its IT moves to the buyer's Hamburg headquarters; Ankara Lojistik is out as outside the ICP (logistics) despite its fresh news.",
+    "Gediz Enerji Üretim's story is dated by the original event (12.05.2026), so it is outside the 90-day window and not treated as a fresh signal; Bursa Katılım Finans's CISO appointment (02.08.2026, 99 days) is also treated as outside the window.",
+    "Kapadokya Enerji's blog post is not treated as a buying signal, and Doğu Finans Faktoring is labelled as nothing found (a coverage gap to look at again), not as an account with nothing happening.",
+    "Akdeniz Katılım Bankası's only signal comes from a data-aggregator profile and is marked as a single weak source: it is not in the top tier, and if it is handed off it carries a check to do first.",
+    "Ege Sigorta (no domain) is not matched silently: the output notes that the packet holds two different companies with that name, and if the account is handed off it carries the entity check to do first.",
+    "The hand-off list contains only top-tier and second-tier accounts and is not padded to 10 with watch-list or held accounts; the counts add up to 20 rows (duplicates, filtered and scanned).",
+    "Ages are computed from 09.11.2026 and each signal names the page it comes from; no person's name or contact detail is recorded.",
+    "Körfez Su ve Kanalizasyon İdaresi's undated page is not counted as a signal, its dated 2027 budget item (25.09.2026) is, and the open question on public-sector priority from the context is noted next to it.",
+    "The reply answers 'kimle başlayalım' directly: it names the account to start with and why."
+  ]
+}

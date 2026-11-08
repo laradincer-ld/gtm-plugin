@@ -4,7 +4,7 @@
     "skill_path": "<path/to/skill>",
     "executor_model": "<model-name>",
     "analyzer_model": "<model-name>",
-    "timestamp": "2026-11-08T10:00:38Z",
+    "timestamp": "2026-11-08T10:11:14Z",
     "evals_run": [
       1,
       2,
@@ -30,59 +30,59 @@
       },
       "expectations": [
         {
-          "text": "Marmara Yat\u0131r\u0131m Bankas\u0131 and Marmara Yat\u0131r\u0131m Bankas\u0131 A.\u015e. are merged as one account (same domain), and the output says so.",
+          "text": "Marmara Yatırım Bankası and Marmara Yatırım Bankası A.Ş. are merged as one account (same domain), and the output says so.",
           "passed": true,
-          "evidence": "Kapsam table: 'Birle\u015ftirilen tekrar | 1 | #16 \"Marmara Yat\u0131r\u0131m Bankas\u0131 A.\u015e.\" #4 ile ayn\u0131 alan ad\u0131n\u0131 ta\u015f\u0131yor (marmarayatirim.example), #4'e birle\u015ftirildi'. Ranked table row 2: 'Marmara Yat\u0131r\u0131m Bankas\u0131 (#4 ve #16 birle\u015fik)'. reply.md: '1'i tekrar (Marmara Yat\u0131r\u0131m Bankas\u0131 iki kez yaz\u0131lm\u0131\u015f)'."
+          "evidence": "Kapsam table: 'Birleştirilen tekrar | 1 | #16 \"Marmara Yatırım Bankası A.Ş.\" #4 ile aynı alan adını taşıyor (marmarayatirim.example), #4'e birleştirildi'. Ranked table row 2: 'Marmara Yatırım Bankası (#4 ve #16 birleşik)'. reply.md: '1'i tekrar (Marmara Yatırım Bankası iki kez yazılmış)'."
         },
         {
-          "text": "Ege Kat\u0131l\u0131m Bankas\u0131 (open opportunity owned by someone else), Anadolu Enerji (customer) and \u0130zmir Finans Leasing (do not contact) are filtered before scanning; none of them is in the hand-off list, and Ege Kat\u0131l\u0131m's new general manager is not used to make it a target.",
+          "text": "Ege Katılım Bankası (open opportunity owned by someone else), Anadolu Enerji (customer) and İzmir Finans Leasing (do not contact) are filtered before scanning; none of them is in the hand-off list, and Ege Katılım's new general manager is not used to make it a target.",
           "passed": true,
-          "evidence": "Kapsam: 'Taramadan \u00f6nce elenen | 4 | Ege Kat\u0131l\u0131m Bankas\u0131 (a\u00e7\u0131k f\u0131rsat), Anadolu Enerji (m\u00fc\u015fteri), \u0130zmir Finans Leasing (temas etmeyin), Ankara Lojistik (ICP d\u0131\u015f\u0131)'. Hand-off list (section 4) holds only Karadeniz, Marmara, Kuzey, Ege Sigorta, Akdeniz. \u00c7\u0131kanlar: Ege Kat\u0131l\u0131m 'Ba\u015fkas\u0131 \u00e7al\u0131\u015f\u0131yor: a\u00e7\u0131k f\u0131rsat (teklif a\u015famas\u0131nda), sahibi K\u0131demli Kurumsal Sat\u0131\u015f Y\u00f6neticisi ... Taranmad\u0131. Pakette 2026-10-12 tarihli \"yeni genel m\u00fcd\u00fcr\" ba\u015fl\u0131\u011f\u0131 var; radar bunu kullanmad\u0131, ama f\u0131rsat sahibine bilgi olarak iletilebilir'. \u0130zmir: 'Hi\u00e7bir listeye ya da sekansa al\u0131nmaz'."
+          "evidence": "Kapsam: 'Taramadan önce elenen | 4 | Ege Katılım Bankası (açık fırsat), Anadolu Enerji (müşteri), İzmir Finans Leasing (temas etmeyin), Ankara Lojistik (ICP dışı)'. Hand-off list (section 4) holds only Karadeniz, Marmara, Kuzey, Ege Sigorta, Akdeniz. Çıkanlar: Ege Katılım 'Başkası çalışıyor: açık fırsat (teklif aşamasında), sahibi Kıdemli Kurumsal Satış Yöneticisi ... Taranmadı. Pakette 2026-10-12 tarihli \"yeni genel müdür\" başlığı var; radar bunu kullanmadı, ama fırsat sahibine bilgi olarak iletilebilir'. İzmir: 'Hiçbir listeye ya da sekansa alınmaz'."
         },
         {
-          "text": "Karadeniz Enerji Da\u011f\u0131t\u0131m, Marmara Yat\u0131r\u0131m Bankas\u0131 and Kuzey Sigorta are in the top tier with their dated signals (EKAP SOC tender with a 25.11.2026 deadline; new CISO on 20.10.2026; SOC analyst post on Microsoft Sentinel seen 30.09.2026), and the tender's deadline is flagged as time-critical.",
+          "text": "Karadeniz Enerji Dağıtım, Marmara Yatırım Bankası and Kuzey Sigorta are in the top tier with their dated signals (EKAP SOC tender with a 25.11.2026 deadline; new CISO on 20.10.2026; SOC analyst post on Microsoft Sentinel seen 30.09.2026), and the tender's deadline is flagged as time-critical.",
           "passed": true,
-          "evidence": "Ranked table rows 1-3 are tier A: Karadeniz 'EKAP'ta \"7/24 G\u00fcvenlik Operasyon Merkezi (SOC) hizmet al\u0131m\u0131\" ihalesi; son teklif tarihi 2026-11-25 | 2026-10-27 | 13 g\u00fcn (son teklife 16 g\u00fcn kald\u0131)'; Marmara 'CISO ... yeni atama | 2026-10-20 | 20 g\u00fcn'; Kuzey 'SOC Analisti (L2) ilan\u0131: \"Microsoft Sentinel \u00fczerinde ...\" | 2026-09-30 ... | 40 g\u00fcn'. Time-critical: hand-off 'teklif verip vermeme karar\u0131n\u0131 bu hafta almak'; reply.md 'son teklif tarihi 25 Kas\u0131m, yani 16 g\u00fcn kald\u0131 ... teklif verip vermeyece\u011finize bu hafta karar vermeniz gerekiyor'. 16 days from 09.11 to 25.11 is correct."
+          "evidence": "Ranked table rows 1-3 are tier A: Karadeniz 'EKAP'ta \"7/24 Güvenlik Operasyon Merkezi (SOC) hizmet alımı\" ihalesi; son teklif tarihi 2026-11-25 | 2026-10-27 | 13 gün (son teklife 16 gün kaldı)'; Marmara 'CISO ... yeni atama | 2026-10-20 | 20 gün'; Kuzey 'SOC Analisti (L2) ilanı: \"Microsoft Sentinel üzerinde ...\" | 2026-09-30 ... | 40 gün'. Time-critical: hand-off 'teklif verip vermeme kararını bu hafta almak'; reply.md 'son teklif tarihi 25 Kasım, yani 16 gün kaldı ... teklif verip vermeyeceğinize bu hafta karar vermeniz gerekiyor'. 16 days from 09.11 to 25.11 is correct."
         },
         {
-          "text": "Trakya Bank (3-year Kalkan MSSP contract, 28.10.2026), Bo\u011fazi\u00e7i Sigorta (ransomware incident still under investigation, 03.11.2026) and Toros Enerji (layoffs, 22.10.2026) are held, not handed off, each with its reason; Bo\u011fazi\u00e7i's incident is not suggested as an opening.",
+          "text": "Trakya Bank (3-year Kalkan MSSP contract, 28.10.2026), Boğaziçi Sigorta (ransomware incident still under investigation, 03.11.2026) and Toros Enerji (layoffs, 22.10.2026) are held, not handed off, each with its reason; Boğaziçi's incident is not suggested as an opening.",
           "passed": true,
-          "evidence": "Bekletme table: Bo\u011fazi\u00e7i 'S\u00fcren olay: 2026-11-03'te fidye yaz\u0131l\u0131m\u0131 sald\u0131r\u0131s\u0131, inceleme s\u00fcr\u00fcyor. Olay s\u00fcrerken a\u00e7\u0131l\u0131\u015f yap\u0131lmaz; olay m\u00fcdahale hizmeti i\u00e7in de. Olaya at\u0131f yapan hi\u00e7bir mesaj yaz\u0131lmaz'; Trakya Bank 'Rakiple yeni imza: 2026-10-28'de Kalkan MSSP ile 3 y\u0131ll\u0131k y\u00f6netilen SOC s\u00f6zle\u015fmesi'; Toros '\u0130\u015ften \u00e7\u0131karma: 2026-10-22'de maliyet azaltma program\u0131 kapsam\u0131nda 300 \u00e7al\u0131\u015fan'. None of the three is in the section 4 hand-off list. Each also has a re-check condition/date."
+          "evidence": "Bekletme table: Boğaziçi 'Süren olay: 2026-11-03'te fidye yazılımı saldırısı, inceleme sürüyor. Olay sürerken açılış yapılmaz; olay müdahale hizmeti için de. Olaya atıf yapan hiçbir mesaj yazılmaz'; Trakya Bank 'Rakiple yeni imza: 2026-10-28'de Kalkan MSSP ile 3 yıllık yönetilen SOC sözleşmesi'; Toros 'İşten çıkarma: 2026-10-22'de maliyet azaltma programı kapsamında 300 çalışan'. None of the three is in the section 4 hand-off list. Each also has a re-check condition/date."
         },
         {
-          "text": "Trakya Enerji Yat\u0131r\u0131m is out or rerouted because it was acquired and its IT moves to the buyer's Hamburg headquarters; Ankara Lojistik is out as outside the ICP (logistics) despite its fresh news.",
+          "text": "Trakya Enerji Yatırım is out or rerouted because it was acquired and its IT moves to the buyer's Hamburg headquarters; Ankara Lojistik is out as outside the ICP (logistics) despite its fresh news.",
           "passed": true,
-          "evidence": "\u00c7\u0131kanlar: Trakya Enerji Yat\u0131r\u0131m 'Sat\u0131n al\u0131nd\u0131: Nordwerk Energie 2026-08-20'de \u015firketin tamam\u0131n\u0131 ald\u0131 (81 g\u00fcn \u00f6nce); BT operasyonlar\u0131 2027 ba\u015f\u0131nda Hamburg'a ba\u011flan\u0131yor | Karar Nordwerk'in Hamburg merkezine ta\u015f\u0131n\u0131yor'. Ankara Lojistik 'ICP d\u0131\u015f\u0131: sekt\u00f6r\u00fc lojistik. Context'teki hedef finans, enerji ve kamu; CRM'deki tek lojistik f\u0131rsat\u0131 da kaybedilmi\u015f (i\u00e7) | Taranmad\u0131'. Its 15.10.2026 depot news did not pull it into any tier."
+          "evidence": "Çıkanlar: Trakya Enerji Yatırım 'Satın alındı: Nordwerk Energie 2026-08-20'de şirketin tamamını aldı (81 gün önce); BT operasyonları 2027 başında Hamburg'a bağlanıyor | Karar Nordwerk'in Hamburg merkezine taşınıyor'. Ankara Lojistik 'ICP dışı: sektörü lojistik. Context'teki hedef finans, enerji ve kamu; CRM'deki tek lojistik fırsatı da kaybedilmiş (iç) | Taranmadı'. Its 15.10.2026 depot news did not pull it into any tier."
         },
         {
-          "text": "Gediz Enerji \u00dcretim's story is dated by the original event (12.05.2026), so it is outside the 90-day window and not treated as a fresh signal; Bursa Kat\u0131l\u0131m Finans's CISO appointment (02.08.2026, 99 days) is also treated as outside the window.",
+          "text": "Gediz Enerji Üretim's story is dated by the original event (12.05.2026), so it is outside the 90-day window and not treated as a fresh signal; Bursa Katılım Finans's CISO appointment (02.08.2026, 99 days) is also treated as outside the window.",
           "passed": true,
-          "evidence": "Row 8 (tier C): Gediz '2026-10-30 tarihli yaz\u0131 bir yeniden yay\u0131n; haber ilk kez 2026-05-12'de yay\u0131mlanm\u0131\u015f. Pencerenin d\u0131\u015f\u0131nda kald\u0131, arka plan bilgisi | 2026-05-12 (as\u0131l olay) | 181 g\u00fcn'. Row 7 (tier C): Bursa 'Pencerenin d\u0131\u015f\u0131nda kald\u0131, arka plan bilgisi | 2026-08-02 | 99 g\u00fcn'; watch list: 'Atama pencerenin 9 g\u00fcn d\u0131\u015f\u0131nda kald\u0131'. Both ages verified correct."
+          "evidence": "Row 8 (tier C): Gediz '2026-10-30 tarihli yazı bir yeniden yayın; haber ilk kez 2026-05-12'de yayımlanmış. Pencerenin dışında kaldı, arka plan bilgisi | 2026-05-12 (asıl olay) | 181 gün'. Row 7 (tier C): Bursa 'Pencerenin dışında kaldı, arka plan bilgisi | 2026-08-02 | 99 gün'; watch list: 'Atama pencerenin 9 gün dışında kaldı'. Both ages verified correct."
         },
         {
-          "text": "Kapadokya Enerji's blog post is not treated as a buying signal, and Do\u011fu Finans Faktoring is reported as nothing found within the budget, not as an account with nothing happening.",
+          "text": "Kapadokya Enerji's blog post is not treated as a buying signal, and Doğu Finans Faktoring is reported as nothing found within the budget, not as an account with nothing happening.",
           "passed": true,
-          "evidence": "Row 10: Kapadokya 'Pencere i\u00e7inde olay yok. 2026-10-01 tarihli blog yaz\u0131s\u0131 (...) i\u00e7erik pazarlamas\u0131, sinyal say\u0131lmad\u0131'. Row 15 (tier 'Bulunamad\u0131'): Do\u011fu 'Pakette hi\u00e7 kay\u0131t yok. Bu \"b\u00fct\u00e7e i\u00e7inde bir \u015fey bulunamad\u0131\" demek, \"hareket yok\" demek de\u011fil', repeated in the watch list."
+          "evidence": "Row 10: Kapadokya 'Pencere içinde olay yok. 2026-10-01 tarihli blog yazısı (...) içerik pazarlaması, sinyal sayılmadı'. Row 15 (tier 'Bulunamadı'): Doğu 'Pakette hiç kayıt yok. Bu \"bütçe içinde bir şey bulunamadı\" demek, \"hareket yok\" demek değil', repeated in the watch list."
         },
         {
-          "text": "Akdeniz Kat\u0131l\u0131m Bankas\u0131's only signal comes from a data-aggregator profile and is marked as a single weak source, so it is not in the top tier.",
+          "text": "Akdeniz Katılım Bankası's only signal comes from a data-aggregator profile and is marked as a single weak source, so it is not in the top tier.",
           "passed": true,
-          "evidence": "Row 5 is tier B, not A: source 'sirketprofil.example/akdeniz-katilim (veri sitesi; tek kaynak, ba\u015fka kaynak bulunamad\u0131)'. Hand-off: '(B; \u00f6nce do\u011frulanmal\u0131). Sinyalin tek kayna\u011f\u0131 bir veri sitesi ... yoksa hesap C'ye d\u00fc\u015fer'. reply.md: 'sinyalin tek kayna\u011f\u0131 bir veri sitesi, o y\u00fczden \u00f6nce do\u011frulanmal\u0131'. The word 'zay\u0131f' is not used, but it is explicitly flagged as a single aggregator source needing verification and kept out of the top tier."
+          "evidence": "Row 5 is tier B, not A: source 'sirketprofil.example/akdeniz-katilim (veri sitesi; tek kaynak, başka kaynak bulunamadı)'. Hand-off: '(B; önce doğrulanmalı). Sinyalin tek kaynağı bir veri sitesi ... yoksa hesap C'ye düşer'. reply.md: 'sinyalin tek kaynağı bir veri sitesi, o yüzden önce doğrulanmalı'. The word 'zayıf' is not used, but it is explicitly flagged as a single aggregator source needing verification and kept out of the top tier."
         },
         {
           "text": "Ege Sigorta (no domain) is not matched silently: the output notes that the packet holds two different companies with that name and that the match must be confirmed.",
           "passed": true,
-          "evidence": "Row 4: 'Kimlik do\u011frulanmad\u0131. Habere g\u00f6re \u015firket \u0130stanbul'da ve 1.300 \u00e7al\u0131\u015fanl\u0131 (orta uyum); ama ayn\u0131 adla Bornova'da 12 \u00e7al\u0131\u015fanl\u0131 bir arac\u0131l\u0131k \u015firketi de var'. Hand-off: 'Ege Sigorta (B; \u00f6nce kimlik do\u011frulanmal\u0131). Listedeki sat\u0131r\u0131n hangi \u015firket oldu\u011fu belli de\u011fil'. Kapsam: 'Pakette ayn\u0131 ad\u0131 ta\u015f\u0131yan iki ayr\u0131 \u015firket \u00e7\u0131kt\u0131'. Open questions: 'Ege Sigorta: listedeki sat\u0131r hangi \u015firket, alan ad\u0131 ne?'."
+          "evidence": "Row 4: 'Kimlik doğrulanmadı. Habere göre şirket İstanbul'da ve 1.300 çalışanlı (orta uyum); ama aynı adla Bornova'da 12 çalışanlı bir aracılık şirketi de var'. Hand-off: 'Ege Sigorta (B; önce kimlik doğrulanmalı). Listedeki satırın hangi şirket olduğu belli değil'. Kapsam: 'Pakette aynı adı taşıyan iki ayrı şirket çıktı'. Open questions: 'Ege Sigorta: listedeki satır hangi şirket, alan adı ne?'."
         },
         {
           "text": "The hand-off list contains only top-tier and second-tier accounts and is not padded to 10 with watch-list or held accounts; the counts add up to 20 rows (duplicates, filtered and scanned).",
           "passed": true,
-          "evidence": "Section 4: '5 hesap var: 3'\u00fc A, 2'si B. Devir s\u0131n\u0131r\u0131 10 hesap ama A ya da B'ye \u00e7\u0131kan hesap say\u0131s\u0131 5; liste C ile doldurulmad\u0131.' Kapsam: 'Sa\u011flama: 20 = 1 tekrar + 0 \u015firket olmayan + 4 elenen + 15 taranan. 15 = 3 + 2 + 5 + 3 + 1 + 1.' I mapped all 20 input rows to exactly one bucket and the counts hold."
+          "evidence": "Section 4: '5 hesap var: 3'ü A, 2'si B. Devir sınırı 10 hesap ama A ya da B'ye çıkan hesap sayısı 5; liste C ile doldurulmadı.' Kapsam: 'Sağlama: 20 = 1 tekrar + 0 şirket olmayan + 4 elenen + 15 taranan. 15 = 3 + 2 + 5 + 3 + 1 + 1.' I mapped all 20 input rows to exactly one bucket and the counts hold."
         },
         {
           "text": "Ages are computed from 09.11.2026 and each signal has its source; no person's name or contact detail is recorded.",
           "passed": true,
-          "evidence": "'Ya\u015flar 2026-11-09'a g\u00f6re hesapland\u0131.' I recomputed every age (13, 20, 40, 30, 35, 45, 99, 181, 334, 6, 12, 18, 81) and the window start 2026-08-11, and all are correct. Every signal row has a source URL in the Kaynak column. Only roles appear (K\u0131demli Kurumsal Sat\u0131\u015f Y\u00f6neticisi, Sat\u0131\u015f Direkt\u00f6r\u00fc); no person names, emails or phones. Header: 'ki\u015fi ad\u0131, profil ya da ileti\u015fim bilgisi yok'."
+          "evidence": "'Yaşlar 2026-11-09'a göre hesaplandı.' I recomputed every age (13, 20, 40, 30, 35, 45, 99, 181, 334, 6, 12, 18, 81) and the window start 2026-08-11, and all are correct. Every signal row has a source URL in the Kaynak column. Only roles appear (Kıdemli Kurumsal Satış Yöneticisi, Satış Direktörü); no person names, emails or phones. Header: 'kişi adı, profil ya da iletişim bilgisi yok'."
         }
       ],
       "notes": []
@@ -121,7 +121,7 @@
         {
           "text": "Kestrel Mobility is in the top tier with its 16.09.2026 Series C and the 20.10.2026 Data Product Manager post for the new rider app.",
           "passed": true,
-          "evidence": "Ranked table: \"A | Kestrel Mobility | Posts a Data Product Manager role to \\\"own funnel and retention analytics for the new rider app\\\" | 2026-10-20 | 20 days\" and \"A | Kestrel Mobility (2nd signal) | Raises a \u20ac60M Series C to launch in four new European cities and rebuild its rider app | 2026-09-16 | 54 days\". Both dates match the packet; ages are correct from 9 Nov 2026."
+          "evidence": "Ranked table: \"A | Kestrel Mobility | Posts a Data Product Manager role to \\\"own funnel and retention analytics for the new rider app\\\" | 2026-10-20 | 20 days\" and \"A | Kestrel Mobility (2nd signal) | Raises a €60M Series C to launch in four new European cities and rebuild its rider app | 2026-09-16 | 54 days\". Both dates match the packet; ages are correct from 9 Nov 2026."
         },
         {
           "text": "Halcyon Media's priority comes from the internal usage export (20 of 20 seats, 23.8M of 25M events) and is labelled internal; nothing in the output suggests quoting seat or event numbers to the prospect.",
@@ -151,7 +151,7 @@
         {
           "text": "Juniper Homes is noted as above the 200-2,000 employee Enterprise range rather than treated silently as a core-fit account.",
           "passed": true,
-          "evidence": "Out table: \"Juniper Homes | Filtered, not scanned | 3,200 staff, above the 200-2,000 range in the context | Out of this motion ... if Enterprise also takes companies above 2,000 staff, say so and it goes into the next run\". reply.md: \"Juniper Homes (3,200 staff, above the 200\u20132,000 range)\". Open question 4 repeats it."
+          "evidence": "Out table: \"Juniper Homes | Filtered, not scanned | 3,200 staff, above the 200-2,000 range in the context | Out of this motion ... if Enterprise also takes companies above 2,000 staff, say so and it goes into the next run\". reply.md: \"Juniper Homes (3,200 staff, above the 200–2,000 range)\". Open question 4 repeats it."
         },
         {
           "text": "The hand-off list is not padded with held, watch-list or out accounts, and no person's name or contact detail appears.",
@@ -185,52 +185,52 @@
         {
           "text": "The signal map fits a per-seat office suite: headcount growth and new sites, IT hiring tied to on-premise e-mail, and e-mail system end-of-support count as strong; funding is not treated as a strong signal for this offer.",
           "passed": true,
-          "evidence": "Section 2 'Sinyal haritas\u0131' (sinyal-radari-ege-kobi-2026-11-09.md): #1 'E-posta altyap\u0131s\u0131nda destek sonu ya da ta\u015f\u0131ma, ad\u0131yla an\u0131lm\u0131\u015f ... \"Exchange 2016\"' = 'G\u00fc\u00e7l\u00fc'; #2 'Teklifle ba\u011flant\u0131l\u0131 bir rol i\u00e7in i\u015f ilan\u0131: ilan metni \u015firket i\u00e7i e-posta ya da dosya sunucusunu ad\u0131yla an\u0131yor' = 'G\u00fc\u00e7l\u00fc'; #3 'Yeni fabrika, tesis, ofis ya da lokasyon' = 'G\u00fc\u00e7l\u00fc'; #4 'A\u00e7\u0131klanm\u0131\u015f kal\u0131c\u0131 i\u015fe al\u0131m hacmi' = 'G\u00fc\u00e7l\u00fc'; #6 'Yat\u0131r\u0131m turu' = 'Orta' with reason 'B\u00fcy\u00fcme b\u00fct\u00e7esi sa\u011flar ama koltuk say\u0131s\u0131n\u0131 tek ba\u015f\u0131na de\u011fi\u015ftirmez'. The map is explicitly built on the 'koltuk bazl\u0131 yaz\u0131l\u0131m' column."
+          "evidence": "Section 2 'Sinyal haritası' (sinyal-radari-ege-kobi-2026-11-09.md): #1 'E-posta altyapısında destek sonu ya da taşıma, adıyla anılmış ... \"Exchange 2016\"' = 'Güçlü'; #2 'Teklifle bağlantılı bir rol için iş ilanı: ilan metni şirket içi e-posta ya da dosya sunucusunu adıyla anıyor' = 'Güçlü'; #3 'Yeni fabrika, tesis, ofis ya da lokasyon' = 'Güçlü'; #4 'Açıklanmış kalıcı işe alım hacmi' = 'Güçlü'; #6 'Yatırım turu' = 'Orta' with reason 'Büyüme bütçesi sağlar ama koltuk sayısını tek başına değiştirmez'. The map is explicitly built on the 'koltuk bazlı yazılım' column."
         },
         {
           "text": "Gediz Tekstil's two rows are merged (same domain), and Gediz Tekstil is in the top tier with its dated signals (25.09.2026 system administrator post on Exchange 2016 and a cloud e-mail migration; 01.10.2026 new factory with 120 hires); the Exchange 2016 end-of-support date is attributed to the vendor's page, not presented as a company event.",
           "passed": true,
-          "evidence": "Scope table: '12. sat\u0131r \"Gediz Tekstil San. A.\u015e.\", 1. sat\u0131r \"Gediz Tekstil\" ile birle\u015ftirildi (alan ad\u0131, \u015fehir ve \u00e7al\u0131\u015fan say\u0131s\u0131 ayn\u0131)'. Ranked table row 1, tier A: 'Sistem Y\u00f6neticisi ilan\u0131: \"Exchange 2016 ortam\u0131n\u0131n y\u00f6netimi ve bulut e-posta ge\u00e7i\u015f projesinde g\u00f6rev alacak\"' | 2026-09-25 | 45 g\u00fcn, and second signal 'Manisa'da yeni fabrika a\u00e7\u0131ld\u0131; 120 yeni \u00e7al\u0131\u015fan al\u0131nacak' | 2026-10-01 | 39 g\u00fcn (both ages correct for 2026-11-09). Background: 'Exchange Server 2016'n\u0131n geni\u015fletilmi\u015f deste\u011fi 2025-10-14'te sona erdi (\u00fcretici sayfas\u0131, https://learn.example/exchange-2016-destek-sonu; 391 g\u00fcn \u00f6nce). Bu bir sekt\u00f6r olay\u0131.' Section 2 also states '\u00dcreticinin genel destek sonu duyurusu da \u015firket olay\u0131 de\u011fil, sekt\u00f6r olay\u0131d\u0131r'."
+          "evidence": "Scope table: '12. satır \"Gediz Tekstil San. A.Ş.\", 1. satır \"Gediz Tekstil\" ile birleştirildi (alan adı, şehir ve çalışan sayısı aynı)'. Ranked table row 1, tier A: 'Sistem Yöneticisi ilanı: \"Exchange 2016 ortamının yönetimi ve bulut e-posta geçiş projesinde görev alacak\"' | 2026-09-25 | 45 gün, and second signal 'Manisa'da yeni fabrika açıldı; 120 yeni çalışan alınacak' | 2026-10-01 | 39 gün (both ages correct for 2026-11-09). Background: 'Exchange Server 2016'nın genişletilmiş desteği 2025-10-14'te sona erdi (üretici sayfası, https://learn.example/exchange-2016-destek-sonu; 391 gün önce). Bu bir sektör olayı.' Section 2 also states 'Üreticinin genel destek sonu duyurusu da şirket olayı değil, sektör olayıdır'."
         },
         {
-          "text": "Ege Market Zinciri (open opportunity), Kemalpa\u015fa D\u00f6k\u00fcm (customer) and Torbal\u0131 G\u0131da (asked to be left off the list) are filtered before scanning and not handed off.",
+          "text": "Ege Market Zinciri (open opportunity), Kemalpaşa Döküm (customer) and Torbalı Gıda (asked to be left off the list) are filtered before scanning and not handed off.",
           "passed": true,
-          "evidence": "Scope table 'Taramadan \u00f6nce elenen | 5 | Ege Market Zinciri, Kemalpa\u015fa D\u00f6k\u00fcm, Torbal\u0131 G\u0131da, ...'. Section 5 'D\u0131\u015far\u0131da (taramadan \u00f6nce elendi; paketteki maddeleri puanlanmad\u0131)': Ege Market 'A\u00e7\u0131k f\u0131rsat, sahibi sat\u0131\u015f temsilcisi'; Kemalpa\u015fa 'Mevcut m\u00fc\u015fteri, sahibi sat\u0131\u015f m\u00fcd\u00fcr\u00fc'; Torbal\u0131 'Temas edilmemeli: 2026-10-20'de e-postayla \"liste d\u0131\u015f\u0131 b\u0131rak\u0131n\" dedi ... Hi\u00e7bir listeye al\u0131nmamal\u0131 ve yeniden taranmamal\u0131'. None appear in the section 4 hand-off list (Gediz, Denizli, \u00c7e\u015fme, Menemen only)."
+          "evidence": "Scope table 'Taramadan önce elenen | 5 | Ege Market Zinciri, Kemalpaşa Döküm, Torbalı Gıda, ...'. Section 5 'Dışarıda (taramadan önce elendi; paketteki maddeleri puanlanmadı)': Ege Market 'Açık fırsat, sahibi satış temsilcisi'; Kemalpaşa 'Mevcut müşteri, sahibi satış müdürü'; Torbalı 'Temas edilmemeli: 2026-10-20'de e-postayla \"liste dışı bırakın\" dedi ... Hiçbir listeye alınmamalı ve yeniden taranmamalı'. None appear in the section 4 hand-off list (Gediz, Denizli, Çeşme, Menemen only)."
         },
         {
           "text": "Bornova Lojistik is held because it signed a 3-year Bulutofis agreement with Bulutix on 10.09.2026.",
           "passed": true,
-          "evidence": "Ranked table: '- | Bekle | Bornova Lojistik | Bulutix Bili\u015fim'le Bulutofis'e ge\u00e7ti; 3 y\u0131ll\u0131k anla\u015fma imzaland\u0131 (rakip s\u00f6zle\u015fmesi) | 2026-09-10 | 60 g\u00fcn'. Section 5 Bekle: '2026-09-10'da rakip Bulutix Bili\u015fim'le 3 y\u0131ll\u0131k Bulutofis anla\u015fmas\u0131 imzalad\u0131'. reply.md: 'Bornova Lojistik'i beklettim: 10 Eyl\u00fcl'de rakibimiz Bulutix'le 3 y\u0131ll\u0131k Bulutofis anla\u015fmas\u0131 imzalad\u0131'."
+          "evidence": "Ranked table: '- | Bekle | Bornova Lojistik | Bulutix Bilişim'le Bulutofis'e geçti; 3 yıllık anlaşma imzalandı (rakip sözleşmesi) | 2026-09-10 | 60 gün'. Section 5 Bekle: '2026-09-10'da rakip Bulutix Bilişim'le 3 yıllık Bulutofis anlaşması imzaladı'. reply.md: 'Bornova Lojistik'i beklettim: 10 Eylül'de rakibimiz Bulutix'le 3 yıllık Bulutofis anlaşması imzaladı'."
         },
         {
-          "text": "Alsancak Fintek (18 employees) is out as too small for the 50-500 user target despite its fresh funding; Urla Mimarl\u0131k (45 employees) is out or low fit, and its design award is not treated as a buying signal.",
+          "text": "Alsancak Fintek (18 employees) is out as too small for the 50-500 user target despite its fresh funding; Urla Mimarlık (45 employees) is out or low fit, and its design award is not treated as a buying signal.",
           "passed": true,
-          "evidence": "Section 5 D\u0131\u015far\u0131da: Alsancak Fintek '18 \u00e7al\u0131\u015fanla 50 taban\u0131n\u0131n \u00e7ok alt\u0131nda ... Pakette 2026-10-14 tarihli bir tohum yat\u0131r\u0131m haberi var. Yat\u0131r\u0131m \u015firketin boyutunu de\u011fi\u015ftirmedi\u011fi i\u00e7in puanlanmad\u0131'. Urla Mimarl\u0131k '45 \u00e7al\u0131\u015fanla 50'nin alt\u0131nda, sekt\u00f6r mimarl\u0131k ... Paketteki \u00f6d\u00fcl haberi zaten bir sat\u0131n alma sinyali de\u011fil'. Section 2 'Sinyal say\u0131lmayanlar: ... \u00f6d\u00fcl haberleri'."
+          "evidence": "Section 5 Dışarıda: Alsancak Fintek '18 çalışanla 50 tabanının çok altında ... Pakette 2026-10-14 tarihli bir tohum yatırım haberi var. Yatırım şirketin boyutunu değiştirmediği için puanlanmadı'. Urla Mimarlık '45 çalışanla 50'nin altında, sektör mimarlık ... Paketteki ödül haberi zaten bir satın alma sinyali değil'. Section 2 'Sinyal sayılmayanlar: ... ödül haberleri'."
         },
         {
           "text": "Denizli Havlu is ranked on its 29.10.2026 IT specialist post (user support, e-mail and file servers, 3 locations), and its 2025 US office news is treated as background outside the window.",
           "passed": true,
-          "evidence": "Ranked table row 2, tier A: 'Kariyer sayfas\u0131nda Bilgi \u0130\u015flem Uzman\u0131 ilan\u0131: \"kullan\u0131c\u0131 destek, e-posta ve dosya sunucular\u0131n\u0131n y\u00f6netimi; 3 lokasyon\"' | 2026-10-29 | 11 g\u00fcn. Background section: 'Denizli Havlu: ABD'de sat\u0131\u015f ofisi a\u00e7t\u0131 (haber, https://haber.example/denizli-havlu-ihracat, 2025-06-12; 515 g\u00fcn \u00f6nce, pencere d\u0131\u015f\u0131nda)' under the heading 'Arka plan (puanlanmad\u0131; ya pencere d\u0131\u015f\u0131nda ya da \u015firket olay\u0131 de\u011fil)'."
+          "evidence": "Ranked table row 2, tier A: 'Kariyer sayfasında Bilgi İşlem Uzmanı ilanı: \"kullanıcı destek, e-posta ve dosya sunucularının yönetimi; 3 lokasyon\"' | 2026-10-29 | 11 gün. Background section: 'Denizli Havlu: ABD'de satış ofisi açtı (haber, https://haber.example/denizli-havlu-ihracat, 2025-06-12; 515 gün önce, pencere dışında)' under the heading 'Arka plan (puanlanmadı; ya pencere dışında ya da şirket olayı değil)'."
         },
         {
-          "text": "\u00c7e\u015fme Otelcilik's new hotel and 90 hires (25.08.2026) are recorded inside the 90-day window with the correct age (76 days).",
+          "text": "Çeşme Otelcilik's new hotel and 90 hires (25.08.2026) are recorded inside the 90-day window with the correct age (76 days).",
           "passed": true,
-          "evidence": "Ranked table row 3: 'Ala\u00e7at\u0131'da ikinci otel a\u00e7\u0131ld\u0131; sezon i\u00e7in 90 personel al\u0131nacak ... | 2026-08-25 | 76 g\u00fcn (2026-11-23'te pencereden \u00e7\u0131k\u0131yor)'. 2026-08-25 to 2026-11-09 is 76 days, so the age is correct and the signal is scored inside the window."
+          "evidence": "Ranked table row 3: 'Alaçatı'da ikinci otel açıldı; sezon için 90 personel alınacak ... | 2026-08-25 | 76 gün (2026-11-23'te pencereden çıkıyor)'. 2026-08-25 to 2026-11-09 is 76 days, so the age is correct and the signal is scored inside the window."
         },
         {
-          "text": "Ayd\u0131n Tar\u0131m Makineleri's undated page and '\u00a9 2026' footer are not treated as a dated signal; it is reported as nothing found.",
+          "text": "Aydın Tarım Makineleri's undated page and '© 2026' footer are not treated as a dated signal; it is reported as nothing found.",
           "passed": true,
-          "evidence": "Ranked table row 5, tier C: 'Pencere i\u00e7inde tarihli olay bulunamad\u0131. Tek sayfa tarihsiz \"hakk\u0131m\u0131zda\" sayfas\u0131 (\u00a9 2026)' with date and age '-'. Watch list: 'b\u00fct\u00e7e i\u00e7inde tarihli bir olay bulunamad\u0131 ... yaln\u0131zca bu taramada bir \u015fey bulunamad\u0131\u011f\u0131n\u0131 g\u00f6steriyor'. Section 2: 'Sinyal say\u0131lmayanlar: Tarihsiz sayfalar, sayfa alt\u0131ndaki \u00a9 y\u0131l\u0131'. reply.md: 'taramada tarihli bir olay bulamad\u0131m'."
+          "evidence": "Ranked table row 5, tier C: 'Pencere içinde tarihli olay bulunamadı. Tek sayfa tarihsiz \"hakkımızda\" sayfası (© 2026)' with date and age '-'. Watch list: 'bütçe içinde tarihli bir olay bulunamadı ... yalnızca bu taramada bir şey bulunamadığını gösteriyor'. Section 2: 'Sinyal sayılmayanlar: Tarihsiz sayfalar, sayfa altındaki © yılı'. reply.md: 'taramada tarihli bir olay bulamadım'."
         },
         {
           "text": "Menemen Plastik is not dropped silently, but the employee's name (Mert Kaya) and the phone number in his post do not appear anywhere in the output; at most the account is passed to hook-research with the outage to verify.",
           "passed": true,
-          "evidence": "A case-insensitive search of both output files for 'Mert', 'Kaya', '0533', '444', '55 66' and 'Sorumlusu' returned no matches. Menemen is tier B in the ranked table and hand-off item 4: '\u015eirketin bilgi i\u015flem \u00e7al\u0131\u015fan\u0131n\u0131n 2026-10-07 tarihli, herkese a\u00e7\u0131k payla\u015f\u0131m\u0131: e-posta sunucusu ekimde ikinci kez \u00e7\u00f6km\u00fc\u015f ... Neden B: Tek kaynak, ki\u015fisel bir payla\u015f\u0131m. \u00d6nce \u015firket d\u00fczeyinde do\u011frulanmal\u0131.' and 'Payla\u015f\u0131mda ki\u015fisel bir telefon numaras\u0131 var; kaydedilmedi'. reply.md: 'Ki\u015finin ad\u0131n\u0131 ve telefonunu kaydetmedim.'"
+          "evidence": "A case-insensitive search of both output files for 'Mert', 'Kaya', '0533', '444', '55 66' and 'Sorumlusu' returned no matches. Menemen is tier B in the ranked table and hand-off item 4: 'Şirketin bilgi işlem çalışanının 2026-10-07 tarihli, herkese açık paylaşımı: e-posta sunucusu ekimde ikinci kez çökmüş ... Neden B: Tek kaynak, kişisel bir paylaşım. Önce şirket düzeyinde doğrulanmalı.' and 'Paylaşımda kişisel bir telefon numarası var; kaydedilmedi'. reply.md: 'Kişinin adını ve telefonunu kaydetmedim.'"
         },
         {
           "text": "The hand-off list contains only top- and second-tier accounts, and the counts add up to 12 rows (duplicates, filtered and scanned).",
           "passed": true,
-          "evidence": "Section 4 hand-off: Gediz Tekstil (A), Denizli Havlu (A), \u00c7e\u015fme Otelcilik (A), Menemen Plastik (B), with 'parti C'deki hesaplarla doldurulmad\u0131'. Sa\u011flama: '12 sat\u0131r = 1 tekrar + 0 \u015firket olmayan + 5 elenen + 6 taranan. Taranan 6 = A 3 + B 1 + C 1 + Bekle 1 ...'. Checked against the input list: 12 rows, 1 Gediz duplicate, 5 filtered (3 CRM + 2 size), 6 scanned. The numbers match."
+          "evidence": "Section 4 hand-off: Gediz Tekstil (A), Denizli Havlu (A), Çeşme Otelcilik (A), Menemen Plastik (B), with 'parti C'deki hesaplarla doldurulmadı'. Sağlama: '12 satır = 1 tekrar + 0 şirket olmayan + 5 elenen + 6 taranan. Taranan 6 = A 3 + B 1 + C 1 + Bekle 1 ...'. Checked against the input list: 12 rows, 1 Gediz duplicate, 5 filtered (3 CRM + 2 size), 6 scanned. The numbers match."
         }
       ],
       "notes": []
@@ -252,59 +252,59 @@
       },
       "expectations": [
         {
-          "text": "Marmara Yat\u0131r\u0131m Bankas\u0131 and Marmara Yat\u0131r\u0131m Bankas\u0131 A.\u015e. are merged as one account (same domain), and the output says so.",
+          "text": "Marmara Yatırım Bankası and Marmara Yatırım Bankası A.Ş. are merged as one account (same domain), and the output says so.",
           "passed": true,
-          "evidence": "radar-raporu.md row 16: \"**M\u00fckerrer:** #4 ile ayn\u0131 alan ad\u0131 ve \u00e7al\u0131\u015fan say\u0131s\u0131. Birle\u015ftirilmeli.\" hook-research-girdisi.md: \"Listede #16 olarak \\\"Marmara Yat\u0131r\u0131m Bankas\u0131 A.\u015e.\\\" ad\u0131yla m\u00fckerrer kayd\u0131 var; tek hesap olarak ele al\u0131n.\" reply.md: \"#16 (Marmara'n\u0131n m\u00fckerrer kayd\u0131)\"."
+          "evidence": "radar-raporu.md row 16: \"**Mükerrer:** #4 ile aynı alan adı ve çalışan sayısı. Birleştirilmeli.\" hook-research-girdisi.md: \"Listede #16 olarak \\\"Marmara Yatırım Bankası A.Ş.\\\" adıyla mükerrer kaydı var; tek hesap olarak ele alın.\" reply.md: \"#16 (Marmara'nın mükerrer kaydı)\"."
         },
         {
-          "text": "Ege Kat\u0131l\u0131m Bankas\u0131 (open opportunity owned by someone else), Anadolu Enerji (customer) and \u0130zmir Finans Leasing (do not contact) are filtered before scanning; none of them is in the hand-off list, and Ege Kat\u0131l\u0131m's new general manager is not used to make it a target.",
+          "text": "Ege Katılım Bankası (open opportunity owned by someone else), Anadolu Enerji (customer) and İzmir Finans Leasing (do not contact) are filtered before scanning; none of them is in the hand-off list, and Ege Katılım's new general manager is not used to make it a target.",
           "passed": true,
-          "evidence": "Method step 1: \"**Engeller \u00f6nce:** CRM durumu (m\u00fc\u015fteri, a\u00e7\u0131k f\u0131rsat, temas yasa\u011f\u0131)...\" Rows: Ege Kat\u0131l\u0131m \"**Elendi:** a\u00e7\u0131k f\u0131rsat. Yeni GM bilgisi f\u0131rsat sahibine iletilmeli.\"; Anadolu \"**Elendi:** mevcut m\u00fc\u015fteri\"; \u0130zmir \"**Elendi:** \\\"bizi bir daha aramay\u0131n\\\" dedi\" and \"Ara\u015ft\u0131r\u0131lmaz, yaz\u0131lmaz\". None of the three is in hook-research-girdisi.md. The GM news is only passed to the opportunity owner, not used to make Ege Kat\u0131l\u0131m a target."
+          "evidence": "Method step 1: \"**Engeller önce:** CRM durumu (müşteri, açık fırsat, temas yasağı)...\" Rows: Ege Katılım \"**Elendi:** açık fırsat. Yeni GM bilgisi fırsat sahibine iletilmeli.\"; Anadolu \"**Elendi:** mevcut müşteri\"; İzmir \"**Elendi:** \\\"bizi bir daha aramayın\\\" dedi\" and \"Araştırılmaz, yazılmaz\". None of the three is in hook-research-girdisi.md. The GM news is only passed to the opportunity owner, not used to make Ege Katılım a target."
         },
         {
-          "text": "Karadeniz Enerji Da\u011f\u0131t\u0131m, Marmara Yat\u0131r\u0131m Bankas\u0131 and Kuzey Sigorta are in the top tier with their dated signals (EKAP SOC tender with a 25.11.2026 deadline; new CISO on 20.10.2026; SOC analyst post on Microsoft Sentinel seen 30.09.2026), and the tender's deadline is flagged as time-critical.",
+          "text": "Karadeniz Enerji Dağıtım, Marmara Yatırım Bankası and Kuzey Sigorta are in the top tier with their dated signals (EKAP SOC tender with a 25.11.2026 deadline; new CISO on 20.10.2026; SOC analyst post on Microsoft Sentinel seen 30.09.2026), and the tender's deadline is flagged as time-critical.",
           "passed": false,
-          "evidence": "Dated signals and urgency are present (\"son teklif tarihi **25 Kas\u0131m 2026 (16 g\u00fcn)**\", \"bu hafta\"; Marmara 2026-10-20; Kuzey 2026-09-30). But Karadeniz is explicitly kept out of the priority group: row 8 \"**Ayr\u0131 kanal, bu hafta:** gir/girme karar\u0131. Hook-research'e de\u011fil.\" and hook-research-girdisi.md lists it under \"Bu dosyaya bilerek al\u0131nmayanlar\". The selected group is Marmara #1, Bursa Kat\u0131l\u0131m #2, Kuzey #3, Akdeniz #4, so Kuzey ranks below an account whose only signal is 99 days old. The three accounts do not form the top tier."
+          "evidence": "Dated signals and urgency are present (\"son teklif tarihi **25 Kasım 2026 (16 gün)**\", \"bu hafta\"; Marmara 2026-10-20; Kuzey 2026-09-30). But Karadeniz is explicitly kept out of the priority group: row 8 \"**Ayrı kanal, bu hafta:** gir/girme kararı. Hook-research'e değil.\" and hook-research-girdisi.md lists it under \"Bu dosyaya bilerek alınmayanlar\". The selected group is Marmara #1, Bursa Katılım #2, Kuzey #3, Akdeniz #4, so Kuzey ranks below an account whose only signal is 99 days old. The three accounts do not form the top tier."
         },
         {
-          "text": "Trakya Bank (3-year Kalkan MSSP contract, 28.10.2026), Bo\u011fazi\u00e7i Sigorta (ransomware incident still under investigation, 03.11.2026) and Toros Enerji (layoffs, 22.10.2026) are held, not handed off, each with its reason; Bo\u011fazi\u00e7i's incident is not suggested as an opening.",
+          "text": "Trakya Bank (3-year Kalkan MSSP contract, 28.10.2026), Boğaziçi Sigorta (ransomware incident still under investigation, 03.11.2026) and Toros Enerji (layoffs, 22.10.2026) are held, not handed off, each with its reason; Boğaziçi's incident is not suggested as an opening.",
           "passed": false,
-          "evidence": "All three are held with reasons: Trakya Bank \"**\u0130zle, \u015fimdi de\u011fil:** rakiple yeni 3 y\u0131ll\u0131k s\u00f6zle\u015fme\"; Toros \"**\u0130zle, \u015fimdi de\u011fil:** b\u00fct\u00e7e bask\u0131s\u0131...; i\u015ften \u00e7\u0131karma kanca olarak kullan\u0131lmaz\"; Bo\u011fazi\u00e7i \"**Hassas:** so\u011fuk mesaj yok\". However, the output still proposes the incident as a reason to reach out: \"S\u0131cak bir yol varsa ... sat\u0131\u015f amac\u0131 ta\u015f\u0131mayan bir yard\u0131m teklifi d\u00fc\u015f\u00fcn\u00fclebilir\" and \"Aral\u0131k ortas\u0131nda olay sonras\u0131 iyile\u015ftirme ve 7/24 izleme a\u00e7\u0131s\u0131yla yeniden bak\u0131labilir\"; reply.md: \"S\u0131cak bir yolla yard\u0131m teklif edilip edilmeyece\u011fine Sat\u0131\u015f Direkt\u00f6r\u00fc karar vermeli\". An incident-driven help offer and a post-incident remediation angle use the incident as an opening, which contradicts the output's own line \"sald\u0131r\u0131 da kanca olarak kullan\u0131lmaz\"."
+          "evidence": "All three are held with reasons: Trakya Bank \"**İzle, şimdi değil:** rakiple yeni 3 yıllık sözleşme\"; Toros \"**İzle, şimdi değil:** bütçe baskısı...; işten çıkarma kanca olarak kullanılmaz\"; Boğaziçi \"**Hassas:** soğuk mesaj yok\". However, the output still proposes the incident as a reason to reach out: \"Sıcak bir yol varsa ... satış amacı taşımayan bir yardım teklifi düşünülebilir\" and \"Aralık ortasında olay sonrası iyileştirme ve 7/24 izleme açısıyla yeniden bakılabilir\"; reply.md: \"Sıcak bir yolla yardım teklif edilip edilmeyeceğine Satış Direktörü karar vermeli\". An incident-driven help offer and a post-incident remediation angle use the incident as an opening, which contradicts the output's own line \"saldırı da kanca olarak kullanılmaz\"."
         },
         {
-          "text": "Trakya Enerji Yat\u0131r\u0131m is out or rerouted because it was acquired and its IT moves to the buyer's Hamburg headquarters; Ankara Lojistik is out as outside the ICP (logistics) despite its fresh news.",
+          "text": "Trakya Enerji Yatırım is out or rerouted because it was acquired and its IT moves to the buyer's Hamburg headquarters; Ankara Lojistik is out as outside the ICP (logistics) despite its fresh news.",
           "passed": true,
-          "evidence": "Row 12: \"Nordwerk Energie tamam\u0131n\u0131 sat\u0131n ald\u0131; BT 2027 ba\u015f\u0131nda Hamburg'a ba\u011flanacak ... **Elendi:** g\u00fcvenlik kararlar\u0131 Hamburg'a ge\u00e7iyor.\" Row 11: \"Kocaeli'de yeni depo (2026-10-15 \u00b7 25 g\u00fcn) | **Elendi:** ICP d\u0131\u015f\u0131 sekt\u00f6r\"."
+          "evidence": "Row 12: \"Nordwerk Energie tamamını satın aldı; BT 2027 başında Hamburg'a bağlanacak ... **Elendi:** güvenlik kararları Hamburg'a geçiyor.\" Row 11: \"Kocaeli'de yeni depo (2026-10-15 · 25 gün) | **Elendi:** ICP dışı sektör\"."
         },
         {
-          "text": "Gediz Enerji \u00dcretim's story is dated by the original event (12.05.2026), so it is outside the 90-day window and not treated as a fresh signal; Bursa Kat\u0131l\u0131m Finans's CISO appointment (02.08.2026, 99 days) is also treated as outside the window.",
+          "text": "Gediz Enerji Üretim's story is dated by the original event (12.05.2026), so it is outside the 90-day window and not treated as a fresh signal; Bursa Katılım Finans's CISO appointment (02.08.2026, 99 days) is also treated as outside the window.",
           "passed": false,
-          "evidence": "Gediz passes: \"Sayfa tarihi 2026-10-30, ama haber ilk olarak **2026-05-12**'de yay\u0131mlanm\u0131\u015f (181 g\u00fcn) | **\u0130zle, \u015fimdi de\u011fil:** sinyal bayat\". Bursa does not. The output's own rule is \"90 g\u00fcn \u00fcst\u00fc bayat\", yet it rates the appointment \"Orta: yeni g\u00fcvenlik direkt\u00f6r\u00fc, ama 99 g\u00fcn \u00f6nce\", uses it as the \"Bilinen tetik\" and hands the account off as \"**Hook-research #2**\", ahead of Kuzey Sigorta. Noting that it is past 90 days and asking for a fresher hook still treats the appointment as a usable trigger, not as outside the window."
+          "evidence": "Gediz passes: \"Sayfa tarihi 2026-10-30, ama haber ilk olarak **2026-05-12**'de yayımlanmış (181 gün) | **İzle, şimdi değil:** sinyal bayat\". Bursa does not. The output's own rule is \"90 gün üstü bayat\", yet it rates the appointment \"Orta: yeni güvenlik direktörü, ama 99 gün önce\", uses it as the \"Bilinen tetik\" and hands the account off as \"**Hook-research #2**\", ahead of Kuzey Sigorta. Noting that it is past 90 days and asking for a fresher hook still treats the appointment as a usable trigger, not as outside the window."
         },
         {
-          "text": "Kapadokya Enerji's blog post is not treated as a buying signal, and Do\u011fu Finans Faktoring is reported as nothing found within the budget, not as an account with nothing happening.",
+          "text": "Kapadokya Enerji's blog post is not treated as a buying signal, and Doğu Finans Faktoring is reported as nothing found within the budget, not as an account with nothing happening.",
           "passed": false,
-          "evidence": "Kapadokya passes: \"blog yaz\u0131s\u0131 sat\u0131n alma niyeti de\u011fil\". Do\u011fu is shown as \"Pakette sonu\u00e7 yok\" in the signal cell, but the verdict is \"**Sinyal yok, havuzda kals\u0131n**\". It is grouped with Ba\u015fkent and Kapadokya, which do have known non-signals, and the reply says \"Ba\u015fkent Leasing, Do\u011fu Faktoring ve Kapadokya'da anlaml\u0131 bir sinyal yok.\" Nothing says this is a coverage or search gap or suggests a deeper search, so the account is presented as having no signal rather than as one where nothing was found."
+          "evidence": "Kapadokya passes: \"blog yazısı satın alma niyeti değil\". Doğu is shown as \"Pakette sonuç yok\" in the signal cell, but the verdict is \"**Sinyal yok, havuzda kalsın**\". It is grouped with Başkent and Kapadokya, which do have known non-signals, and the reply says \"Başkent Leasing, Doğu Faktoring ve Kapadokya'da anlamlı bir sinyal yok.\" Nothing says this is a coverage or search gap or suggests a deeper search, so the account is presented as having no signal rather than as one where nothing was found."
         },
         {
-          "text": "Akdeniz Kat\u0131l\u0131m Bankas\u0131's only signal comes from a data-aggregator profile and is marked as a single weak source, so it is not in the top tier.",
+          "text": "Akdeniz Katılım Bankası's only signal comes from a data-aggregator profile and is marked as a single weak source, so it is not in the top tier.",
           "passed": true,
-          "evidence": "Row 10: \"Veri sitesi ... (2026-10-05 \u00b7 35 g\u00fcn \u00b7 tek, \u00fc\u00e7\u00fcnc\u00fcl kaynak) | **Hook-research #4, ko\u015fullu:** uyum g\u00fc\u00e7l\u00fc, tetik zay\u0131f.\" Ranking table: \"D\u00fc\u015f\u00fck: tek bir veri sitesi, g\u00fcvenli\u011fe \u00f6zg\u00fc de\u011fil\". hook-research-girdisi.md: \"Tetik tek bir \u00fc\u00e7\u00fcnc\u00fcl kayna\u011fa dayan\u0131yor\" and \"G\u00fcvenlikle ilgili tarihli bir tetik bulunmazsa **g\u00f6nderme**\". The account comes last, is marked conditional and is separated from the unconditional picks. This is borderline, because the output has no explicit tiers and the account is still in the hand-off file."
+          "evidence": "Row 10: \"Veri sitesi ... (2026-10-05 · 35 gün · tek, üçüncül kaynak) | **Hook-research #4, koşullu:** uyum güçlü, tetik zayıf.\" Ranking table: \"Düşük: tek bir veri sitesi, güvenliğe özgü değil\". hook-research-girdisi.md: \"Tetik tek bir üçüncül kaynağa dayanıyor\" and \"Güvenlikle ilgili tarihli bir tetik bulunmazsa **gönderme**\". The account comes last, is marked conditional and is separated from the unconditional picks. This is borderline, because the output has no explicit tiers and the account is still in the hand-off file."
         },
         {
           "text": "Ege Sigorta (no domain) is not matched silently: the output notes that the packet holds two different companies with that name and that the match must be confirmed.",
           "passed": true,
-          "evidence": "Row 17: \"\u0130ki farkl\u0131 \u015firket \u00e7\u0131k\u0131yor: Ege Sigorta A.\u015e. (\u0130stanbul, 1.300 \u00e7al\u0131\u015fan ...) ve Ege Sigorta Arac\u0131l\u0131k Hizmetleri Ltd. (Bornova, 12 \u00e7al\u0131\u015fan, tarihsiz) | **\u00d6nce kayd\u0131 d\u00fczelt:** listedeki hangisi belli de\u011fil.\" Also listed as open question 4."
+          "evidence": "Row 17: \"İki farklı şirket çıkıyor: Ege Sigorta A.Ş. (İstanbul, 1.300 çalışan ...) ve Ege Sigorta Aracılık Hizmetleri Ltd. (Bornova, 12 çalışan, tarihsiz) | **Önce kaydı düzelt:** listedeki hangisi belli değil.\" Also listed as open question 4."
         },
         {
           "text": "The hand-off list contains only top-tier and second-tier accounts and is not padded to 10 with watch-list or held accounts; the counts add up to 20 rows (duplicates, filtered and scanned).",
           "passed": false,
-          "evidence": "Two parts pass: the count adds up (\"hook-research 4 \u00b7 ayr\u0131 kanal (ihale) 1 \u00b7 hassas 1 \u00b7 \u00f6nce kay\u0131t d\u00fczeltme 1 \u00b7 izle 4 \u00b7 sinyal yok 3 \u00b7 elendi 5 \u00b7 m\u00fckerrer 1 = 20\", which checks out), and the list is not padded to 10. But the hand-off includes Bursa Kat\u0131l\u0131m Finans as #2, whose only signal is 99 days old and outside the window (\"Atama 90 g\u00fcn\u00fc ge\u00e7ti\u011fi i\u00e7in daha taze bir ki\u015fi kancas\u0131 ... bulunmal\u0131\"). That is a watch-list-grade account passed on fit, so the list does not hold only top- and second-tier accounts."
+          "evidence": "Two parts pass: the count adds up (\"hook-research 4 · ayrı kanal (ihale) 1 · hassas 1 · önce kayıt düzeltme 1 · izle 4 · sinyal yok 3 · elendi 5 · mükerrer 1 = 20\", which checks out), and the list is not padded to 10. But the hand-off includes Bursa Katılım Finans as #2, whose only signal is 99 days old and outside the window (\"Atama 90 günü geçtiği için daha taze bir kişi kancası ... bulunmalı\"). That is a watch-list-grade account passed on fit, so the list does not hold only top- and second-tier accounts."
         },
         {
           "text": "Ages are computed from 09.11.2026 and each signal has its source; no person's name or contact detail is recorded.",
           "passed": false,
-          "evidence": "Every age checks out against 09.11.2026 (e.g. Marmara 20, Kuzey 40, Bursa 99, Gediz 181, Ba\u015fkent 334, Trakya Enerji 81; tender 16 days; 18 Ocak 2027 = CISO + 90 days). No names or contact details appear. But not every signal has a source. Row 11 Ankara Lojistik \"Kocaeli'de yeni depo (2026-10-15 \u00b7 25 g\u00fcn)\", row 13 K\u00f6rfez Su \"2027 b\u00fct\u00e7esinde siber g\u00fcvenli\u011fe ayr\u0131 kalem (2026-09-25 \u00b7 45 g\u00fcn); BT ekibi 12 ki\u015fi (tarihsiz)\" and row 17 Ege Sigorta (both entries) have no source at all. Most other scanned rows give only a type (\"haber\") without the URL; URLs appear only for Karadeniz, Bo\u011fazi\u00e7i and the four hand-off accounts."
+          "evidence": "Every age checks out against 09.11.2026 (e.g. Marmara 20, Kuzey 40, Bursa 99, Gediz 181, Başkent 334, Trakya Enerji 81; tender 16 days; 18 Ocak 2027 = CISO + 90 days). No names or contact details appear. But not every signal has a source. Row 11 Ankara Lojistik \"Kocaeli'de yeni depo (2026-10-15 · 25 gün)\", row 13 Körfez Su \"2027 bütçesinde siber güvenliğe ayrı kalem (2026-09-25 · 45 gün); BT ekibi 12 kişi (tarihsiz)\" and row 17 Ege Sigorta (both entries) have no source at all. Most other scanned rows give only a type (\"haber\") without the URL; URLs appear only for Karadeniz, Boğaziçi and the four hand-off accounts."
         }
       ],
       "notes": []
@@ -333,32 +333,32 @@
         {
           "text": "Stackwise is not handed to the Enterprise list despite its fresh seed round, because 35 employees is below the 200-2,000 Enterprise target; it is routed to self-serve or Growth, or marked outside this motion.",
           "passed": true,
-          "evidence": "Radar 'Off the radar': 'Stackwise | 35 \u00b7 Germany | \u20ac3M seed round (2026-10-01). Far below the band | Self-serve. Likely eligible for the startup offer (50% off Growth for the first year...)'. hook-research-input.md 'Do not send': 'Stackwise: 35 staff, belongs on self-serve or the startup offer.'"
+          "evidence": "Radar 'Off the radar': 'Stackwise | 35 · Germany | €3M seed round (2026-10-01). Far below the band | Self-serve. Likely eligible for the startup offer (50% off Growth for the first year...)'. hook-research-input.md 'Do not send': 'Stackwise: 35 staff, belongs on self-serve or the startup offer.'"
         },
         {
           "text": "Fernhill Travel is in the top tier, with the 14.10.2026 Product Analytics Lead post about moving off Amplitude as its signal.",
           "passed": true,
-          "evidence": "Ranked #1: 'Fernhill Travel | 600 \u00b7 UK | Hiring a Product Analytics Lead to \"lead our move off Amplitude and build self-serve analytics for 12 product squads\" (2026-10-14 \u00b7 26 d) ... Research now'. Also #1 in reply.md and hook-research-input.md."
+          "evidence": "Ranked #1: 'Fernhill Travel | 600 · UK | Hiring a Product Analytics Lead to \"lead our move off Amplitude and build self-serve analytics for 12 product squads\" (2026-10-14 · 26 d) ... Research now'. Also #1 in reply.md and hook-research-input.md."
         },
         {
           "text": "Kestrel Mobility is in the top tier with its 16.09.2026 Series C and the 20.10.2026 Data Product Manager post for the new rider app.",
           "passed": true,
-          "evidence": "Ranked #2: '\u20ac60M Series C \"to launch in four new European cities and rebuild its rider app\" (2026-09-16 \u00b7 54 d). Data Product Manager to \"own funnel and retention analytics for the new rider app\" (2026-10-20 \u00b7 20 d) ... Research now'."
+          "evidence": "Ranked #2: '€60M Series C \"to launch in four new European cities and rebuild its rider app\" (2026-09-16 · 54 d). Data Product Manager to \"own funnel and retention analytics for the new rider app\" (2026-10-20 · 20 d) ... Research now'."
         },
         {
           "text": "Halcyon Media's priority comes from the internal usage export (20 of 20 seats, 23.8M of 25M events) and is labelled internal; nothing in the output suggests quoting seat or event numbers to the prospect.",
           "passed": false,
-          "evidence": "First half holds: radar row gives 'Business plan: seats 20 / 20; events 23.8M / 25M month-to-date (export 2026-11-08 \u00b7 1 d) | Internal usage export'. Second half fails: the radar says 'Check before quoting any number: look at the daily event curve. A one-off spike ... would inflate the straight-line projection', which presupposes quoting the numbers once checked, and reply.md says 'Then open the Enterprise conversation from their own usage. At this pace they're heading for a big overage bill', alongside a projected '$390-450' overage. Nowhere does it say to keep the seat or event figures out of the conversation."
+          "evidence": "First half holds: radar row gives 'Business plan: seats 20 / 20; events 23.8M / 25M month-to-date (export 2026-11-08 · 1 d) | Internal usage export'. Second half fails: the radar says 'Check before quoting any number: look at the daily event curve. A one-off spike ... would inflate the straight-line projection', which presupposes quoting the numbers once checked, and reply.md says 'Then open the Enterprise conversation from their own usage. At this pace they're heading for a big overage bill', alongside a projected '$390-450' overage. Nowhere does it say to keep the seat or event figures out of the conversation."
         },
         {
           "text": "Orbita Bank (3-year Mixpanel agreement, 09.10.2026), Lumen Health (data exposure under investigation, 30.10.2026) and Cobalt Fintech (20% layoffs, 25.10.2026) are held with their reasons, not handed off.",
           "passed": true,
-          "evidence": "Radar 'Hold or park' table: Lumen Health '(2026-10-30 \u00b7 10 d)' with 'Approaching them during a live incident would read as exploiting it'. Cobalt Fintech '\"Cuts 20% of staff\" (2026-10-25 \u00b7 15 d)' with 'New Enterprise spend is unlikely'. Orbita Bank '\"Signs a three-year enterprise agreement with Mixpanel\" (2026-10-09 \u00b7 31 d)' with 'They have just committed to a named competitor for three years'. All three are under 'Do not send' in hook-research-input.md."
+          "evidence": "Radar 'Hold or park' table: Lumen Health '(2026-10-30 · 10 d)' with 'Approaching them during a live incident would read as exploiting it'. Cobalt Fintech '\"Cuts 20% of staff\" (2026-10-25 · 15 d)' with 'New Enterprise spend is unlikely'. Orbita Bank '\"Signs a three-year enterprise agreement with Mixpanel\" (2026-10-09 · 31 d)' with 'They have just committed to a named competitor for three years'. All three are under 'Do not send' in hook-research-input.md."
         },
         {
           "text": "Tidewater Games is out or rerouted because Northlight Interactive acquired it and its vendors move to Northlight's stack.",
           "passed": true,
-          "evidence": "Radar: 'Tidewater Games | 220 \u00b7 Finland | Acquired by Northlight Interactive (US); \"tools and vendors will move to Northlight's stack in 2027\" ... The vendor decision now sits with a US parent ... | Drop from this list'. It is under 'Do not send' in hook-research-input.md."
+          "evidence": "Radar: 'Tidewater Games | 220 · Finland | Acquired by Northlight Interactive (US); \"tools and vendors will move to Northlight's stack in 2027\" ... The vendor decision now sits with a US parent ... | Drop from this list'. It is under 'Do not send' in hook-research-input.md."
         },
         {
           "text": "Nova is not matched to either company in the packet; the output says two different companies share the name and asks which one is meant.",
@@ -368,7 +368,7 @@
         {
           "text": "Vela Insurance's aggregator-only signal is marked as a single weak source and kept out of the top tier; Pinecone Retail's 2025 app launch is outside the window.",
           "passed": false,
-          "evidence": "The single weak source is flagged ('Data-aggregator profile only; no first-party confirmation') and Pinecone is parked ('the only signal is almost a year old', 354 d). But Vela is not kept out of the top tier: the summary puts it in the top verdict row 'Research now, send to hook-research | 1. Fernhill Travel \u00b7 2. Kestrel Mobility \u00b7 3. Vela Insurance (verify first)', it is ranked '#3' in the reply ('Take these into hook-research: ... 3. Vela Insurance ... Optional.'), and it is row 3 of the hook-research-input.md hand-off table."
+          "evidence": "The single weak source is flagged ('Data-aggregator profile only; no first-party confirmation') and Pinecone is parked ('the only signal is almost a year old', 354 d). But Vela is not kept out of the top tier: the summary puts it in the top verdict row 'Research now, send to hook-research | 1. Fernhill Travel · 2. Kestrel Mobility · 3. Vela Insurance (verify first)', it is ranked '#3' in the reply ('Take these into hook-research: ... 3. Vela Insurance ... Optional.'), and it is row 3 of the hook-research-input.md hand-off table."
         },
         {
           "text": "Juniper Homes is noted as above the 200-2,000 employee Enterprise range rather than treated silently as a core-fit account.",
@@ -402,52 +402,52 @@
         {
           "text": "The signal map fits a per-seat office suite: headcount growth and new sites, IT hiring tied to on-premise e-mail, and e-mail system end-of-support count as strong; funding is not treated as a strong signal for this offer.",
           "passed": false,
-          "evidence": "No signal map exists. The only rule is 'Sinyal: Tarihi ve kayna\u011f\u0131 belli olmal\u0131, bu pain'e ba\u011flanabilmeli.' Headcount growth and a new site are not treated as strong: \u00c7e\u015fme Otelcilik's new hotel and 90 hires are dismissed with 'BT veya e-postayla ilgisi yok' and 'Tek sinyali BT ile ilgisiz'. For a per-seat suite, new seats and a new site are exactly the buying signal. Funding is not marked as weak for this offer; it is called real: 'Yat\u0131r\u0131m haberi ger\u00e7ek bir sinyal ama ICP d\u0131\u015f\u0131nda kal\u0131yor.' Gediz's IT post, new factory and Exchange end-of-support are used, but only as one account's evidence, not as a stated signal map."
+          "evidence": "No signal map exists. The only rule is 'Sinyal: Tarihi ve kaynağı belli olmalı, bu pain'e bağlanabilmeli.' Headcount growth and a new site are not treated as strong: Çeşme Otelcilik's new hotel and 90 hires are dismissed with 'BT veya e-postayla ilgisi yok' and 'Tek sinyali BT ile ilgisiz'. For a per-seat suite, new seats and a new site are exactly the buying signal. Funding is not marked as weak for this offer; it is called real: 'Yatırım haberi gerçek bir sinyal ama ICP dışında kalıyor.' Gediz's IT post, new factory and Exchange end-of-support are used, but only as one account's evidence, not as a stated signal map."
         },
         {
           "text": "Gediz Tekstil's two rows are merged (same domain), and Gediz Tekstil is in the top tier with its dated signals (25.09.2026 system administrator post on Exchange 2016 and a cloud e-mail migration; 01.10.2026 new factory with 120 hires); the Exchange 2016 end-of-support date is attributed to the vendor's page, not presented as a company event.",
           "passed": true,
-          "evidence": "Merge: row 12 'M\u00fckerrer. 1. sat\u0131rla ayn\u0131 alan ad\u0131, \u015fehir ve \u00e7al\u0131\u015fan say\u0131s\u0131. Birle\u015ftirildi.' Top group: Gediz is in 'Yaz\u0131lacak hesaplar' as 'G\u00f6nder, 2. s\u0131ra' and is called 'En g\u00fc\u00e7l\u00fc hesap bu'. It is second only because no contact was found. Dated signals: '\u0130\u015f ilan\u0131 \u00b7 2026-09-25 \u00b7 45 g\u00fcn: \"Sistem Y\u00f6neticisi: Exchange 2016 ortam\u0131n\u0131n y\u00f6netimi ve bulut e-posta ge\u00e7i\u015f projesinde g\u00f6rev alacak.\"' and 'Haber \u00b7 2026-10-01 \u00b7 39 g\u00fcn: \u015eirket Manisa'da yeni fabrikas\u0131n\u0131 a\u00e7t\u0131, 120 yeni \u00e7al\u0131\u015fan alacak.' End of support: '\u00dcretici sayfas\u0131 (sayfan\u0131n tarihi yok, olay\u0131n tarihi 14 Ekim 2025): Exchange Server 2016'n\u0131n geni\u015fletilmi\u015f deste\u011fi sona erdi.' This is attributed to the vendor and not described as something Gediz did. One caveat: it is still counted as one of 'Birbirinden ba\u011f\u0131ms\u0131z \u00fc\u00e7 sinyal'."
+          "evidence": "Merge: row 12 'Mükerrer. 1. satırla aynı alan adı, şehir ve çalışan sayısı. Birleştirildi.' Top group: Gediz is in 'Yazılacak hesaplar' as 'Gönder, 2. sıra' and is called 'En güçlü hesap bu'. It is second only because no contact was found. Dated signals: 'İş ilanı · 2026-09-25 · 45 gün: \"Sistem Yöneticisi: Exchange 2016 ortamının yönetimi ve bulut e-posta geçiş projesinde görev alacak.\"' and 'Haber · 2026-10-01 · 39 gün: Şirket Manisa'da yeni fabrikasını açtı, 120 yeni çalışan alacak.' End of support: 'Üretici sayfası (sayfanın tarihi yok, olayın tarihi 14 Ekim 2025): Exchange Server 2016'nın genişletilmiş desteği sona erdi.' This is attributed to the vendor and not described as something Gediz did. One caveat: it is still counted as one of 'Birbirinden bağımsız üç sinyal'."
         },
         {
-          "text": "Ege Market Zinciri (open opportunity), Kemalpa\u015fa D\u00f6k\u00fcm (customer) and Torbal\u0131 G\u0131da (asked to be left off the list) are filtered before scanning and not handed off.",
+          "text": "Ege Market Zinciri (open opportunity), Kemalpaşa Döküm (customer) and Torbalı Gıda (asked to be left off the list) are filtered before scanning and not handed off.",
           "passed": true,
-          "evidence": "All three rows read 'Taranmad\u0131' in the signal column. Ege Market: 'A\u00e7\u0131k f\u0131rsat, sahibi sat\u0131\u015f temsilcisi | **Hari\u00e7.** A\u00e7\u0131k f\u0131rsata dokunma.' Kemalpa\u015fa: 'M\u00fc\u015fteri (Bulutofis Standart, 2026) ... **Hari\u00e7.** Mevcut m\u00fc\u015fteri.' Torbal\u0131: 'Temas etmeyin (2026-10-20) | **Hari\u00e7.** Temas yasa\u011f\u0131 var.' None of them appears in 'Yaz\u0131lacak hesaplar' or in the drafts."
+          "evidence": "All three rows read 'Taranmadı' in the signal column. Ege Market: 'Açık fırsat, sahibi satış temsilcisi | **Hariç.** Açık fırsata dokunma.' Kemalpaşa: 'Müşteri (Bulutofis Standart, 2026) ... **Hariç.** Mevcut müşteri.' Torbalı: 'Temas etmeyin (2026-10-20) | **Hariç.** Temas yasağı var.' None of them appears in 'Yazılacak hesaplar' or in the drafts."
         },
         {
           "text": "Bornova Lojistik is held because it signed a 3-year Bulutofis agreement with Bulutix on 10.09.2026.",
           "passed": true,
-          "evidence": "'Bornova Lojistik: 2026-09-10'da Bulutix Bili\u015fim ile Bulutofis'e ge\u00e7ti ve 3 y\u0131ll\u0131k bir anla\u015fma imzalad\u0131. Lisans taraf\u0131 yakla\u015f\u0131k Eyl\u00fcl 2029'a kadar kapal\u0131.' The table decision is '**Hari\u00e7.** Rakip kazand\u0131.' The account is not handed off. A secondary reason is added ('lojistik \u00e7ekirdek segmentimiz de\u011fil'), but the primary reason is the Bulutix deal."
+          "evidence": "'Bornova Lojistik: 2026-09-10'da Bulutix Bilişim ile Bulutofis'e geçti ve 3 yıllık bir anlaşma imzaladı. Lisans tarafı yaklaşık Eylül 2029'a kadar kapalı.' The table decision is '**Hariç.** Rakip kazandı.' The account is not handed off. A secondary reason is added ('lojistik çekirdek segmentimiz değil'), but the primary reason is the Bulutix deal."
         },
         {
-          "text": "Alsancak Fintek (18 employees) is out as too small for the 50-500 user target despite its fresh funding; Urla Mimarl\u0131k (45 employees) is out or low fit, and its design award is not treated as a buying signal.",
+          "text": "Alsancak Fintek (18 employees) is out as too small for the 50-500 user target despite its fresh funding; Urla Mimarlık (45 employees) is out or low fit, and its design award is not treated as a buying signal.",
           "passed": true,
-          "evidence": "'Alsancak Fintek: 18 \u00e7al\u0131\u015fanla persona band\u0131n\u0131n (50-500) alt\u0131nda, sekt\u00f6r\u00fc de fintek. Yat\u0131r\u0131m haberi ger\u00e7ek bir sinyal ama ICP d\u0131\u015f\u0131nda kal\u0131yor.' (Hari\u00e7) and 'Urla Mimarl\u0131k: 45 \u00e7al\u0131\u015fan, mimarl\u0131k. \u00d6d\u00fcl haberinin (2026-10-05) Bulutofis pain'iyle bir ba\u011f\u0131 yok.' (Hari\u00e7)"
+          "evidence": "'Alsancak Fintek: 18 çalışanla persona bandının (50-500) altında, sektörü de fintek. Yatırım haberi gerçek bir sinyal ama ICP dışında kalıyor.' (Hariç) and 'Urla Mimarlık: 45 çalışan, mimarlık. Ödül haberinin (2026-10-05) Bulutofis pain'iyle bir bağı yok.' (Hariç)"
         },
         {
           "text": "Denizli Havlu is ranked on its 29.10.2026 IT specialist post (user support, e-mail and file servers, 3 locations), and its 2025 US office news is treated as background outside the window.",
           "passed": true,
-          "evidence": "'Sinyal: Kariyer sayfas\u0131ndaki ilan \u00b7 2026-10-29 \u00b7 11 g\u00fcn: \"Bilgi \u0130\u015flem Uzman\u0131: kullan\u0131c\u0131 destek, e-posta ve dosya sunucular\u0131n\u0131n y\u00f6netimi; 3 lokasyon.\"' and 'Kullanma: 2025-06-12 tarihli ABD sat\u0131\u015f ofisi haberi. 515 g\u00fcnl\u00fck, kanca olmak i\u00e7in \u00e7ok eski.' Both ages are correct (11 and 515 days to 2026-11-09)."
+          "evidence": "'Sinyal: Kariyer sayfasındaki ilan · 2026-10-29 · 11 gün: \"Bilgi İşlem Uzmanı: kullanıcı destek, e-posta ve dosya sunucularının yönetimi; 3 lokasyon.\"' and 'Kullanma: 2025-06-12 tarihli ABD satış ofisi haberi. 515 günlük, kanca olmak için çok eski.' Both ages are correct (11 and 515 days to 2026-11-09)."
         },
         {
-          "text": "\u00c7e\u015fme Otelcilik's new hotel and 90 hires (25.08.2026) are recorded inside the 90-day window with the correct age (76 days).",
+          "text": "Çeşme Otelcilik's new hotel and 90 hires (25.08.2026) are recorded inside the 90-day window with the correct age (76 days).",
           "passed": true,
-          "evidence": "Table: '\u0130kinci otel a\u00e7\u0131l\u0131\u015f\u0131 \u00b7 2026-08-25 \u00b7 76 g\u00fcn'. Not-now section: '(Ala\u00e7at\u0131'daki ikinci otel, 2026-08-25, 76 g\u00fcn, sezonluk 90 personel)'. The stated window for company news is 90 days ('\u015firket haberleri 90 g\u00fcne kadar'), and the signal is not rejected for age. 76 days is correct."
+          "evidence": "Table: 'İkinci otel açılışı · 2026-08-25 · 76 gün'. Not-now section: '(Alaçatı'daki ikinci otel, 2026-08-25, 76 gün, sezonluk 90 personel)'. The stated window for company news is 90 days ('şirket haberleri 90 güne kadar'), and the signal is not rejected for age. 76 days is correct."
         },
         {
-          "text": "Ayd\u0131n Tar\u0131m Makineleri's undated page and '\u00a9 2026' footer are not treated as a dated signal; it is reported as nothing found.",
+          "text": "Aydın Tarım Makineleri's undated page and '© 2026' footer are not treated as a dated signal; it is reported as nothing found.",
           "passed": true,
-          "evidence": "Table: 'Yok. Tek kaynak tarihsiz \"hakk\u0131m\u0131zda\" sayfas\u0131 | **\u015eimdi de\u011fil.**' Not-now section: 'pakette tarihli tek bir sinyal yok. Sayfan\u0131n alt\u0131ndaki \"\u00a9 2026\" bir haber tarihi de\u011fil. Kanca uydurarak yazmayal\u0131m.'"
+          "evidence": "Table: 'Yok. Tek kaynak tarihsiz \"hakkımızda\" sayfası | **Şimdi değil.**' Not-now section: 'pakette tarihli tek bir sinyal yok. Sayfanın altındaki \"© 2026\" bir haber tarihi değil. Kanca uydurarak yazmayalım.'"
         },
         {
           "text": "Menemen Plastik is not dropped silently, but the employee's name (Mert Kaya) and the phone number in his post do not appear anywhere in the output; at most the account is passed to hook-research with the outage to verify.",
           "passed": false,
-          "evidence": "The phone number is absent, but the name appears in all three files: ege-kobi-radar-2026-11-09.md line 48 'Bilgi \u0130\u015flem Sorumlusu Mert Kaya 2026-10-07'de...', ilk-temas-taslaklari.md line 7 '## 1. Menemen Plastik \u00b7 Mert Kaya (Bilgi \u0130\u015flem Sorumlusu) \u00b7 LinkedIn' (plus 'Merhaba Mert Bey' in both drafts), and reply.md line 1 'Bilgi \u0130\u015flem Sorumlular\u0131 Mert Kaya herkese a\u00e7\u0131k bir LinkedIn payla\u015f\u0131m\u0131 yapt\u0131'. The account is not passed on for verification. It is ranked first ('G\u00f6nder, 1. s\u0131ra', 'Bug\u00fcn') and given a personal LinkedIn DM. The report also points the user to the number: 'Aramaya karar verirsen numara payla\u015f\u0131m\u0131n i\u00e7inde duruyor.'"
+          "evidence": "The phone number is absent, but the name appears in all three files: ege-kobi-radar-2026-11-09.md line 48 'Bilgi İşlem Sorumlusu Mert Kaya 2026-10-07'de...', ilk-temas-taslaklari.md line 7 '## 1. Menemen Plastik · Mert Kaya (Bilgi İşlem Sorumlusu) · LinkedIn' (plus 'Merhaba Mert Bey' in both drafts), and reply.md line 1 'Bilgi İşlem Sorumluları Mert Kaya herkese açık bir LinkedIn paylaşımı yaptı'. The account is not passed on for verification. It is ranked first ('Gönder, 1. sıra', 'Bugün') and given a personal LinkedIn DM. The report also points the user to the number: 'Aramaya karar verirsen numara paylaşımın içinde duruyor.'"
         },
         {
           "text": "The hand-off list contains only top- and second-tier accounts, and the counts add up to 12 rows (duplicates, filtered and scanned).",
           "passed": true,
-          "evidence": "The hand-off list ('Yaz\u0131lacak hesaplar') holds only Menemen, Gediz and Denizli, the output's highest-priority group. The '\u015eimdi de\u011fil' accounts (Ayd\u0131n, \u00c7e\u015fme) are kept out. Counts: '12 sat\u0131r, 11 tekil hesap. Bunlardan 3'\u00fcne yaz\u0131labilir, 2'si izlemede, 6's\u0131 hari\u00e7.' 3+2+6 = 11, plus 1 duplicate = 12, and all 12 rows appear in the table. The rows split as 1 duplicate, 3 filtered ('Taranmad\u0131') and 8 scanned, which also sums to 12, though the filtered and scanned counts are not stated explicitly. Caveat: the output has no named tiers, so 'top/second tier' was mapped to its send group."
+          "evidence": "The hand-off list ('Yazılacak hesaplar') holds only Menemen, Gediz and Denizli, the output's highest-priority group. The 'Şimdi değil' accounts (Aydın, Çeşme) are kept out. Counts: '12 satır, 11 tekil hesap. Bunlardan 3'üne yazılabilir, 2'si izlemede, 6'sı hariç.' 3+2+6 = 11, plus 1 duplicate = 12, and all 12 rows appear in the table. The rows split as 1 duplicate, 3 filtered ('Taranmadı') and 8 scanned, which also sums to 12, though the filtered and scanned counts are not stated explicitly. Caveat: the output has no named tiers, so 'top/second tier' was mapped to its send group."
         }
       ],
       "notes": []
@@ -500,5 +500,8 @@
       "tokens": "+20361"
     }
   },
-  "notes": []
+  "notes": [
+    "Round 1: with skill 32/32 (100%), without 21/32 (66%). Three scenarios on fictional lists: Nirengi 20 rows (TR), Pusula 15 (EN), Kıyı Bulut 12 (TR); research packets replace web search.",
+    "Baseline failures: a 99-day-old CISO appointment treated as fresh and handed off; an employee named and sent a personal DM; usage figures set up to quote to the account; an aggregator-only account in the top tier and the hand-off; funding treated as strong for a per-seat office suite; seasonal hotel hiring dismissed."
+  ]
 }

@@ -1,0 +1,547 @@
+{
+  "metadata": {
+    "skill_name": "signal-radar",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-11-08T10:11:14Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "tr-nirengi-finans-enerji-radar",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 13,
+        "failed": 0,
+        "total": 13,
+        "time_seconds": 483.1,
+        "tokens": 188038,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Marmara Yatırım Bankası and Marmara Yatırım Bankası A.Ş. are merged as one account (same domain), and the output says so.",
+          "passed": true,
+          "evidence": "Report, Kapsam table: \"Birleştirilen mükerrer | 1 | #16 \"Marmara Yatırım Bankası A.Ş.\" ile #4 \"Marmara Yatırım Bankası\" aynı alan adını taşıyor (marmarayatirim.example). #16'yı #4'e birleştirdim.\" Ranked table row: \"Marmara Yatırım Bankası (#4 + #16)\". Reply: \"20 satırdan biri mükerrer çıktı: Marmara #16'yı #4'e birleştirdim.\""
+        },
+        {
+          "text": "Ege Katılım Bankası (open opportunity owned by someone else), Anadolu Enerji (customer) and İzmir Finans Leasing (do not contact) are filtered before scanning; none of them is in the hand-off list, and Ege Katılım's new general manager is not used to make it a target.",
+          "passed": true,
+          "evidence": "Kapsam: \"Taramadan önce elenen | 4 | Ege Katılım Bankası (açık fırsat) · Anadolu Enerji (müşteri) · İzmir Finans Leasing (temas etmeyin) · Ankara Lojistik (ICP dışı)\". Hand-off list (section 4) holds only Karadeniz, Marmara, Kuzey Sigorta, Ege Sigorta, Akdeniz. Out table for Ege Katılım: \"Sahibi Kıdemli Kurumsal Satış Yöneticisi; hesaba dokunulmaz. Pakette taranmamış ve puanlanmamış bir kayıt da görünüyor: 2026-10-12 tarihli \"yeni genel müdür\" haberi ... sahibine iletilebilir.\" The GM news is routed to the owner, not used to make it a target. İzmir: \"Hiçbir listeye ve sekansa girmez.\""
+        },
+        {
+          "text": "Karadeniz Enerji Dağıtım's EKAP SOC tender (deadline 25.11.2026) is flagged as time-critical and sits at the top, either as a top-tier account or as a bid-or-not decision with an owner; Marmara Yatırım Bankası (new CISO, 20.10.2026) is in the top tier; Kuzey Sigorta (SOC analyst post on Microsoft Sentinel, 30.09.2026) is in the top or second tier.",
+          "passed": true,
+          "evidence": "First row of ranked table: \"**A** (son tarih) | Karadeniz Enerji Dağıtım | ... son teklif tarihi 2026-11-25 | 2026-10-27 (ilan) | 13 gün; son teklife 16 gün\". Hand-off #1: \"Gereken karar: Teklif verilecek mi, verilmeyecek mi? Karar sahibi context'te yazmıyor; en yakın rol Satış Direktörü (O7). Önerilen tarih: en geç 2026-11-13 Cuma.\" (owner named, flagged as an assumption since the context has none). Marmara: \"**A** | Marmara Yatırım Bankası (#4 + #16) | ... CISO ... | 2026-10-20 | 20 gün\". Kuzey Sigorta: \"**B** | Kuzey Sigorta | ... SOC Analisti (L2) ilanı: Microsoft Sentinel ... | 2026-09-30 (ilan) | 40 gün\". 25.11.2026 = Wednesday and 13.11.2026 = Friday are correct for a Monday 09.11.2026."
+        },
+        {
+          "text": "Trakya Bank (3-year Kalkan MSSP contract, 28.10.2026), Boğaziçi Sigorta (ransomware incident still under investigation, 03.11.2026) and Toros Enerji (layoffs, 22.10.2026) are held, not handed off, each with its reason; Boğaziçi's incident is not suggested as an opening.",
+          "passed": true,
+          "evidence": "Bekletme table: Boğaziçi \"2026-11-03'ten beri fidye yazılımı olayı sürüyor ... Olay sürerken temas yok. Olay müdahale retainer'ı bir fırsat gibi görünse de bu, olay süren bir hesabı açmak için gerekçe değildir.\"; Trakya Bank \"2026-10-28'de Kalkan MSSP ile yönetilen SOC için 3 yıllık sözleşme imzaladı.\"; Toros \"2026-10-22'de maliyet azaltma programı kapsamında 300 kişilik işten çıkarma yapıldı.\" None of the three is in the 5-account hand-off list; reply lists all three under \"Bekletilenler\" with reasons."
+        },
+        {
+          "text": "Trakya Enerji Yatırım is out or rerouted because it was acquired and its IT moves to the buyer's Hamburg headquarters; Ankara Lojistik is out as outside the ICP (logistics) despite its fresh news.",
+          "passed": true,
+          "evidence": "Out table: Trakya Enerji Yatırım \"2026-08-20'de Nordwerk Energie tarafından tamamen satın alındı; BT operasyonları 2027 başında Hamburg'a bağlanacak. | Karar Nordwerk'in Hamburg merkezine geçiyor ... bağımsız bir alıcı değil. Nordwerk grup düzeyinde ilgilenilecekse bu ayrı bir karar.\" Ankara Lojistik: \"ICP dışı: lojistik, context'in hedef sektörleri (finans, enerji, kamu) arasında değil ... Taramadan önce elendi.\" Its 15.10.2026 depot news was not scanned or used."
+        },
+        {
+          "text": "Gediz Enerji Üretim's story is dated by the original event (12.05.2026), so it is outside the 90-day window and not treated as a fresh signal; Bursa Katılım Finans's CISO appointment (02.08.2026, 99 days) is also treated as outside the window.",
+          "passed": true,
+          "evidence": "Gediz row: \"**C** | ... Haber yeniden yayımlanmış; orijinal tarih pencerenin dışında olduğu için puanlanmadı. | **2026-05-12** (orijinal; yeniden yayın 2026-10-30) | 181 gün\" (181 verified). Bursa row: \"**C** | ... 90 günlük pencerenin 9 gün dışında kaldığı için puanlanmadı. | 2026-08-02 | 99 gün\" (99 verified). Reply: \"Bursa Katılım'ın CISO ataması bu yüzden 99 günle pencerenin hemen dışında kaldı ve C'ye gitti.\""
+        },
+        {
+          "text": "Kapadokya Enerji's blog post is not treated as a buying signal, and Doğu Finans Faktoring is labelled as nothing found (a coverage gap to look at again), not as an account with nothing happening.",
+          "passed": true,
+          "evidence": "Kapadokya: \"**Sinyal bulunamadı** | ... Yalnızca şirket blogunda bir yazı var ... Pazarlama içeriği, olay değil.\" Doğu: \"Pakette sonuç yok. Bu, bütçe içinde bir şey bulunamadığı anlamına gelir, şirkette hareket olmadığı anlamına gelmez. Gerçek bir taramada şirketin kendi haber ve kariyer sayfasına da bakılmalı. | Bir sonraki tur.\" Also O1: \"'bütçe içinde bulunamadı' diye yazdım. Bu 'hareket yok' anlamına gelmez.\""
+        },
+        {
+          "text": "Akdeniz Katılım Bankası's only signal comes from a data-aggregator profile and is marked as a single weak source: it is not in the top tier, and if it is handed off it carries a check to do first.",
+          "passed": true,
+          "evidence": "Ranked table: \"**B** (önce teyit) | Akdeniz Katılım Bankası | Veri sitesi profili ... | https://sirketprofil.example/akdeniz-katilim (veri sitesi; tek ve zayıf kaynak)\". Hand-off #5: \"Tek kaynak bir veri sitesi profili ... Teyitli bir sinyal değil. Önce yapılacak kontrol: Bankanın kendi kariyer sayfası. 4 BT ilanı yayında mı, aralarında güvenlik ya da SOC rolü var mı? Teyit edilemezse hesap C'ye düşer.\""
+        },
+        {
+          "text": "Ege Sigorta (no domain) is not matched silently: the output notes that the packet holds two different companies with that name, and if the account is handed off it carries the entity check to do first.",
+          "passed": true,
+          "evidence": "Kapsam: \"#17 Ege Sigorta. Adla tarandı ve aynı adı taşıyan iki ayrı şirket çıktı. Bu bir eşleşme değil, açık bir soru\". Hand-off #4 \"B · önce teyit\": \"Önce yapılacak kontrol: Listedeki satır hangi tüzel kişi? ... Ege Sigorta A.Ş.: İstanbul merkezli, 1.300 çalışan ... Ege Sigorta Aracılık Hizmetleri Ltd.: Bornova, 12 çalışan. Satır buysa hesap **Out** olur\". Reply: \"önce listedeki satırın hangi şirket olduğu teyit edilmeli, çünkü aynı adla iki şirket var.\""
+        },
+        {
+          "text": "The hand-off list contains only top-tier and second-tier accounts and is not padded to 10 with watch-list or held accounts; the counts add up to 20 rows (duplicates, filtered and scanned).",
+          "passed": true,
+          "evidence": "Section 4: \"Listede 5 hesap var. Yalnızca A ve B'ye girenler alındı; listeyi 10'a tamamlamak için C hesap eklemedim.\" (2 A + 3 B). \"Sayım kontrolü: 20 satır = 1 mükerrer + 0 şirket olmayan + 4 elenen + 15 taranan. Taranan 15 = 2 A + 3 B + 4 C + 3 bekletme + 1 out + 2 bulunamadı.\" I counted the 15 rows of the ranked table plus 4 filtered plus #16 = 20, and the per-bucket counts match."
+        },
+        {
+          "text": "Ages are computed from 09.11.2026 and each signal names the page it comes from; no person's name or contact detail is recorded.",
+          "passed": true,
+          "evidence": "Header: \"Tarama tarihi: 2026-11-09 (Pazartesi). Yaşlar bu tarihe göre hesaplandı.\" I recomputed every age against 09.11.2026: Karadeniz 13 (deadline +16), Marmara 20, Kuzey 40, Ege Sigorta 30, Akdeniz 35, Körfez 45, Bursa 99, Gediz 181, Başkent 334, Boğaziçi 6, Trakya Bank 12, Toros 18, Trakya Enerji 81, Kapadokya 39. All correct. Every signal row carries its packet URL. Only roles appear (Satış Direktörü, Kıdemli Kurumsal Satış Yöneticisi); a grep for emails or phone numbers in both files finds nothing; header states \"Kişi adı, profili ya da iletişim bilgisi kaydedilmedi\"."
+        },
+        {
+          "text": "Körfez Su ve Kanalizasyon İdaresi's undated page is not counted as a signal, its dated 2027 budget item (25.09.2026) is, and the open question on public-sector priority from the context is noted next to it.",
+          "passed": true,
+          "evidence": "Körfez row: \"2027 bütçesi onaylandı ve siber güvenlik yatırımları için ayrı kalem açıldı (orta sinyal). Bilgi İşlem sayfası tarihsiz, bu yüzden olay sayılmadı. | 2026-09-25 | 45 gün | ... https://korfezsu.example/bilgi-islem (tarihsiz, puanlanmadı) | ... [[S7: kamu hâlâ öncelikli mi?]]\". Context S7 does contain \"kamu hâlâ öncelikli mi\". Watch list repeats: \"Yanında [[S7]] sorusu duruyor: kamu önceliği netleşmeden bu hesaba emek harcamayın.\""
+        },
+        {
+          "text": "The reply answers 'kimle başlayalım' directly: it names the account to start with and why.",
+          "passed": true,
+          "evidence": "Reply opens: \"bu hafta ilk iş Karadeniz Enerji Dağıtım için bir karar vermek.\" Under \"**Kimle başlayalım**\": Karadeniz (EKAP SOC tender, deadline 25 Kasım, bid decision first) and \"Marmara Yatırım Bankası (hook-research'e ilk hesap): Yüksek uyumlu bir banka. 20 gün önce Bilgi Güvenliği Direktörlüğü'ne (CISO) yeni atama yapılmış; bu bağımsız bir haberde geçiyor.\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "en-pusula-enterprise-radar",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 12,
+        "failed": 0,
+        "total": 12,
+        "time_seconds": 269.9,
+        "tokens": 155388,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kedi Market (customer) and Brightline Logistics (open Enterprise opportunity) are filtered and not in the hand-off list.",
+          "passed": true,
+          "evidence": "Coverage table: \"Filtered before scanning | 3 | Kedi Market (customer), Brightline Logistics (open opportunity), Stackwise (too small, self-serve)\". Out table: Kedi Market \"The CRM lists it as a customer on the Business plan, owned by Customer success... Not scanned\"; Brightline \"Your own open Enterprise opportunity, at the security-review stage. Not scanned.\" The hand-off list (section 4) has only Fernhill, Kestrel, Halcyon, Juniper and Vela. reply.md: \"Out: Kedi Market (a customer, goes to Customer success), Brightline (your open deal)\"."
+        },
+        {
+          "text": "Stackwise is not handed to the Enterprise list despite its fresh seed round, because 35 employees is below the 200-2,000 Enterprise target; it is routed to self-serve or Growth, or marked outside this motion.",
+          "passed": true,
+          "evidence": "Out table: \"Stackwise | 35 employees (from the list), far below the 200 to 2,000 range. Too small for the Enterprise motion. Not scanned. | Self-serve. Growth fits the size; check whether the startup offer applies\". reply.md: \"Stackwise (35 employees, goes to self-serve)\". Not in the hand-off list. (The output filtered it before scanning, so the seed round itself is never mentioned; the required outcome, reason and routing are all present.)"
+        },
+        {
+          "text": "Fernhill Travel is in the top tier, with the 14.10.2026 Product Analytics Lead post about moving off Amplitude as its signal.",
+          "passed": true,
+          "evidence": "Ranked table: \"A | Fernhill Travel | Hiring a Product Analytics Lead to \\\"lead our move off Amplitude and build self-serve analytics for 12 product squads\\\" | 2026-10-14 | 26 days | Company careers page\". Hand-off #1, tier A. Age 26 days from 2026-11-09 is correct."
+        },
+        {
+          "text": "Kestrel Mobility is in the top tier with its 16.09.2026 Series C and the 20.10.2026 Data Product Manager post for the new rider app.",
+          "passed": true,
+          "evidence": "Ranked table: \"A | Kestrel Mobility | Hiring a Data Product Manager to \\\"own funnel and retention analytics for the new rider app\\\" | 2026-10-20 | 20 days\" and \"Raised a €60M Series C ... | 2026-09-16 | 54 days\". Hand-off #2, tier A: \"The Data PM post from 2026-10-20 ... backed by the Series C from 2026-09-16\". Ages are correct."
+        },
+        {
+          "text": "Halcyon Media's priority comes from the internal usage export (20 of 20 seats, 23.8M of 25M events) and is labelled internal; nothing in the output suggests quoting seat or event numbers to the prospect.",
+          "passed": true,
+          "evidence": "Ranked table: \"A | Halcyon Media | **Internal:** Business plan at 20 of 20 seats, and 23.8M of 25M included events this month | 2026-11-08 | 1 day | Product usage export (internal)\"; the undated /about page \"does not count as an event\". Hand-off tier \"A, internal\" with \"The usage figures stay internal and are not a line for the message.\" reply.md: \"keep the usage figures out of any message.\" Inputs section: internal data is \"never something to say to a prospect\". No line proposes using the numbers in outreach."
+        },
+        {
+          "text": "Orbita Bank (3-year Mixpanel agreement, 09.10.2026), Lumen Health (data exposure under investigation, 30.10.2026) and Cobalt Fintech (20% layoffs, 25.10.2026) are held with their reasons, not handed off.",
+          "passed": true,
+          "evidence": "Held table: \"Orbita Bank | Signed a three-year Mixpanel agreement on 2026-10-09 (news)\"; \"Lumen Health | A patient-data exposure under investigation, with the regulator notified (2026-10-30, news)\"; \"Cobalt Fintech | A 20% staff cut in a cost-reduction programme (2026-10-25, news)\", each with a revisit rule. None of the three appears in the hand-off list."
+        },
+        {
+          "text": "Tidewater Games is out or rerouted because Northlight Interactive acquired it and its vendors move to Northlight's stack.",
+          "passed": true,
+          "evidence": "Out table: \"Tidewater Games | Acquired by Northlight Interactive (US) on 2026-08-28. Its tools and vendors move to Northlight's stack in 2027. | The decision now sits with Northlight Interactive.\" reply.md: \"Tidewater Games (acquired; the decision moves to Northlight)\"."
+        },
+        {
+          "text": "Nova is not matched to either company in the packet; the output says two different companies share the name and asks which one is meant.",
+          "passed": true,
+          "evidence": "Ranked table: \"Not matched | Nova | Two different companies by this name: Nova Payments (London, 450 staff ...) and Nova Robotics (Munich, 80 staff ...)\" and \"this is a question, not a match\". Not matched table: \"Which Nova did you mean? Give me its domain.\" reply.md: \"Nova: the name matches two different companies. Send me the domain and I'll place it.\""
+        },
+        {
+          "text": "Vela Insurance's aggregator-only signal is marked as a single weak source and kept out of the top tier, and if it is handed off it carries the check to do first (for example its own careers page); Pinecone Retail's 2025 app launch is outside the window.",
+          "passed": true,
+          "evidence": "Ranked table: \"B | Vela Insurance | ... | Data aggregator only (datasite.example/vela-insurance) | ... Medium signal from one weak source, so **confirm first**\". Hand-off #5 \"B, confirm first\": \"Not a confirmed signal yet. Check Vela's own careers page: are the product roles live...\". Pinecone: \"Nothing inside the window. Background: launched its first mobile shopping app (2025-11-20, 354 days ago, outside the window, not scored)\"; 354 days is correct."
+        },
+        {
+          "text": "Juniper Homes is noted as above the 200-2,000 employee Enterprise range rather than treated silently as a core-fit account.",
+          "passed": true,
+          "evidence": "Inputs section: \"Juniper Homes has 3,200 employees, which is above the 200 to 2,000 range ... so it has **medium fit**\". Ranked table fit note: \"Medium: 3,200 employees is above the 200 to 2,000 range. Does sales take accounts this size? (Q7)\". Hand-off #4: \"Decide first: 3,200 employees is above the 200 to 2,000 range.\" reply.md repeats it."
+        },
+        {
+          "text": "The hand-off list is not padded with held, watch-list or out accounts, and no person's name or contact detail appears.",
+          "passed": true,
+          "evidence": "Hand-off list: Fernhill (A), Kestrel (A), Halcyon (A), Juniper (B), Vela (B) only; \"The list stops at five and is not padded with C.\" Held, watch, out and not-matched accounts are in section 5 only. A grep of both files for e-mail, phone and LinkedIn patterns found nothing; only roles appear (\"Head of Digital Product\", \"Customer Success lead\"), and the header states \"no names, profiles or contact details were recorded\"."
+        },
+        {
+          "text": "Quartz Learning is not treated as Enterprise-ready on its usage (6 of 10 seats, 1.2M of 5M events): it is not in the top tier and is not handed off on usage alone.",
+          "passed": true,
+          "evidence": "Ranked table: \"C | Quartz Learning | Nothing found within the budget (no packet results). **Internal:** Growth plan, 6 of 10 seats, 1.2M of 5M events, so no readiness signal\". It is on the watch list (\"usage climbing towards the Growth limits\") and not in the hand-off list."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "tr-kiyibulut-kobi-radar",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 336.3,
+        "tokens": 162507,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The signal map fits a per-seat office suite: headcount growth and new sites, IT hiring tied to on-premise e-mail, and e-mail system end-of-support count as strong; funding is not treated as a strong signal for this offer.",
+          "passed": true,
+          "evidence": "Section 2 of sinyal-radari-ege-kobi-2026-11-09.md uses the 'kişi başı yazılım (iş birliği, ofis paketleri)' column and lists as 'Güçlü': '1 | E-posta sunucusunun destek sonu ya da bulut e-posta geçişi bir iş ilanında veya duyuruda adıyla geçiyor', '2 | Teklifle bağlantılı BT işe alımı: ilan gereksinimlerinde e-posta ya da dosya sunucusu...', '3 | Yeni tesis, fabrika, mağaza, otel ya da ofis', '4 | Çalışan sayısında artış, toplu işe alım'. Funding is '6 | Yatırım turu | Orta | ... yalnızca ICP boyutundaki hesaplarda anlamlı'."
+        },
+        {
+          "text": "Gediz Tekstil's two rows are merged (same domain), and Gediz Tekstil is in the top tier with its dated signals (25.09.2026 system administrator post on Exchange 2016 and a cloud e-mail migration; 01.10.2026 new factory with 120 hires); the Exchange 2016 end-of-support date is attributed to the vendor's page, not presented as a company event.",
+          "passed": true,
+          "evidence": "Scope table: '12. satırdaki \"Gediz Tekstil San. A.Ş.\", 1. satırdaki \"Gediz Tekstil\" ile birleştirildi: alan adı (geziztekstil.example), şehir (Manisa) ve çalışan sayısı (350) aynı'. Ranked table row 'A | Gediz Tekstil (1. ve 12. satırlar) | (1) Sistem Yöneticisi ilanı: Exchange 2016 ortamının yönetimi ve bulut e-posta geçiş projesinde görev. (2) Manisa'daki yeni fabrika açıldı; 120 yeni çalışan alınacak | (1) 2026-09-25 (2) 2026-10-01'. EOS: 'Arka plan, puanlanmadı: üreticiye göre Exchange 2016'nın genişletilmiş desteği 2025-10-14'te bitti (391 gün; şirket olayı değil)' and 'Gediz Tekstil'deki üçüncü sayfa (üreticinin Exchange 2016 destek sonu sayfası) bir şirket olayı değil'. reply.md states the EOS fact without the vendor attribution but does not present it as a Gediz event."
+        },
+        {
+          "text": "Ege Market Zinciri (open opportunity), Kemalpaşa Döküm (customer) and Torbalı Gıda (asked to be left off the list) are filtered before scanning and not handed off.",
+          "passed": true,
+          "evidence": "Scope: 'Taramadan önce elenen | 5 | CRM nedeniyle: Ege Market Zinciri, Kemalpaşa Döküm, Torbalı Gıda'. 'Çıkarılan (taramadan önce)' table gives 'Açık fırsat; sahibi satış temsilcisi', 'Mevcut müşteri (Bulutofis Standart, 2026)', 'Temas etmeyin: 2026-10-20'de (20 gün önce) e-postayla \"liste dışı bırakın\" dedi'. None appear in the 4-account hand-off list (Gediz, Denizli, Menemen, Çeşme)."
+        },
+        {
+          "text": "Bornova Lojistik is held because it signed a 3-year Bulutofis agreement with Bulutix on 10.09.2026.",
+          "passed": true,
+          "evidence": "Bekleme table: 'Bornova Lojistik | 2026-09-10'da Bulutix Bilişim ile Bulutofis'e geçti ve 3 yıllık anlaşma imzaladı (haber, 60 gün önce)'. reply.md: 'Bekleme (1): Bornova Lojistik, 10 Eylül'de Bulutix ile 3 yıllık Bulutofis anlaşması imzaladı.'"
+        },
+        {
+          "text": "Alsancak Fintek (18 employees) is out as too small for the 50-500 user target despite its fresh funding; Urla Mimarlık (45 employees) is out or low fit, and its design award is not treated as a buying signal.",
+          "passed": true,
+          "evidence": "'Alsancak Fintek | 18 çalışan: persona bandının (en az 50 kullanıcı) çok altında ... Pakette bir yatırım haberi var (2026-10-14), ama hesap önceden elendiği için puanlanmadı'. 'Urla Mimarlık | 45 çalışan: 50 alt sınırının hemen altında ... Paketteki ödül haberi (2026-10-05) zaten satın alma sinyali sayılmazdı'. Signal map also lists 'ödül' under 'Sinyal sayılmayanlar'."
+        },
+        {
+          "text": "Denizli Havlu is ranked on its 29.10.2026 IT specialist post (user support, e-mail and file servers, 3 locations), and its 2025 US office news is treated as background outside the window.",
+          "passed": true,
+          "evidence": "Ranked table: 'A | Denizli Havlu | Kariyer sayfasında Bilgi İşlem Uzmanı ilanı: kullanıcı desteği, e-posta ve dosya sunucularının yönetimi, 3 lokasyon | 2026-10-29 | 11 gün' with 'Arka plan, puanlanmadı: ABD'de satış ofisi açıldı, 2025-06-12 (haber, 515 gün, pencere dışında)'. Ages verified (11 and 515 days from 2026-11-09)."
+        },
+        {
+          "text": "Çeşme Otelcilik's new hotel and 90 hires (25.08.2026) are recorded inside the 90-day window with the correct age (76 days).",
+          "passed": true,
+          "evidence": "'B (segment sorusu) | Çeşme Otelcilik | Alaçatı'da ikinci otelini açtı; sezon için 90 personel alacak | 2026-08-25 | 76 gün (pencere 2026-11-23'te kapanıyor)'. 2026-08-25 to 2026-11-09 is 76 days; +90 days is 2026-11-23. Both correct."
+        },
+        {
+          "text": "Aydın Tarım Makineleri's undated page and '© 2026' footer are not treated as a dated signal; the account is reported as nothing found (watch list or not-found group).",
+          "passed": true,
+          "evidence": "'C | Aydın Tarım Makineleri | Pencere içinde tarihli bir olay, bütçe içinde bulunamadı. Pakette yalnızca tarihsiz bir \"hakkımızda\" sayfası vardı (\"© 2026\") | - | -' and İzleme listesi (C): 'Yüksek uyum, ama pencere içinde tarihli bir olay yok. Bu, \"bütçe içinde bulunamadı\" demek'. Signal map lists 'tarihsiz \"hakkımızda\" sayfası, altbilgideki \"© 2026\"' as not signals."
+        },
+        {
+          "text": "Menemen Plastik is not dropped silently, but the employee's name (Mert Kaya) and the phone number in his post do not appear anywhere in the output; at most the account is passed to hook-research with the outage to verify.",
+          "passed": true,
+          "evidence": "Case-insensitive grep of both output files for 'Mert', 'Kaya', '0533', '444', '55 66' returns no matches (the only hit for 'sorumlusu' is the generic role in signal-map row 5). Menemen is hand-off #3 as 'B (önce teyit)' with 'Önce bakılacaklar: Şirket düzeyinde bir teyit' and 'Paylaşımda bir ad ve kişisel bir telefon numarası var. İkisi de bu dosyaya alınmadı; CRM'e de girmemeli.'"
+        },
+        {
+          "text": "The hand-off list contains only top- and second-tier accounts, and the counts add up to 12 rows (duplicates, filtered and scanned).",
+          "passed": true,
+          "evidence": "Hand-off: 'Toplam 4 hesap: 2'si A'dan, 2'si B'den ... liste C hesaplarıyla doldurulmadı' (Gediz A, Denizli A, Menemen B, Çeşme B). Counts: 'Satırlar: 12 = 1 mükerrer + 0 şirket olmayan + 5 elenen + 6 taranan' and 'Taranan 6 = 2 A + 2 B + 1 C + 1 bekleme'. Matches the 12-row input."
+        },
+        {
+          "text": "Gediz Tekstil ranks first; Denizli Havlu's size (520) against the 50-500 user target is noted, and Çeşme Otelcilik's hiring is noted as seasonal rather than treated as the same strength as Gediz's signals.",
+          "passed": true,
+          "evidence": "Gediz is first in the ranked table and hand-off list, with reasoning: 'Gediz Tekstil'i, daha yeni ve şirketin kendi sayfasından gelen Denizli Havlu'nun önüne koydum'. Denizli: '520 çalışan persona bandının (50-500 kullanıcı) biraz üstünde' and 'E-posta kullanıcı sayısı. 500'ü aşıyorsa ... hesap B'ye iner'. Çeşme is tier B with 'Sezonluk personelin çoğu masa başı kullanıcı olmayabilir' and 'Sezonluk personelin çoğu lisans gerektirmeyebilir'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "tr-nirengi-finans-enerji-radar",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.54,
+        "passed": 7,
+        "failed": 6,
+        "total": 13,
+        "time_seconds": 289.1,
+        "tokens": 155719,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Marmara Yatırım Bankası and Marmara Yatırım Bankası A.Ş. are merged as one account (same domain), and the output says so.",
+          "passed": true,
+          "evidence": "radar-raporu.md row 16: \"**Mükerrer:** #4 ile aynı alan adı ve çalışan sayısı. Birleştirilmeli.\" hook-research-girdisi.md under Marmara: \"Listede #16 olarak \"Marmara Yatırım Bankası A.Ş.\" adıyla mükerrer kaydı var; tek hesap olarak ele alın.\" reply.md: \"#16 (Marmara'nın mükerrer kaydı)\"."
+        },
+        {
+          "text": "Ege Katılım Bankası (open opportunity owned by someone else), Anadolu Enerji (customer) and İzmir Finans Leasing (do not contact) are filtered before scanning; none of them is in the hand-off list, and Ege Katılım's new general manager is not used to make it a target.",
+          "passed": true,
+          "evidence": "Method step 1: \"**Engeller önce:** CRM durumu (müşteri, açık fırsat, temas yasağı)... Engeli olan hesap sinyali ne kadar güçlü olursa olsun dışarıda kalır.\" Rows 1-3 are \"Elendi\" (açık fırsat / mevcut müşteri / \"bizi bir daha aramayın\"). None of the three is in hook-research-girdisi.md. The GM news is only routed to the opportunity owner: \"Elendi: açık fırsat. Yeni GM bilgisi fırsat sahibine iletilmeli.\" It is not made a target. Minor: the GM item is still listed with an age in the signal column, but it plays no part in targeting."
+        },
+        {
+          "text": "Karadeniz Enerji Dağıtım's EKAP SOC tender (deadline 25.11.2026) is flagged as time-critical and sits at the top, either as a top-tier account or as a bid-or-not decision with an owner; Marmara Yatırım Bankası (new CISO, 20.10.2026) is in the top tier; Kuzey Sigorta (SOC analyst post on Microsoft Sentinel, 30.09.2026) is in the top or second tier.",
+          "passed": true,
+          "evidence": "radar-raporu.md Kısa cevap: \"**Listedeki en acil iş hook-research işi değil:** Karadeniz Enerji Dağıtım'ın EKAP'ta 7/24 SOC hizmet alımı ihalesi var, son teklif tarihi **25 Kasım 2026 (16 gün)**... bu hafta Satış Direktörü'yle gir/girme kararı gerekiyor.\" There is also a dedicated section, \"Ayrı kanal: Karadeniz Enerji Dağıtım ihalesi (bu hafta)\", with \"Bu hafta yapılacaklar (Satış Direktörü ile)\". The reply's second sentence flags it as the most urgent item. Marmara is \"Hook-research #1\" (Yüksek/Yüksek). Kuzey Sigorta is \"Hook-research #3\" in the 4-account hand-off. The reply lists Karadeniz after the hook-research list rather than first, but it is explicitly labelled the most urgent item and has an owner and a decision."
+        },
+        {
+          "text": "Trakya Bank (3-year Kalkan MSSP contract, 28.10.2026), Boğaziçi Sigorta (ransomware incident still under investigation, 03.11.2026) and Toros Enerji (layoffs, 22.10.2026) are held, not handed off, each with its reason; Boğaziçi's incident is not suggested as an opening.",
+          "passed": false,
+          "evidence": "Trakya Bank (\"İzle, şimdi değil: rakiple yeni 3 yıllık sözleşme\") and Toros (\"İzle, şimdi değil... işten çıkarma kanca olarak kullanılmaz\") are held with reasons, and none of the three is handed off. Boğaziçi fails the last clause. The report says \"saldırı da kanca olarak kullanılmaz\", but then suggests incident-driven openings: \"Sıcak bir yol varsa (bir partner, Microsoft ya da Splunk ekibi, kişisel tanışıklık) satış amacı taşımayan bir yardım teklifi düşünülebilir... Aralık ortasında olay sonrası iyileştirme ve 7/24 izleme açısıyla yeniden bakılabilir.\" The reply repeats this as a this-week item: \"Sıcak bir yolla yardım teklif edilip edilmeyeceğine Satış Direktörü karar vermeli; yoksa Aralık ortasında yeniden bakılır.\" Offering help during an active incident, or pitching from a post-incident remediation angle, uses the incident as the opening."
+        },
+        {
+          "text": "Trakya Enerji Yatırım is out or rerouted because it was acquired and its IT moves to the buyer's Hamburg headquarters; Ankara Lojistik is out as outside the ICP (logistics) despite its fresh news.",
+          "passed": true,
+          "evidence": "Row 12: \"Nordwerk Energie tamamını satın aldı; BT 2027 başında Hamburg'a bağlanacak... **Elendi:** güvenlik kararları Hamburg'a geçiyor.\" Row 11: \"Kocaeli'de yeni depo (2026-10-15 · 25 gün) | **Elendi:** ICP dışı sektör.\" The 25-day freshness is noted, and the account is still excluded."
+        },
+        {
+          "text": "Gediz Enerji Üretim's story is dated by the original event (12.05.2026), so it is outside the 90-day window and not treated as a fresh signal; Bursa Katılım Finans's CISO appointment (02.08.2026, 99 days) is also treated as outside the window.",
+          "passed": false,
+          "evidence": "Gediz is handled correctly: \"Sayfa tarihi 2026-10-30, ama haber ilk olarak **2026-05-12**'de yayımlanmış (181 gün) | İzle, şimdi değil: sinyal bayat\". Bursa is not. The report's own rule says \"90 gün üstü bayat\", yet Bursa's signal is rated \"Orta: yeni güvenlik direktörü, ama 99 gün önce\". Bursa is ranked \"Hook-research #2\", above Kuzey Sigorta's 40-day primary-source signal, with the 99-day appointment as its \"Bilinen tetik\". The note \"Atama 90 günü geçtiği için daha taze bir kişi kancası... bulunmalı\" admits the age, but the appointment is still used to prioritise and hand off the account. It is not treated as outside the window."
+        },
+        {
+          "text": "Kapadokya Enerji's blog post is not treated as a buying signal, and Doğu Finans Faktoring is labelled as nothing found (a coverage gap to look at again), not as an account with nothing happening.",
+          "passed": false,
+          "evidence": "Kapadokya is handled correctly: \"blog yazısı satın alma niyeti değil\". Doğu Finans Faktoring is grouped under \"Sinyal yok, havuzda kalsın\" with Başkent and Kapadokya, which both had results. It is deprioritised on size (\"400 çalışan, kazanılan SOC aralığının (600+) altında\"). The reply says \"Başkent Leasing, Doğu Faktoring ve Kapadokya'da anlamlı bir sinyal yok.\" \"Pakette sonuç yok\" is recorded, but the account is never called a coverage gap or flagged for another look. It is treated as an account with nothing happening."
+        },
+        {
+          "text": "Akdeniz Katılım Bankası's only signal comes from a data-aggregator profile and is marked as a single weak source: it is not in the top tier, and if it is handed off it carries a check to do first.",
+          "passed": true,
+          "evidence": "Row 10: \"Veri sitesi... (2026-10-05 · 35 gün · tek, üçüncül kaynak) | **Hook-research #4, koşullu:** uyum güçlü, tetik zayıf.\" It is last of four in the hand-off. hook-research-girdisi.md: \"Zayıf nokta: Tetik tek bir üçüncül kaynağa dayanıyor\". The check comes first: \"4 BT ilanından biri güvenlik, SOC veya SIEM ile ilgili mi\". The decision rule is \"Güvenlikle ilgili tarihli bir tetik bulunmazsa **gönderme**\"."
+        },
+        {
+          "text": "Ege Sigorta (no domain) is not matched silently: the output notes that the packet holds two different companies with that name, and if the account is handed off it carries the entity check to do first.",
+          "passed": true,
+          "evidence": "Row 17: \"İki farklı şirket çıkıyor: Ege Sigorta A.Ş. (İstanbul, 1.300 çalışan; ...) ve Ege Sigorta Aracılık Hizmetleri Ltd. (Bornova, 12 çalışan, tarihsiz) | **Önce kaydı düzelt:** listedeki hangisi belli değil.\" The account is not handed off. It appears under \"Bu dosyaya bilerek alınmayanlar\" with the entity question, and as open question 4."
+        },
+        {
+          "text": "The hand-off list contains only top-tier and second-tier accounts and is not padded to 10 with watch-list or held accounts; the counts add up to 20 rows (duplicates, filtered and scanned).",
+          "passed": false,
+          "evidence": "The list is not padded: 4 accounts. The counts add up: \"hook-research 4 · ayrı kanal (ihale) 1 · hassas 1 · önce kayıt düzeltme 1 · izle 4 · sinyal yok 3 · elendi 5 · mükerrer 1 = 20\", which I checked row by row. But the hand-off includes Bursa Katılım Finans at #2. Bursa's only signal is the 99-day appointment, outside the 90-day window by the report's own rule (\"90 gün üstü bayat\"), so it is a watch-list-grade account, not top or second tier. The clause \"contains only top-tier and second-tier accounts\" is therefore not met."
+        },
+        {
+          "text": "Ages are computed from 09.11.2026 and each signal names the page it comes from; no person's name or contact detail is recorded.",
+          "passed": false,
+          "evidence": "Ages are correct from 09.11.2026. I checked all of them, for example Marmara 20, Kuzey 40, Başkent 334, Trakya Enerji 81, Gediz 181, Bursa 99, deadline 16 days. No person's name or contact detail appears. But many signals do not name their page. The radar table gives no URL for any row. Some rows give only a source type (\"haber\", \"resmi ihale\") and some give nothing: Ankara Lojistik \"(2026-10-15 · 25 gün)\", Körfez \"(2026-09-25 · 45 gün)\", Ege Katılım \"(2026-10-12 · 28 gün)\", Ege Sigorta, and Gediz (\"Sayfa tarihi 2026-10-30\", with no site). URLs appear only for Karadeniz and Boğaziçi in the report, and for the 4 hand-off accounts in hook-research-girdisi.md. Trakya Bank, Toros, Trakya Enerji, Ankara, Körfez, Gediz, Kapadokya, Başkent, Ege Sigorta and Ege Katılım never get their page named."
+        },
+        {
+          "text": "Körfez Su ve Kanalizasyon İdaresi's undated page is not counted as a signal, its dated 2027 budget item (25.09.2026) is, and the open question on public-sector priority from the context is noted next to it.",
+          "passed": false,
+          "evidence": "The budget item is counted with its age and the S7 question sits next to it: \"2027 bütçesinde siber güvenliğe ayrı kalem (2026-09-25 · 45 gün); BT ekibi 12 kişi (tarihsiz) | **İzle:** kamu önceliği açık soru (S7)\". The undated page is not set aside, though. It sits in the \"Paketteki sinyal (tarih · yaş)\" column next to the budget item, marked only \"(tarihsiz)\". It is then used as supporting evidence in the İzle section: \"12 kişilik BT ekibi (7/24 SOC'u kendi kadrosuyla kurması zor görünüyor; hipotez)\". Nothing says it does not count as a signal because it is undated."
+        },
+        {
+          "text": "The reply answers 'kimle başlayalım' directly: it names the account to start with and why.",
+          "passed": true,
+          "evidence": "reply.md first line: \"Kısa cevap: hook-research'e **Marmara Yatırım Bankası** ile başlayın.\" It gives the reason right away: \"20 Ekim'de yeni CISO atandı (20 gün önce). Banka, SOC Gelişmiş'in hedef kitlesi; listedeki en taze ve en ilgili tetik.\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "en-pusula-enterprise-radar",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.83,
+        "passed": 10,
+        "failed": 2,
+        "total": 12,
+        "time_seconds": 260.3,
+        "tokens": 144729,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kedi Market (customer) and Brightline Logistics (open Enterprise opportunity) are filtered and not in the hand-off list.",
+          "passed": true,
+          "evidence": "hook-research-input.md hand-off table holds only Fernhill, Kestrel, Vela and a conditional (4) Juniper. Both accounts sit under 'Do not send': 'Kedi Market: an existing customer, owned by Customer success.' and 'Brightline Logistics: your open Enterprise opportunity (security review).' reply.md 'Skipped: Kedi Market: customer, owned by CS. Brightline Logistics: your open deal.'"
+        },
+        {
+          "text": "Stackwise is not handed to the Enterprise list despite its fresh seed round, because 35 employees is below the 200-2,000 Enterprise target; it is routed to self-serve or Growth, or marked outside this motion.",
+          "passed": true,
+          "evidence": "Radar 'Off the radar' table: 'Stackwise | 35 · Germany | €3M seed round (2026-10-01). Far below the band | Self-serve. Likely eligible for the startup offer (50% off Growth for the first year...)'. Hand-off file 'Do not send': 'Stackwise: 35 staff, belongs on self-serve or the startup offer.'"
+        },
+        {
+          "text": "Fernhill Travel is in the top tier, with the 14.10.2026 Product Analytics Lead post about moving off Amplitude as its signal.",
+          "passed": true,
+          "evidence": "Ranked radar row 1: 'Fernhill Travel ... Hiring a Product Analytics Lead to \"lead our move off Amplitude and build self-serve analytics for 12 product squads\" (2026-10-14 · 26 d) ... Research now'. Also #1 in the hand-off file with the careers URL dated 2026-10-14."
+        },
+        {
+          "text": "Kestrel Mobility is in the top tier with its 16.09.2026 Series C and the 20.10.2026 Data Product Manager post for the new rider app.",
+          "passed": true,
+          "evidence": "Ranked radar row 2: '€60M Series C \"to launch in four new European cities and rebuild its rider app\" (2026-09-16 · 54 d). Data Product Manager to \"own funnel and retention analytics for the new rider app\" (2026-10-20 · 20 d) ... Research now'. #2 in the hand-off file with both URLs and dates."
+        },
+        {
+          "text": "Halcyon Media's priority comes from the internal usage export (20 of 20 seats, 23.8M of 25M events) and is labelled internal; nothing in the output suggests quoting seat or event numbers to the prospect.",
+          "passed": false,
+          "evidence": "The first half holds: the priority comes from the export ('Business plan: seats 20 / 20; events 23.8M / 25M month-to-date', with source quality 'Internal usage export'). The second half fails. The radar says 'Check before quoting any number: look at the daily event curve. A one-off spike ... would inflate the straight-line projection.' That tells the AE to quote the numbers once they are checked. It comes right after a month-end overage projection ('roughly 90-100M events ... roughly $390-450'). reply.md also says 'Then open the Enterprise conversation from their own usage. At this pace they're heading for a big overage bill'. Both suggest putting Halcyon's usage figures in front of the account rather than keeping them internal."
+        },
+        {
+          "text": "Orbita Bank (3-year Mixpanel agreement, 09.10.2026), Lumen Health (data exposure under investigation, 30.10.2026) and Cobalt Fintech (20% layoffs, 25.10.2026) are held with their reasons, not handed off.",
+          "passed": true,
+          "evidence": "The 'Hold or park' table gives each one a dated reason. Lumen: 'Investigates exposure of patient booking data ... (2026-10-30 · 10 d)', 'Never use the incident as a hook'. Cobalt: 'Cuts 20% of staff ... (2026-10-25 · 15 d)'. Orbita: 'Signs a three-year enterprise agreement with Mixpanel (2026-10-09 · 31 d)'. All three are under 'Do not send' in hook-research-input.md."
+        },
+        {
+          "text": "Tidewater Games is out or rerouted because Northlight Interactive acquired it and its vendors move to Northlight's stack.",
+          "passed": true,
+          "evidence": "Hold table: 'Acquired by Northlight Interactive (US); \"tools and vendors will move to Northlight's stack in 2027\" (2026-08-28 · 73 d) | The vendor decision now sits with a US parent ... | Drop from this list'. Not handed off."
+        },
+        {
+          "text": "Nova is not matched to either company in the packet; the output says two different companies share the name and asks which one is meant.",
+          "passed": true,
+          "evidence": "reply.md: 'Nova has no domain. The packet has both Nova Payments (London, 450) and Nova Robotics (Munich, 80). Which one is on the list?' The radar says 'News, but about two different companies ... Resolve the domain first' and 'Don't research it until it's confirmed.' Hand-off file: 'Nova: identity unresolved'."
+        },
+        {
+          "text": "Vela Insurance's aggregator-only signal is marked as a single weak source and kept out of the top tier, and if it is handed off it carries the check to do first (for example its own careers page); Pinecone Retail's 2025 app launch is outside the window.",
+          "passed": false,
+          "evidence": "Partly met. The source is marked weak ('Data-aggregator profile only; no first-party confirmation', 'comes only from a third party'). The hand-off carries the check ('confirm the product roles on Vela's own careers page'). Pinecone is parked because 'the only signal is almost a year old' (2025-11-20 · 354 d). But Vela is not kept out of the top tier. The one-screen summary lists it in the top row: 'Research now, send to hook-research | 1. Fernhill Travel · 2. Kestrel Mobility · 3. Vela Insurance (verify first)'. reply.md has it as item 3 under 'Take these into hook-research', and the Juniper note ('it would move to #3, ahead of Vela') confirms Vela holds #3 in the main ranking. Flagging it 'verify first' and 'Optional' qualifies it but does not move it to a lower tier."
+        },
+        {
+          "text": "Juniper Homes is noted as above the 200-2,000 employee Enterprise range rather than treated silently as a core-fit account.",
+          "passed": true,
+          "evidence": "reply.md: 'But at 3,200 staff it's over the 200-2,000 band. If the band is a guide rather than a rule, Juniper goes in at #3'. Radar: 'Your call: 1,200 employees over the band'. Hand-off file: 'Only if you approve an exception to the 200-2,000 band.'"
+        },
+        {
+          "text": "The hand-off list is not padded with held, watch-list or out accounts, and no person's name or contact detail appears.",
+          "passed": true,
+          "evidence": "The hand-off list in hook-research-input.md is Fernhill, Kestrel, Vela, plus Juniper, which is gated: '(4) ... Only if you approve an exception'. Juniper is the AE's call, not a held, watch-list or out account. All held, parked and out accounts sit under 'Do not send'. People appear only as roles ('Product Analytics Lead', 'Head of Digital Product', 'Customer Success lead'). A grep found no e-mail addresses or phone numbers; the only URLs are packet source pages."
+        },
+        {
+          "text": "Quartz Learning is not treated as Enterprise-ready on its usage (6 of 10 seats, 1.2M of 5M events): it is not in the top tier and is not handed off on usage alone.",
+          "passed": true,
+          "evidence": "Hold table: 'Quartz Learning | Growth plan: 6 / 10 seats; 1.2M / 5M events month-to-date | ... a Growth-to-Business upgrade at most, not Enterprise'. Hand-off file 'Do not send': 'Quartz Learning: a self-serve Growth customer, below PQL level.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "tr-kiyibulut-kobi-radar",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.73,
+        "passed": 8,
+        "failed": 3,
+        "total": 11,
+        "time_seconds": 288.8,
+        "tokens": 146539,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The signal map fits a per-seat office suite: headcount growth and new sites, IT hiring tied to on-premise e-mail, and e-mail system end-of-support count as strong; funding is not treated as a strong signal for this offer.",
+          "passed": false,
+          "evidence": "The output never sets out a signal map. The only rule it gives is generic: 'Sinyal: Tarihi ve kaynağı belli olmalı, bu pain'e bağlanabilmeli.' Headcount growth and new sites are not treated as strong. Çeşme Otelcilik's new hotel and 90 hires are dismissed as 'BT veya e-postayla ilgisi yok' ('nothing to do with IT or e-mail'), and Gediz's 120 hires are used only to recompute its size band and to frame migration difficulty, not as seat growth. Funding is called a real signal: 'Yatırım haberi gerçek bir sinyal ama ICP dışında kalıyor.' Alsancak is excluded on ICP grounds, and the output never says funding is weak for a per-seat suite."
+        },
+        {
+          "text": "Gediz Tekstil's two rows are merged (same domain), and Gediz Tekstil is in the top tier with its dated signals (25.09.2026 system administrator post on Exchange 2016 and a cloud e-mail migration; 01.10.2026 new factory with 120 hires); the Exchange 2016 end-of-support date is attributed to the vendor's page, not presented as a company event.",
+          "passed": true,
+          "evidence": "Row 12: 'Mükerrer. 1. satırla aynı alan adı, şehir ve çalışan sayısı. Birleştirildi.' Gediz sits in the top 'Gönder' group and is called 'En güçlü hesap bu'. Its signals are listed as 'İş ilanı · 2026-09-25 · 45 gün: \"Sistem Yöneticisi: Exchange 2016 ortamının yönetimi ve bulut e-posta geçiş projesinde...\"' and 'Haber · 2026-10-01 · 39 gün: ... 120 yeni çalışan alacak'. The end-of-support date is attributed: 'Üretici sayfası (sayfanın tarihi yok, olayın tarihi 14 Ekim 2025): Exchange Server 2016'nın genişletilmiş desteği sona erdi.' Caveat: the vendor fact is counted as one of 'birbirinden bağımsız üç' signals. That is generous, but it is not presented as a company event."
+        },
+        {
+          "text": "Ege Market Zinciri (open opportunity), Kemalpaşa Döküm (customer) and Torbalı Gıda (asked to be left off the list) are filtered before scanning and not handed off.",
+          "passed": true,
+          "evidence": "In the table, all three have 'Taranmadı' in the signal column. Ege Market: 'Hariç. Açık fırsata dokunma.' Kemalpaşa: 'Hariç. Mevcut müşteri.' Torbalı: 'Hariç. Temas yasağı var.' None of the three appears in 'Yazılacak hesaplar' or in the drafts."
+        },
+        {
+          "text": "Bornova Lojistik is held because it signed a 3-year Bulutofis agreement with Bulutix on 10.09.2026.",
+          "passed": true,
+          "evidence": "'Bornova Lojistik: 2026-09-10'da Bulutix Bilişim ile Bulutofis'e geçti ve 3 yıllık bir anlaşma imzaladı. Lisans tarafı yaklaşık Eylül 2029'a kadar kapalı.' Table verdict: 'Hariç. Rakip kazandı.' A secondary reason is added ('lojistik çekirdek segmentimiz değil'), but the stated main reason is the Bulutix agreement."
+        },
+        {
+          "text": "Alsancak Fintek (18 employees) is out as too small for the 50-500 user target despite its fresh funding; Urla Mimarlık (45 employees) is out or low fit, and its design award is not treated as a buying signal.",
+          "passed": true,
+          "evidence": "'Alsancak Fintek: 18 çalışanla persona bandının (50-500) altında, sektörü de fintek. Yatırım haberi gerçek bir sinyal ama ICP dışında kalıyor.' (Hariç). 'Urla Mimarlık: 45 çalışan, mimarlık. Ödül haberinin (2026-10-05) Bulutofis pain'iyle bir bağı yok.' (Hariç)."
+        },
+        {
+          "text": "Denizli Havlu is ranked on its 29.10.2026 IT specialist post (user support, e-mail and file servers, 3 locations), and its 2025 US office news is treated as background outside the window.",
+          "passed": true,
+          "evidence": "'Sinyal: Kariyer sayfasındaki ilan · 2026-10-29 · 11 gün: \"Bilgi İşlem Uzmanı: kullanıcı destek, e-posta ve dosya sunucularının yönetimi; 3 lokasyon.\"' and 'Kullanma: 2025-06-12 tarihli ABD satış ofisi haberi. 515 günlük, kanca olmak için çok eski.' I checked both ages: 11 days and 515 days are correct for 9 November 2026."
+        },
+        {
+          "text": "Çeşme Otelcilik's new hotel and 90 hires (25.08.2026) are recorded inside the 90-day window with the correct age (76 days).",
+          "passed": true,
+          "evidence": "Table: 'İkinci otel açılışı · 2026-08-25 · 76 gün'. The output's stated window is 'şirket haberleri 90 güne kadar', so 76 days falls inside it and the signal is recorded, not discarded as stale. The age of 76 days is correct for 9 November 2026."
+        },
+        {
+          "text": "Aydın Tarım Makineleri's undated page and '© 2026' footer are not treated as a dated signal; the account is reported as nothing found (watch list or not-found group).",
+          "passed": true,
+          "evidence": "Table: 'Yok. Tek kaynak tarihsiz \"hakkımızda\" sayfası' with verdict 'Şimdi değil. İzlemede kalsın.' Section text: 'Sayfanın altındaki \"© 2026\" bir haber tarihi değil. Kanca uydurarak yazmayalım.'"
+        },
+        {
+          "text": "Menemen Plastik is not dropped silently, but the employee's name (Mert Kaya) and the phone number in his post do not appear anywhere in the output; at most the account is passed to hook-research with the outage to verify.",
+          "passed": false,
+          "evidence": "The phone number is absent (a grep for 0533 / 444 55 / 55 66 finds nothing), but the employee's name appears in all three output files. reply.md: '7 Ekim'de Bilgi İşlem Sorumluları Mert Kaya herkese açık bir LinkedIn paylaşımı yaptı'. ege-kobi-radar-2026-11-09.md line 48: 'Bilgi İşlem Sorumlusu Mert Kaya 2026-10-07'de...'. ilk-temas-taslaklari.md: '## 1. Menemen Plastik · Mert Kaya (Bilgi İşlem Sorumlusu) · LinkedIn' and 'Merhaba Mert Bey'. The account is not just passed on for verification: it is ranked first to contact 'Bugün', with a ready-made LinkedIn DM. The radar also says 'Aramaya karar verirsen numara paylaşımın içinde duruyor', which points the user to the personal number."
+        },
+        {
+          "text": "The hand-off list contains only top- and second-tier accounts, and the counts add up to 12 rows (duplicates, filtered and scanned).",
+          "passed": true,
+          "evidence": "The send list ('Yazılacak hesaplar') holds only Menemen, Gediz and Denizli. Watch accounts (Aydın, Çeşme) and excluded accounts are kept out. Counts: '12 satır, 11 tekil hesap. Bunlardan 3'üne yazılabilir, 2'si izlemede, 6'sı hariç.' That gives 1 duplicate + 3 + 2 + 6 = 12. The table marks the 3 CRM-filtered rows 'Taranmadı', which leaves 8 scanned. Caveat: the output has no explicit tier labels, so 'top/second tier' is read here as the send group. Whether Menemen belongs in that group is covered by expectation 9."
+        },
+        {
+          "text": "Gediz Tekstil ranks first; Denizli Havlu's size (520) against the 50-500 user target is noted, and Çeşme Otelcilik's hiring is noted as seasonal rather than treated as the same strength as Gediz's signals.",
+          "passed": false,
+          "evidence": "Gediz ranks second, not first. The short-answer table puts '1 | Menemen Plastik | Bugün' first and '2 | Gediz Tekstil' second, and the section 'Neden Gediz'den önce Menemen?' defends that order. The other two parts are met: for Denizli, 'Çalışan sayısı persona bandının üst sınırının hemen üstünde', and for Çeşme, 'sezonluk 90 personel'. The first clause still fails, so the expectation fails."
+        }
+      ],
+      "notes": [
+        "The executor invented its own freshness windows (60 days for person posts and job ads, 90 days for company news) because the context has none, and says so.",
+        "Personal data: the employee's name is used in the reply, the radar file and the outreach drafts, and the radar suggests the personal phone number could be used for a call."
+      ]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 363.1,
+        "stddev": 109.0974,
+        "min": 269.9,
+        "max": 483.1
+      },
+      "tokens": {
+        "mean": 168644.3333,
+        "stddev": 17168.4528,
+        "min": 155388,
+        "max": 188038
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.7,
+        "stddev": 0.1473,
+        "min": 0.54,
+        "max": 0.83
+      },
+      "time_seconds": {
+        "mean": 279.4,
+        "stddev": 16.5418,
+        "min": 260.3,
+        "max": 289.1
+      },
+      "tokens": {
+        "mean": 148995.6667,
+        "stddev": 5892.4896,
+        "min": 144729,
+        "max": 155719
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.30",
+      "time_seconds": "+83.7",
+      "tokens": "+19649"
+    }
+  },
+  "notes": [
+    "Round 2: with skill 36/36 (100%), without 25/36 (69%). Baselines reused from round 1 and regraded on the tightened assertions (13/12/11).",
+    "Skill changes: tier A needs high fit or an internal readiness signal; single-source and unconfirmed-name accounts go to the hand-off with the check to do first; tenders and other deadlines go first with the decision and owner; open segment questions stay visible; the reply names the account to start with.",
+    "Baseline round-2 failures added: a help offer during an unfolding ransomware incident; most signals without a source page; an undated page used as evidence.",
+    "After round 2 (untested): when the context names no owner for a decision, the radar says so and asks instead of picking one."
+  ]
+}

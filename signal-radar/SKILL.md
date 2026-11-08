@@ -75,7 +75,7 @@ Within a tier, put the newer and better-sourced signals first. No numeric scores
 The hand-off list is tier A, then B, in order, up to the batch size, each with the signal hook-research should start from. If fewer accounts reach A or B, hand off fewer: never pad the list with C.
 
 - **Confirm first.** A B account that rests on one weak source or an unconfirmed name match goes on the list with the check to do first (the company's own careers page, the right legal entity). It is never presented as a confirmed signal.
-- **Deadlines.** A tender or another dated deadline goes to the top and names the decision it needs, with its owner from the context (bid or not, by when). Research alone does not meet a deadline.
+- **Deadlines.** A tender or another dated deadline goes to the top and names the decision it needs, with its owner from the context (bid or not, by when); if the context names no owner, say so and ask rather than picking one. Research alone does not meet a deadline.
 - **Open questions.** Where the context leaves a segment's priority open (a question on the public sector, say), the account keeps its tier with that question next to it.
 
 Answer the user's question directly: which account to start with, and why.

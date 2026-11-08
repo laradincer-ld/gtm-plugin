@@ -1,0 +1,98 @@
+---
+name: signal-radar
+description: Scans a long account list for dated buying signals and ranks it, so research and outreach start where there is a reason to talk now. Each account gets a short, fixed scan of public sources and any connected data provider; only dated, sourced company events count (funding, launches, usage milestones, hiring tied to the offer, a new leader in the buying role, expansion, tenders, platform moves). Accounts go into tiers by fit and signal and the top batch goes to hook-research; competitor contracts, layoffs and live incidents are held; customers, open deals, opt-outs and non-ICP accounts are filtered. Reads ICP, offer, competitors and thresholds from company-context; company-level only, never contacts anyone or writes to a CRM. Use it for "bu listeden kimle başlayalım", "listeyi tara", "sinyal tara", "kimde hareket var", or to prioritise a target list. Not for building a list (apollo:prospect), deep research on chosen accounts (hook-research) or news monitoring (zoominfo:company-news-monitor).
+---
+
+# Signal Radar
+
+A long target list researched top to bottom spends most of its effort on accounts where nothing is happening, and a list picked by sector looks sensible but ends in "don't send" most of the time. The radar looks at every account briefly for one thing: a dated event that gives this offer a reason to talk now. It is broad and shallow; hook-research is narrow and deep, and takes the radar's top batch.
+
+**Authority level: 1 (read and rank).** The skill never contacts anyone, never adds an account to a sequence and never writes to a CRM. It works at company level only: it does not collect people's names, profiles or contact details. People and person hooks belong to hook-research.
+
+The method is plain markdown. `references/signal-types.md` lists the signal types, how strong each is for different kinds of offer, where to look, the signals that put an account on hold, and the source pitfalls; read it before Step 2.
+
+## What comes from company-context
+
+| Section | Used for |
+| --- | --- |
+| ICP ve personalar | Fit (high, medium, low) and disqualifiers |
+| Ürün ve teklif, Messaging | The signal map: which events make this offer relevant now |
+| Rakipler, Partner ekosistemi | Competitor contracts and platforms (hold), partner platform moves (signal) |
+| Satış süreci ve CRM kuralları (optional) | Ownership and the recent-touch window, for the filters |
+| Eşikler | Signal freshness (default: company event 90 days), batch handed to hook-research (default 10), scan budget (default: about two lookups per account) |
+| Veri sağlayıcılar, Araçlar (optional) | Connected sources to use before web search |
+| Veri politikası | What may be recorded; the radar records no personal data in any case |
+
+Without a context, ask in one round what is offered and to whom, or build the signal map from the user's words and say so. Internal data the user adds (product usage, CRM history) can raise an account's priority; it is labelled internal and never becomes something to say to the prospect.
+
+## Step 1 — Intake
+
+Read the list. Normalise names and domains, then:
+- merge duplicates (same domain, or same name with no domain) and say which rows were merged;
+- mark rows without a domain: they are scanned by name, and a result is used only when it clearly refers to the same company (city, sector, size); two companies with the same name are a question, not a match;
+- set aside entries that are not companies.
+
+Count what is left. If the list is longer than one run can scan within the budget, scan it in chunks, in the order given or by the user's priority, and say where the run stopped. Never report a scan that was not done.
+
+## Step 2 — Signal map
+
+From the offer, the ICP and `signal-types.md`, choose four to six signal types that would make this offer relevant now, each marked strong or medium, plus the hold signals. Write the map at the top of the output so the user can correct it before the next run. The map changes with the offer: player or user milestones matter for infrastructure, headcount and new sites for per-seat tools, a new leader or a tender for security services.
+
+## Step 3 — Filter before scanning
+
+No lookups yet:
+- **Already ours:** an existing customer (context, CRM) goes to its owner.
+- **Someone else is on it:** an open opportunity, an active sequence, an owner other than the user.
+- **Asked not to be contacted:** an opt-out recorded anywhere.
+- **Touched recently:** inside the recent-touch window.
+- **Outside the ICP or this motion:** sector, size or region outside the context; an account too small for the sales motion goes to self-serve, where the company has one, rather than to the BDR list.
+
+If the CRM cannot be checked, say that the ownership, opt-out and touch checks were not done.
+
+## Step 4 — Scan, with a fixed budget
+
+For each account, connected providers first (news, funding, job endpoints), otherwise one news search on the name and domain, and the company's own news or careers page when it turns up. Stop at the budget. For each signal record:
+- what happened, in one factual sentence;
+- the date of the event and its age from today;
+- the source and its type: the company's own page, news, or a data aggregator.
+
+Only dated events count. An undated page, a copyright year in a footer or a general blog post is not an event. State nothing beyond the source's date. A republished story keeps the date of the original event. An aggregator profile alone is a single source. Events older than the freshness window go to background and are not scored. "Nothing found within the budget" is not the same as "nothing happening"; say which it is.
+
+## Step 5 — Tiers
+
+| Tier | Rule |
+| --- | --- |
+| A | High fit, and a strong signal inside the window from a company or news source; or high fit and an internal readiness signal the context names (product usage, seat or volume limits), labelled internal |
+| B | High fit and a medium signal; medium fit and a strong signal; or a strong signal that rests on one weak source (aggregator only, a name match to confirm) |
+| C | High fit, nothing inside the window: watch list, with what to look for |
+| Hold | A hold signal: competitor contract just signed, acquisition that moves the decision, layoffs, an incident still unfolding. Give the revisit trigger or date |
+| Out | Filtered in Step 3, low fit, or the company no longer exists as an independent buyer |
+
+Within a tier, put the newer and better-sourced signals first. No numeric scores that suggest more precision than a two-lookup scan has.
+
+## Step 6 — Hand-off
+
+The hand-off list is tier A, then B, in order, up to the batch size, each with the signal hook-research should start from. If fewer accounts reach A or B, hand off fewer: never pad the list with C.
+
+- **Confirm first.** A B account that rests on one weak source or an unconfirmed name match goes on the list with the check to do first (the company's own careers page, the right legal entity). It is never presented as a confirmed signal.
+- **Deadlines.** A tender or another dated deadline goes to the top and names the decision it needs, with its owner from the context (bid or not, by when); if the context names no owner, say so and ask rather than picking one. Research alone does not meet a deadline.
+- **Open questions.** Where the context leaves a segment's priority open (a question on the public sector, say), the account keeps its tier with that question next to it.
+
+Answer the user's question directly: which account to start with, and why.
+
+## Check, then deliver
+
+- Every signal has a date, an age computed from today, and a source; nothing is said beyond the source.
+- No person's name, profile or contact detail is recorded; internal data is labelled internal.
+- Every held or out account has its reason; every C account has what to watch for.
+- The counts add up: rows in the list = duplicates merged + not companies + filtered + scanned, and scanned = A + B + C + hold + out after scanning + not found.
+- The reply says the same as the file.
+
+Deliver as a file (markdown, or a sheet if the environment has one):
+1. **Coverage:** list size, duplicates, filtered, scanned, not found, where the run stopped, which sources were used.
+2. **Signal map** used.
+3. **Ranked table:** tier · account · signal · date · age · source · fit note.
+4. **Hand-off list** for hook-research.
+5. **Held and out** with reasons; **watch list** with what to look for and when to scan again.
+
+In the reply, two or three lines: how many reached A and B, the strongest one, what is held and why. Offer the next step: hook-research on the hand-off list, or a call block (call-block-sheet) once the research is done.
