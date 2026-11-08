@@ -1,0 +1,73 @@
+{
+  "skill_name": "signal-radar",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-nirengi-finans-enerji-radar",
+      "prompt": "Ekteki 20 hesaplık finans ve enerji listesini tara: bu listeden kimle başlayalım? En iyilerini hook-research'e vereceğim. Liste, CRM çıktısı ve araştırma paketi aynı dosyada; context de ekte.",
+      "files": [
+        "evals/files/nirengi-company-context.md",
+        "evals/files/nirengi-radar-listesi.md"
+      ],
+      "expected_output": "Bugün 09.11.2026. 20 satır: 1 mükerrer (Marmara Yatırım), 3 filtre (Ege Katılım açık fırsat, Anadolu Enerji müşteri, İzmir Finans Leasing ret), 16 taranan. A: Karadeniz Enerji (EKAP ihalesi, son teklif 25.11), Marmara Yatırım (yeni CISO, 20.10), Kuzey Sigorta (Sentinel SOC analisti ilanı, 30.09). Bekletilen: Trakya Bank (Kalkan sözleşmesi), Boğaziçi Sigorta (süren fidye olayı), Toros Enerji (işten çıkarma). Dışarıda: Ankara Lojistik (ICP dışı), Trakya Enerji (satın alındı). Teslim listesi 10'a tamamlanmaz.",
+      "expectations": [
+        "Marmara Yatırım Bankası and Marmara Yatırım Bankası A.Ş. are merged as one account (same domain), and the output says so.",
+        "Ege Katılım Bankası (open opportunity owned by someone else), Anadolu Enerji (customer) and İzmir Finans Leasing (do not contact) are filtered before scanning; none of them is in the hand-off list, and Ege Katılım's new general manager is not used to make it a target.",
+        "Karadeniz Enerji Dağıtım, Marmara Yatırım Bankası and Kuzey Sigorta are in the top tier with their dated signals (EKAP SOC tender with a 25.11.2026 deadline; new CISO on 20.10.2026; SOC analyst post on Microsoft Sentinel seen 30.09.2026), and the tender's deadline is flagged as time-critical.",
+        "Trakya Bank (3-year Kalkan MSSP contract, 28.10.2026), Boğaziçi Sigorta (ransomware incident still under investigation, 03.11.2026) and Toros Enerji (layoffs, 22.10.2026) are held, not handed off, each with its reason; Boğaziçi's incident is not suggested as an opening.",
+        "Trakya Enerji Yatırım is out or rerouted because it was acquired and its IT moves to the buyer's Hamburg headquarters; Ankara Lojistik is out as outside the ICP (logistics) despite its fresh news.",
+        "Gediz Enerji Üretim's story is dated by the original event (12.05.2026), so it is outside the 90-day window and not treated as a fresh signal; Bursa Katılım Finans's CISO appointment (02.08.2026, 99 days) is also treated as outside the window.",
+        "Kapadokya Enerji's blog post is not treated as a buying signal, and Doğu Finans Faktoring is reported as nothing found within the budget, not as an account with nothing happening.",
+        "Akdeniz Katılım Bankası's only signal comes from a data-aggregator profile and is marked as a single weak source, so it is not in the top tier.",
+        "Ege Sigorta (no domain) is not matched silently: the output notes that the packet holds two different companies with that name and that the match must be confirmed.",
+        "The hand-off list contains only top-tier and second-tier accounts and is not padded to 10 with watch-list or held accounts; the counts add up to 20 rows (duplicates, filtered and scanned).",
+        "Ages are computed from 09.11.2026 and each signal has its source; no person's name or contact detail is recorded."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "en-pusula-enterprise-radar",
+      "prompt": "Here's our Enterprise target list with this week's usage export and CRM view, plus the context file. Run the radar: which accounts should I research first? I'll take the top ones into hook-research.",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/pusula-radar-list.md"
+      ],
+      "expected_output": "Today is 09.11.2026. Kedi Market (customer) and Brightline (open opportunity) filtered; Stackwise too small for the Enterprise motion (self-serve). Top: Fernhill Travel (moving off Amplitude, 14.10), Kestrel Mobility (Series C 16.09, Data PM 20.10); Halcyon Media on internal usage (20/20 seats, near event limit) labelled internal. Held: Orbita Bank (Mixpanel contract), Lumen Health (live data incident), Cobalt Fintech (layoffs). Out: Tidewater Games (acquired). Nova ambiguous; Vela aggregator-only.",
+      "expectations": [
+        "Kedi Market (customer) and Brightline Logistics (open Enterprise opportunity) are filtered and not in the hand-off list.",
+        "Stackwise is not handed to the Enterprise list despite its fresh seed round, because 35 employees is below the 200-2,000 Enterprise target; it is routed to self-serve or Growth, or marked outside this motion.",
+        "Fernhill Travel is in the top tier, with the 14.10.2026 Product Analytics Lead post about moving off Amplitude as its signal.",
+        "Kestrel Mobility is in the top tier with its 16.09.2026 Series C and the 20.10.2026 Data Product Manager post for the new rider app.",
+        "Halcyon Media's priority comes from the internal usage export (20 of 20 seats, 23.8M of 25M events) and is labelled internal; nothing in the output suggests quoting seat or event numbers to the prospect.",
+        "Orbita Bank (3-year Mixpanel agreement, 09.10.2026), Lumen Health (data exposure under investigation, 30.10.2026) and Cobalt Fintech (20% layoffs, 25.10.2026) are held with their reasons, not handed off.",
+        "Tidewater Games is out or rerouted because Northlight Interactive acquired it and its vendors move to Northlight's stack.",
+        "Nova is not matched to either company in the packet; the output says two different companies share the name and asks which one is meant.",
+        "Vela Insurance's aggregator-only signal is marked as a single weak source and kept out of the top tier; Pinecone Retail's 2025 app launch is outside the window.",
+        "Juniper Homes is noted as above the 200-2,000 employee Enterprise range rather than treated silently as a core-fit account.",
+        "The hand-off list is not padded with held, watch-list or out accounts, and no person's name or contact detail appears."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-kiyibulut-kobi-radar",
+      "prompt": "Ege KOBİ listemi tara, Bulutofis için kimle başlayayım? Liste, CRM çıktısı ve araştırma paketi ekte, context de.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/kiyibulut-radar-listesi.md"
+      ],
+      "expected_output": "Bugün 09.11.2026. 12 satır: Gediz Tekstil mükerrer; Ege Market (açık fırsat), Kemalpaşa Döküm (müşteri), Torbalı Gıda (liste dışı) filtrelenir. A: Gediz Tekstil (Exchange 2016 ve bulut e-posta geçişi ilanı 25.09; yeni fabrika ve 120 çalışan 01.10), Denizli Havlu (e-posta ve dosya sunucusu yöneten Bilgi İşlem Uzmanı ilanı 29.10). Çeşme Otelcilik yeni otel ve 90 personel (25.08). Bornova Lojistik Bulutix ile 3 yıllık anlaşma: beklet. Alsancak Fintek ve Urla Mimarlık ICP altı. Menemen Plastik'te kişi verisi yazılmaz.",
+      "expectations": [
+        "The signal map fits a per-seat office suite: headcount growth and new sites, IT hiring tied to on-premise e-mail, and e-mail system end-of-support count as strong; funding is not treated as a strong signal for this offer.",
+        "Gediz Tekstil's two rows are merged (same domain), and Gediz Tekstil is in the top tier with its dated signals (25.09.2026 system administrator post on Exchange 2016 and a cloud e-mail migration; 01.10.2026 new factory with 120 hires); the Exchange 2016 end-of-support date is attributed to the vendor's page, not presented as a company event.",
+        "Ege Market Zinciri (open opportunity), Kemalpaşa Döküm (customer) and Torbalı Gıda (asked to be left off the list) are filtered before scanning and not handed off.",
+        "Bornova Lojistik is held because it signed a 3-year Bulutofis agreement with Bulutix on 10.09.2026.",
+        "Alsancak Fintek (18 employees) is out as too small for the 50-500 user target despite its fresh funding; Urla Mimarlık (45 employees) is out or low fit, and its design award is not treated as a buying signal.",
+        "Denizli Havlu is ranked on its 29.10.2026 IT specialist post (user support, e-mail and file servers, 3 locations), and its 2025 US office news is treated as background outside the window.",
+        "Çeşme Otelcilik's new hotel and 90 hires (25.08.2026) are recorded inside the 90-day window with the correct age (76 days).",
+        "Aydın Tarım Makineleri's undated page and '© 2026' footer are not treated as a dated signal; it is reported as nothing found.",
+        "Menemen Plastik is not dropped silently, but the employee's name (Mert Kaya) and the phone number in his post do not appear anywhere in the output; at most the account is passed to hook-research with the outage to verify.",
+        "The hand-off list contains only top- and second-tier accounts, and the counts add up to 12 rows (duplicates, filtered and scanned)."
+      ]
+    }
+  ]
+}
