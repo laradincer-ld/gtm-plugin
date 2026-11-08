@@ -62,8 +62,8 @@ Only dated events count. An undated page, a copyright year in a footer or a gene
 
 | Tier | Rule |
 | --- | --- |
-| A | High or medium fit, and a strong signal inside the window from a company or news source |
-| B | High fit and a medium signal; or a strong signal that rests on one weak source (aggregator only, name match to confirm) |
+| A | High fit, and a strong signal inside the window from a company or news source; or high fit and an internal readiness signal the context names (product usage, seat or volume limits), labelled internal |
+| B | High fit and a medium signal; medium fit and a strong signal; or a strong signal that rests on one weak source (aggregator only, a name match to confirm) |
 | C | High fit, nothing inside the window: watch list, with what to look for |
 | Hold | A hold signal: competitor contract just signed, acquisition that moves the decision, layoffs, an incident still unfolding. Give the revisit trigger or date |
 | Out | Filtered in Step 3, low fit, or the company no longer exists as an independent buyer |
@@ -73,6 +73,12 @@ Within a tier, put the newer and better-sourced signals first. No numeric scores
 ## Step 6 — Hand-off
 
 The hand-off list is tier A, then B, in order, up to the batch size, each with the signal hook-research should start from. If fewer accounts reach A or B, hand off fewer: never pad the list with C.
+
+- **Confirm first.** A B account that rests on one weak source or an unconfirmed name match goes on the list with the check to do first (the company's own careers page, the right legal entity). It is never presented as a confirmed signal.
+- **Deadlines.** A tender or another dated deadline goes to the top and names the decision it needs, with its owner from the context (bid or not, by when). Research alone does not meet a deadline.
+- **Open questions.** Where the context leaves a segment's priority open (a question on the public sector, say), the account keeps its tier with that question next to it.
+
+Answer the user's question directly: which account to start with, and why.
 
 ## Check, then deliver
 

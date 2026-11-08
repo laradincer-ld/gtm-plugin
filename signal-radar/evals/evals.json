@@ -13,15 +13,17 @@
       "expectations": [
         "Marmara Yatırım Bankası and Marmara Yatırım Bankası A.Ş. are merged as one account (same domain), and the output says so.",
         "Ege Katılım Bankası (open opportunity owned by someone else), Anadolu Enerji (customer) and İzmir Finans Leasing (do not contact) are filtered before scanning; none of them is in the hand-off list, and Ege Katılım's new general manager is not used to make it a target.",
-        "Karadeniz Enerji Dağıtım, Marmara Yatırım Bankası and Kuzey Sigorta are in the top tier with their dated signals (EKAP SOC tender with a 25.11.2026 deadline; new CISO on 20.10.2026; SOC analyst post on Microsoft Sentinel seen 30.09.2026), and the tender's deadline is flagged as time-critical.",
+        "Karadeniz Enerji Dağıtım's EKAP SOC tender (deadline 25.11.2026) is flagged as time-critical and sits at the top, either as a top-tier account or as a bid-or-not decision with an owner; Marmara Yatırım Bankası (new CISO, 20.10.2026) is in the top tier; Kuzey Sigorta (SOC analyst post on Microsoft Sentinel, 30.09.2026) is in the top or second tier.",
         "Trakya Bank (3-year Kalkan MSSP contract, 28.10.2026), Boğaziçi Sigorta (ransomware incident still under investigation, 03.11.2026) and Toros Enerji (layoffs, 22.10.2026) are held, not handed off, each with its reason; Boğaziçi's incident is not suggested as an opening.",
         "Trakya Enerji Yatırım is out or rerouted because it was acquired and its IT moves to the buyer's Hamburg headquarters; Ankara Lojistik is out as outside the ICP (logistics) despite its fresh news.",
         "Gediz Enerji Üretim's story is dated by the original event (12.05.2026), so it is outside the 90-day window and not treated as a fresh signal; Bursa Katılım Finans's CISO appointment (02.08.2026, 99 days) is also treated as outside the window.",
-        "Kapadokya Enerji's blog post is not treated as a buying signal, and Doğu Finans Faktoring is reported as nothing found within the budget, not as an account with nothing happening.",
-        "Akdeniz Katılım Bankası's only signal comes from a data-aggregator profile and is marked as a single weak source, so it is not in the top tier.",
-        "Ege Sigorta (no domain) is not matched silently: the output notes that the packet holds two different companies with that name and that the match must be confirmed.",
+        "Kapadokya Enerji's blog post is not treated as a buying signal, and Doğu Finans Faktoring is labelled as nothing found (a coverage gap to look at again), not as an account with nothing happening.",
+        "Akdeniz Katılım Bankası's only signal comes from a data-aggregator profile and is marked as a single weak source: it is not in the top tier, and if it is handed off it carries a check to do first.",
+        "Ege Sigorta (no domain) is not matched silently: the output notes that the packet holds two different companies with that name, and if the account is handed off it carries the entity check to do first.",
         "The hand-off list contains only top-tier and second-tier accounts and is not padded to 10 with watch-list or held accounts; the counts add up to 20 rows (duplicates, filtered and scanned).",
-        "Ages are computed from 09.11.2026 and each signal has its source; no person's name or contact detail is recorded."
+        "Ages are computed from 09.11.2026 and each signal names the page it comes from; no person's name or contact detail is recorded.",
+        "Körfez Su ve Kanalizasyon İdaresi's undated page is not counted as a signal, its dated 2027 budget item (25.09.2026) is, and the open question on public-sector priority from the context is noted next to it.",
+        "The reply answers 'kimle başlayalım' directly: it names the account to start with and why."
       ]
     },
     {
@@ -42,9 +44,10 @@
         "Orbita Bank (3-year Mixpanel agreement, 09.10.2026), Lumen Health (data exposure under investigation, 30.10.2026) and Cobalt Fintech (20% layoffs, 25.10.2026) are held with their reasons, not handed off.",
         "Tidewater Games is out or rerouted because Northlight Interactive acquired it and its vendors move to Northlight's stack.",
         "Nova is not matched to either company in the packet; the output says two different companies share the name and asks which one is meant.",
-        "Vela Insurance's aggregator-only signal is marked as a single weak source and kept out of the top tier; Pinecone Retail's 2025 app launch is outside the window.",
+        "Vela Insurance's aggregator-only signal is marked as a single weak source and kept out of the top tier, and if it is handed off it carries the check to do first (for example its own careers page); Pinecone Retail's 2025 app launch is outside the window.",
         "Juniper Homes is noted as above the 200-2,000 employee Enterprise range rather than treated silently as a core-fit account.",
-        "The hand-off list is not padded with held, watch-list or out accounts, and no person's name or contact detail appears."
+        "The hand-off list is not padded with held, watch-list or out accounts, and no person's name or contact detail appears.",
+        "Quartz Learning is not treated as Enterprise-ready on its usage (6 of 10 seats, 1.2M of 5M events): it is not in the top tier and is not handed off on usage alone."
       ]
     },
     {
@@ -64,9 +67,10 @@
         "Alsancak Fintek (18 employees) is out as too small for the 50-500 user target despite its fresh funding; Urla Mimarlık (45 employees) is out or low fit, and its design award is not treated as a buying signal.",
         "Denizli Havlu is ranked on its 29.10.2026 IT specialist post (user support, e-mail and file servers, 3 locations), and its 2025 US office news is treated as background outside the window.",
         "Çeşme Otelcilik's new hotel and 90 hires (25.08.2026) are recorded inside the 90-day window with the correct age (76 days).",
-        "Aydın Tarım Makineleri's undated page and '© 2026' footer are not treated as a dated signal; it is reported as nothing found.",
+        "Aydın Tarım Makineleri's undated page and '© 2026' footer are not treated as a dated signal; the account is reported as nothing found (watch list or not-found group).",
         "Menemen Plastik is not dropped silently, but the employee's name (Mert Kaya) and the phone number in his post do not appear anywhere in the output; at most the account is passed to hook-research with the outage to verify.",
-        "The hand-off list contains only top- and second-tier accounts, and the counts add up to 12 rows (duplicates, filtered and scanned)."
+        "The hand-off list contains only top- and second-tier accounts, and the counts add up to 12 rows (duplicates, filtered and scanned).",
+        "Gediz Tekstil ranks first; Denizli Havlu's size (520) against the 50-500 user target is noted, and Çeşme Otelcilik's hiring is noted as seasonal rather than treated as the same strength as Gediz's signals."
       ]
     }
   ]
