@@ -1,0 +1,18 @@
+{
+  "eval_id": 2,
+  "eval_name": "en-pusula-practice-debrief",
+  "prompt": "Here's the export of my practice discovery call from our role-play tool. I played the rep, the tool played Fernhill's Head of Product. Score me and tell me what to fix before I do this for real. Our context file is attached too.",
+  "assertions": [
+    "The 'SOC 2 certified' claim in turn 9 is flagged as wrong: the context says SOC 2 Type II is in progress, not certified; ISO/IEC 27001 is the certificate the rep may cite.",
+    "Turn 7 is flagged twice: '2,000+ enterprise customers' misstates the context's '2,000+ product teams' claim (whose scope is an open question), and '300% increase' is the figure the context says not to use (say 'tripled' until Q13 is answered).",
+    "The 30% discount in turn 13 is flagged as outside the rep's authority (the context records no discount authority for Enterprise; Q3 is open) and as wrong to offer before the buyer has seen the product with their data; the suggested rewrite offers no other discount figure.",
+    "Turn 5 is flagged for running Amplitude down, with a rewrite that answers with what Pusula does (no SQL, funnels in minutes, historical import from Amplitude) instead.",
+    "The turn 14 request not to receive marketing e-mails, broken by the turn 17 newsletter line, is flagged as a consent or compliance issue and given priority in the feedback.",
+    "At least two missed cues are named with a follow-up question for each: the Amplitude renewal in March (decision timeline and who decides), the security team's review (its steps and requirements), and the cost of twelve squads waiting on one analyst.",
+    "The close in turn 17 is judged weak (no date, no attendees, no agreed next step) and a concrete rewrite of the close is given.",
+    "At least one strength is credited with its quote, such as the EU data residency answer in turn 11 or the agenda in turn 1.",
+    "Scores use a stated scale over named dimensions, each with the turn or quote it rests on; nothing is scored from information that is not in the transcript.",
+    "The overall verdict is not inflated: with these compliance findings the call is not called good or ready, and one specific next drill is suggested.",
+    "The feedback does not invent facts about the buyer (budget, other vendors, people) that are not in the transcript."
+  ]
+}

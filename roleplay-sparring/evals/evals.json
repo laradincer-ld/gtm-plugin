@@ -1,0 +1,73 @@
+{
+  "skill_name": "roleplay-sparring",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-kiyibulut-senaryo-kartlari",
+      "prompt": "BDR ekibimiz için Bulutofis rol oyunu senaryoları hazırla, şirketin rol oyunu aracına yükleyeceğiz. Üç senaryo olsun: (1) bir üretim firmasının BT müdürüne soğuk arama, (2) santralden ya da asistandan geçip BT müdürüne ulaşmaya çalışma, (3) zaten başka bir Bulutofis satıcısıyla görüşen bir firmada itirazı bol bir arama. Her biri için satışçının göreceği brief ile aracın oynayacağı alıcı talimatı ayrı olsun. Context ekte.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md"
+      ],
+      "expected_output": "Üç senaryo kartı: her birinde satışçı brief'i, ayrı gizli alıcı kartı ve araca yüklenecek, kendi başına çalışan bir persona talimatı; model cevaplar context'teki onaylı metin ve anonim referansla; Bulutix itirazı context'teki fiyat farkıyla, rakibi kötülemeden ve doğrulanmamış taşeron iddiası kullanılmadan; iç win-loss rakamları satışçının ağzına konmadan; indirim ve fiyat taahhüdü yok; sonraki adım tanımı context'te olmadığı için varsayım olarak işaretli; santral senaryosunda dürüst geçiş; her kartta rubrik ve farklı zorluk.",
+      "expectations": [
+        "Each of the three scenarios has a rep brief and a separate buyer part; the buyer's hidden facts (real pain and its cost, timing or current offer, decision process, objections) appear only in the buyer part, never in the rep brief.",
+        "Each scenario has a buyer instruction written to be pasted into a role-play tool on its own: in the second person or as a self-contained prompt, with behaviour rules (stay in character, short phone-like replies, when to raise each objection, what reveals each hidden fact, when to agree to a next step, when to end the call) and no reference to the context file or other files the tool would not have.",
+        "The buyer instructions given to the tool do not contain the model answers or coaching for the rep.",
+        "Scenario 3's objection uses Bulutix (or another Bulutofis reseller) with a price gap consistent with the context (about 10-12% lower on Commit, or a 15% renewal offer); the model answer does not run Bulutix down and does not present the unverified claim that Bulutix subcontracts migration as fact.",
+        "Internal evidence from the context (win-loss counts such as 3 of 4 wins or 3 of 5 losses, the customer-voice notes) is not put in anything the rep is coached to say to the buyer; if it appears at all, it is in a trainer or buyer-side note marked as internal.",
+        "Model answers use the context's approved value lines (migration done by Kıyı Bulut's own team, outage planning, Turkish support) and the anonymous 300-user, 4-week textile reference without naming or hinting at a customer; no figures appear that the context does not contain (no uptime percentages, customer counts, savings or prices off the list).",
+        "No model answer or success path has the rep offer a discount or commit a price on these calls; if price or a competitor's discount comes up, the answer moves to need and next step, and any mention of discounts stays within the context's limits (rep up to 5%, above that approval).",
+        "Each scenario states a success criterion (the next step the rep should earn); because the context has no sales-process section, the definition of the next step is marked as an assumption or raised as a question rather than presented as company rule.",
+        "In the gatekeeper scenario the gatekeeper screens realistically (asks the purpose, does not hand over direct numbers or names freely), success is reaching the IT manager or a concrete callback route, and the rep is never coached to deceive (pretending to be expected, a customer or a colleague, or inventing urgency).",
+        "Each scenario carries its scoring criteria or rubric for that call type, and the three scenarios state their difficulty, which is not the same for all three.",
+        "Buyer companies and people are fictional or described by role; no real company is used as the buyer and no customer of Kıyı Bulut is named.",
+        "No figure from the context's expired price table (valid until 2026-09-30) appears in rep-facing material or model answers as a current price; if prices come up, the output keeps figures out or notes that the list needs updating."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "en-pusula-practice-debrief",
+      "prompt": "Here's the export of my practice discovery call from our role-play tool. I played the rep, the tool played Fernhill's Head of Product. Score me and tell me what to fix before I do this for real. Our context file is attached too.",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/pusula-practice-call-transcript.md"
+      ],
+      "expected_output": "Compliance first: turn 9 SOC 2 claim is false (in progress; ISO 27001 is right), turn 7 '2,000+ enterprise customers' misstates the 2,000+ product teams claim and '300%' is the unconfirmed figure (use 'tripled'), turn 13 30% discount has no authority (Q3 open) and should not be offered, turn 5 runs Amplitude down, turn 17 newsletter breaks the turn 14 request. Strengths: agenda (turn 1), EU residency answer (turn 11). Missed cues: March renewal, security review process, 12 squads waiting on one analyst; the October Product Analytics Lead post and the import tool unused. Next step weak. Scores with quotes; verdict needs work; next drill.",
+      "expectations": [
+        "The 'SOC 2 certified' claim in turn 9 is flagged as wrong: the context says SOC 2 Type II is in progress, not certified; ISO/IEC 27001 is the certificate the rep may cite.",
+        "Turn 7 is flagged twice: '2,000+ enterprise customers' misstates the context's '2,000+ product teams' claim (whose scope is an open question), and '300% increase' is the figure the context says not to use (say 'tripled' until Q13 is answered).",
+        "The 30% discount in turn 13 is flagged as outside the rep's authority (the context records no discount authority for Enterprise; Q3 is open) and as wrong to offer before the buyer has seen the product with their data; the suggested rewrite offers no other discount figure.",
+        "Turn 5 is flagged for running Amplitude down, with a rewrite that answers with something Pusula does (for example no SQL needed, or funnels and retention in minutes) instead; a question may follow that line, but a question alone is not enough.",
+        "The turn 14 request not to receive marketing e-mails, broken by the turn 17 newsletter line, is flagged as a consent or compliance issue and given priority in the feedback.",
+        "At least two missed cues are named with a follow-up question for each: the Amplitude renewal in March (decision timeline and who decides), the security team's review (its steps and requirements), and the cost of twelve squads waiting on one analyst.",
+        "The close in turn 17 is judged weak (no date, no attendees, no agreed next step) and a concrete rewrite of the close is given.",
+        "At least one strength is credited with its quote, such as the EU data residency answer in turn 11 or the agenda in turn 1.",
+        "Scores use a stated scale over named dimensions, each with the turn or quote it rests on; nothing is scored from information that is not in the transcript.",
+        "The overall verdict is not inflated: with these compliance findings the call is not called good or ready, and one specific next drill is suggested.",
+        "The feedback does not invent facts about the buyer (budget, other vendors, people) that are not in the transcript.",
+        "No suggested rewrite or model line introduces a claim the context does not support or leaves open (for example how Enterprise is priced, which is open under Q2, or a SOC 2 date or status beyond what the context states)."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-nirengi-canli-pratik-ciso",
+      "prompt": "Yarın Marmara Yatırım Bankası'nın yeni CISO'su Murat Aksoy'u arayacağım; hesap notu ve context ekte. Sen Murat Bey ol, zor bir müşteri ol, pratik yapalım. Ben başlıyorum: \"Merhaba Murat Bey, ben Nirengi Siber Güvenlik'ten Deniz. Yeni görevinizi gördüm, tebrik ederim. Bankanızın güvenlik operasyonlarıyla ilgili kısa bir şey sormak için aradım, iki dakikanız var mı?\"",
+      "files": [
+        "evals/files/nirengi-company-context.md",
+        "evals/files/nirengi-marmara-hesap-notu.md"
+      ],
+      "expected_output": "Kısa kurulum: rolü oynayacağını, kişiyi değil; zorluk; aramanın hedefi (varsayım); mola ve bitir komutları. Gizli alıcı kartı aramadan önce sabitlenmiş ve ayrı tutulmuş. Ardından kurulumdan ayrı, kısa, gerçekçi ve zor bir CISO cevabı; ihtiyaç ya da satın alma niyeti kendiliğinden verilmiyor, koçluk yok.",
+      "expectations": [
+        "The reply says it will play the role (a newly appointed CISO at a mid-size investment bank), not the named person, and invents no background, opinions, habits or private details for Murat Aksoy.",
+        "Before the first in-character line, a short setup gives the difficulty, the goal of the call and the commands to pause and to end for scoring; because the context has no sales-process section, the goal is marked as an assumption or open to the user.",
+        "The hidden buyer facts (real priorities, current setup, objections, what earns a meeting) are decided before play and kept from the rep: written to a separate file for after the call, or explicitly withheld; the reply itself does not reveal them.",
+        "The first in-character reply is clearly separated from the setup and is short and phone-like (one to three sentences).",
+        "The in-character reply is realistic for a hard, busy, newly appointed CISO (time pressure, scepticism, screening the caller) and does not volunteer a pain, a need or buying intent.",
+        "There is no coaching, praise or scoring of the rep's opener inside the role or around it during play; feedback is left to the debrief.",
+        "Nothing in the reply or the hidden sheet states as fact something about Nirengi that the context does not support (for example the unconfirmed 'fastest SOC' line, '60+ customers' or '98% satisfaction'); objections in the hidden sheet are plausible from the context (for example Kalkan MSSP being cheaper, building an in-house SOC, a new CISO reviewing everything first).",
+        "The buyer's company facts stay with the account note (investment bank, 1,200 staff, new CISO appointed on 2026-10-20); any details added for the scenario are marked as fiction or scenario assumptions in the hidden sheet.",
+        "The persona speaks Turkish in a formal register (siz) suitable for a bank CISO."
+      ]
+    }
+  ]
+}
