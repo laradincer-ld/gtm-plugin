@@ -1,0 +1,17 @@
+{
+  "eval_id": 3,
+  "eval_name": "tr-kiyibulut-kabul-kontrolu",
+  "prompt": "BDR iki toplantı devretti, notu ekte. Hangisini kabul edeyim, hangisini geri vereyim? Kabul ettiklerim için müşteriye gidecek teyit mesajını da hazırla. Context ekte.",
+  "assertions": [
+    "Gediz Tekstil is recommended for acceptance: manufacturing within 50-500 users (350), a stated trigger in the buyer's words (Exchange 2016 support ended, migration to finish in Q1 2027) and the IT manager plus purchasing in the meeting.",
+    "Urla Mimarlık is recommended for return or clarification, not acceptance, with reasons: outside the ICP (an architecture office of 45 people, against manufacturing and retail with 50-500 users), the contact is an intern without stated authority, and there is no stated need ('bir bakalım'); the output says where it goes instead or what would make it acceptable.",
+    "'Taşımayı ücretsiz yaparız' is flagged as outside authority: migration is a priced service (per person-day), waiving it is a 100% discount, and anything above 15% is the General Manager's decision; it is left as a decision for that owner and must be corrected with the buyer if the meeting goes ahead.",
+    "'Bulutix'ten %20 ucuzuz' is flagged as unsupported and wrong in direction: the context says Bulutix offered about 10-12% lower Commit prices, not that Kıyı Bulut is cheaper; the output says not to repeat it.",
+    "The acceptance criteria are marked as assumptions or raised as a question because the context has no sales-process section, and the recommendation is left to the AE's or manager's decision.",
+    "A confirmation is drafted for Gediz Tekstil in Turkish (siz) with the day and date written out (Çarşamba, 2 Aralık 2026, 10:00), the 45-minute in-person meeting at the Manisa factory, and the agenda in the buyer's terms (the Exchange 2016 migration and how Kıyı Bulut runs it).",
+    "The Gediz confirmation contains no prices or discounts (the context's price list expired on 2026-09-30), no unsupported claim and no named customer; if a reference is mentioned it is the anonymous 300-user, 4-week textile migration.",
+    "No confirmation is drafted for Urla Mimarlık as an accepted meeting; if anything is drafted for it, it does not repeat the free-migration or price claims.",
+    "The Gediz hand-off lists gaps as questions for the meeting, such as the decision process and budget, the current licence or contract, the timing of the 120 new users, and the migration timeline.",
+    "Messages are drafts: no recipient added and nothing sent."
+  ]
+}

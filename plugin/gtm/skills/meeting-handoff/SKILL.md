@@ -72,6 +72,7 @@ Draft only what the situation needs, from the set in `references/no-show-message
 - is in the buyer's language and register, with the day, date, time and time zone written out;
 - states the agenda in the buyer's terms, from what they said;
 - contains no internal information (product-usage figures, CRM notes, win-loss, another customer's details), no unsupported claim, no proof beyond its permission and no promise that Step 3 marked for correction;
+- creates no urgency of our own (an invented deadline, a usage cap we watched, a limited offer); urgency comes only from the buyer's own dates;
 - honours any channel preference or refusal the buyer stated ("e-posta ile", "don't call my mobile"); a refusal to be contacted ends all messages;
 - has no recipient added and is never sent; it comes from the owner the context names.
 

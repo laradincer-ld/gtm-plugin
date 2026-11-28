@@ -15,7 +15,7 @@
 4. **Attendees:** by role on both sides; who is missing and whether to invite them (decision maker, security, procurement, finance).
 5. **Promises made:** promise (BDR's words) · status (keep / correct before the meeting / AE to confirm) · what the context says · how to correct it · decision owner for anything outside authority.
 6. **Qualification:** the context's framework, field by field: known · source · gap. Without a framework, the default minimum below.
-7. **Risks:** competitor in play, timing (budget cycle, contract renewal, freeze), missing roles, no-show risk (booked far ahead, junior contact, no stated pain), a promise to walk back.
+7. **Risks:** competitor in play, timing (budget cycle, contract renewal, freeze), missing roles, no-show risk (booked far ahead, junior contact, no stated pain), a promise to walk back. A competitor in play always gets its questions: what they offered and for what scope, when, how long it is valid, and when the buyer will decide.
 8. **Questions for the meeting:** in the order the AE should ask them, starting with the gaps that decide whether there is a deal.
 9. **Acceptance:** accept / clarify / return, the criteria used and whose decision it is.
 10. **CRM draft:** the fields the context requires, written only with approval.

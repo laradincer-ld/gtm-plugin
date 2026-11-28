@@ -22,6 +22,7 @@ Never more than two messages after a no-show. A buyer who declines or asks not t
 - The agenda from what the buyer said, not from our pitch.
 - Nothing internal: no product-usage figures we observed, CRM notes, win-loss, other customers' details, internal prices.
 - No claim the context does not support, no proof beyond its permission, no promise that the hand-off note marked for correction, no discount or incentive to get the meeting back.
+- No urgency we created: no invented deadline, cap, limited offer or "other customers are waiting". Urgency comes only from the buyer's own dates.
 - The buyer's channel preference holds: e-mail only means no call or SMS step.
 - Drafts: no recipient added, nothing sent; the sender is the meeting's owner in the context.
 - Short: a confirmation fits on a phone screen; a no-show follow-up is three or four sentences.
