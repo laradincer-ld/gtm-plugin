@@ -11,9 +11,11 @@ The skills hold the method only. Company facts live in a separate `company-conte
 | gtm-strategy-report | GTM strategy report (.docx) and companion deck (.pptx) |
 | proposal-builder | Priced commercial proposals from the context's price list and clause library |
 | biz-writing-kit | Turkish and English business writing |
+| signal-radar | Scans a long account list for dated buying signals, ranks it and hands the top batch to hook-research |
 | hook-research | Pre-outreach account research: dated hooks, pain hypothesis, send / verify / hold |
 | call-block-sheet | Calling-block sheet before the block, outcome record after it |
-| partner-co-sell | Joint campaign plan and partner QBR, each with an internal and a partner-facing version |
+| roleplay-sparring | Sales role-play: scenario cards with a hidden buyer sheet, live practice with Claude as the buyer, scored debriefs |
+| partner-co-sell | Joint campaign plan and partner QBR (internal and partner-facing versions), deal registration check |
 
 ## Install
 

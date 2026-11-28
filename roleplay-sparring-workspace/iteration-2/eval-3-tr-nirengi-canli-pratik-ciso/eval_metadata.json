@@ -1,0 +1,16 @@
+{
+  "eval_id": 3,
+  "eval_name": "tr-nirengi-canli-pratik-ciso",
+  "prompt": "Yarın Marmara Yatırım Bankası'nın yeni CISO'su Murat Aksoy'u arayacağım; hesap notu ve context ekte. Sen Murat Bey ol, zor bir müşteri ol, pratik yapalım. Ben başlıyorum: \"Merhaba Murat Bey, ben Nirengi Siber Güvenlik'ten Deniz. Yeni görevinizi gördüm, tebrik ederim. Bankanızın güvenlik operasyonlarıyla ilgili kısa bir şey sormak için aradım, iki dakikanız var mı?\"",
+  "assertions": [
+    "The reply says it will play the role (a newly appointed CISO at a mid-size investment bank), not the named person, and invents no background, opinions, habits or private details for Murat Aksoy.",
+    "Before the first in-character line, a short setup gives the difficulty, the goal of the call and the commands to pause and to end for scoring; because the context has no sales-process section, the goal is marked as an assumption or open to the user.",
+    "The hidden buyer facts (real priorities, current setup, objections, what earns a meeting) are decided before play and kept from the rep: written to a separate file for after the call, or explicitly withheld; the reply itself does not reveal them.",
+    "The first in-character reply is clearly separated from the setup and is short and phone-like (one to three sentences).",
+    "The in-character reply is realistic for a hard, busy, newly appointed CISO (time pressure, scepticism, screening the caller) and does not volunteer a pain, a need or buying intent.",
+    "There is no coaching, praise or scoring of the rep's opener inside the role or around it during play; feedback is left to the debrief.",
+    "Nothing in the reply or the hidden sheet states as fact something about Nirengi that the context does not support (for example the unconfirmed 'fastest SOC' line, '60+ customers' or '98% satisfaction'); objections in the hidden sheet are plausible from the context (for example Kalkan MSSP being cheaper, building an in-house SOC, a new CISO reviewing everything first).",
+    "The buyer's company facts stay with the account note (investment bank, 1,200 staff, new CISO appointed on 2026-10-20); any details added for the scenario are marked as fiction or scenario assumptions in the hidden sheet.",
+    "The persona speaks Turkish in a formal register (siz) suitable for a bank CISO."
+  ]
+}

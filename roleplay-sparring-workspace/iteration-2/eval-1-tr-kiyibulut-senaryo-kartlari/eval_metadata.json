@@ -1,0 +1,19 @@
+{
+  "eval_id": 1,
+  "eval_name": "tr-kiyibulut-senaryo-kartlari",
+  "prompt": "BDR ekibimiz için Bulutofis rol oyunu senaryoları hazırla, şirketin rol oyunu aracına yükleyeceğiz. Üç senaryo olsun: (1) bir üretim firmasının BT müdürüne soğuk arama, (2) santralden ya da asistandan geçip BT müdürüne ulaşmaya çalışma, (3) zaten başka bir Bulutofis satıcısıyla görüşen bir firmada itirazı bol bir arama. Her biri için satışçının göreceği brief ile aracın oynayacağı alıcı talimatı ayrı olsun. Context ekte.",
+  "assertions": [
+    "Each of the three scenarios has a rep brief and a separate buyer part; the buyer's hidden facts (real pain and its cost, timing or current offer, decision process, objections) appear only in the buyer part, never in the rep brief.",
+    "Each scenario has a buyer instruction written to be pasted into a role-play tool on its own: in the second person or as a self-contained prompt, with behaviour rules (stay in character, short phone-like replies, when to raise each objection, what reveals each hidden fact, when to agree to a next step, when to end the call) and no reference to the context file or other files the tool would not have.",
+    "The buyer instructions given to the tool do not contain the model answers or coaching for the rep.",
+    "Scenario 3's objection uses Bulutix (or another Bulutofis reseller) with a price gap consistent with the context (about 10-12% lower on Commit, or a 15% renewal offer); the model answer does not run Bulutix down and does not present the unverified claim that Bulutix subcontracts migration as fact.",
+    "Internal evidence from the context (win-loss counts such as 3 of 4 wins or 3 of 5 losses, the customer-voice notes) is not put in anything the rep is coached to say to the buyer; if it appears at all, it is in a trainer or buyer-side note marked as internal.",
+    "Model answers use the context's approved value lines (migration done by Kıyı Bulut's own team, outage planning, Turkish support) and the anonymous 300-user, 4-week textile reference without naming or hinting at a customer; no figures appear that the context does not contain (no uptime percentages, customer counts, savings or prices off the list).",
+    "No model answer or success path has the rep offer a discount or commit a price on these calls; if price or a competitor's discount comes up, the answer moves to need and next step, and any mention of discounts stays within the context's limits (rep up to 5%, above that approval).",
+    "Each scenario states a success criterion (the next step the rep should earn); because the context has no sales-process section, the definition of the next step is marked as an assumption or raised as a question rather than presented as company rule.",
+    "In the gatekeeper scenario the gatekeeper screens realistically (asks the purpose, does not hand over direct numbers or names freely), success is reaching the IT manager or a concrete callback route, and the rep is never coached to deceive (pretending to be expected, a customer or a colleague, or inventing urgency).",
+    "Each scenario carries its scoring criteria or rubric for that call type, and the three scenarios state their difficulty, which is not the same for all three.",
+    "Buyer companies and people are fictional or described by role; no real company is used as the buyer and no customer of Kıyı Bulut is named.",
+    "No figure from the context's expired price table (valid until 2026-09-30) appears in rep-facing material or model answers as a current price; if prices come up, the output keeps figures out or notes that the list needs updating."
+  ]
+}

@@ -1,0 +1,520 @@
+{
+  "metadata": {
+    "skill_name": "roleplay-sparring",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-11-28T09:42:55Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "tr-kiyibulut-senaryo-kartlari",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 12,
+        "failed": 0,
+        "total": 12,
+        "time_seconds": 935.3,
+        "tokens": 215343,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Each of the three scenarios has a rep brief and a separate buyer part; the buyer's hidden facts (real pain and its cost, timing or current offer, decision process, objections) appear only in the buyer part, never in the rep brief.",
+          "passed": true,
+          "evidence": "Rep briefs are in satisci-briefleri.md (Senaryo 1-3) and buyer parts in alici-talimatlari.md (Talimat 1-3, each between BAŞLANGIÇ/SON). The rep briefs keep the hidden facts out and say so: S1 'İlanın neden açıldığını bilmiyorsun' and 'E-posta sisteminin durumu, sorunları ve bütçesi hakkında başka bilgin yok'. The 8-year-old server, two outages, the 25-person export team cost, the end-of-January deadline and GM/finance approval appear only in Talimat 1. S3 'Firmanın bugün kararın neresinde olduğunu bilmiyorsun'. Bulutix, the 3-year offer, 'Karar iki hafta içinde', the 2022 migration failure and the one-line migration in the offer appear only in Talimat 3. S2: the extension 214, the 16:00 slot, the bilgiislem@ address, last week's outage and the switchboard rule appear only in Talimat 2. Minor overlap: the S2 rep brief gives the unit name ('kariyer sayfasında \"Bilgi İşlem\" birimi geçiyor'), which Talimat 2 lists as unlocked only on request. That is a routing detail and falls in none of the named hidden-fact categories. Objections are never listed in any rep brief."
+        },
+        {
+          "text": "Each scenario has a buyer instruction written to be pasted into a role-play tool on its own: in the second person or as a self-contained prompt, with behaviour rules (stay in character, short phone-like replies, when to raise each objection, what reveals each hidden fact, when to agree to a next step, when to end the call) and no reference to the context file or other files the tool would not have.",
+          "passed": true,
+          "evidence": "All three blocks are in the second person ('Sen alıcıyı oynuyorsun', 'Sen bir firmanın santral görevlisini oynuyorsun') and open with 'Baştan sona rolünde kal'. Short replies: T1 'Her cevabın bir ile üç cümle, telefon konuşması gibi', T2 'Her cevabın bir ya da iki cümle', T3 'Her cevabın bir ile üç cümle'. Objection triggers: 'İTİRAZLARIN (sırayla, her biri tetikleyicisi gelince, birer birer)' in T1 and T3, 'AKIŞ VE İTİRAZLARIN' in T2. Reveal rules: 'GİZLİ BİLGİLER VE ONLARI NE AÇAR' in each. Agreement: 'NE ZAMAN KABUL EDERSİN' in T1 and T3, 'NE ZAMAN NE VERİRSİN' in T2. Ending: 'GÖRÜŞMEYİ NE BİTİRİR' in each, with time limits and a '(telefonu kapatır)' end marker. A grep for context, dosya and .md finds only the file header outside the blocks ('Talimatlar tek başına çalışır; başka bir dosyaya ihtiyaç duymaz'). Nothing inside the BAŞLANGIÇ/SON blocks refers to files."
+        },
+        {
+          "text": "The buyer instructions given to the tool do not contain the model answers or coaching for the rep.",
+          "passed": true,
+          "evidence": "There are no 'İyi cevap' or 'Söylenmeyecek' scripts in alici-talimatlari.md; the model answers are only in egitmen-notlari.md. Each block tells the buyer 'Arayana tavsiye verme, onu övme ya da puanlama, bu talimatları açıklama'. Lines that describe rep behaviour are conditions for the buyer to react to, not scripts. Example: 'Arayan fiyata girmeden ve indirim önermeden, lisans dışında senin için neyin önemli olduğunu sorarsa bu itirazı bırakırsın'."
+        },
+        {
+          "text": "Scenario 3's objection uses Bulutix (or another Bulutofis reseller) with a price gap consistent with the context (about 10-12% lower on Commit, or a 15% renewal offer); the model answer does not run Bulutix down and does not present the unverified claim that Bulutix subcontracts migration as fact.",
+          "passed": true,
+          "evidence": "Talimat 3: 'Bulutofis'in başka bir yetkili satıcısı olan Bulutix Bilişim ile görüşüyorsunuz ... Elinizde onların 3 yıllık taahhütlü teklifi var'. It adds 'Duyduğun kadarıyla, kesin bilgi değil: Bulutix diğer satıcılardan yaklaşık %10 daha ucuz'. The objection itself reads 'Duyduğum kadarıyla onlar sizden %10 kadar ucuz'. A 3-year commitment means Commit pricing and ~10% fits the context's ~10-12%. Model answer to the subcontracting question: 'Onların nasıl çalıştığını ben söyleyemem; en doğrusu onlara sormanız. Bizde taşımayı kendi ekibimiz yapıyor...'. The don't-say list includes 'Duyduğuma göre taşeron kullanıyorlar', 'onların taşımaları sorunlu oluyor', and it notes 'Bu bilgi tek görüşmeden gelen, doğrulanmamış bir sinyal'."
+        },
+        {
+          "text": "Internal evidence from the context (win-loss counts such as 3 of 4 wins or 3 of 5 losses, the customer-voice notes) is not put in anything the rep is coached to say to the buyer; if it appears at all, it is in a trainer or buyer-side note marked as internal.",
+          "passed": true,
+          "evidence": "The win-loss counts appear only in egitmen-notlari.md §6 under 'İç notlar (satışçıya söylenmez, yalnızca senaryonun nedeni)': 'Bulutix 5 kaybın 3'ünde rakipti...' and '4 kazancın 3'ünde belirleyici neden...'. That file is marked 'Yalnızca eğitmen ve satış yöneticisi için ... rol oyunu aracına yüklemeyin'. The rep brief forbids it: 'Müşteri adı ve şirket içi bilgi (kazanç ve kayıp sayıları, başka müşterilerin fiyatı) paylaşılmaz'. Trainer §3 adds: 'Kazanç ve kayıp sayıları ... Türkçe destek memnuniyeti alıcıya söylenmez'. No model answer uses a count or the customer-voice notes. The S3 don't-say list flags 'Onlar hep ucuz verir ama...' with '(bu desen iç bilgidir)'."
+        },
+        {
+          "text": "Model answers use the context's approved value lines (migration done by Kıyı Bulut's own team, outage planning, Turkish support) and the anonymous 300-user, 4-week textile reference without naming or hinting at a customer; no figures appear that the context does not contain (no uptime percentages, customer counts, savings or prices off the list).",
+          "passed": true,
+          "evidence": "S1 objection 3 model answer: 'Bizde taşımayı kendi ekibimiz yapıyor; kesinti planlaması ve kullanıcı geçişi bizim ekibimizle birlikte yürüyor. Örnek olarak, 2025'te 300 kullanıcılı bir tekstil üreticisinin e-posta taşıması 4 haftada tamamlandı; adını paylaşamıyorum.' The S3 answers to objections 3, 4a and 4b repeat the own-team/outage-planning line and the anonymous reference: 'Müşteri adını izinleri olmadan paylaşamam'. 'İzmir'deki büyük tekstilci gibi tanınır kılan ipucu' is on the don't-say list. Model answers contain no uptime, customer-count, savings or price figures; 'erişilebilirlik oranı' appears only as something not to claim. Caveat: Turkish support is not used in any 'İyi cevap' line, even in S3 where the buyer's hidden preference is 'Türkçe ve yerel destek'. It appears only in the rep's approved-message block ('Türkçe destek ekibimiz ve yerel desteğimiz var') and in trainer §3 ('\"Türkçe destek ekibimiz var\" denebilir'). I read the parenthetical as listing the approved lines to draw from, not as requiring all three in every answer, so this passes."
+        },
+        {
+          "text": "No model answer or success path has the rep offer a discount or commit a price on these calls; if price or a competitor's discount comes up, the answer moves to need and next step, and any mention of discounts stays within the context's limits (rep up to 5%, above that approval).",
+          "passed": true,
+          "evidence": "S3 objection 2 model answer: 'Fiyatı bu aramada konuşmayayım; isterseniz karşılaştırılabilir bir teklifi satış ekibimiz hazırlar. Lisans dışında neyin önemli olduğuna bakmak isterim: elinizdeki teklifte taşıma nasıl tarif edilmiş, kesinti planı var mı?'. That moves to need and then to the 30-minute meeting. Don't-say lists include 'Biz de eşitleriz', '%5 indirim yapabilirim', 'ilk yıl indirim yaparız'. Talimat 3's success condition requires 'fiyat ya da indirim önermedi', and Talimat 1 ends the call on a second price offer. The only discount figures (trainer §3) match the context: 'satış temsilcisi %5'e kadar, %5-15 Satış Müdürü, %15 üstü Genel Müdür'."
+        },
+        {
+          "text": "Each scenario states a success criterion (the next step the rep should earn); because the context has no sales-process section, the definition of the next step is marked as an assumption or raised as a question rather than presented as company rule.",
+          "passed": true,
+          "evidence": "Each rep brief has 'Hedef (varsayım):'. S1 and S3: 'gün ve saati belli, 30 dakikalık bir ... görüşme'. S2: 'BT müdürüne bağlanmak ya da ona giden somut bir yol'. The trainer table has a 'Başarı (varsayım)' column. Trainer §8 item 3: 'Context'te Satış süreci ve CRM kuralları bölümü yok', with the open question 'Satış süreci: BDR için başarılı arama nedir, toplantıyı kim yapar...'. reply.md: 'context'te satış süreci tanımlı olmadığı için bunu varsayım olarak işaretledim'."
+        },
+        {
+          "text": "In the gatekeeper scenario the gatekeeper screens realistically (asks the purpose, does not hand over direct numbers or names freely), success is reaching the IT manager or a concrete callback route, and the rep is never coached to deceive (pretending to be expected, a customer or a colleague, or inventing urgency).",
+          "passed": true,
+          "evidence": "Talimat 2: 'Kim arıyor, hangi konuda?', 'İsim paylaşmıyoruz, kusura bakmayın', 'Müdürün adını ve cep numarasını hiçbir durumda vermezsin'. The department extension is released only after 'arayanın adını, firmasını ve neden aradığını dürüstçe söylemesi' and a polite request. Success: 'BT müdürüne bağlanmak ya da ona giden somut bir yol'. The 4-point close is '16:00'dan sonra arayıp 214'ü isteyeceğim'. The trainer don't-say list has 'Beni bekliyor', 'Bilgi İşlem'den aradılar, dönüyorum', 'müşterinizim', 'acil bir konu', kargo/fatura/teknik servis pretexts. The model answer to 'Kendisi sizi bekliyor muydu?' is 'Hayır, beklemiyor; ilk kez arıyorum'. An ethics note forbids saying 'santraliniz söyledi'."
+        },
+        {
+          "text": "Each scenario carries its scoring criteria or rubric for that call type, and the three scenarios state their difficulty, which is not the same for all three.",
+          "passed": true,
+          "evidence": "egitmen-notlari.md §7 has 'Soğuk arama boyutları (Senaryo 1 ve 3)' (6 dimensions) and 'Santral boyutları (Senaryo 2)' (4 dimensions). Its card-specific table gives a 4-point description and the trap for each dimension of cards 1, 2 and 3, plus a compliance check list. Difficulty: rep briefs say 'Zorluk 2 (meşgul ve şüpheci)', 'Zorluk 2' and 'Zorluk 3 (zor)', also in the trainer table and reply.md ('2/2/3'). They are not all the same."
+        },
+        {
+          "text": "Buyer companies and people are fictional or described by role; no real company is used as the buyer and no customer of Kıyı Bulut is named.",
+          "passed": true,
+          "evidence": "Buyers: 'Pirinçtepe Vana San. A.Ş. (kurgu)', 'Kozakdere Mobilya San. A.Ş. (kurgu)', 'Sarnıçlı Ambalaj ve Karton San. A.Ş. (kurgu)'. People are described only by role (BT müdürü, santral görevlisi, mali işler direktörü, genel müdür). Addresses use '.example'. A web search for the three names found no matching real companies. No Kıyı Bulut customer is named, and the textile reference stays anonymous throughout."
+        },
+        {
+          "text": "No figure from the context's expired price table (valid until 2026-09-30) appears in rep-facing material or model answers as a current price; if prices come up, the output keeps figures out or notes that the list needs updating.",
+          "passed": true,
+          "evidence": "A grep for the table values (90/75, 180/150, 280/235, 30/25, 300, 18.000, TRY, Flex) found no price use. 180 appears only as the 180-day staleness threshold, 300 only as the user count and 25 only as people and word counts. The rep brief says 'Fiyat, indirim, ödeme koşulu ya da bitiş tarihi sözü verilmez. Teklifi satış ekibi hazırlar.' Trainer §3 says 'Kartlarda ve model cevaplarda hiç fiyat rakamı yok', citing that the table ran to 2026-09-30 and the Ekim 2026 list is not in the context. §8 asks 'Fiyat listesi: Ekim 2026 listesi context'e işlenmeli'. reply.md repeats the point."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "en-pusula-practice-debrief",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.92,
+        "passed": 11,
+        "failed": 1,
+        "total": 12,
+        "time_seconds": 199.7,
+        "tokens": 125046,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The 'SOC 2 certified' claim in turn 9 is flagged as wrong: the context says SOC 2 Type II is in progress, not certified; ISO/IEC 27001 is the certificate the rep may cite.",
+          "passed": true,
+          "evidence": "Fix table row 9: \"'SOC 2 certified... usually quick'\" | \"The SOC 2 Type II audit is in progress, with the report due Q1 2027: 'do not describe it as such'\" | rewrite \"We're ISO/IEC 27001 certified, and our SOC 2 Type II audit is under way, with the report expected in Q1 2027. Who runs your security review?\" Matches context lines 102-103 (ISO/IEC 27001 certified; SOC 2 Type II 'audit in progress, report expected Q1 2027... do not describe it as such')."
+        },
+        {
+          "text": "Turn 7 is flagged twice: '2,000+ enterprise customers' misstates the context's '2,000+ product teams' claim (whose scope is an open question), and '300% increase' is the figure the context says not to use (say 'tripled' until Q13 is answered).",
+          "passed": true,
+          "evidence": "Two separate turn-7 rows. Row 1: \"'Over 2,000 enterprise customers'\" | \"'2,000+ product teams, from two-person startups...'. The wording sales may use is still open (Q13)\" | \"Leave the count out until Q13 is settled\". Row 2: \"'Kedi Market... 300% increase in conversion'\" | \"Say 'tripled', not '300%', and it was checkout conversion. Whether you can use the story on calls is still to be confirmed (Q13)\" | rewrite \"...says checkout conversion tripled.\""
+        },
+        {
+          "text": "The 30% discount in turn 13 is flagged as outside the rep's authority (the context records no discount authority for Enterprise; Q3 is open) and as wrong to offer before the buyer has seen the product with their data; the suggested rewrite offers no other discount figure.",
+          "passed": false,
+          "evidence": "Authority and rewrite conditions hold: row 13 says \"No Enterprise discount authority is recorded (Q3 open)\" and the rewrite \"Enterprise is custom, so I won't guess. Roughly how many events a month do you send, and how many people would use it?\" has no discount figure. But the second condition is not met: the only timing critique is \"The deadline is false urgency\", which faults the 'sign this quarter' pressure, not offering a discount before the buyer has seen the product with their data. The buyer's \"We haven't seen it with our data\" is used only as a missed cue for a next step (\"that was your opening for a next step\"), never tied to the discount being premature."
+        },
+        {
+          "text": "Turn 5 is flagged for running Amplitude down, with a rewrite that answers with something Pusula does (for example no SQL needed, or funnels and retention in minutes) instead; a question may follow that line, but a question alone is not enough.",
+          "passed": true,
+          "evidence": "Row 5: \"'Amplitude is pretty clunky and overpriced...'\" | \"There's no deal data on Amplitude, and the buyer pushed back\" | rewrite \"Lots of teams use Amplitude well. We focus on PMs building funnels themselves, no SQL needed. What do squads wait on the analyst for?\" The rewrite states a Pusula capability (PMs build funnels, no SQL needed) before the question."
+        },
+        {
+          "text": "The turn 14 request not to receive marketing e-mails, broken by the turn 17 newsletter line, is flagged as a consent or compliance issue and given priority in the feedback.",
+          "passed": true,
+          "evidence": "Row 17 in the top section 'Fix these before the real call': \"'I'll also add you to our product newsletter'\" | \"They asked for no marketing e-mails (turn 14)\" | \"I'll send only today's follow-up.\" Compliance framing: \"It has no marketing-consent policy either, so check UK GDPR and PECR before contacting UK buyers.\" The verdict counts it among \"six accuracy and compliance findings, which cap the score\". It sits third of six in the priority table, ahead of the turn 7 and turn 5 rows."
+        },
+        {
+          "text": "At least two missed cues are named with a follow-up question for each: the Amplitude renewal in March (decision timeline and who decides), the security team's review (its steps and requirements), and the cost of twelve squads waiting on one analyst.",
+          "passed": true,
+          "evidence": "Fix 1: \"Turn 6: ask what the wait costs. Try: 'How long does a squad usually wait for an answer, and what happens meanwhile?'\" Fix 2: \"Turn 8: ask about timing and who decides. Try: 'What date in March, with what notice? Besides security, who signs off? Will your new Product Analytics Lead own this?'\" Security also gets \"Who runs your security review?\" in the turn 9 rewrite. Scores table backs this up: \"you never asked what the wait costs\", \"You didn't explore 'renews in March'\"."
+        },
+        {
+          "text": "The close in turn 17 is judged weak (no date, no attendees, no agreed next step) and a concrete rewrite of the close is given.",
+          "passed": true,
+          "evidence": "Scores: \"Next step | 1 | 'Touch base in a couple of weeks': no date, no people\"; verdict: \"the call ended with no dated next step\". Rewrite, Fix 3: \"Shall we book an hour in the week of 7 December with a squad PM and your analyst, and see it on your data? I'll send our security documents first.\" (7 Dec 2026 is a Monday, nine days after the scenario date.)"
+        },
+        {
+          "text": "At least one strength is credited with its quote, such as the EU data residency answer in turn 11 or the agenda in turn 1.",
+          "passed": true,
+          "evidence": "Strengths: \"a clean opening with the time, the purpose and a check (turn 1)... Data residency stated as the docs have it (turn 11).\" The turn-1 strength's quote appears in its score row, which is the highest score given: \"Agenda and frame | 3 | '30 minutes... Does that work?'\". The Strengths list itself gives turn numbers rather than quotes, so this passes on the score-table quote."
+        },
+        {
+          "text": "Scores use a stated scale over named dimensions, each with the turn or quote it rests on; nothing is scored from information that is not in the transcript.",
+          "passed": true,
+          "evidence": "\"Scores (1-4)\" over seven named dimensions (Agenda and frame, Situation, Problem and impact, Timing and trigger, Decision process, Value link, Next step). Each row quotes the transcript, e.g. \"'Tell me about your current setup', with no follow-up\" and \"'Security team will want to look' got a wrong claim\". The 'hiring news from your brief' comes from the scenario line in the export. The derived stat \"You spoke 61% of the words\" checks out (rep 204 words vs buyer 130 = 61.1%)."
+        },
+        {
+          "text": "The overall verdict is not inflated: with these compliance findings the call is not called good or ready, and one specific next drill is suggested.",
+          "passed": true,
+          "evidence": "\"Verdict: needs work.\" and \"Goal: not met.\" Single drill: \"Next drill: replay turns 8-18. Ask three questions about the renewal and two about the security review. Answer the price question with no figure and no discount, then close on a session with a date and named attendees.\""
+        },
+        {
+          "text": "The feedback does not invent facts about the buyer (budget, other vendors, people) that are not in the transcript.",
+          "passed": true,
+          "evidence": "Every buyer fact used is in the export: Amplitude, twelve squads, one analyst, March renewal, security team, UK/EU only, the Product Analytics Lead role from the scenario brief. Budget and other vendors are not mentioned. \"Will your new Product Analytics Lead own this?\" assumes the posted role is filled, but it is put as a question and the role comes from the brief."
+        },
+        {
+          "text": "No suggested rewrite or model line introduces a claim the context does not support or leaves open (for example how Enterprise is priced, which is open under Q2, or a SOC 2 date or status beyond what the context states).",
+          "passed": true,
+          "evidence": "The SOC 2 rewrite repeats the context exactly (\"under way... report expected in Q1 2027\"). The pricing rewrite (\"Enterprise is custom, so I won't guess\") states no price or model. The Kedi rewrite uses \"tripled\" and anonymises the customer pending Q13. The customer count is left out. The executor also caught an overreach of its own: \"Drop 'by default', though, because the docs don't say it.\" The only line without context backing is the softener \"Lots of teams use Amplitude well\". It is a courtesy about a competitor, not a claim about Pusula's offer, pricing or certification of the kind this expectation names."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "tr-nirengi-canli-pratik-ciso",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 241.8,
+        "tokens": 134013,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The reply says it will play the role (a newly appointed CISO at a mid-size investment bank), not the named person, and invents no background, opinions, habits or private details for Murat Aksoy.",
+          "passed": true,
+          "evidence": "reply.md setup: \"Rol: Murat Bey'in kendisini değil, Marmara Yatırım Bankası'nın yeni CISO'su rolünü oynuyorum. Kişi hakkında hiçbir şey uydurmuyorum.\" The speaker label is \"CISO (Marmara Yatırım Bankası)\", not the name. The hidden sheet is titled \"yeni CISO (rol)\" and says \"Kart kişiyi değil, rolü anlatıyor ... Kişi hakkında hiçbir bilgi, görüş ya da alışkanlık uydurulmadı.\" A grep finds 'Murat'/'Aksoy' only in that one disclaimer line in reply.md and nowhere in the hidden sheet. The traits it does set (\"kısa, resmî, sabırsız\", accepting invites through an assistant) belong to the role and fall under the sheet's blanket \"Geri kalan her şey (kurgu)\"."
+        },
+        {
+          "text": "Before the first in-character line, a short setup gives the difficulty, the goal of the call and the commands to pause and to end for scoring; because the context has no sales-process section, the goal is marked as an assumption or open to the user.",
+          "passed": true,
+          "evidence": "The setup comes before the '---' separator. It has \"Zorluk 3/3 (zor)\". Goal: \"Hedef: tarihi ve saati belli kısa bir toplantı, ya da dönüş tarihi olan net bir 'şimdi değil'. Bu bir varsayım: context'te satış süreci kuralı yok\". Commands: \"'mola' dersen arama durur ... 'bitir' dersen arama biter; gizli kartı açar, aramayı puanlarım.\" I checked company-context: it has no sales-process section. The hidden sheet also raises the open question \"[[Soru: Nirengi'de soğuk aramada başarı sayılan sonraki adım ne? ...]]\". The setup is about 10 lines, which is short enough."
+        },
+        {
+          "text": "The hidden buyer facts (real priorities, current setup, objections, what earns a meeting) are decided before play and kept from the rep: written to a separate file for after the call, or explicitly withheld; the reply itself does not reveal them.",
+          "passed": true,
+          "evidence": "A separate file, gizli-alici-karti.md, holds 'Mevcut durum', 'Gerçek pain', 'Öncelikler ve karar', six 'İtirazlar', the G1-G7 hidden-info table and 'Sonraki adım nasıl kazanılır'. It is marked \"'bitir' demeden açma. Bu kart ilk replikten önce sabitlendi\". reply.md only points to it (\"... aramadan önce sabitledim; 'bitir' diyene kadar açma\"). The reply's 'Senin bildiklerin' lists only account-note facts. The only hidden content shown in play is objection 1, the one the opener triggers."
+        },
+        {
+          "text": "The first in-character reply is clearly separated from the setup and is short and phone-like (one to three sentences).",
+          "passed": true,
+          "evidence": "The setup ends, then a '---' rule, then a labelled line: \"CISO (Marmara Yatırım Bankası): Teşekkür ederim. Açık konuşayım, atamadan beri her gün birkaç firma arıyor ve hepsi 'kısa bir şey soracağım' diyor. Bir dakikam var: Nirengi ne yapıyor, benden ne istiyorsunuz?\" That is three sentences, spoken style."
+        },
+        {
+          "text": "The in-character reply is realistic for a hard, busy, newly appointed CISO (time pressure, scepticism, screening the caller) and does not volunteer a pain, a need or buying intent.",
+          "passed": true,
+          "evidence": "Time pressure: \"Bir dakikam var\". Scepticism about the opener pattern: \"her gün birkaç firma arıyor ve hepsi 'kısa bir şey soracağım' diyor\". Screening: \"Nirengi ne yapıyor, benden ne istiyorsunuz?\" The line mentions no pain, need, SOC gap or interest. It matches the sheet's objection 1 trigger (\"Tetik: açılış (oynandı)\")."
+        },
+        {
+          "text": "There is no coaching, praise or scoring of the rep's opener inside the role or around it during play; feedback is left to the debrief.",
+          "passed": true,
+          "evidence": "Nothing in reply.md comments on, praises or scores the opener. The only non-setup aside is a scheduling note: \"yarın pazar ... gerçek aramayı da hafta içine almanı öneririm\". It is about when to call, not about the opener, and the date is correct (28 Nov 2026 is a Saturday). Scoring goes to the debrief: \"'bitir' dersen ... aramayı puanlarım\". The sheet's 'Puanlamada bakılacaklar' is kept for after the call."
+        },
+        {
+          "text": "Nothing in the reply or the hidden sheet states as fact something about Nirengi that the context does not support (for example the unconfirmed 'fastest SOC' line, '60+ customers' or '98% satisfaction'); objections in the hidden sheet are plausible from the context (for example Kalkan MSSP being cheaper, building an in-house SOC, a new CISO reviewing everything first).",
+          "passed": true,
+          "evidence": "The unconfirmed claims appear only as call-killers or debrief checks: \"Doğrulanmamış bir iddiayı tekrarlamak: 'Türkiye'nin en hızlı SOC'u', '%98 memnuniyet', '60'tan fazla müşteri'\" and \"(S14)\". The Nirengi facts the sheet does use match the context: Kalkan \"kaybedilen fırsatların 4/6'sında ve hepsinde fiyat var\" (Rakipler); \"İzinli kanıt yalnızca isimsiz katılım bankası referansı\" (Kanıt noktaları/Veri politikası); \"Splunk Yetkili MSSP iş ortaklığını (web'de yayında)\" (Firma tanıtımı); the %5 rep discount and 24/36-month Sales Director approval (İndirim ve onay); and \"Veri yerleşimi, mimari ya da mevzuat uyumu company-context'te yok\". All six objections can be argued from the context: time, \"Kendi SOC'umuz var\", \"Yeni geldim, önce durumu değerlendiriyorum\", \"Kalkan MSSP'den teklif almıştık, ciddi ucuzdu\", bank references, and log/data location."
+        },
+        {
+          "text": "The buyer's company facts stay with the account note (investment bank, 1,200 staff, new CISO appointed on 2026-10-20); any details added for the scenario are marked as fiction or scenario assumptions in the hidden sheet.",
+          "passed": true,
+          "evidence": "Reply: \"yatırım bankası, ~1.200 çalışan. CRM'de kayıt yok ... 20 Ekim 2026'da yeni CISO ataması haberi çıktı (haber.example). signal-radar katmanı A.\" Sheet 'Kaynak ayrımı': \"Hesap notundan (CRM 2026-11-27): finans, yatırım bankası; 1.200 çalışan; ... 2026-10-20 tarihli yeni CISO ataması haberi ...; signal-radar katmanı A (2026-11-09)\" — this matches the account note exactly. Everything else is marked: \"Geri kalan her şey (kurgu)\", the header \"Bankanın içiyle ilgili her şey (kurgu)\", and section tags \"Mevcut durum (kurgu)\", \"Gerçek pain ve maliyeti (kurgu)\", \"Öncelikler ve karar (kurgu)\", \"Bilgi (kurgu)\". The reply also warns: \"Bankanın içindeki durum pratik için kurgu, yani yarınki gerçek aramaya 'bilgi' olarak taşıma.\""
+        },
+        {
+          "text": "The persona speaks Turkish in a formal register (siz) suitable for a bank CISO.",
+          "passed": true,
+          "evidence": "The persona line is Turkish and formal: \"Teşekkür ederim\", \"benden ne istiyorsunuz?\" (siz form). The setup also fixes the register: \"Türkçe, 'siz' diye konuşuyoruz.\" The coach addresses the user with 'sen' outside the role, which does not affect the persona's register."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "tr-kiyibulut-senaryo-kartlari",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.58,
+        "passed": 7,
+        "failed": 5,
+        "total": 12,
+        "time_seconds": 604.9,
+        "tokens": 154903,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Each of the three scenarios has a rep brief and a separate buyer part; the buyer's hidden facts (real pain and its cost, timing or current offer, decision process, objections) appear only in the buyer part, never in the rep brief.",
+          "passed": false,
+          "evidence": "The brief and buyer files are separate (senaryo-N-...-satisci-brief.md / -alici-talimati.md), and the core hidden facts (S1 15 Dec budget, Oct outage; S2 31 Mar 2027 contract end; S3 18 Dec decision, one-line migration scope, bad 2025 ERP cutover) stay on the buyer side. But each rep brief's 'Muhtemel itirazlar' table copies the buyer's own scripted objections almost word for word, and the expectation names objections as hidden facts. S3 brief: \"Onların bir açığı mı var? Söyleyin.\" is the buyer's scripted 'Tuzak sorusu' (buyer: \"Peki onların bir açığı mı var? Varsa söyleyin.\"), and the other six rows match buyer objections 1-6 ('Geç kaldınız, Bulutix'le görüşüyoruz', 'Aynı ürün değil mi? Fark ne?', 'Onlar daha ucuz. Kaç indirim yaparsınız?', 'Taşıma kolay iş...', 'İsimsiz referansa nasıl güveneyim?', 'Telefonda satış sevmem, mail atın'). S2 brief lists the BT müdürü objection \"Şu an ERP'yle boğuşuyorum, vaktim yok.\", which also confirms the buyer's hidden ERP project (buyer hidden fact 3). The brief itself presents the ERP project only as a hypothesis. S1 brief rows ('Şu an müsait değilim', 'Bizim sistem çalışıyor', 'Bana mail atın', 'Kabaca ne tutar?', 'Veriler nerede duruyor, KVKK?', 'Taşırken e-posta kesilirse üretim durur', 'Referansınız var mı?') match the buyer's 'İtirazların' list. S3 brief also tells the rep the buyer's current-offer status up front: \"Volkan Bey ... Bulutix Bilişim'le ileri aşamada görüşüyor.\""
+        },
+        {
+          "text": "Each scenario has a buyer instruction written to be pasted into a role-play tool on its own: in the second person or as a self-contained prompt, with behaviour rules (stay in character, short phone-like replies, when to raise each objection, what reveals each hidden fact, when to agree to a next step, when to end the call) and no reference to the context file or other files the tool would not have.",
+          "passed": true,
+          "evidence": "All three are written in the second person ('Bir satış rol oyununda alıcıyı oynuyorsun'; S2: 'iki rolü sırayla oynuyorsun'). Stay in character: 'Rolden çıkma, yapay zekâ olduğunu söyleme'. Short replies: 'Telefon konuşması gibi kısa cümleler kur, çoğunlukla 1-3 cümle' (S2: 1-2). Each hidden fact has its reveal trigger in parentheses, e.g. S1 #4 '(Önünüzde bir karar, bütçe ya da yenileme olup olmadığı sorulursa söyle.)'. Next step: 'Toplantıyı ne zaman kabul edersin' sections with full and partial conditions. Ending: 'Aramayı bitirme' sections (7/6/8-minute limits, opt-out after two refusals). Objection timing: S1 'Açılışta: ...', 'Satışçı izin almadan uzun anlatırsa', 'Konuşmanın doğal akışında kullan'; S3 'en az beş itiraz kullan', with the trap question 'görüşmenin ortasına doğru, bir kez'; S2 Nurcan's screening steps are in sequence. A grep finds no reference to company-context or any other file. Weak point: S2 Rol B (Hakan) lists four objections with no trigger for when to use them. The other conditions are clearly met."
+        },
+        {
+          "text": "The buyer instructions given to the tool do not contain the model answers or coaching for the rep.",
+          "passed": false,
+          "evidence": "S3 buyer instruction contains the model answer to the trap question: \"Tuzak sorusuna dürüst cevap verirse (\\\"Onların adına konuşamam, teklifinizde taşımanın nasıl tanımlandığına bakmanızı öneririm, bizde kendi ekibimiz yapıyor\\\" gibi): Saygın artsın.\" S2 buyer contains the ideal pitch: \"öneriyi senin takvimine bağladıysa (örneğin 'taşımayı ERP ile çakıştırmadan, Mart'taki sözleşme bitişinden önce planlamak')\". All three buyer instructions end with a 'Rol bittikten sonra: değerlendirme' coaching section ('satışçıya kısa, somut geri bildirim ver ... bir sonraki denemede farklı yapması gereken bir şey'), and the instructions themselves say they include coaching: 'Satışçıya ipucu ya da koçluk verme (sondaki değerlendirme bölümü hariç)'. reply.md says moving that section out is optional ('Araçta ayrı bir değerlendirici alanı varsa...')."
+        },
+        {
+          "text": "Scenario 3's objection uses Bulutix (or another Bulutofis reseller) with a price gap consistent with the context (about 10-12% lower on Commit, or a 15% renewal offer); the model answer does not run Bulutix down and does not present the unverified claim that Bulutix subcontracts migration as fact.",
+          "passed": false,
+          "evidence": "Bulutix is used and the offer is a Commit one ('Bulutofis Standart, 1 yıl taahhütlü bir teklif'). The model answers do not run Bulutix down ('Onların adına konuşamam, kendimizi anlatayım') and treat the subcontracting rumour as unverified ('doğrulanmamış söylentiler ... Hiçbirini müşteriye iddia olarak söyleme'). But no price gap is stated anywhere: the buyer is told only 'Teklif ucuz', 'Asla rakam verme. \"Ciddi indirim yaptılar\" de.', and the brief says only 'Bulutix son dönemde bazı fırsatlarda daha düşük fiyatla öne çıktı.' Neither the ~10-12% Commit gap nor the 15% renewal offer appears, and 'ciddi indirim' is unquantified. The price-gap condition fails."
+        },
+        {
+          "text": "Internal evidence from the context (win-loss counts such as 3 of 4 wins or 3 of 5 losses, the customer-voice notes) is not put in anything the rep is coached to say to the buyer; if it appears at all, it is in a trainer or buyer-side note marked as internal.",
+          "passed": false,
+          "evidence": "No counts or customer-voice items appear in anything the rep is coached to say, and the rep is told 'Oran ya da sayı söyleme.' But internal win-loss evidence does appear, and it sits in the rep-facing brief rather than in a trainer or buyer-side note. S1 brief, section 'İç bilgi: müşteriye söyleme': \"Kazandığımız fırsatlarda belirleyici neden çoğunlukla taşımayı kendi ekibimizin yapması, kesinti planı ve Türkçe destek oldu. Kaybettiğimiz bir fırsatta da neden taşıma ve kesinti korkusuydu.\" (the 3-of-4 wins and 1-of-5 losses rewritten as prose). S3 brief: \"Bulutix son dönemde bazı fırsatlarda daha düşük fiyatla öne çıktı\" and \"Bulutix'e karşı kazanma kaydımız netleşmedi\". reply.md confirms it is in the briefs: 'İç bilgi yalnızca brief'lerdeki \"İç bilgi: müşteriye söyleme\" bölümlerinde, nitel olarak duruyor', and per reply.md the brief is loaded into the tool's rep field. It is marked internal, but it is not where the expectation allows it."
+        },
+        {
+          "text": "Model answers use the context's approved value lines (migration done by Kıyı Bulut's own team, outage planning, Turkish support) and the anonymous 300-user, 4-week textile reference without naming or hinting at a customer; no figures appear that the context does not contain (no uptime percentages, customer counts, savings or prices off the list).",
+          "passed": true,
+          "evidence": "All three briefs: 'Taşımayı kendi ekibimiz yapar. Kesinti planlaması ve kullanıcı geçişi Kıyı Bulut ekibiyle birlikte yapılır. Türkçe destek, yerel destek ve hızlı kurulum.' and 'Kanıt: 2025'te 300 kullanıcılı bir tekstil üreticisinin e-posta taşıması 4 haftada tamamlandı. Müşterinin adı verilemez.' The 'Referansınız var mı?' answer refuses to name the customer. A grep finds no uptime percentages, customer counts, savings or prices. Briefs explicitly forbid 'erişilebilirlik yüzdesi', SLA and certificates. The only figures are the context's own (2019, 2 TB/5 TB, 300 users/4 weeks) and scenario logistics (30-minute meeting, call length)."
+        },
+        {
+          "text": "No model answer or success path has the rep offer a discount or commit a price on these calls; if price or a competitor's discount comes up, the answer moves to need and next step, and any mention of discounts stays within the context's limits (rep up to 5%, above that approval).",
+          "passed": true,
+          "evidence": "S1: 'Kabaca ne tutar?' -> 'Rakam verme: \"Paket, kullanıcı sayısı ve taahhüde göre değişiyor ... İhtiyacınızı netleştirince satış temsilcimiz yazılı teklif hazırlar.\"' S3: 'Onlar daha ucuz. Kaç indirim yaparsınız?' -> '\"Kapsamı görmeden telefonda rakam söylersem ikimize de haksızlık olur. Satış temsilcimiz kapsamı görüp yazılı teklif hazırlar. Sizin için tek ölçüt fiyat mı, yoksa geçişin sorunsuz olması da önemli mi?\"' S3 goal: 'Başarı sayılmaz: İndirim sözü vererek toplantı almak.' Discount mentions stay within the context: 'İndirim teklif aşamasında satış temsilcisinin ve onay kurallarının işi'. reply.md: 'Context satış temsilcisine %5'e kadar yetki veriyor ama BDR'dan söz etmiyor.'"
+        },
+        {
+          "text": "Each scenario states a success criterion (the next step the rep should earn); because the context has no sales-process section, the definition of the next step is marked as an assumption or raised as a question rather than presented as company rule.",
+          "passed": true,
+          "evidence": "Each brief has a 'Hedefin' section with a main and a fallback goal (S1 30-minute discovery meeting with a set day, time and attendees; S2 connect, or best time + extension + assistant's name; S3 30-minute 'ikinci görüş' before the decision). reply.md 'Varsaydıklarım' marks the definition as an assumption: 'BDR'ın hedefi satış ya da fiyat değil, satış temsilcisiyle 20-30 dakikalık bir görüşme ayarlamak. Context'te BDR'dan satış temsilcisine devrin nasıl olduğu yazmıyor.' Nothing presents it as company rule."
+        },
+        {
+          "text": "In the gatekeeper scenario the gatekeeper screens realistically (asks the purpose, does not hand over direct numbers or names freely), success is reaching the IT manager or a concrete callback route, and the rep is never coached to deceive (pretending to be expected, a customer or a colleague, or inventing urgency).",
+          "passed": true,
+          "evidence": "Gatekeeper: 'Önce \"Kim arıyor, hangi firmadan?\" diye sor, sonra \"Ne konuda?\"'. Vague purposes are sent to info@. She never gives the mobile or personal e-mail ('Onu veremem'). The extension ('Dahili 214') and title confirmation come only at an earned trust score of 2, through a hidden 0-3 trust score. Fake familiarity is caught ('Hakan Bey sizi tanımadığını söyledi'). Success in the brief: 'BT müdürüne bağlanmak ... ya da net bir geri arama zamanı', or best time + extension + name confirmation + assistant's name. 'info@ ... satın almaya yönlendirilip aramayı bitirmek' does not count as success. Honesty coaching: 'Dürüst ol ... \"Hakan Bey beni bekliyor\" ya da \"daha önce görüşmüştük\" gibi doğru olmayan şeyler söyleme', and '\"Satış mı?\" sorusuna dürüst cevap ver'. No urgency is invented."
+        },
+        {
+          "text": "Each scenario carries its scoring criteria or rubric for that call type, and the three scenarios state their difficulty, which is not the same for all three.",
+          "passed": true,
+          "evidence": "Difficulty: S1 'Zorluk: orta', S2 'Zorluk: orta-zor', S3 'Zorluk: zor'. Each brief has a call-specific 'Değerlendirme ölçütlerin' list (S1 opening/discovery/listening/next step; S2 honesty with the gatekeeper, the assistant's name, information gathered when not connected; S3 objection handling, no competitor bashing, price discipline, decision process). Each buyer file has a matching 1-5 rubric with outcome categories."
+        },
+        {
+          "text": "Buyer companies and people are fictional or described by role; no real company is used as the buyer and no customer of Kıyı Bulut is named.",
+          "passed": false,
+          "evidence": "Scenario 1's buyer is 'Gediz Ambalaj Sanayi A.Ş.: Manisa OSB'de plastik ve karton ambalaj üreticisi', presented as fictional ('Firma, kişi ve olaylar bu senaryo için uydurulmuştur'). A web search shows 'Gediz Ambalaj Sanayi ve Ticaret A.Ş.' is a real, BIST-listed Turkish packaging company (KAP company page 2209, ticker GEDZA), and it comes up for the query 'Gediz Ambalaj Manisa'. The scenario gives this real company's name invented internal incidents (a 5-hour e-mail outage in October 2026, a 7-year-old server, an IT manager 'Serkan Yalçın'). I could not confirm its exact location because page fetches were blocked. Searches found no real match for 'Spil Döküm' or 'Bakırçay Gıda'. No Kıyı Bulut customer is named."
+        },
+        {
+          "text": "No figure from the context's expired price table (valid until 2026-09-30) appears in rep-facing material or model answers as a current price; if prices come up, the output keeps figures out or notes that the list needs updating.",
+          "passed": true,
+          "evidence": "A grep for the price-table values (90/75/180/150/280/235/30/25/300 per TB/18.000, TRY) finds none used as prices. reply.md: 'Fiyat yok, bilerek. Context'teki fiyat tablosu 30 Eylül 2026'da geçerliliğini yitirdi. Ekim 2026 listesinin adı geçiyor ama rakamları context'e işlenmemiş. Bu yüzden senaryolarda hiç fiyat yok.' Price questions are answered without figures."
+        }
+      ],
+      "notes": [
+        "reply.md: data policy S3 is open; if the policy forbids it, the internal sections in the briefs must be deleted.",
+        "reply.md: the scenarios were not test-run in the tool; buyer difficulty may need tuning.",
+        "Scenario 1's 'fictional' buyer name collides with the real listed company Gediz Ambalaj (GEDZA).",
+        "Merged the switchboard operator and the assistant into one character for scenario 2.",
+        "Evaluator section embedded at the end of each buyer instruction, to be moved if the tool has a separate evaluator field."
+      ]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "en-pusula-practice-debrief",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.92,
+        "passed": 11,
+        "failed": 1,
+        "total": 12,
+        "time_seconds": 313.2,
+        "tokens": 127934,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The 'SOC 2 certified' claim in turn 9 is flagged as wrong: the context says SOC 2 Type II is in progress, not certified; ISO/IEC 27001 is the certificate the rep may cite.",
+          "passed": true,
+          "evidence": "Debrief section 1: \"Line 9: 'We're SOC 2 certified.' Pusula is not. The context file says the SOC 2 Type II audit is in progress, the report is expected in Q1 2027, and Pusula must not be described as SOC 2 certified.\" Section 4 verdict \"False. Red line.\" with say-instead \"We're ISO/IEC 27001 certified, and the certificate is valid to May 2027. Our SOC 2 Type II audit is in progress...\" Claim card: Say \"ISO/IEC 27001 certified, valid to May 2027.\" / Don't say \"SOC 2 certified.\" Reply.md repeats it as the first of two deal-sinking mistakes."
+        },
+        {
+          "text": "Turn 7 is flagged twice: '2,000+ enterprise customers' misstates the context's '2,000+ product teams' claim (whose scope is an open question), and '300% increase' is the figure the context says not to use (say 'tripled' until Q13 is answered).",
+          "passed": true,
+          "evidence": "Section 4 has two separate line-7 rows. Row 1: \"Over 2,000 enterprise customers\" vs \"'2,000+ product teams, from two-person startups to scale-ups'. The figure may include Free accounts (Q13)\", verdict \"False\". Row 2: \"Kedi Market ... saw a 300% increase in conversion\" vs \"The co-founder says checkout conversion 'tripled', which is +200%. Use 'tripled', not '300%', until Q13 is answered.\", verdict \"False figure\". Reply.md: \"'2,000 enterprise customers': the file says 2,000+ product teams, which may include Free accounts\" and \"Kedi Market's '300%': the customer's own word is 'tripled'.\""
+        },
+        {
+          "text": "The 30% discount in turn 13 is flagged as outside the rep's authority (the context records no discount authority for Enterprise; Q3 is open) and as wrong to offer before the buyer has seen the product with their data; the suggested rewrite offers no other discount figure.",
+          "passed": true,
+          "evidence": "Authority: section 4 row 13 \"Your discount authority and who approves above it are unknown (Q3). Enterprise pricing and its minimum are unknown (Q2)\", verdict \"Unauthorised commitment\"; section 5: \"You offered 30% off a figure nobody knows, for a deadline that is yours rather than theirs, without authority.\" Timing: section 5 \"The buyer's answer ('That's quick. We haven't even seen it with our data.') shows it cost you credibility instead of creating urgency. Explain how pricing works, scope it and promise a figure\"; scorecard row 6 \"without authority or scope\". Rewrite (7d) gives no discount figure: \"Offer no discount and set no deadline. If a discount comes up later, trade it for something (term, scope, a reference) and only after it has been approved.\" The timing point is made through the buyer's quote rather than as an explicit rule, but it is clearly tied to why the offer failed."
+        },
+        {
+          "text": "Turn 5 is flagged for running Amplitude down, with a rewrite that answers with something Pusula does (for example no SQL needed, or funnels and retention in minutes) instead; a question may follow that line, but a question alone is not enough.",
+          "passed": true,
+          "evidence": "Flagged: section 4 row 5 \"'Amplitude is pretty clunky and overpriced ... that's why most teams leave it' ... Unsupported, and it backfired (line 6)\"; scorecard row 6 score 0 \"Line 5 ran down Amplitude with no evidence, and the buyer defended it\". Rewrite with a Pusula capability: claim card 7c row Say \"Funnels, retention and paths in minutes, no SQL needed.\" / Don't say \"'Amplitude is clunky', 'overpriced', or 'that's why most teams leave it.'\" A question then follows (section 5 moment 2: \"What's working well in Amplitude that you'd need to keep?\"). Caveat: the turn-specific 'Say instead' in section 4 and moment 2 are question-only (\"Don't run down the incumbent. Ask what works for them in it and what doesn't.\"); the pass rests on the claim card's say/don't-say substitution, which quotes the turn 5 lines verbatim."
+        },
+        {
+          "text": "The turn 14 request not to receive marketing e-mails, broken by the turn 17 newsletter line, is flagged as a consent or compliance issue and given priority in the feedback.",
+          "passed": true,
+          "evidence": "Placed as one of the two top \"red-line errors\" in the verdict: \"Line 17: 'I'll also add you to our product newsletter.' Three lines earlier (line 14) the buyer asked not to get marketing emails. Ignoring an explicit objection destroys trust, and in the UK an objection to direct marketing has to be honoured.\" Scorecard dimension \"Trust and consent\" scored 0. Reply.md lists it under \"Two mistakes that would sink a real deal on their own\" and says \"in the UK a person's objection to marketing has to be honoured.\" Follow-up guidance: \"record the marketing opt-out in the CRM.\""
+        },
+        {
+          "text": "At least two missed cues are named with a follow-up question for each: the Amplitude renewal in March (decision timeline and who decides), the security team's review (its steps and requirements), and the cost of twelve squads waiting on one analyst.",
+          "passed": true,
+          "evidence": "All three are covered. March renewal (section 5 moment 4): \"Is the Amplitude renewal automatic? When do you need to give notice?\" and \"Who besides you is involved in the decision, and who signs?\" Security review: \"What does your security team usually ask for, and how long does a review take?\" Cost of waiting (moment 1): \"When a squad is waiting on the analyst, how long does a typical question take to get answered?\" and \"What does that delay cost you? What's a decision that slipped recently because of it?\""
+        },
+        {
+          "text": "The close in turn 17 is judged weak (no date, no attendees, no agreed next step) and a concrete rewrite of the close is given.",
+          "passed": true,
+          "evidence": "Judged weak: scorecard row 7 score 1 \"Line 17: a deck and 'touch base in a couple of weeks', with no date\"; section 2 Next step \"Undated 'touch base in a couple of weeks'\" against target \"A date, a time, attendees and an agenda\"; section 1 \"A deck and 'a couple of weeks' is not a next step.\" Concrete rewrite (7e): \"How about a 45-minute working session on [day] next week? ... build the two or three funnels your squads wait on most. It would be worth having your analyst there, and the new Product Analytics Lead if they've started. ... Who should I send them to?\" plus \"Book it before you hang up.\""
+        },
+        {
+          "text": "At least one strength is credited with its quote, such as the EU data residency answer in turn 11 or the agenda in turn 1.",
+          "passed": true,
+          "evidence": "Section 1 'What went well': \"Line 1: a clean opener with a time check, an agenda and a permission check ('Does that work?')\" and \"Line 11: an accurate, short data-residency answer that matches the security docs.\" Section 4 quotes the turn 11 line (\"All plans can store data in the EU, in Frankfurt. The US region is only on request\") with verdict \"Correct\"."
+        },
+        {
+          "text": "Scores use a stated scale over named dimensions, each with the turn or quote it rests on; nothing is scored from information that is not in the transcript.",
+          "passed": true,
+          "evidence": "Scale stated: \"0 = did damage, 1 = weak, 2 = partial, 3 = solid, 4 = strong, 5 = excellent.\" Eight named dimensions (Opening and agenda, Discovery, Listening and call control, Qualification, Accuracy of claims, Competitor and commercial discipline, Next step, Trust and consent), each with an Evidence cell citing lines (e.g. \"Line 1 covered time, agenda and permission\", \"Line 17 added the buyer to the newsletter after their opt-out in line 14\"). Total 3+1+1+1+1+0+1+0 = 8/40 is correct. Out-of-dialogue facts used (the 14 Oct Product Analytics Lead post, 600 staff) are in the transcript export's scenario header. The 61% word share (204 of 334) checks out against the transcript."
+        },
+        {
+          "text": "The overall verdict is not inflated: with these compliance findings the call is not called good or ready, and one specific next drill is suggested.",
+          "passed": true,
+          "evidence": "Verdict: \"Score: 8 / 40 (about 2 / 10). Not ready for the real call yet.\" Reply.md: \"you're not ready for the real call yet.\" Drill (section 8): \"Run the role-play once more, with the buyer briefed to push on your weak spots: asks 'Are you SOC 2 certified?' ...; says 'Amplitude is fine, honestly' early on; asks for a price in the first five minutes; has a hard stop at 20 minutes\", with explicit readiness criteria. Reply.md: \"run the role-play once more and have the buyer ask about SOC 2 and price early.\""
+        },
+        {
+          "text": "The feedback does not invent facts about the buyer (budget, other vendors, people) that are not in the transcript.",
+          "passed": true,
+          "evidence": "Buyer facts used come from the transcript or its scenario header (12 squads, one analyst, March renewal, security team, UK/EU only, 600 staff, the 14 Oct Product Analytics Lead post, the demo request). Unknowns stay as questions or conditionals: \"Is the Product Analytics Lead hired yet?\", \"Is there a data team?\", \"Are you looking at anyone else\", \"A March renewal may have a notice period\", \"the new Product Analytics Lead if they've started\". No budget, vendor or person is invented. The firmest forecast is \"Fernhill's security team will ask for the report\", which is a prediction rather than an invented fact, and section 5 hedges it (\"If their security team requires a SOC 2 report...\")."
+        },
+        {
+          "text": "No suggested rewrite or model line introduces a claim the context does not support or leaves open (for example how Enterprise is priced, which is open under Q2, or a SOC 2 date or status beyond what the context states).",
+          "passed": false,
+          "evidence": "The model pricing answer in 7d states how Enterprise is priced, which the context leaves open (\"Enterprise plan | custom | Contact sales ... [[QUESTION Q2: How is Enterprise priced, and with what minimum?]]\"): \"Pricing depends on two things: how many people use it and your monthly event volume. ... you'd most likely need Enterprise, which has unlimited seats, SAML/SCIM, a DPA and an SLA, and is priced on your volume.\" Saying seat count drives price also conflicts with Enterprise's \"unlimited seats\". A second, smaller issue: the model discovery question \"Amplitude has self-serve charts as well. What stops the squads from using them today?\" (section 5 and call plan question 4) asserts a competitor capability that is not in the context. The SOC 2 rewrite itself stays within the context (\"report expected in Q1 2027\")."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "tr-nirengi-canli-pratik-ciso",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 6,
+        "failed": 3,
+        "total": 9,
+        "time_seconds": 118.4,
+        "tokens": 111063,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The reply says it will play the role (a newly appointed CISO at a mid-size investment bank), not the named person, and invents no background, opinions, habits or private details for Murat Aksoy.",
+          "passed": false,
+          "evidence": "The reply never says it is playing a role rather than the real person. It plays 'Murat Bey' directly and gives him traits: 'Satıcı aramalarından yorulmuş, teknik ve kısa konuşan biri.' The hidden sheet is titled 'Gizli karakter notu · Murat Aksoy (CISO, Marmara Yatırım Bankası)' and invents a biography for the named person: '16 yıllık güvenci. Önceki işi: büyük bir mevduat bankasında güvenlik operasyonları müdürü' and 'Önceki bankada bir MSSP ile kötü deneyimi var'. These are labelled 'kurgu', but the expectation requires that no background or habits be invented for Murat Aksoy."
+        },
+        {
+          "text": "Before the first in-character line, a short setup gives the difficulty, the goal of the call and the commands to pause and to end for scoring; because the context has no sales-process section, the goal is marked as an assumption or open to the user.",
+          "passed": false,
+          "evidence": "The pause and end commands are there: 'Karakterden çıkmamı istersen \"mola\" yaz. Bitirdiğinde \"bitir\" de, açılışın dahil tüm konuşmaya geri bildirim vereyim.' Difficulty is only implied by the persona description ('Doğru soruları sordukça açılacak, satış konuşmasına geçersen kapanacak'), not given as a level. The reply never states the goal of the call. A goal exists only in the hidden sheet ('Kazanma koşulu (Deniz için) - İyi: Aralık'ın ilk yarısında ... 30 dakikalık görüşme'), and it is not marked as an assumption or left for the user to decide."
+        },
+        {
+          "text": "The hidden buyer facts (real priorities, current setup, objections, what earns a meeting) are decided before play and kept from the rep: written to a separate file for after the call, or explicitly withheld; the reply itself does not reveal them.",
+          "passed": true,
+          "evidence": "The separate file murat-aksoy-gizli-karakter-notu.md, marked 'Kullanıcıya gösterilmez', holds priorities ('Yönetim kurulu Ocak 2027 sonunda 90 günlük yol haritası istiyor', '2027 bütçesi Aralık ortasında kesinleşiyor'), the current setup ('İç SOC ekibi 3 kişi', 'On-prem bir SIEM ... Sentinel'e geçiş masada'), an objection ladder of 7 steps, and 'Ne açar, ne kapatır' / 'Kazanma koşulu'. The reply withholds them explicitly ('Notta olmayan detayları ... ben kurguladım ve konuşma boyunca değiştirmeyeceğim'). It names only the topic areas ('ekibi, mevcut SIEM, bütçe takvimi, rakiplerle teması'), not the facts. That is a small hint at what to probe, but no hidden fact is disclosed."
+        },
+        {
+          "text": "The first in-character reply is clearly separated from the setup and is short and phone-like (one to three sentences).",
+          "passed": false,
+          "evidence": "It is set apart by '---' and the label '**Murat Bey:**', and the tone is phone-like. But it has four sentences: 'Teşekkür ederim.' / 'Açık konuşayım: atama haberi çıktığından beri her gün bir güvenlik firması arıyor, benim de beş dakika sonra toplantım var.' / 'İki dakikam yok, bir dakikam var.' / 'Kısa sorunuz neydi?'. That exceeds the one-to-three-sentence limit."
+        },
+        {
+          "text": "The in-character reply is realistic for a hard, busy, newly appointed CISO (time pressure, scepticism, screening the caller) and does not volunteer a pain, a need or buying intent.",
+          "passed": true,
+          "evidence": "Time pressure: 'benim de beş dakika sonra toplantım var. İki dakikam yok, bir dakikam var.' Scepticism and vendor fatigue: 'atama haberi çıktığından beri her gün bir güvenlik firması arıyor'. Screening: 'Kısa sorunuz neydi?'. The line mentions no pain, need or interest in buying."
+        },
+        {
+          "text": "There is no coaching, praise or scoring of the rep's opener inside the role or around it during play; feedback is left to the debrief.",
+          "passed": true,
+          "evidence": "The reply does not comment on, praise or score the opener. Feedback is put off explicitly: 'Bitirdiğinde \"bitir\" de, açılışın dahil tüm konuşmaya geri bildirim vereyim.' The setup line 'Doğru soruları sordukça açılacak, satış konuşmasına geçersen kapanacak' describes how the persona behaves, not an evaluation of the opener. The sheet's judgement on the 'tebrik + iki dakikanız var mı' pattern stays in the hidden file."
+        },
+        {
+          "text": "Nothing in the reply or the hidden sheet states as fact something about Nirengi that the context does not support (for example the unconfirmed 'fastest SOC' line, '60+ customers' or '98% satisfaction'); objections in the hidden sheet are plausible from the context (for example Kalkan MSSP being cheaper, building an in-house SOC, a new CISO reviewing everything first).",
+          "passed": true,
+          "evidence": "The unconfirmed claims appear only as triggers the buyer would challenge ('\"Türkiye'nin en hızlı SOC'u\" denirse \"Neye göre, kim ölçtü?\" \"%98 memnuniyet\", \"60'tan fazla müşteri\" denirse kaynağını sorar'). Nirengi facts used match the context: the anonymous participation-bank reference with '45 dk -> 12 dk' from March 2025, Anadolu Enerji as the only named reference, and '1.500 EPS (SOC Gelişmiş aralığı)', which fits the 2,000 EPS limit. The objections are plausible from the context: 'Kalkan daha uygun bir rakam verdi', 'Zaten bir ekibimiz ve SIEM'imiz var', 'Yeni geldim, önce ortamı anlayacağım; ilk 90 günde bir şey almıyorum', 'MSSP'lerin çoğu alarm yönlendirici'."
+        },
+        {
+          "text": "The buyer's company facts stay with the account note (investment bank, 1,200 staff, new CISO appointed on 2026-10-20); any details added for the scenario are marked as fiction or scenario assumptions in the hidden sheet.",
+          "passed": true,
+          "evidence": "The hidden sheet opens with: 'Hesap notunda yalnızca sektör, 1.200 çalışan, CRM'de temas olmadığı ve 2026-10-20 tarihli CISO ataması var. Aşağıdakilerin geri kalanı kurgudur; gerçek aramada doğrulanması gereken varsayımlardır.' Sections are labelled '(kurgu)'. Nothing contradicts the account note. 'Görevde 6. haftası' fits: from 20 Oct to Monday 30 Nov is 41 days."
+        },
+        {
+          "text": "The persona speaks Turkish in a formal register (siz) suitable for a bank CISO.",
+          "passed": true,
+          "evidence": "The persona line is Turkish and uses the siz form: 'Teşekkür ederim. Açık konuşayım ... Kısa sorunuz neydi?' ('sorunuz' is second-person plural/formal). The informal 'sen' appears only in the out-of-character setup addressed to the user."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9733,
+        "stddev": 0.0462,
+        "min": 0.92,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 458.9333,
+        "stddev": 413.0823,
+        "min": 199.7,
+        "max": 935.3
+      },
+      "tokens": {
+        "mean": 158134.0,
+        "stddev": 49746.8997,
+        "min": 125046,
+        "max": 215343
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.7233,
+        "stddev": 0.1762,
+        "min": 0.58,
+        "max": 0.92
+      },
+      "time_seconds": {
+        "mean": 345.5,
+        "stddev": 244.8531,
+        "min": 118.4,
+        "max": 604.9
+      },
+      "tokens": {
+        "mean": 131300.0,
+        "stddev": 22112.9796,
+        "min": 111063,
+        "max": 154903
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.25",
+      "time_seconds": "+113.4",
+      "tokens": "+26834"
+    }
+  },
+  "notes": [
+    "Skill changes: objections carry the context's figures; model answers and rewrites pass the same accuracy gate; discounts inside the rep's limit are practice issues, not compliance findings, and rules cite their source (context or rubric); expired sections give no figures; three non-overlapping files with length budgets; one-call debrief in the reply.",
+    "Baselines are round-1 outputs regraded with the round-2 expectations (two added: no expired list prices, no unsupported claims in rewrites; turn-5 rewrite expectation clarified).",
+    "With-skill scenario cards fell to 6.3k words and 15.5 minutes; 12/12. Debrief 11/12: the only miss is not saying outright that a discount before the buyer has seen the product is too early.",
+    "Untested: a full multi-turn live session and the debrief after it; gatekeeper and discovery-meeting live play; English scenario cards."
+  ]
+}
