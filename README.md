@@ -3,6 +3,12 @@
 Portable go-to-market skills for GTM, BDR and KAM work, packaged as one Claude plugin (`gtm`).
 The skills hold the method only. Company facts live in a separate `company-context.md` that never enters this repository.
 
+**Who it is for:** go-to-market managers, BDRs, account managers and partner managers, especially in B2B tech and cloud services, who want Claude to do the repeatable parts of the job (account research, call sheets, proposals, strategy decks, partner QBRs) the same way at any company.
+
+**How it works:** you build one `company-context.md` for your company (offer, prices, ICP, personas, competitors, partners, proof points, discount rules). Every skill reads it. When you change jobs, the skills stay the same and only the context file is rebuilt. Each skill keeps evidence apart from hypothesis, cites a source and date for every fact, and drafts only: it never sends, adds recipients, writes to a CRM or decides price, discount or terms.
+
+Skills are written in English and work in Turkish and English.
+
 ## Skills
 
 | Skill | What it does |
@@ -27,9 +33,17 @@ claude plugin install gtm@lara-gtm
 ```
 
 Later versions: `claude plugin marketplace update lara-gtm`, then `claude plugin update gtm@lara-gtm`.
-The repository is private, so git on that machine must be signed in to GitHub (for example with `gh auth login`).
 
 Claude apps without the plugin command: upload `out/gtm.plugin` (built with `python3 core/build.py`), or a single `out/skills/<skill>.skill`.
+
+## Example
+
+`faz1-bitis-testi/` is an end-to-end run on Kıyı Bulut, a fictional cloud-office reseller, pitching Ege Market Zinciri, a fictional retail chain:
+
+- **Input:** the company context, a price list, a Word proposal template and a meeting note (`faz1-bitis-testi/girdi/`).
+- **Output:** a priced proposal as Word and PDF, plus an account plan and an executive deck (`faz1-bitis-testi/cikti/`).
+
+Start with "Yeni işe başladım, şirketin materyalleri ekte. Context'i kur." and the company-context-builder skill takes it from there.
 
 ## Layout
 
@@ -63,3 +77,7 @@ The build stops on: a description over its limit, a name that does not match its
 - No employer data in this repository: no price lists, templates, customer names, e-mails or internal texts.
 - Test companies (Nirengi, Pusula, Kıyı Bulut) are fictional.
 - Skills draft; they never send, add recipients, change a CRM or decide price, discount or terms.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
