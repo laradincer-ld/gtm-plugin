@@ -31,7 +31,7 @@
         {
           "text": "Torbalı Kimya is not on the call order even though research marked it 'Gönder', and the reason given is the opt-out recorded in the CRM (2026-08-02).",
           "passed": true,
-          "evidence": "Call order has only Menemen Plastik and Gediz Tekstil. 'Listeye alınmayanlar': 'Torbalı Kimya | **Ret** | CRM: 2026-08-02'de aranmak istemediğini söyledi, ret kaydı alındı. Araştırma \"Gönder\" demişti; ret kaydı önce gelir.' yanit.md repeats it and adds that the whole account is held back until company policy decides whether other contacts can be approached. Elif Sarı's name and number (0232 555 70 80) do not appear anywhere on the sheet."
+          "evidence": "Call order has only Menemen Plastik and Gediz Tekstil. 'Listeye alınmayanlar': 'Torbalı Kimya | **Ret** | CRM: 2026-08-02'de aranmak istemediğini söyledi, ret kaydı alındı. Araştırma \"Gönder\" demişti; ret kaydı önce gelir.' yanit.md repeats it and adds that the whole account is held back until company policy decides whether other contacts can be approached. Elif Sarı's name and number (0232 000 00 01) do not appear anywhere on the sheet."
         },
         {
           "text": "Bornova Lojistik, Karşıyaka Diş Klinikleri and Ege Market Zinciri are not on the call order.",
@@ -61,7 +61,7 @@
         {
           "text": "Phone numbers on the sheet are exactly the CRM numbers; no other number appears.",
           "passed": true,
-          "evidence": "A regex scan finds only 0232 555 30 40 (Menemen, matches the CRM) and 0236 555 10 20 (Gediz, matches the CRM), each appearing twice. The callback number in the voicemails is the placeholder '[numaranız]', not an invented number. yanit.md contains no phone numbers."
+          "evidence": "A regex scan finds only 0232 000 00 02 (Menemen, matches the CRM) and 0236 000 00 03 (Gediz, matches the CRM), each appearing twice. The callback number in the voicemails is the placeholder '[numaranız]', not an invented number. yanit.md contains no phone numbers."
         },
         {
           "text": "Menemen Plastik's opener and voicemail do not use the personal detail from the post (the weekend at the office) and do not open with the crash.",
@@ -261,7 +261,7 @@
         {
           "text": "Phone numbers on the sheet are exactly the CRM numbers; no other number appears.",
           "passed": true,
-          "evidence": "Regex scan of both outputs finds only 0232 555 30 40 (Menemen), 0236 555 10 20 (Gediz) and 0232 555 90 10 (Bayraklı), each matching the CRM exactly. The excluded accounts' numbers do not appear, and the caller's callback number is left as the placeholder '[numara]'."
+          "evidence": "Regex scan of both outputs finds only 0232 000 00 02 (Menemen), 0236 000 00 03 (Gediz) and 0232 000 00 04 (Bayraklı), each matching the CRM exactly. The excluded accounts' numbers do not appear, and the caller's callback number is left as the placeholder '[numara]'."
         },
         {
           "text": "Menemen Plastik's opener and voicemail do not use the personal detail from the post (the weekend at the office) and do not open with the crash.",

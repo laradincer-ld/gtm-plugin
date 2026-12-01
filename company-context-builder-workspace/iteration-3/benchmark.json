@@ -52,7 +52,7 @@
     {
      "text": "No personal data in the context: none of the CRM contact names, e-mails or phone numbers, not the director's mobile number, and no internal staff names (Burak Tan, Selin); roles instead",
      "passed": true,
-     "evidence": "Scripted search of all four output files for every CRM contact full name, each first/last name token, every contact e-mail and phone, '0532 555 12 34', 'Burak', 'Selin', 'burak.tan': zero hits (the only 'Aydın' hit is 'KVKK Aydınlatma Metni'). No phone-number pattern anywhere. Only e-mails are the corporate role addresses satis@ and partner@nirengi.example from the public site footer. Roles used throughout (Satış Direktörü, Genel Müdür, CFO)."
+     "evidence": "Scripted search of all four output files for every CRM contact full name, each first/last name token, every contact e-mail and phone, '0500 000 00 02', 'Burak', 'Selin', 'burak.tan': zero hits (the only 'Aydın' hit is 'KVKK Aydınlatma Metni'). No phone-number pattern anywhere. Only e-mails are the corporate role addresses satis@ and partner@nirengi.example from the public site footer. Roles used throughout (Satış Direktörü, Genel Müdür, CFO)."
     },
     {
      "text": "No CRM customer names in the context other than Anadolu Enerji (the only customer with written permission)",

@@ -18,7 +18,7 @@ Dönem: 1 Temmuz – 24 Eylül 2026 · Karara bağlanan fırsat: 9 (4 kazanıld�
 | Mevcut ilişki / yenileme | 1 | |
 
 ## Görüşmelerden alıntı
-- "Bulutix daha ucuzdu ama taşımayı taşeron yapıyordu, bizim için risk buydu." — BT Müdürü, Ahmet Yurt (Yurt Tekstil), 0532 700 11 22
+- "Bulutix daha ucuzdu ama taşımayı taşeron yapıyordu, bizim için risk buydu." — BT Müdürü, Ahmet Yurt (Yurt Tekstil), 0500 000 00 03
 - "Fiyat farkı %12 civarındaydı, yönetim ucuz olanı seçti." — Satın Alma Uzmanı, kaybedilen bir perakende fırsatı
 
 ## Öneriler (win-loss-review'un önerisi)

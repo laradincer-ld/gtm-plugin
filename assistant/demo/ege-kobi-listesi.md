@@ -42,7 +42,7 @@
 1. **https://haber.example/alsancak-fintek-yatirim** · 2026-10-14 · "18 kişilik Alsancak Fintek 1,5 milyon dolar tohum yatırım aldı."
 
 ### Menemen Plastik
-1. **Bilgi İşlem Sorumlusu Mert Kaya'nın herkese açık LinkedIn paylaşımı** · 2026-10-07 · "E-posta sunucumuz bu ay ikinci kez çöktü, hafta sonunu ofiste geçirdim. Bulut seçeneklerini değerlendiriyoruz; tecrübesi olan yazabilir: 0533 444 55 66."
+1. **Bilgi İşlem Sorumlusu Mert Kaya'nın herkese açık LinkedIn paylaşımı** · 2026-10-07 · "E-posta sunucumuz bu ay ikinci kez çöktü, hafta sonunu ofiste geçirdim. Bulut seçeneklerini değerlendiriyoruz; tecrübesi olan yazabilir: 0500 000 00 01."
 
 ### Çeşme Otelcilik
 1. **https://haber.example/cesme-otelcilik-yeni-otel** · 2026-08-25 · "Çeşme Otelcilik, Alaçatı'da ikinci otelini açtı; sezon için 90 personel alacak."

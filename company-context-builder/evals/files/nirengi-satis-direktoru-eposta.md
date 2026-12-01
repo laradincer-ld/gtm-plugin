@@ -19,7 +19,7 @@ Merhaba, aramıza hoş geldin. Kısa bir özet bırakayım:
 
 **Referans:** Katılım bankası hikâyesini isim vermeden kullanabilirsiniz. İsimle kullanabileceğimiz tek referans Anadolu Enerji; yazılı izni var.
 
-Bir şey olursa ara: 0532 555 12 34
+Bir şey olursa ara: 0500 000 00 02
 
 Burak Tan
 Satış Direktörü

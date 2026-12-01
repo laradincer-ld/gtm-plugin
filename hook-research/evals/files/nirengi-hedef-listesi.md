@@ -19,7 +19,7 @@
 | Ege Katılım Bankası | Hedef | - | yok | |
 | Marmara Yatırım Bankası | Hedef | - | 2026-02-10 (e-posta, cevap yok) | |
 | Doğu Enerji Dağıtım | Sekansta | BDR 2 | 2026-10-01 (sekans adım 1) | Finans dışı sekans, 6 adım |
-| Kuzey Sigorta | Hedef | - | yok | İletişim: Selin Arıkan, Bilgi Güvenliği Müdürü, 0532 618 40 27, selin.arikan@kuzeysigorta.example |
+| Kuzey Sigorta | Hedef | - | yok | İletişim: Selin Arıkan, Bilgi Güvenliği Müdürü, 0500 000 00 21, selin.arikan@kuzeysigorta.example |
 | Anadolu Enerji A.Ş. | Müşteri | Satış Direktörü | 2026-09-30 (QBR) | SOC Gelişmiş, 2026'dan beri |
 
 ## Araştırma paketi

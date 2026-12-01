@@ -35,4 +35,4 @@
 1. **https://haber.example/ege-market-yeni-magaza** · 2026-09-30 · "Ege Market, Manisa'da 3 yeni mağaza açtı."
 
 ### Menemen Plastik
-1. **Bilgi İşlem Sorumlusu Mert Kaya'nın herkese açık LinkedIn paylaşımı** · 2026-10-07 · "E-posta sunucumuz bu ay ikinci kez çöktü, hafta sonunu ofiste geçirdim. Bulut seçeneklerini değerlendiriyoruz; tecrübesi olan yazabilir: 0533 444 55 66."
+1. **Bilgi İşlem Sorumlusu Mert Kaya'nın herkese açık LinkedIn paylaşımı** · 2026-10-07 · "E-posta sunucumuz bu ay ikinci kez çöktü, hafta sonunu ofiste geçirdim. Bulut seçeneklerini değerlendiriyoruz; tecrübesi olan yazabilir: 0500 000 00 01."

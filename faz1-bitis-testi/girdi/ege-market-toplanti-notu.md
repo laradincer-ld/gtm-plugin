@@ -2,7 +2,7 @@
 
 > HAYALİ ŞİRKET VE KİŞİLER. Test için yazılmıştır.
 
-Görüşme: İlk tanışma, 45 dk, Ege Market genel müdürlüğü (Bornova). Bizden: ben (satış temsilcisi). Onlardan: Selin Kaya, BT Müdürü (cep: 0532 111 22 33, selin.kaya@egemarket.example).
+Görüşme: İlk tanışma, 45 dk, Ege Market genel müdürlüğü (Bornova). Bizden: ben (satış temsilcisi). Onlardan: Selin Kaya, BT Müdürü (cep: 0500 000 00 20, selin.kaya@egemarket.example).
 
 - İzmir ve Manisa'da 38 mağaza, yaklaşık 420 çalışan. E-posta kullanan: genel müdürlükte 110 kişi, mağaza müdürleri ve vardiya sorumluları 150 kişi. Mağaza müdürlerinin çoğu telefondan kullanıyor.
 - Şu an kendi sunucularında Exchange 2016 var. Selin Hanım: "Desteği bitti, her güncellemede bir şey bozuluyor. Ağustosta iki gün e-posta yoktu, mağazalar siparişleri telefonla verdi."
