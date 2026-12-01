@@ -14,6 +14,6 @@ assert st["Firma bilgileri"]["status"] == "kapsam dışı"
 assert st["Fiyat listesi"]["stale"] and st["Fiyat listesi"]["status"] == "dolu"
 assert st["Gönderim altyapısı"]["optional"] and "Veri sağlayıcılar" not in st
 assert d["personal_data_explained"] == ["ayse.demir@deneme.example"]
-assert "0532 123 45 67" in d["personal_data_suspects"]
+assert "0500 000 00 19" in d["personal_data_suspects"]
 assert d["summary"]["kapsam dışı"] == 2 and d["unknown_sections"] == []
 print("context_check self-test OK")

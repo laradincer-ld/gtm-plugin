@@ -7,7 +7,7 @@ Görüşülen müşteri: 4 (hepsi 1 yıldan uzun süredir Bulutofis kullanıcıs
 1. **Deniz Lojistik** — Görüşülen: Seda Aksu (BT Sorumlusu), seda.aksu@denizlojistik.example
    - Türkçe destek ekibinden çok memnun; "telefonla ulaşabildiğimiz biri var" dedi.
    - Yeni gelen çalışanlar için kısa bir eğitim paketi istiyor.
-2. **Ege Mobilya** — Görüşülen: Okan Er (Genel Müdür Yardımcısı), 0533 800 22 33
+2. **Ege Mobilya** — Görüşülen: Okan Er (Genel Müdür Yardımcısı), 0500 000 00 04
    - Yenilemede Bulutix'in kendilerine %15 indirim teklif ettiğini söyledi; şimdilik bizimle devam ediyor.
    - Taşımanın sorunsuz geçmesini hâlâ örnek olarak anlatıyor.
 3. **Körfez Gıda** — Görüşülen: BT ekibi

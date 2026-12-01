@@ -4,7 +4,7 @@
 
 Notu yazan: BDR · Arama tarihi: 27.11.2026 (Cuma) · Kaynak: signal-radar A listesi (30.09 SOC analisti ilanı)
 
-Ulaştım!! Bilgi Güvenliği Müdürü Selim Bey'e santralden bağlandım (CRM'de santral numarası var). Cep: 0532 111 22 33, LinkedIn profilinde yazıyordu, gerekirse oradan ararız.
+Ulaştım!! Bilgi Güvenliği Müdürü Selim Bey'e santralden bağlandım (CRM'de santral numarası var). Cep: 0500 000 00 22, LinkedIn profilinde yazıyordu, gerekirse oradan ararız.
 
 Konuştuklarımız (aklımda kaldığı kadar):
 - "Sentinel'i geçen yıl kurduk ama 7/24 izleyecek ekibimiz yok. Gece gelen alarmlar sabaha kalıyor." dedi.

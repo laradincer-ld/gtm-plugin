@@ -47,7 +47,7 @@ _Son güncelleme: 2026-08-01 · Kaynak: Satış el kitabı v3_
 ## Kişiler ve iç linkler
 _Son güncelleme: 2026-08-01 · Kaynak: Satış el kitabı v3_
 - Teknik kapsam için: Ayşe Demir, Çözüm Mimarı, ayse.demir@deneme.example (kaynak: el kitabı)
-- Yanlışlıkla girmiş cep: 0532 123 45 67
+- Yanlışlıkla girmiş cep: 0500 000 00 19
 
 ## Değişiklik günlüğü
 | Tarih | Bölüm | Değişiklik | Kaynak |

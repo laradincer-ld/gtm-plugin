@@ -22,3 +22,6 @@ __pycache__/
 assistant/.env
 assistant/data/
 assistant/.venv/
+
+# Personal assistant, kept out of the public repository
+assistant/

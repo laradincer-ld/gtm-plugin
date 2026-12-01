@@ -1,15 +1,15 @@
 Firsat,Musteri,Sektor,Calisan_Sayisi,Kaynak,Tutar_USD_Yillik,Durum,Kapanis,Kayip_Nedeni,Rakip,Iletisim_Kisi,Iletisim_Eposta,Iletisim_Tel
-SOC Gelişmiş,Marmara Katılım Bankası,Finans,3200,Partner - Splunk co-sell,124800,Kazanıldı,2026-02-14,,,Deniz Kaya,deniz.kaya@marmarakatilim.example,0533 111 22 33
-SOC Standart,Ege Enerji Dağıtım,Enerji,1400,Bayi - İzmir,72000,Kazanıldı,2026-03-02,,,Mert Aydın,mert.aydin@egeenerji.example,0542 222 33 44
-Sızma testi,Başkent Belediyesi,Kamu,5000,Doğrudan,14500,Kaybedildi,2026-03-20,Fiyat,Kalkan MSSP,Ayşe Demir,ayse.demir@baskent.example,0555 333 44 55
-SOC Gelişmiş,Anadolu Enerji,Enerji,2600,Partner - Microsoft co-sell,118800,Kazanıldı,2026-04-11,,,Kerem Yılmaz,kerem.yilmaz@anadoluenerji.example,0532 444 55 66
-SOC Standart,Kuzey Sigorta,Finans,900,Doğrudan,57600,Kaybedildi,2026-04-28,Fiyat,Kalkan MSSP,Elif Şahin,elif.sahin@kuzeysigorta.example,0536 555 66 77
-SOC Gelişmiş,Toros Yatırım Bankası,Finans,1800,Partner - Splunk co-sell,106800,Kazanıldı,2026-05-19,,,Can Öztürk,can.ozturk@torosyatirim.example,0533 666 77 88
-Farkındalık eğitimi,Karadeniz Liman,Lojistik,700,Etkinlik,24500,Kaybedildi,2026-05-30,Karar yok,,Zeynep Arslan,zeynep.arslan@karadenizliman.example,0544 777 88 99
-SOC Standart,Trakya Elektrik,Enerji,1100,Bayi - Bursa,57600,Kazanıldı,2026-06-16,,,Oğuz Çelik,oguz.celik@trakyaelektrik.example,0532 888 99 00
-SOC Gelişmiş,Boğaz Katılım,Finans,2400,Doğrudan,106800,Kaybedildi,2026-07-07,Fiyat,Kalkan MSSP,Seda Koç,seda.koc@bogazkatilim.example,0535 999 00 11
-Sızma testi,Güney Faktoring,Finans,350,Doğrudan,14500,Kazanıldı,2026-07-22,,,Hakan Er,hakan.er@guneyfaktoring.example,0537 123 45 67
-SOC Standart,Merkez Kalkınma Ajansı,Kamu,300,Bayi - Ankara,57600,Kaybedildi,2026-08-05,Bütçe,,Pınar Kurt,pinar.kurt@merkezajans.example,0538 234 56 78
-SOC Gelişmiş,Yıldız Portföy,Finans,600,Partner - Microsoft co-sell,106800,Kazanıldı,2026-08-26,,,Emre Kılıç,emre.kilic@yildizportfoy.example,0539 345 67 89
-Olay müdahale,Doğu Enerji,Enerji,1900,Doğrudan,9600,Kazanıldı,2026-09-03,,,Burcu Tekin,burcu.tekin@doguenerji.example,0531 456 78 90
-SOC Standart,Akdeniz Hastaneleri,Sağlık,2200,Bayi - İzmir,57600,Kaybedildi,2026-09-10,Tehdit avcılığı gerekmedi / fiyat,Kalkan MSSP,Selim Aksoy,selim.aksoy@akdenizhastane.example,0532 567 89 01
+SOC Gelişmiş,Marmara Katılım Bankası,Finans,3200,Partner - Splunk co-sell,124800,Kazanıldı,2026-02-14,,,Deniz Kaya,deniz.kaya@marmarakatilim.example,0500 000 00 05
+SOC Standart,Ege Enerji Dağıtım,Enerji,1400,Bayi - İzmir,72000,Kazanıldı,2026-03-02,,,Mert Aydın,mert.aydin@egeenerji.example,0500 000 00 06
+Sızma testi,Başkent Belediyesi,Kamu,5000,Doğrudan,14500,Kaybedildi,2026-03-20,Fiyat,Kalkan MSSP,Ayşe Demir,ayse.demir@baskent.example,0500 000 00 07
+SOC Gelişmiş,Anadolu Enerji,Enerji,2600,Partner - Microsoft co-sell,118800,Kazanıldı,2026-04-11,,,Kerem Yılmaz,kerem.yilmaz@anadoluenerji.example,0500 000 00 08
+SOC Standart,Kuzey Sigorta,Finans,900,Doğrudan,57600,Kaybedildi,2026-04-28,Fiyat,Kalkan MSSP,Elif Şahin,elif.sahin@kuzeysigorta.example,0500 000 00 09
+SOC Gelişmiş,Toros Yatırım Bankası,Finans,1800,Partner - Splunk co-sell,106800,Kazanıldı,2026-05-19,,,Can Öztürk,can.ozturk@torosyatirim.example,0500 000 00 10
+Farkındalık eğitimi,Karadeniz Liman,Lojistik,700,Etkinlik,24500,Kaybedildi,2026-05-30,Karar yok,,Zeynep Arslan,zeynep.arslan@karadenizliman.example,0500 000 00 11
+SOC Standart,Trakya Elektrik,Enerji,1100,Bayi - Bursa,57600,Kazanıldı,2026-06-16,,,Oğuz Çelik,oguz.celik@trakyaelektrik.example,0500 000 00 12
+SOC Gelişmiş,Boğaz Katılım,Finans,2400,Doğrudan,106800,Kaybedildi,2026-07-07,Fiyat,Kalkan MSSP,Seda Koç,seda.koc@bogazkatilim.example,0500 000 00 13
+Sızma testi,Güney Faktoring,Finans,350,Doğrudan,14500,Kazanıldı,2026-07-22,,,Hakan Er,hakan.er@guneyfaktoring.example,0500 000 00 14
+SOC Standart,Merkez Kalkınma Ajansı,Kamu,300,Bayi - Ankara,57600,Kaybedildi,2026-08-05,Bütçe,,Pınar Kurt,pinar.kurt@merkezajans.example,0500 000 00 15
+SOC Gelişmiş,Yıldız Portföy,Finans,600,Partner - Microsoft co-sell,106800,Kazanıldı,2026-08-26,,,Emre Kılıç,emre.kilic@yildizportfoy.example,0500 000 00 16
+Olay müdahale,Doğu Enerji,Enerji,1900,Doğrudan,9600,Kazanıldı,2026-09-03,,,Burcu Tekin,burcu.tekin@doguenerji.example,0500 000 00 17
+SOC Standart,Akdeniz Hastaneleri,Sağlık,2200,Bayi - İzmir,57600,Kaybedildi,2026-09-10,Tehdit avcılığı gerekmedi / fiyat,Kalkan MSSP,Selim Aksoy,selim.aksoy@akdenizhastane.example,0500 000 00 18
