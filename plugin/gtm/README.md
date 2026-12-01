@@ -8,16 +8,20 @@ Hangi şirkette çalışırsan çalış kullanabileceğin go-to-market skill'ler
 | --- | --- |
 | company-context-builder | Şirket materyallerinden (web sitesi, broşür, fiyat listesi, iç notlar, CRM export'u) company-context dosyasını kurar: her satırın kaynağı ve tarihi olur, çıkarımlar "hipotez" diye işaretlenir, eksikler rol bazlı soru listesine döner; yeni başlayan için 30/60/90 planı çıkarır. Araç yığınını altı katmanda FRIC ile değerlendirir. Win-loss, müşteri sesi ya da yeni fiyat listesiyle context'i günceller; değişiklikleri önce onaya sunar. Şirketin elinde varsa satış süreci, gönderim altyapısı, veri sağlayıcılar, otomasyon ve iç yönlendirme için isteğe bağlı bölümler yazar; şirketin bilerek tutmadığı bölümleri "kapsam dışı" karar olarak kaydeder. |
 | gtm-strategy-report | Bir segment, adı belli yeni bir müşteri ya da öne çıkarılacak bir ürün için GTM strateji raporu ve 8-10 slaytlık yönetim sunumu hazırlar. Motion, ICP, fiyatlar, kanıtlar, partnerler ve rakipler context'ten gelir; her iddia kaynak, hesaplama ya da hipotez diye etiketlenir. KPI hedefi ve sektör rakamı uydurmaz; fiyat ve indirim kararlarını sahibine bırakır. Partner sunumu iç veri içermeden, olduğu gibi paylaşılabilir hazırlanır. |
+| partner-co-sell | Partnerle yapılan işi planlar ve gözden geçirir. Ortak kampanya planı (hedef hesaplar, ortak değer, roller, takvim, lead ve kayıt kuralları, bütçe ya da MDF talebi, KPI'lar) ve partner QBR'ı (plana göre sonuçlar, sorunlar, karşılıklı talepler, gelecek çeyrek) hazırlar; ikisinin de iç sürümü ve iç veri içermeyen, partnerle paylaşılabilir sürümü olur. Deal registration kontrolünde hangi fırsatın kayda hazır olduğunu, neyin eksik olduğunu, çakışmaları ve süresi dolmak üzere olan kayıtları gösterir, portal için taslak hazırlar. Bütçe taahhüt etmez, kayıt göndermez. |
+| signal-radar | Uzun bir hesap listesini tarihli satın alma sinyalleri için tarar ve sıralar. Her hesaba kısa ve sabit bir tarama yapar; yalnızca tarihli ve kaynaklı şirket olaylarını sayar (yatırım, lansman, teklifle ilgili ilan, satın alma rolüne yeni yönetici, büyüme, ihale, platform hareketi). Hesapları uyum ve sinyale göre katmanlara ayırır, en iyi grubu hook-research'e verir. Rakiple yeni imzalamış, işten çıkarma yapan ya da olay yaşayan hesapları bekletir; müşterileri, açık fırsatları ve ret kayıtlarını eler. Şirket düzeyinde çalışır: kişi verisi toplamaz, kimseyle temas etmez. |
 | hook-research | BDR'ın hedef hesaplarını ilk temastan önce araştırır: her hesap için tarihli bir kişi kancası, tarihli bir şirket olayı ve context'teki messaging'e bağlanan bir pain hipotezi, hepsi kaynağıyla; sonunda karar verir: gönder, önce doğrula ya da gönderme. ICP dışı, mevcut müşteri, açık fırsat ya da yakın zamanda temas edilen hesapları eler; kanca uydurmaz, kişilerin özel hayatını kullanmaz. Göndermez, sekansa eklemez. |
 | call-block-sheet | Arama bloğundan önce tek sayfa hazırlar: arama sırasına göre her kişi için tarihli kanca, tek cümlelik açılış, keşif sorusu, olası itiraz ve context'ten cevabı, sesli mesaj ve söylenmeyecekler. Ret kaydı, başka sahibi olan ya da araştırmanın beklettiği hesapları listeden çıkarır. Bloktan sonra notları sonuç tablosuna, tarihli sonraki adımlara, CRM not taslaklarına ve kaydedilecek retlere çevirir; aramaz, göndermez, CRM'e onaysız yazmaz. |
-| biz-writing-kit | Türkçe ve İngilizce iş yazışmaları: toplantı talebi, cevapsız takip, fiyat güncellemesi bildirimi, yenileme hatırlatması, referans ve tanıştırma isteği, kamu kurumlarına resmî yazı; e-posta ve satış materyallerinin TR↔EN uyarlaması. Ton, imza ve iddialar company-context'ten gelir; yalnızca taslak hazırlar, göndermez. |
+| roleplay-sparring | Satış rol oyunu. Ekip ya da bir rol oyunu aracı için senaryo kartları hazırlar: satışçının brief'i, ondan ayrı gizli alıcı kartı (araca yapıştırılabilir persona talimatı olarak), eğitmen notları ve rubrik. Canlı pratikte alıcıyı Claude oynar: "mola" ile ara verilir, "bitir" ile puanlamaya geçilir. Bir pratik kaydını alıntılı kanıtla puanlar; önce doğruluk ve uyuma bakar: yanlış iddia, yetki dışı indirim, izinsiz müşteri adı, yok sayılan ret. Rolü oynar, gerçek kişiyi değil. |
+| meeting-handoff | Alınan ilk toplantıyı AE'ye temiz devreder. Tek sayfalık devir notunda alıcının kendi sözleri, BDR'ın yorumu ve bilinmeyenler ayrı durur; verilen her söz "koru / düzelt / AE onaylasın" diye işaretlenir, yetki dışındakilerin karar sahibi yazılır. Kabul kontrolü yapar (kabul, netleştir ya da iade) ve no-show'u azaltan mesajları taslak olarak hazırlar: teyit, hatırlatma, erteleme cevabı, tek no-show takibi. Sales-led, PLG ve partner kaynaklı toplantılar için dalları var; göndermez, davet oluşturmaz, CRM'e onaysız yazmaz. |
 | proposal-builder | Tek satırlık bir brief'ten ya da keşif notlarından fiyatlı teklif hazırlar: fiyatları hesaplar, onay özetini gösterir, sonra şirket şablonunu doldurur (ya da standart düzende yazar), PDF ve Word üretir, gönderim e-postasını taslak olarak hazırlar. Revizyon (v2, v3), değişiklik özeti, SOW taslağı ve takip mesajları da dahil. |
+| biz-writing-kit | Türkçe ve İngilizce iş yazışmaları: toplantı talebi, cevapsız takip, fiyat güncellemesi bildirimi, yenileme hatırlatması, referans ve tanıştırma isteği, kamu kurumlarına resmî yazı; e-posta ve satış materyallerinin TR↔EN uyarlaması. Ton, imza ve iddialar company-context'ten gelir; yalnızca taslak hazırlar, göndermez. |
 
-Tek plugin; GTM, BDR ve KAM skill aileleri yol haritasına göre eklenecek. Rol bazında paylaşmak için her skill ayrı `.skill` paketi olarak da çıkar.
+Tek plugin. Şu an GTM ve BDR skill'leri var; KAM skill'leri yol haritasına göre eklenecek. BDR akışı: signal-radar → hook-research → call-block-sheet → roleplay-sparring → meeting-handoff. Rol bazında paylaşmak için her skill ayrı `.skill` paketi olarak da çıkar.
 
 ## Kurulum
 
-1. Plugin'i yükle.
+1. Plugin'i yükle: Claude uygulamasında `gtm.plugin` dosyasını, Claude Code'da `lara-gtm` marketplace'inden `gtm` plugin'ini.
 2. Şirketin için bir `company-context.md` hazırla: "Yeni işe başladım, materyaller ekte, context'i kur" demen yeterli, company-context-builder kurar. Doldurulan dosyayı Claude projesinin talimatlarına ya da bağlı bir klasöre koy.
 3. Şirketin hazır bir Word teklif şablonu varsa bir kez işaretlenmesi gerekir. Claude bunu seninle birlikte yapar (`references/template-onboarding.md`). Şablon yoksa standart düzen kullanılır: Kapak, İçindekiler, 1 Özet, 2 Firmamızın Tanıtımı, 3 Kapsam, 4 Çözüm, 5 Fiyatlandırma, 6 Ödeme Koşulları.
 
@@ -35,6 +39,11 @@ Tek plugin; GTM, BDR ve KAM skill aileleri yol haritasına göre eklenecek. Rol 
 - "Yarın 10:00'da arama bloğum var, arama sayfamı hazırla." / "Blok bitti, notlarım bunlar, kayda çevir."
 - "Finans sektörü için GTM stratejisi ve yönetim sunumu hazırla; Microsoft ekibi için partner versiyonu da lazım."
 - "Ege Market'i kazanmak için hesap planı ve 8 slaytlık sunum hazırla, toplantı notum ekte."
+- "Google ekibiyle ortak kampanya planı hazırla, partnerle paylaşılacak versiyonu da lazım." / "Bu fırsatlardan hangileri kayda hazır?"
+- "Bu hedef listeden kimle başlayalım? Sinyal tara, en iyi 10'u araştırmaya ver."
+- "Müşteriyi sen oyna, CISO'ya soğuk arama pratiği yapalım, zor ol." / "Pratik kaydım ekte, beni puanla."
+- "Rol oyunu aracımız için üç senaryo kartı hazırla."
+- "Toplantı aldım, notlarım ekte: AE'ye devir notunu ve teyit mesajını hazırla." / "Müşteri toplantıya gelmedi, takip mesajını yaz."
 
 ## Değişmeyen kurallar
 
@@ -44,6 +53,9 @@ Tek plugin; GTM, BDR ve KAM skill aileleri yol haritasına göre eklenecek. Rol 
 - Fiyat, indirim, vade ve sözleşme şartı kararlarını skill vermez; onay gereken yerde onaylayanı söyler, müşteri taleplerini işaretli bırakır.
 - E-posta hiçbir zaman gönderilmez, yalnızca taslak hazırlanır; alıcı eklenmez.
 - Firma tanıtımı ve ödeme koşulları yalnızca company-context'teki onaylı metinlerden yazılır.
+- İç veri (win-loss, ürün kullanım verisi, başka müşterinin bilgisi, iç fiyatlar) müşteriye ya da partnere giden hiçbir metne girmez.
+- Kişilerin özel hayatı (sağlık, aile) ve kişisel profillerden ya da paylaşımlardan alınan iletişim bilgileri hiçbir çıktıya girmez. Rol oyununda rol oynanır, gerçek kişi değil.
+- Satışçının verdiği ama tutulamayacak sözler (indirim, garanti, izni olmayan referans) devirde işaretlenir ve müşteriye giden mesajlarda tekrarlanmaz.
 - Context'e kişisel veri (müşteri kontaklarının ad, e-posta, telefonu) ve izinsiz müşteri adı girmez; çalışan adları yalnızca şirket karar verirse iç yönlendirme bölümüne girer. Marj, maliyet ve prim bilgisi context'e değil, erişimi kısıtlı ayrı bir dosyaya yazılır. Context değişiklikleri onayın olmadan uygulanmaz.
 
 ## Gerekenler
