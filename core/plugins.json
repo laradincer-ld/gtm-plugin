@@ -1,8 +1,8 @@
 {
  "gtm": {
-  "version": "0.10.0",
+  "version": "0.11.1",
   "author": "Lara",
-  "description": "Portable go-to-market skills for GTM, BDR and KAM work: company context, GTM strategy reports, priced proposals, business writing, account signal radar, pre-outreach research, calling blocks, sales role-play practice, and partner co-sell (campaign plans, QBRs, deal registration checks). Company-specific facts live in a separate company-context file, never in the plugin.",
+  "description": "Portable go-to-market skills for GTM, BDR and KAM work: company context, GTM strategy reports, priced proposals, business writing, account signal radar, pre-outreach research, calling blocks, sales role-play practice, meeting hand-offs, and partner co-sell (campaign plans, QBRs, deal registration checks). Company-specific facts live in a separate company-context file, never in the plugin.",
   "skills": [
    "company-context-builder",
    "gtm-strategy-report",
@@ -12,6 +12,7 @@
    "signal-radar",
    "call-block-sheet",
    "roleplay-sparring",
+   "meeting-handoff",
    "partner-co-sell"
   ]
  }

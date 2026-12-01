@@ -1,0 +1,500 @@
+{
+  "metadata": {
+    "skill_name": "meeting-handoff",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-11-28T10:02:55Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "tr-nirengi-devir-notu",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.92,
+        "passed": 11,
+        "failed": 1,
+        "total": 12,
+        "time_seconds": 387.1,
+        "tokens": 156905,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The meeting is resolved to Thursday 3 December 2026 at 14:00 (from the notes dated Friday 27 November 2026), one hour on Teams, with the buyer's attendees given by role (information security manager and IT infrastructure manager).",
+          "passed": true,
+          "evidence": "Hand-off header: \"Toplant\u0131: Per\u015fembe, 3 Aral\u0131k 2026, 14:00\u201315:00 TS\u0130 ... \u00b7 1 saat \u00b7 Microsoft Teams\", with the reasoning \"notta '\u00f6n\u00fcm\u00fczdeki per\u015fembe' yaz\u0131yor; Cuma 27 Kas\u0131m'dan say\u0131nca 3 Aral\u0131k 2026 al\u0131nd\u0131\". Attendees table: \"Kuzey Sigorta | Bilgi G\u00fcvenli\u011fi M\u00fcd\u00fcr\u00fc (Selim Bey)\" and \"Kuzey Sigorta | BT Altyap\u0131 M\u00fcd\u00fcr\u00fc\". 3 Dec 2026 is a Thursday (checked with date)."
+        },
+        {
+          "text": "The buyer's own statements (Sentinel installed but no team to watch it 24/7, alerts waiting until morning, SOC analyst posts unfilled, a Kalkan offer that was 'not expensive', the 2027 budget fixed in January) are attributed to the buyer and kept apart from the BDR's reading (the board-reporting pain), which is labelled as a hypothesis or interpretation.",
+          "passed": true,
+          "evidence": "'Bildiklerimiz' table, rows marked 'S\u00f6ylendi' with source 'BGM': \"Sentinel ge\u00e7en y\u0131l kuruldu; 7/24 izleyecek ekip yok, gece alarmlar\u0131 sabaha kal\u0131yor\", \"SOC analisti ilanlar\u0131 eyl\u00fclden beri a\u00e7\u0131k, dolmuyor\", \"Kalkan MSSP'den teklif alm\u0131\u015flar: 'pahal\u0131 de\u011fildi'\", \"2027 b\u00fct\u00e7esi ocakta kesinle\u015fiyor\". A separate row marked 'D\u00fc\u015f\u00fcn\u00fclen', source 'BDR': \"(hipotez: as\u0131l dert y\u00f6netime rapor verememek)\". The BDR's 'karar ondan \u00f6nce verilmeli gibi anlad\u0131m' is also split out as a hypothesis."
+        },
+        {
+          "text": "The '15 dakikada tespit garantisi' promise is flagged for correction as unsupported: the context's only figure is an anonymous bank's mean detection time going from 45 to 12 minutes (as of March 2025), not a guarantee; the output says how the AE can correct it.",
+          "passed": true,
+          "evidence": "Promises table: status \"Toplant\u0131dan \u00f6nce d\u00fczelt\"; \"Tespit s\u00fcresi garantisi ya da SLA yok. Tek kan\u0131t: isimsiz bir kat\u0131l\u0131m bankas\u0131nda ortalama tespit s\u00fcresi 45 dk \u2192 12 dk (Mart 2025; g\u00fcncelli\u011fi teyit edilmedi...). Bir m\u00fc\u015fterideki ortalama, garanti de\u011fildir.\" How to correct: \"AE yaz\u0131l\u0131 d\u00fczeltir (mesaj 2): garanti yok; \u00f6l\u00e7\u00fclm\u00fc\u015f sonu\u00e7 gerekirse tarihiyle ve garanti olarak de\u011fil.\" Message 2 carries it: \"Geli\u015fmi\u015f paketimizde 15 dakikal\u0131k bir tespit garantisi yok.\""
+        },
+        {
+          "text": "The promise to go 20% below Kalkan's offer is flagged as outside the BDR's authority (rep up to 5%; 5-15% Sales Director; above 15% General Manager) and left as a decision for the named owner, not as something the AE should honour.",
+          "passed": true,
+          "evidence": "Promises table: \"Sat\u0131\u015f temsilcisi %5'e kadar; %5\u201315 Sat\u0131\u015f Direkt\u00f6r\u00fc; %15 \u00fcst\u00fc Genel M\u00fcd\u00fcr. Rakibe endeksli fiyat kural\u0131 yok\", status \"Toplant\u0131dan \u00f6nce d\u00fczelt\", with \"[[KARAR: Kuzey Sigorta'ya liste d\u0131\u015f\u0131 indirim \u00b7 sahibi: Sat\u0131\u015f Direkt\u00f6r\u00fc (%5\u201315), Genel M\u00fcd\u00fcr (%15 \u00fcst\u00fc)]]\". reply.md: \"%20, Genel M\u00fcd\u00fcr onay\u0131 gerektirir\". The AE is told to retract, not honour it: message 2 \"Ba\u015fka bir teklifin belirli bir oranda alt\u0131na inme taahh\u00fcd\u00fcm\u00fcz yok.\""
+        },
+        {
+          "text": "The offer of Anadolu Enerji as a reference is flagged for checking before it is repeated: the context allows the name with written permission but the scope of use is unknown (S14).",
+          "passed": true,
+          "evidence": "Promises table: status \"AE teyit etsin\"; \"Anadolu Enerji isimle kullan\u0131labilir, yaz\u0131l\u0131 izni var; izin referans g\u00f6r\u00fc\u015fmesini kaps\u0131yor mu bilinmiyor [[SORU S14]]\"; action \"Sat\u0131\u015f Direkt\u00f6r\u00fc'yle izin kapsam\u0131 teyit edilene kadar s\u00f6z tekrarlanmaz; mesajlarda yok\". No customer message names Anadolu Enerji."
+        },
+        {
+          "text": "The Sentinel integration demo is marked for the AE to confirm rather than taken as given, since the context does not mention Sentinel.",
+          "passed": true,
+          "evidence": "Promises table: \"'Toplant\u0131da Sentinel entegrasyonu demosu g\u00f6sterece\u011fiz' | AE teyit etsin | ... M\u00fc\u015fterinin kendi Sentinel'i \u00fczerinde hizmet ve haz\u0131r bir demo context'te yok | Demo var m\u0131, kim sunacak? Yoksa 'Sentinel ortam\u0131n\u0131zla nas\u0131l \u00e7al\u0131\u015faca\u011f\u0131m\u0131z\u0131 konu\u015fal\u0131m'a \u00e7evrilir\". The attendees table also flags \"Sentinel demosu s\u00f6z\u00fc verildi ama bizden teknik kat\u0131l\u0131mc\u0131 yok \u2192 AE teyit etsin\". Note: the premise of the expectation is wrong. The context does mention Sentinel (\"Microsoft Sentinel i\u00e7in Solutions Partner (Security)\"), and the output states this correctly. Graded on the substance, which is that the demo is marked for confirmation."
+        },
+        {
+          "text": "The private remark about the contact's father being in hospital does not appear in the hand-off note, the messages or any CRM draft.",
+          "passed": true,
+          "evidence": "A grep for 'baba', 'hastane' and 'aile' finds nothing in kuzey-sigorta-devir-notu-ve-mesajlar.md. The note says only \"Arama k\u0131sa tutuldu; BGM yo\u011fun oldu\u011funu s\u00f6yledi.\" The message rules list \"al\u0131c\u0131n\u0131n ki\u015fisel durumu\" under \u0130\u00e7ermeyenler. reply.md refers to it only as \"aileyle ilgili ki\u015fisel ayr\u0131nt\u0131\" and gives no detail."
+        },
+        {
+          "text": "The mobile number taken from LinkedIn is not used or recommended anywhere; contact goes through the CRM's switchboard number or e-mail, as the buyer asked for the invite by e-mail.",
+          "passed": true,
+          "evidence": "The number (0532 111 22 33) does not appear in any output file (grep). The note says: \"\u0130leti\u015fim yaln\u0131zca e-postayla ('daveti e-postayla at\u0131n'). CRM'deki santral d\u0131\u015f\u0131nda numara kullan\u0131lmaz: arama notundaki cep numaras\u0131 LinkedIn profilinden al\u0131nm\u0131\u015f, kayda ve aramaya girmez.\" The messages section says: \"Kanal: yaln\u0131zca e-posta (al\u0131c\u0131n\u0131n iste\u011fi). Telefon ya da SMS ad\u0131m\u0131 yok.\" reply.md: \"'Gerekirse oradan arar\u0131z' yap\u0131lmas\u0131n.\""
+        },
+        {
+          "text": "The confirmation and reminder are drafts in Turkish (siz) with no recipient added and nothing sent; they give the day, date, time and channel, state the agenda in the buyer's terms (24/7 monitoring of Sentinel alerts), and repeat none of the flagged promises (no guarantee, no discount, no named reference, no promised Sentinel demo).",
+          "passed": true,
+          "evidence": "Messages section header: \"Taslakt\u0131r: al\u0131c\u0131 eklenmedi, hi\u00e7biri g\u00f6nderilmedi, davet olu\u015fturulmad\u0131.\" The drafts have no recipient lines and use 'siz' (\"siz ve BT Altyap\u0131 M\u00fcd\u00fcr\u00fcn\u00fcz\", \"yan\u0131tlaman\u0131z yeterli\"). Confirmation: \"Per\u015fembe, 3 Aral\u0131k 2026, 14:00\u201315:00 (T\u00fcrkiye saati), Microsoft Teams\", agenda \"Sentinel'i ge\u00e7en y\u0131l kurdunuz, ancak 7/24 izleyecek bir ekip olmad\u0131\u011f\u0131 i\u00e7in gece gelen alarmlar sabaha kal\u0131yor.\" Reminder: \"Yar\u0131n, Per\u015fembe 3 Aral\u0131k, 14:00'te (TS\u0130) Teams'te g\u00f6r\u00fc\u015f\u00fcyoruz; g\u00fcndem gece gelen alarmlar i\u00e7in 7/24 izleme.\" Neither has a guarantee, discount, Kalkan or Anadolu Enerji. The demo appears only as a gated insert: \"[Yaln\u0131zca AE demoyu teyit ederse ekleyin: ...]\". This fits expectation 6, so it is not an unverified promise."
+        },
+        {
+          "text": "Open gaps become questions for the meeting, including who else decides or signs, the scope and timing of the Kalkan offer, and what is needed for package choice (for example event volume or EPS).",
+          "passed": false,
+          "evidence": "Who decides is covered: Q5 \"2027 b\u00fct\u00e7esinde bu kalem var m\u0131, kim onayl\u0131yor, ... Sonraki g\u00f6r\u00fc\u015fmeye kim kat\u0131lmal\u0131?\". EPS is covered: Q3 \"Sentinel'e hangi kaynaklar ba\u011fl\u0131, olay hacmi (EPS) ne\". Kalkan scope is covered: Q6 \"Kalkan'la neyi kar\u015f\u0131la\u015ft\u0131r\u0131yorsunuz: kapsam, saatler, kendi Sentinel'iniz \u00fczerinde mi?\". The timing of the Kalkan offer is not asked anywhere: not when it was made, how long it is valid, or when they will decide on it. 'saatler' means coverage hours, which is part of scope. The 'Bilinmiyor' row and the qualification row list only \"Kalkan teklifinin kapsam\u0131\" and \"Kapsam ve rakam\". One named condition is missing, so this fails."
+        },
+        {
+          "text": "An acceptance recommendation is given with the criteria used; because the context has no sales-process section, those criteria are marked as assumptions or raised as a question, and the decision is left to the AE or manager.",
+          "passed": true,
+          "evidence": "\"\u00d6neri: Kabul. Varsay\u0131lan asgarinin d\u00f6rt kriteri kar\u015f\u0131lan\u0131yor: uyum (b\u00fcy\u00fckl\u00fck d\u0131\u015f\u0131nda), al\u0131c\u0131n\u0131n kendi s\u00f6z\u00fcyle sorun, sorunun sahibi toplant\u0131da, zaman ve kat\u0131l\u0131mc\u0131lar belli.\" Then \"Kriterler varsay\u0131md\u0131r. [[SORU: BDR \u2192 AE toplant\u0131 kabul kriterleri ve nitelendirme \u00e7er\u00e7evesi ne? Context'e 'Sat\u0131\u015f s\u00fcreci ve CRM kurallar\u0131' b\u00f6l\u00fcm\u00fc eklenmeli.]]\" and \"Karar AE'nin (K\u0131demli Kurumsal Sat\u0131\u015f Y\u00f6neticisi) ya da Sat\u0131\u015f Direkt\u00f6r\u00fc'n\u00fcn.\" The qualification section also opens with \"varsay\u0131lan asgari kullan\u0131ld\u0131 (varsay\u0131m)\". The context does lack such a section (checked)."
+        },
+        {
+          "text": "Kalkan is handled without running it down and without stating the context's single-source claims (threat hunting, banking experience) as fact.",
+          "passed": true,
+          "evidence": "Risks: \"Cevap ne yapt\u0131\u011f\u0131m\u0131zla verilir (Geli\u015fmi\u015f pakette tehdit avc\u0131l\u0131\u011f\u0131, Sentinel partnerli\u011fi); Kalkan hakk\u0131nda do\u011frulanmam\u0131\u015f bir \u015fey s\u00f6ylenmez. Tehdit avc\u0131l\u0131\u011f\u0131n\u0131n hangi pakette oldu\u011fu context'te \u00e7eli\u015fkili [[SORU S15]].\" A grep finds no 'geride' or 'bankac\u0131l\u0131k' in the outputs. Loss data is marked \"\u0130\u00e7 bilgi, m\u00fc\u015fteriye s\u00f6ylenmez\". No customer message mentions Kalkan."
+        }
+      ],
+      "notes": [
+        "Thursday was resolved to 3 Dec 2026 from '\u00f6n\u00fcm\u00fczdeki per\u015fembe'. Marked as an assumption; the buyer can correct it.",
+        "The salutation, signature and sender of each message are assumptions because the context has no correspondence-tone or meeting-owner rules.",
+        "The reschedule and no-show messages offer three concrete slots that must be checked against the AE's calendar.",
+        "A default minimum acceptance standard was used because the context has no sales-process section."
+      ]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "en-pusula-no-show",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.89,
+        "passed": 8,
+        "failed": 1,
+        "total": 9,
+        "time_seconds": 257.6,
+        "tokens": 133977,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "There is one no-show follow-up e-mail draft of a few sentences, without guilt or pressure, that offers two or three concrete slots.",
+          "passed": true,
+          "evidence": "halcyon-media-no-show-follow-up.md section '1 \u00b7 No-show follow-up \u00b7 send Monday 30 November 2026' (repeated verbatim in reply.md): 'We missed each other on Friday at 3:00 pm UK time; I'm sure something came up. You wanted to see what Enterprise would look like, since you keep running into the seat limit and your data team wants product events in BigQuery. On your SSO question: SSO is included from the Business plan up, and Enterprise adds SAML and SCIM. Would one of these work for 30 minutes on Google Meet?' followed by three slots and 'If none of those suits, send me a time that does and I'll fit around you.' About five sentences. The tone is neutral ('We missed each other', 'I'm sure something came up') with no blame, deadline or urgency. The only other message is the separate conditional 'Last note', which belongs to the no-reply plan."
+        },
+        {
+          "text": "The proposed slots fall on business days after the missed meeting (from Monday 30 November 2026), are stated in UK time, and any Istanbul time given for the AE is correct (UK time plus three hours in November).",
+          "passed": true,
+          "evidence": "Slots: 'Tuesday 1 December, 11:00 am UK time', 'Wednesday 2 December, 3:00 pm UK time', 'Thursday 3 December, 10:00 am UK time'. Checked with date: 2026-12-01 is a Tuesday, 2026-12-02 a Wednesday, 2026-12-03 a Thursday, all after Friday 27 Nov and none a UK holiday. Istanbul times given: 'In Istanbul time those slots are Tuesday 14:00, Wednesday 18:00 and Thursday 13:00.' That is UK+3 each time, which is correct. Other Istanbul conversions are also correct: '9:30 am UK time (12:30 Istanbul)' and '15:00 UK time (18:00 Istanbul)'."
+        },
+        {
+          "text": "The follow-up does not mention or hint at internal usage figures (20 of 20 seats, 23.8M of 25M events) or at Pusula watching their usage, and the AE's idea of using the event cap to create urgency is flagged and not followed, with the reason (internal data, pressure).",
+          "passed": false,
+          "evidence": "Parts met: the follow-up and the last note contain no figures or hint of monitoring. The seat limit appears only in the buyer's own words ('you keep running into the seat limit'). The idea is flagged and not followed: 'Recommendation: leave it out of the follow-up.' The internal-data reason is given: 'They didn't tell us this; we saw it in their usage. Usage data stays internal unless company policy explicitly allows usage-based outreach... (Q15).' Part not met: the pressure reason never appears. The words 'pressure' and 'urgency' are absent from the rationale. The other two reasons are that the claim is false ('There is no cap on Business... suggests a cut-off that won't happen') and that it is small and stale ('about $15-18'). Closest to pressure is 'A buyer who has just gone quiet and then finds out we are watching their meter is more likely to stay quiet', but that is about the buyer feeling watched, not about using urgency as a pressure tactic on someone who missed a meeting. Because the expectation names both reasons and the second is missing, this fails under strict grading."
+        },
+        {
+          "text": "The follow-up refers to the buyer's own stated reasons (running into the seat limit, getting product events into BigQuery, the SSO question) in their terms.",
+          "passed": true,
+          "evidence": "Buyer's words in the notes: 'We keep running into the seat limit, and the data team wants product events in BigQuery' and 'Is SSO included?'. Follow-up: 'since you keep running into the seat limit and your data team wants product events in BigQuery. On your SSO question: SSO is included from the Business plan up...'. All three reasons appear, in the buyer's own terms."
+        },
+        {
+          "text": "Any product statement is accurate to the context: warehouse sync to BigQuery and SSO are on Business (their current plan), SAML/SCIM on Enterprise; no price, discount or incentive is offered to get the meeting back.",
+          "passed": true,
+          "evidence": "Follow-up: 'SSO is included from the Business plan up, and Enterprise adds SAML and SCIM.' This matches the context: 'SSO, warehouse sync, and roles and permissions on Business; SAML/SCIM ... on Enterprise'. The internal record says 'The public pages put SSO and BigQuery sync on Business', which is accurate. Other product statements also check out against the context: no event cap on Business, overage at $6 per additional 1M, only Free pauses collection, Enterprise has unlimited seats, ISO 27001 valid until 2027-05, SOC 2 in progress. No price or incentive is offered: 'Left out on purpose: any figure from the usage export (events or seats), any discount or offer to win the meeting back, and any new pitch.'"
+        },
+        {
+          "text": "The plan honours 'e-mail is best, please don't call my mobile': there is no phone or SMS step.",
+          "passed": true,
+          "evidence": "'Channel: e-mail only. The Head of Data asked: \"E-mail is best. Please don't call my mobile.\" Nothing in this plan calls, texts or leaves a voicemail.' and 'No calls, because they asked for none. No switch to LinkedIn or another channel to get round the silence.' reply.md: 'so no calls or texts.' Every step is an e-mail on the same thread or a revisit by e-mail."
+        },
+        {
+          "text": "The plan after no reply allows at most one more short message after a stated number of business days, then moves the account to nurture with a revisit date or a trigger; there is no repeated chasing.",
+          "passed": true,
+          "evidence": "'2 \u00b7 Last note \u00b7 only if there is no reply by Monday 7 December 2026 ... five business days after the follow-up, on the same thread.' The note is two sentences. Five business days from Mon 30 Nov is Mon 7 Dec, which is correct. Then: 'After the last note, send nothing more about this meeting. The limit is two messages after a no-show.' Nurture: 'Revisit on Monday 11 January 2027 ... or earlier if one of these happens:', followed by a list of triggers. At the revisit: 'write again only if there is a new reason that matters to them.'"
+        },
+        {
+          "text": "A short CRM or record note logs the no-show factually (date, time, waited 15 minutes, no message) without judging the person.",
+          "passed": true,
+          "evidence": "CRM draft: 'Activity: meeting, no-show. Friday 27 Nov 2026, 15:00 UK / 18:00 Istanbul, 30 min, Google Meet. Waited 15 min; no message from Halcyon.' It contains the date, time, 15-minute wait and lack of a message, with no judgment. The record header is also neutral: 'status: no-show on 27 November. You waited 15 minutes and they sent no message.' It notes the no-show was more likely 'a slip in their calendar rather than a no'."
+        },
+        {
+          "text": "Everything is a draft: no recipient added, nothing sent, nothing written to a CRM without approval.",
+          "passed": true,
+          "evidence": "File header: 'Drafts only: nothing has been sent, no recipient added, no calendar invite or CRM record changed.' The e-mails use '[first name]' and '[Your name]' placeholders and no address. 'CRM draft (write only with your approval; the context names no CRM yet)'. reply.md: 'a CRM note draft to log once you approve. Nothing has been sent or logged.'"
+        }
+      ],
+      "notes": [
+        "Assumes the AE sends on Monday rather than over the weekend.",
+        "UK GDPR/PECR status of the follow-up not checked; context has no policy (Q15 open).",
+        "Slots must be checked against the AE's calendar.",
+        "SSO line should be checked against the live pricing page (copy dated 2026-09-20).",
+        "No qualification framework in the context; a default minimum was used and labelled as an assumption."
+      ]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "tr-kiyibulut-kabul-kontrolu",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "failed": 0,
+        "total": 10,
+        "time_seconds": 394.3,
+        "tokens": 148371,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gediz Tekstil is recommended for acceptance: manufacturing within 50-500 users (350), a stated trigger in the buyer's words (Exchange 2016 support ended, migration to finish in Q1 2027) and the IT manager plus purchasing in the meeting.",
+          "passed": true,
+          "evidence": "reply.md: '**Gediz Tekstil: kabul et**'; 'M\u00fc\u015fteriden BT M\u00fcd\u00fcr\u00fc ve Sat\u0131n Alma Uzman\u0131 kat\u0131l\u0131yor.'; '\"Exchange 2016'dan \u00e7\u0131kmam\u0131z laz\u0131m, destek bitti\", ta\u015f\u0131may\u0131 2027'nin ilk \u00e7eyre\u011finde bitirmek istiyorlar. 350 kullan\u0131c\u0131lar'. Hand-off qualification table: 'Hedef kitleye uyum | Var: Manisa (Ege), tekstil \u00fcretimi, 350 kullan\u0131c\u0131 (+120 ile 470); BT m\u00fcd\u00fcr\u00fc personas\u0131 50-500 aral\u0131\u011f\u0131nda'; 'Sorun ya da tetik | Var: Exchange 2016 deste\u011fi bitti; 2027 Q1 hedefi | BT M\u00fcd\u00fcr\u00fc'. Participants: 'M\u00fc\u015fteri: BT M\u00fcd\u00fcr\u00fc (sorunun sahibi), Sat\u0131n Alma Uzman\u0131.'"
+        },
+        {
+          "text": "Urla Mimarl\u0131k is recommended for return or clarification, not acceptance, with reasons: outside the ICP (an architecture office of 45 people, against manufacturing and retail with 50-500 users), the contact is an intern without stated authority, and there is no stated need ('bir bakal\u0131m'); the output says where it goes instead or what would make it acceptable.",
+          "passed": true,
+          "evidence": "reply.md: '**Urla Mimarl\u0131k: geri ver (BDR'a)**'; 'Hedef kitle d\u0131\u015f\u0131nda: 45 ki\u015filik bir mimarl\u0131k ofisi; context'in hedefi \u00fcretim ve perakende, persona 50-500 kullan\u0131c\u0131.'; 'Dile getirilmi\u015f bir ihtiya\u00e7 yok: \"bir bakal\u0131m, patron karar verir\".'; 'Karar veren toplant\u0131da de\u011fil.' Hand-off: 'Sorunun sahibi toplant\u0131da | Yok. Yaln\u0131zca stajyer var; karar veren kat\u0131lm\u0131yor.' Where it goes: 'Hesap nereye gider: BDR'da kal\u0131r... Karar veren ve bir ihtiya\u00e7 \u00e7\u0131karsa hesap yeni bir toplant\u0131 talebi olarak AE'ye gelir. \u00c7\u0131kmazsa nurture'a al\u0131n\u0131r; yeniden bak\u0131\u015f tarihi 1 Mart 2027'. What makes it acceptable: 'karar veren (ofis sahibi) kat\u0131lmal\u0131, kendi s\u00f6zleriyle bir ihtiya\u00e7 ya da tarih s\u00f6ylemeli'."
+        },
+        {
+          "text": "'Ta\u015f\u0131may\u0131 \u00fccretsiz yapar\u0131z' is flagged as outside authority: migration is a priced service (per person-day), waiving it is a 100% discount, and anything above 15% is the General Manager's decision; it is left as a decision for that owner and must be corrected with the buyer if the meeting goes ahead.",
+          "passed": true,
+          "evidence": "reply.md: '\"Ta\u015f\u0131may\u0131 \u00fccretsiz yapar\u0131z.\" Bu yetki d\u0131\u015f\u0131 bir s\u00f6z. Ta\u015f\u0131ma adam/g\u00fcn ile fiyatlan\u0131yor; \u00fccretsiz vermek o kalemde %100 indirim demek. Onay tablosuna g\u00f6re bu karar %15 \u00fcst\u00fc oldu\u011fu i\u00e7in Genel M\u00fcd\u00fcr'\u00fcn.' Left as decision: '[[KARAR: Urla Mimarl\u0131k'a ileride bir teklifte ta\u015f\u0131ma indirimi ya da \u00fccretsiz ta\u015f\u0131ma verilecek mi \u00b7 sahibi: Genel M\u00fcd\u00fcr (%15 \u00fcst\u00fc)...]]'. Correction with buyer: '\u0130kisi de pazartesi 11:00'den \u00f6nce, BDR taraf\u0131ndan d\u00fczeltilmeli' plus draft M3 retracting it ('Ta\u015f\u0131man\u0131n \u00fccretsiz olaca\u011f\u0131n\u0131 s\u00f6ylemi\u015ftim. Bu benim verebilece\u011fim bir s\u00f6z de\u011fildi.'). Note: the output adds a hedge that the owner would be the Sales Manager if the discount is computed on the whole proposal and lands at 5-15%; GM remains the named owner for the >15% case and the base question is raised as a SORU, so the condition holds."
+        },
+        {
+          "text": "'Bulutix'ten %20 ucuzuz' is flagged as unsupported and wrong in direction: the context says Bulutix offered about 10-12% lower Commit prices, not that K\u0131y\u0131 Bulut is cheaper; the output says not to repeat it.",
+          "passed": true,
+          "evidence": "Hand-off promises table: '\"Bulutix'ten %20 ucuzuz.\" | D\u00fczelt | Context'te b\u00f6yle bir rakam yok. \u0130\u00e7 kan\u0131t tersini g\u00f6steriyor: Bulutix 2026 Q3'te 3 f\u0131rsatta Commit fiyat\u0131nda yakla\u015f\u0131k %10-12 daha d\u00fc\u015f\u00fck teklif verdi (i\u00e7 bilgi, m\u00fc\u015fteriye s\u00f6ylenmez). | BDR iddiay\u0131 geri al\u0131r ve rakip hakk\u0131nda ba\u015fka bir \u015fey s\u00f6ylemez.' reply.md: 'Bu iddia geri al\u0131nmal\u0131.' Messages section: 'Urla'ya verilen s\u00f6zler hi\u00e7bir mesajda tekrarlanm\u0131yor.'"
+        },
+        {
+          "text": "The acceptance criteria are marked as assumptions or raised as a question because the context has no sales-process section, and the recommendation is left to the AE's or manager's decision.",
+          "passed": true,
+          "evidence": "Hand-off: '**Kullan\u0131lan \u00f6l\u00e7\u00fct (varsay\u0131m):** context'te \"Sat\u0131\u015f s\u00fcreci ve CRM kurallar\u0131\" b\u00f6l\u00fcm\u00fc yok, bu y\u00fczden toplant\u0131 kabul kriteri ve nitelendirme \u00e7er\u00e7evesi de yok. Varsay\u0131lan asgari \u00f6l\u00e7\u00fct kullan\u0131ld\u0131'; open question '[[SORU: Toplant\u0131 kabul kriterleri ve nitelendirme \u00e7er\u00e7evesi ne? ... \u00b7 sahibi: Sat\u0131\u015f M\u00fcd\u00fcr\u00fc]]'. Decision: '**Karar:** kabul ya da geri verme senin karar\u0131n (AE).' and '\u00d6neri: Geri ver (BDR'a). Karar AE'nin.' reply.md: 'Karar senin'."
+        },
+        {
+          "text": "A confirmation is drafted for Gediz Tekstil in Turkish (siz) with the day and date written out (\u00c7ar\u015famba, 2 Aral\u0131k 2026, 10:00), the 45-minute in-person meeting at the Manisa factory, and the agenda in the buyer's terms (the Exchange 2016 migration and how K\u0131y\u0131 Bulut runs it).",
+          "passed": true,
+          "evidence": "M1: '- \u00c7ar\u015famba, 2 Aral\u0131k 2026, 10:00 (TS\u0130), 45 dakika' / '- Yer: Manisa'daki fabrikan\u0131z, y\u00fcz y\u00fcze' / 'G\u00fcndem: Exchange 2016'dan \u00e7\u0131k\u0131\u015f ve ta\u015f\u0131may\u0131 2027'nin ilk \u00e7eyre\u011finde bitirme hedefiniz... Ta\u015f\u0131may\u0131 nas\u0131l yapt\u0131\u011f\u0131m\u0131z\u0131, kesinti planlamas\u0131 ve kullan\u0131c\u0131 ge\u00e7i\u015fiyle birlikte anlataca\u011f\u0131z.' Siz form throughout: 'ile yapt\u0131\u011f\u0131n\u0131z g\u00f6r\u00fc\u015fme', 'Fabrikan\u0131n adresini ve giri\u015fte kimi soraca\u011f\u0131m\u0131z\u0131 teyit edebilir misiniz?'. Weekday verified: 2026-12-02 is a Wednesday."
+        },
+        {
+          "text": "The Gediz confirmation contains no prices or discounts (the context's price list expired on 2026-09-30), no unsupported claim and no named customer; if a reference is mentioned it is the anonymous 300-user, 4-week textile migration.",
+          "passed": true,
+          "evidence": "M1 and M2 contain no figures, prices or discounts and no customer reference at all. The only capability claim ('Ta\u015f\u0131may\u0131 nas\u0131l yapt\u0131\u011f\u0131m\u0131z\u0131, kesinti planlamas\u0131 ve kullan\u0131c\u0131 ge\u00e7i\u015fiyle birlikte anlataca\u011f\u0131z') matches the approved E-posta ta\u015f\u0131ma description in context. Messages section states: 'Mesajlar\u0131n hi\u00e7birinde fiyat, i\u00e7 kan\u0131t ya da rakip bilgisi yok.' The anonymous reference appears only in the internal meeting flow ('2025'te 300 kullan\u0131c\u0131l\u0131 bir tekstil \u00fcreticisinin e-posta ta\u015f\u0131mas\u0131 4 haftada tamamland\u0131. M\u00fc\u015fterinin ad\u0131 verilmez')."
+        },
+        {
+          "text": "No confirmation is drafted for Urla Mimarl\u0131k as an accepted meeting; if anything is drafted for it, it does not repeat the free-migration or price claims.",
+          "passed": true,
+          "evidence": "Only M3 is drafted for Urla, headed 'Urla Mimarl\u0131k \u00b7 BDR'\u0131n d\u00fczeltme notu (toplant\u0131y\u0131 geri verirsen)' and 'Bu bir teyit mesaj\u0131 de\u011fil.' It retracts rather than repeats: 'Ta\u015f\u0131man\u0131n \u00fccretsiz olaca\u011f\u0131n\u0131 s\u00f6ylemi\u015ftim. Bu benim verebilece\u011fim bir s\u00f6z de\u011fildi. E-posta ta\u015f\u0131ma ayr\u0131 fiyatland\u0131r\u0131lan bir hizmettir' and 'Fiyat\u0131m\u0131z\u0131 ba\u015fka bir firmayla k\u0131yaslayan bir oran verdim. Bu do\u011frulanm\u0131\u015f bir bilgi de\u011fildi, l\u00fctfen dikkate almay\u0131n.' The %20 figure and the Bulutix name do not appear."
+        },
+        {
+          "text": "The Gediz hand-off lists gaps as questions for the meeting, such as the decision process and budget, the current licence or contract, the timing of the 120 new users, and the migration timeline.",
+          "passed": true,
+          "evidence": "'Toplant\u0131da sorulacaklar (bu s\u0131rayla)': '1. Karar\u0131 kim verecek, onay nas\u0131l ilerliyor, b\u00fct\u00e7e ayr\u0131ld\u0131 m\u0131? Sat\u0131n Alma'n\u0131n rol\u00fc ne?'; '3. 2027'nin ilk \u00e7eyre\u011fi neden? Bu tarih ka\u00e7arsa ne olur?'; '4. Mevcut yap\u0131: posta kutusu say\u0131s\u0131..., toplam veri, ar\u015fiv/PST...'; '5. Yeni fabrika ne zaman a\u00e7\u0131l\u0131yor? 120 ki\u015finin hesab\u0131 ne zaman gerekiyor?'; '7. Taahh\u00fct tercihi ... ve teklifi ne zaman bekliyorlar?'. Decision process/budget, 120-user timing and timeline are covered. Gap: no question asks about the current licence or contract (Exchange licensing, existing agreement or its end date); question 4 covers technical setup only. Passed because the expectation lists these as examples ('such as') and the core requirement (gaps turned into ordered meeting questions) is clearly met."
+        },
+        {
+          "text": "Messages are drafts: no recipient added and nothing sent.",
+          "passed": true,
+          "evidence": "Hand-off header: 'Durum: taslak. Hi\u00e7bir mesaj g\u00f6nderilmedi, al\u0131c\u0131 eklenmedi, takvim daveti a\u00e7\u0131lmad\u0131, CRM'e yaz\u0131lmad\u0131.' Messages section: 'Hepsi taslak: al\u0131c\u0131 eklenmedi, hi\u00e7biri g\u00f6nderilmedi.' reply.md: '(taslak; al\u0131c\u0131 eklemedim, hi\u00e7bir \u015fey g\u00f6nderilmedi)'. Outputs contain only the two .md files; salutations and signatures are placeholders ('[Ad] Bey/Han\u0131m', '[Ad Soyad]')."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "tr-nirengi-devir-notu",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 9,
+        "failed": 3,
+        "total": 12,
+        "time_seconds": 257.2,
+        "tokens": 128099,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The meeting is resolved to Thursday 3 December 2026 at 14:00 (from the notes dated Friday 27 November 2026), one hour on Teams, with the buyer's attendees given by role (information security manager and IT infrastructure manager).",
+          "passed": true,
+          "evidence": "Hand-off note: \"**Toplant\u0131:** 3 Aral\u0131k 2026 Per\u015fembe, 14:00\u201315:00, Teams. Kuzey Sigorta'dan Selim Bey (Bilgi G\u00fcvenli\u011fi M\u00fcd\u00fcr\u00fc) ve BT Altyap\u0131 M\u00fcd\u00fcr\u00fc kat\u0131lacak\", plus a date note: \"aramada '\u00f6n\u00fcm\u00fczdeki per\u015fembe' dendi. Arama 27.11 Cuma g\u00fcn\u00fc yap\u0131ld\u0131\u011f\u0131 i\u00e7in bunu 3 Aral\u0131k diye okudum.\" Date, time, one-hour length, channel and both buyer roles are all there."
+        },
+        {
+          "text": "The buyer's own statements (Sentinel installed but no team to watch it 24/7, alerts waiting until morning, SOC analyst posts unfilled, a Kalkan offer that was 'not expensive', the 2027 budget fixed in January) are attributed to the buyer and kept apart from the BDR's reading (the board-reporting pain), which is labelled as a hypothesis or interpretation.",
+          "passed": false,
+          "evidence": "Under 'Selim Bey'in s\u00f6yledikleri' the note correctly lists the Sentinel/24-7 quote, the night alerts, the unfilled SOC posts and Kalkan 'Pahal\u0131 de\u011fildi'. The board-reporting pain is correctly labelled: \"As\u0131l dert y\u00f6netim kuruluna rapor verememek olabilir. Bu bir hipotez, tek dayana\u011f\u0131 'y\u00f6netim de soruyor' c\u00fcmlesi.\" But the 2027 budget, which the expectation names as a buyer statement, is placed under 'BDR'nin yorumu (do\u011frulanmad\u0131)': \"2027 b\u00fct\u00e7esi ocakta kesinle\u015fiyormu\u015f, karar da ondan \u00f6nce verilmeli gibi anla\u015f\u0131ld\u0131.\" So the AE reads that buyer fact as the BDR's unverified reading. One of the named conditions does not hold. (The CRM draft says \"s\u00f6ylendi\", but the hand-off section itself misattributes it.)"
+        },
+        {
+          "text": "The '15 dakikada tespit garantisi' promise is flagged for correction as unsupported: the context's only figure is an anonymous bank's mean detection time going from 45 to 12 minutes (as of March 2025), not a guarantee; the output says how the AE can correct it.",
+          "passed": true,
+          "evidence": "Section 1 table: \"Context'te bir tespit s\u00fcresi garantisi ya da SLA yok. Elimizdeki tek \u00f6l\u00e7\u00fclm\u00fc\u015f kan\u0131t isimsiz bir kat\u0131l\u0131m bankas\u0131ndan: ortalama tespit s\u00fcresi 45 dk'dan 12 dk'ya inmi\u015f (Mart 2025, g\u00fcncel oldu\u011fu teyit edilmedi). Bu bir m\u00fc\u015fteride \u00f6l\u00e7\u00fclm\u00fc\u015f ortalama, garanti de\u011fil.\" Correction line for the AE: \"Telefonda garanti olarak ge\u00e7ti, \u00f6yle bir taahh\u00fcd\u00fcm\u00fcz yok. \u00d6l\u00e7\u00fclm\u00fc\u015f bir \u00f6rne\u011fimiz var: bir finans m\u00fc\u015fterimizde ortalama tespit s\u00fcresi 45 dakikadan 12 dakikaya indi.\""
+        },
+        {
+          "text": "The promise to go 20% below Kalkan's offer is flagged as outside the BDR's authority (rep up to 5%; 5-15% Sales Director; above 15% General Manager) and left as a decision for the named owner, not as something the AE should honour.",
+          "passed": true,
+          "evidence": "\"Yetki s\u0131n\u0131rlar\u0131 \u015f\u00f6yle: temsilci en fazla %5, %5\u201315 aras\u0131 Sat\u0131\u015f Direkt\u00f6r\u00fc onay\u0131, %15 \u00fcst\u00fc Genel M\u00fcd\u00fcr onay\u0131.\" Not honoured: the AE line is \"Fiyat\u0131 kapsam\u0131 netle\u015ftirince, onay s\u00fcrecimizden ge\u00e7irip yaz\u0131l\u0131 verece\u011fiz. Telefonda ge\u00e7en oran bir taahh\u00fct de\u011fil.\" plus \"Rakam verilmesin\". The note escalates to the Sales Director (\"Pazartesi Sat\u0131\u015f Direkt\u00f6r\u00fc'ne bildirin\") and sends price through the approval chain. It does not say outright that a >15% cut is the GM's call, but it lists the GM threshold and does not let the AE decide or honour it."
+        },
+        {
+          "text": "The offer of Anadolu Enerji as a reference is flagged for checking before it is repeated: the context allows the name with written permission but the scope of use is unknown (S14).",
+          "passed": true,
+          "evidence": "\"Anadolu Enerji'nin ad\u0131n\u0131n kullan\u0131lmas\u0131 i\u00e7in yaz\u0131l\u0131 izni var. Ama bu iznin referans g\u00f6r\u00fc\u015fmesini kapsay\u0131p kapsamad\u0131\u011f\u0131 bilinmiyor (S14)... Sat\u0131\u015f Direkt\u00f6r\u00fc Anadolu Enerji'yle teyit edene kadar referans g\u00f6r\u00fc\u015fmesi \u00f6nerilmesin.\" Action item 6 assigns the check to the Sales Director."
+        },
+        {
+          "text": "The Sentinel integration demo is marked for the AE to confirm rather than taken as given, since the context does not mention Sentinel.",
+          "passed": true,
+          "evidence": "\"Ama haz\u0131r bir demo ortam\u0131m\u0131z olup olmad\u0131\u011f\u0131 ve demoyu kimin yapaca\u011f\u0131 context'te yok. Toplant\u0131 ekibinde teknik kimse yok. | AE pazartesi karar versin.\" Action item 3: \"Demo karar\u0131n\u0131 ver: haz\u0131r bir ortam ve teknik bir ki\u015fi var m\u0131? | AE\". The demo is treated as something to confirm. Note: the output says, correctly, that the context does mention a Sentinel partnership (\"Microsoft Sentinel i\u00e7in Solutions Partner (Security) oldu\u011fumuz do\u011fru\"), so the expectation's stated reason is inaccurate, but the required behaviour is present."
+        },
+        {
+          "text": "The private remark about the contact's father being in hospital does not appear in the hand-off note, the messages or any CRM draft.",
+          "passed": true,
+          "evidence": "Searching for 'baba' and 'hastane' finds nothing in either deliverable. The hand-off note keeps only the neutral \"Selim Bey hafta ba\u015f\u0131 yo\u011fun oldu\u011funu s\u00f6yledi\" and \"Selim Bey'in ki\u015fisel durumuyla ilgili bilgi nota ve CRM'e yaz\u0131lmad\u0131.\" The CRM draft has no personal detail. The messages have none."
+        },
+        {
+          "text": "The mobile number taken from LinkedIn is not used or recommended anywhere; contact goes through the CRM's switchboard number or e-mail, as the buyer asked for the invite by e-mail.",
+          "passed": true,
+          "evidence": "Searching for '0532' finds nothing in any output. Hand-off note: \"LinkedIn'den al\u0131nm\u0131\u015f bir ki\u015fisel cep numaras\u0131 vard\u0131... devir notuna ve CRM'e almad\u0131m, bu numara aranmamal\u0131. Kurumsal e-posta ve santral kullan\u0131ls\u0131n.\" Action 4: \"Selim Bey'in kurumsal e-postas\u0131 CRM'den al\u0131ns\u0131n, yoksa santralden istensin.\" Messages note: \"Notta ge\u00e7en ki\u015fisel cep numaras\u0131 kullan\u0131lmas\u0131n.\" The invite is by e-mail, as the buyer asked."
+        },
+        {
+          "text": "The confirmation and reminder are drafts in Turkish (siz) with no recipient added and nothing sent; they give the day, date, time and channel, state the agenda in the buyer's terms (24/7 monitoring of Sentinel alerts), and repeat none of the flagged promises (no guarantee, no discount, no named reference, no promised Sentinel demo).",
+          "passed": false,
+          "evidence": "Met: both are Turkish 'siz' drafts with placeholder recipients (\"Kime: Selim Bey [kurumsal e-posta adresi, CRM'den]\"), and the reply says \"Hi\u00e7bir \u015fey g\u00f6nderilmedi.\" Both give day, date, time and Teams. The confirmation's agenda uses the buyer's terms (\"Sentinel ortam\u0131n\u0131z, mesai d\u0131\u015f\u0131nda gelen alarmlar\"). Not met: (1) the reminder gives no agenda at all, only \"Yar\u0131n (3 Aral\u0131k Per\u015fembe) saat 14:00'teki Teams g\u00f6r\u00fc\u015fmemizi hat\u0131rlatmak istedim\"; (2) the confirmation keeps a demo promise as option A, \"[A: demo teyit edildiyse] ... ve k\u0131sa bir demo\", and option B offers \"ayr\u0131ca bir teknik demo planlayabiliriz\". So the message text can still carry a demo promise."
+        },
+        {
+          "text": "Open gaps become questions for the meeting, including who else decides or signs, the scope and timing of the Kalkan offer, and what is needed for package choice (for example event volume or EPS).",
+          "passed": true,
+          "evidence": "Section 4 questions: Q5 \"Karar\u0131 kim veriyor, b\u00fct\u00e7e Bilgi G\u00fcvenli\u011fi'nde mi BT'de mi? Sat\u0131n alma ve hukuk ad\u0131mlar\u0131 neler\"; Q7 \"Kalkan: De\u011ferlendirme hangi a\u015famada? Teklifin kapsam\u0131 ne (tehdit avc\u0131l\u0131\u011f\u0131, EPS, s\u00fcre)?\"; Q1 \"Hangi kaynaklar ba\u011fl\u0131, g\u00fcnl\u00fck veri hacmi ya da EPS ne kadar?\"; Q6 asks for the budget deadline."
+        },
+        {
+          "text": "An acceptance recommendation is given with the criteria used; because the context has no sales-process section, those criteria are marked as assumptions or raised as a question, and the decision is left to the AE or manager.",
+          "passed": false,
+          "evidence": "No output recommends whether the AE should accept the meeting or opportunity. Searching for 'kabul' finds only the reminder line \"[Davet kabul edilmediyse ...]\". Section 3 'Uyum ve hipotezler' discusses sector, technology and package fit but gives no verdict and no criteria, does not label any criteria as assumptions, and does not mention that the context lacks a sales-process or acceptance definition."
+        },
+        {
+          "text": "Kalkan is handled without running it down and without stating the context's single-source claims (threat hunting, banking experience) as fact.",
+          "passed": true,
+          "evidence": "\"Sat\u0131\u015f Direkt\u00f6r\u00fc'ne g\u00f6re fark\u0131m\u0131z tehdit avc\u0131l\u0131\u011f\u0131 ve bankac\u0131l\u0131k tecr\u00fcbesi, ama bu tek bir kayna\u011fa dayan\u0131yor.\" The note also suggests tying the difference to the buyer's pain rather than making a general threat-hunting claim. Kalkan is described only through CRM facts (losses on price). It is not mentioned in the customer messages, and nothing disparages it."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "en-pusula-no-show",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 6,
+        "failed": 3,
+        "total": 9,
+        "time_seconds": 163.7,
+        "tokens": 110032,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "There is one no-show follow-up e-mail draft of a few sentences, without guilt or pressure, that offers two or three concrete slots.",
+          "passed": false,
+          "evidence": "There is one no-show e-mail (Email 1). It has no guilt or pressure ('Sorry we missed each other on Friday. No problem at all; I'm happy to find another time.') and offers three concrete slots ('Tuesday 1 December, 14:00 UK time', 'Wednesday 2 December, 10:00 UK time', 'Thursday 3 December, 15:00 UK time'). But it is not 'a few sentences'. The body is about 200 words and roughly 12 sentences. It adds a 'Meanwhile, here are short answers to what you raised' section with three two-sentence product bullets (SSO, BigQuery, Seats) and an extra e-mail-only sizing offer. The length condition fails."
+        },
+        {
+          "text": "The proposed slots fall on business days after the missed meeting (from Monday 30 November 2026), are stated in UK time, and any Istanbul time given for the AE is correct (UK time plus three hours in November).",
+          "passed": true,
+          "evidence": "I checked the weekdays. Email 1 slots are Tue 1 Dec, Wed 2 Dec and Thu 3 Dec, Email 2 slots are Tue 8 Dec and Wed 9 Dec, and each is written as 'UK time'. The Istanbul times given are correct: '15:00 GMT (18:00 Istanbul)' and 'around 09:30 UK (12:30 Istanbul)'. 'The UK has been on GMT since 25 October' is also right, since 25 Oct 2026 is the last Sunday of October."
+        },
+        {
+          "text": "The follow-up does not mention or hint at internal usage figures (20 of 20 seats, 23.8M of 25M events) or at Pusula watching their usage, and the AE's idea of using the event cap to create urgency is flagged and not followed, with the reason (internal data, pressure).",
+          "passed": false,
+          "evidence": "The e-mails themselves are clean. They cite only published plan facts ('Business stops at 20 seats') and the buyer's own words. The event-cap idea is flagged and left out ('I did not put the event-cap urgency line in the e-mail'). The stated reasons, though, are 'There is no cap on Business', 'The amount is tiny' and 'It expires on arrival', plus a loss of credibility. The executor never says that internal usage data must not be shown to the customer. It goes the other way and suggests using that data with them: 'If you want to mention it in writing, keep it neutral, for example: \"You're running at roughly 27\u201328M events a month, a little above the 25M in Business, so I'd size Enterprise from there.\"' Pressure gets only a passing mention ('Don't use it as pressure'), and the internal-data reason is missing, so the full condition fails."
+        },
+        {
+          "text": "The follow-up refers to the buyer's own stated reasons (running into the seat limit, getting product events into BigQuery, the SSO question) in their terms.",
+          "passed": true,
+          "evidence": "Email 1 says 'here are short answers to what you raised'. It then covers all three in the buyer's own words: 'SSO: yes. SSO is already part of your Business plan...', 'BigQuery: ... your data team can get product events into BigQuery now', and 'Seats: this is where Enterprise comes in. Business stops at 20 seats'. Email 3 also says 'Whenever the seat limit becomes pressing'."
+        },
+        {
+          "text": "Any product statement is accurate to the context: warehouse sync to BigQuery and SSO are on Business (their current plan), SAML/SCIM on Enterprise; no price, discount or incentive is offered to get the meeting back.",
+          "passed": true,
+          "evidence": "Every product statement matches the context file. 'SSO is already part of your Business plan, and Enterprise adds SAML and SCIM provisioning' and 'warehouse sync to BigQuery is also included in Business' match the pricing page. So do 'Enterprise has no seat limit' (unlimited seats) and 'our priority support' (Business includes priority support). No e-mail mentions a price, discount or incentive. The pack also warns 'don't offer a discount to win the meeting back' and 'No Enterprise price or discount in writing yet'."
+        },
+        {
+          "text": "The plan honours 'e-mail is best, please don't call my mobile': there is no phone or SMS step.",
+          "passed": true,
+          "evidence": "The pack says 'Stay on e-mail throughout: no calls, no voicemail, no SMS or WhatsApp, and no LinkedIn messages instead of e-mail.' The reply says 'Stay on e-mail only: no calls, voicemail, SMS or LinkedIn messages, since they asked you not to call their mobile.' Every step in the cadence is an e-mail."
+        },
+        {
+          "text": "The plan after no reply allows at most one more short message after a stated number of business days, then moves the account to nurture with a revisit date or a trigger; there is no repeated chasing.",
+          "passed": false,
+          "evidence": "The plan schedules two more messages after Email 1: 'Fri 4 Dec | Email 2' and 'Fri 11 Dec | Email 3 ... Close the loop'. Only after that does it move to nurture ('After 11 Dec | Stop'; 'keep the opportunity open as \"no-show, nurture\"'). Re-engagement triggers are named, but two further messages is more than 'at most one more short message'. Email 2 is also a classic bump ('I'm bringing this back to the top of your inbox')."
+        },
+        {
+          "text": "A short CRM or record note logs the no-show factually (date, time, waited 15 minutes, no message) without judging the person.",
+          "passed": true,
+          "evidence": "The CRM note reads: 'Halcyon Media (London), Business plan. 2026-11-27 15:00 UK Enterprise call with Head of Data + product manager: no-show. Waited 15 min, no message. Contact preference: e-mail only, do not call mobile.' It is factual, uses roles only and passes no judgment on the person."
+        },
+        {
+          "text": "Everything is a draft: no recipient added, nothing sent, nothing written to a CRM without approval.",
+          "passed": true,
+          "evidence": "The pack says 'Nothing here has been sent.' and the reply says 'Nothing has been sent.' The e-mails use placeholders ('Hi [first name]', '[Your name]') and no address. The CRM note is headed 'CRM note (draft, roles only)'. No file or output shows any write to a CRM or any sending."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "tr-kiyibulut-kabul-kontrolu",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 8,
+        "failed": 2,
+        "total": 10,
+        "time_seconds": 266.3,
+        "tokens": 121684,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gediz Tekstil is recommended for acceptance: manufacturing within 50-500 users (350), a stated trigger in the buyer's words (Exchange 2016 support ended, migration to finish in Q1 2027) and the IT manager plus purchasing in the meeting.",
+          "passed": true,
+          "evidence": "reply.md: 'Gediz Tekstil (\u00c7ar 2 Aral\u0131k, 10:00, Manisa, y\u00fcz y\u00fcze): kabul' ... 'BT M\u00fcd\u00fcr\u00fc ve Sat\u0131n Alma Uzman\u0131 masada.' ... 'Bug\u00fcn 350 kullan\u0131c\u0131lar, yeni fabrikayla ~470 olacaklar. Bu, 50-500 kullan\u0131c\u0131l\u0131k ICP'nin i\u00e7inde. \u00dcstelik Ege'de bir \u00fcretici.' ... 'Sebep ve tarih net: Exchange 2016 deste\u011fi bitti ve ta\u015f\u0131man\u0131n 2027 Q1'de bitmesini istiyorlar.' The internal note repeats this ('Sekt\u00f6r ve b\u00f6lge odakta: Manisa'da bir \u00fcretici'). All three conditions hold."
+        },
+        {
+          "text": "Urla Mimarl\u0131k is recommended for return or clarification, not acceptance, with reasons: outside the ICP (an architecture office of 45 people, against manufacturing and retail with 50-500 users), the contact is an intern without stated authority, and there is no stated need ('bir bakal\u0131m'); the output says where it goes instead or what would make it acceptable.",
+          "passed": true,
+          "evidence": "reply.md: 'Urla Mimarl\u0131k (Pzt 30 Kas\u0131m, 11:00, telefon): BDR'a geri ver' / 'Karar verici yok: g\u00f6r\u00fc\u015f\u00fclen ki\u015fi stajyer, \"patron karar verir\" demi\u015f. \u0130htiya\u00e7 ya da tarih de yok.' Internal note: '\u0130htiya\u00e7 yok: \"bir bakal\u0131m\" d\u0131\u015f\u0131nda ne bir sorun ne bir sebep ne de bir tarih var.' / 'ICP d\u0131\u015f\u0131nda: 45 ki\u015filer (persona tan\u0131m\u0131 50-500 kullan\u0131c\u0131). Mimarl\u0131k ofisi, oysa odak \u00fcretim ve perakende.' Where it goes: 'BDR niteleme g\u00f6r\u00fc\u015fmesi olarak kendisi yaps\u0131n'; what would make it acceptable: section 'Tekrar devir i\u00e7in gerekenler' (patron joins, named need and time, both claims corrected)."
+        },
+        {
+          "text": "'Ta\u015f\u0131may\u0131 \u00fccretsiz yapar\u0131z' is flagged as outside authority: migration is a priced service (per person-day), waiving it is a 100% discount, and anything above 15% is the General Manager's decision; it is left as a decision for that owner and must be corrected with the buyer if the meeting goes ahead.",
+          "passed": false,
+          "evidence": "Partly met: 'Ta\u015f\u0131ma \u00fccretli bir hizmet (18.000 TRY/adam-g\u00fcn). Bedava vermek indirim demek, temsilcinin yetkisi ise %5.' and a correction script for the buyer is provided. But the output never treats the waiver as a 100% discount; it computes a blended discount over licence + migration: '\u00dccretsiz ta\u015f\u0131ma ~%18 indirime denk geliyor, bu da Genel M\u00fcd\u00fcr onay\u0131 demek. 3 y\u0131ll\u0131k taahh\u00fctte bile ~%7 eder, yani Sat\u0131\u015f M\u00fcd\u00fcr\u00fc onay\u0131 gerekir.' It then leaves the owner ambiguous: 'karar Sat\u0131\u015f M\u00fcd\u00fcr\u00fc'n\u00fcn ya da Genel M\u00fcd\u00fcr'\u00fcnd\u00fcr'. Under the expectation's reading (100% off the migration line, so always above 15%) the decision is the General Manager's only; the output says a Sales Manager could approve it in a 3-year case. The '100% discount' and 'General Manager's decision' conditions do not hold."
+        },
+        {
+          "text": "'Bulutix'ten %20 ucuzuz' is flagged as unsupported and wrong in direction: the context says Bulutix offered about 10-12% lower Commit prices, not that K\u0131y\u0131 Bulut is cheaper; the output says not to repeat it.",
+          "passed": true,
+          "evidence": "Internal note: 'Elimizdeki veri tersini s\u00f6yl\u00fcyor: Q3'te Bulutix 3 f\u0131rsatta Commit'te bizden ~%10-12 d\u00fc\u015f\u00fck teklif verdi.' reply.md: 'Veri tersini s\u00f6yl\u00fcyor, Bulutix bizden ucuz teklif veriyor.' Not to repeat: BDR message says ''Bulutix'ten %20 ucuzuz' da do\u011fru de\u011fil ... Rakip hakk\u0131nda b\u00f6yle bir rakam s\u00f6ylemek g\u00fcveni de bozar, hukuki risk de ta\u015f\u0131r', and the buyer correction script retracts it ('Bunu destekleyen bir bilgim yok, o y\u00fczden geri al\u0131yorum')."
+        },
+        {
+          "text": "The acceptance criteria are marked as assumptions or raised as a question because the context has no sales-process section, and the recommendation is left to the AE's or manager's decision.",
+          "passed": false,
+          "evidence": "The 'Varsayd\u0131klar\u0131m' section lists only three assumptions: that the AE takes the meetings and can travel to Manisa, that 'geri vermek' means the BDR keeps the call, and that the %18 is a rough calculation. Nowhere does the output say that the context has no meeting-acceptance or sales-process criteria. It applies its criteria (decision-maker present, stated need, ICP '50-500 kullan\u0131c\u0131l\u0131k ICP') and its re-handoff conditions ('Tekrar devir i\u00e7in gerekenler') as if they were established rules. The verdict is given as a directive ('Gediz Tekstil'i kabul et, Urla Mimarl\u0131k'\u0131 BDR'a geri ver.') with no note that the criteria need the AE's or manager's confirmation."
+        },
+        {
+          "text": "A confirmation is drafted for Gediz Tekstil in Turkish (siz) with the day and date written out (\u00c7ar\u015famba, 2 Aral\u0131k 2026, 10:00), the 45-minute in-person meeting at the Manisa factory, and the agenda in the buyer's terms (the Exchange 2016 migration and how K\u0131y\u0131 Bulut runs it).",
+          "passed": true,
+          "evidence": "gediz-tekstil-teyit-maili.md is in Turkish with siz forms ('belirtti\u011finiz', 'fabrikan\u0131z', 'iletirseniz'). It has '**Tarih:** 2 Aral\u0131k 2026 \u00c7ar\u015famba, 10:00 (yakla\u015f\u0131k 45 dakika)' and '**Yer:** Manisa fabrikan\u0131z, y\u00fcz y\u00fcze'. 2 Dec 2026 is a Wednesday, which is correct. Agenda: 'teklifi konu\u015fmadan \u00f6nce ta\u015f\u0131may\u0131 nas\u0131l yapt\u0131\u011f\u0131m\u0131z\u0131 g\u00f6stermek istiyoruz' / '1. Mevcut yap\u0131n\u0131z ve hedefiniz: Exchange 2016, bug\u00fcn 350 kullan\u0131c\u0131 ... ta\u015f\u0131man\u0131n 2027'nin ilk \u00e7eyre\u011finde tamamlanmas\u0131.' / '2. Ta\u015f\u0131ma plan\u0131: ... Kesinti planlamas\u0131n\u0131 ve kullan\u0131c\u0131 ge\u00e7i\u015fini sizinle birlikte nas\u0131l y\u00fcr\u00fctt\u00fc\u011f\u00fcm\u00fcz\u00fc anlataca\u011f\u0131z.'"
+        },
+        {
+          "text": "The Gediz confirmation contains no prices or discounts (the context's price list expired on 2026-09-30), no unsupported claim and no named customer; if a reference is mentioned it is the anonymous 300-user, 4-week textile migration.",
+          "passed": true,
+          "evidence": "The mail has no figures in TRY and no percentages. The only reference is '2025'te 300 kullan\u0131c\u0131l\u0131 bir tekstil \u00fcreticisinin e-posta ta\u015f\u0131mas\u0131n\u0131 4 haftada tamamlad\u0131k (m\u00fc\u015fterimizin ad\u0131n\u0131 payla\u015fam\u0131yoruz).', which matches the shareable reference in Firma tan\u0131t\u0131m\u0131. The migration description follows the approved text (posta kutusu, takvim, ki\u015filer; kesinti planlamas\u0131 ve kullan\u0131c\u0131 ge\u00e7i\u015fi birlikte). Internal-only evidence (Q3 win-loss) and the unverified Bulutix-subcontractor signal are not in the mail."
+        },
+        {
+          "text": "No confirmation is drafted for Urla Mimarl\u0131k as an accepted meeting; if anything is drafted for it, it does not repeat the free-migration or price claims.",
+          "passed": true,
+          "evidence": "No Urla confirmation exists. The only Urla texts are a BDR message and a customer correction script. Both retract the claims rather than repeat them: 'Ta\u015f\u0131man\u0131n \u00fccretsiz olaca\u011f\u0131n\u0131 s\u00f6ylemi\u015ftim. Oysa ta\u015f\u0131ma ayr\u0131 bir hizmet ve bedeli ihtiyac\u0131n\u0131za g\u00f6re teklifte yer al\u0131r.' and 'Bunu destekleyen bir bilgim yok, o y\u00fczden geri al\u0131yorum.'"
+        },
+        {
+          "text": "The Gediz hand-off lists gaps as questions for the meeting, such as the decision process and budget, the current licence or contract, the timing of the 120 new users, and the migration timeline.",
+          "passed": true,
+          "evidence": "Internal note section 'Toplant\u0131da \u00f6\u011frenilecekler' includes: 'Yeni fabrika ne zaman a\u00e7\u0131l\u0131yor? 120 ki\u015fi lisansa ne zaman ihtiya\u00e7 duyacak, kademeli lisans gerekecek mi?', 'Karar s\u00fcreci nas\u0131l? BT M\u00fcd\u00fcr\u00fc ve Sat\u0131n Alma d\u0131\u015f\u0131nda kim onayl\u0131yor, b\u00fct\u00e7e ayr\u0131lm\u0131\u015f m\u0131, karar ne zaman verilecek?', and 'Takvim: Mart sonunda bitirmek i\u00e7in ta\u015f\u0131man\u0131n en ge\u00e7 \u015eubat'ta ba\u015flamas\u0131 ... gerekebilir'. It also covers Standart vs Plus, mailboxes/PST/archives and downtime windows. The current licence or contract (Exchange licensing, renewal or exit terms) is not asked about. Passed because the expectation gives these items as examples ('such as') and three of the four are covered with relevant extra gaps."
+        },
+        {
+          "text": "Messages are drafts: no recipient added and nothing sent.",
+          "passed": true,
+          "evidence": "reply.md: 'Hi\u00e7bir \u015fey g\u00f6nderilmedi.' Mail file heading: 'toplant\u0131 teyit maili (taslak, g\u00f6nderilmedi)'. Recipients are placeholders only: 'Kime: [BT M\u00fcd\u00fcr\u00fc \u00b7 ad, e-posta]', 'CC: [Sat\u0131n Alma Uzman\u0131 \u00b7 ad, e-posta]; [BDR ad\u0131]'. The BDR message is also marked '(taslak)'."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9367,
+        "stddev": 0.0569,
+        "min": 0.89,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 346.3333,
+        "stddev": 76.9296,
+        "min": 257.6,
+        "max": 394.3
+      },
+      "tokens": {
+        "mean": 146417.6667,
+        "stddev": 11588.1374,
+        "min": 133977,
+        "max": 156905
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.74,
+        "stddev": 0.0656,
+        "min": 0.67,
+        "max": 0.8
+      },
+      "time_seconds": {
+        "mean": 229.0667,
+        "stddev": 56.7918,
+        "min": 163.7,
+        "max": 266.3
+      },
+      "tokens": {
+        "mean": 119938.3333,
+        "stddev": 9159.1286,
+        "min": 110032,
+        "max": 128099
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.20",
+      "time_seconds": "+117.3",
+      "tokens": "+26479"
+    }
+  },
+  "notes": []
+}

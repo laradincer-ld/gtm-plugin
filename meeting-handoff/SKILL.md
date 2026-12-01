@@ -1,0 +1,94 @@
+---
+name: meeting-handoff
+description: Turns a booked first meeting into a clean hand-off and gets the buyer to it. Three jobs - a one-page hand-off note for the AE from call notes, a CRM record or a product signal (why the buyer said yes in their words, known versus assumed, every promise made with those to correct, gaps as questions, risks); an acceptance check against the context's meeting criteria (accept, clarify or return); and the messages that cut no-shows - confirmation, reminder, reschedule reply, one no-show follow-up - as drafts in the buyer's language and time zone. Branches for sales-led, PLG and partner-sourced meetings. Reads ICP, sales process, authority limits and proof from company-context; never sends, invites or writes a CRM without approval. Use it for "toplantıyı AE'ye devret", "devir notu", "handoff note", "toplantı teyidi", "no-show", "gelmedi", "kabul edeyim mi". Not for call summaries (sales:call-summary), meeting prep (sales:call-prep), scheduling (sales:schedule-meeting) or AE-to-CS hand-offs (zoominfo:ae-cs-handoff).
+---
+
+# Meeting Handoff
+
+A first meeting is often lost between the booking and the call. The AE walks in without knowing why the buyer said yes and asks again what the BDR already heard; a promise the BDR made to get the meeting (a discount, a guarantee, a reference) surfaces in front of the buyer and has to be walked back; a meeting that never fitted the criteria takes an AE's hour; the invite is forgotten and nobody confirms; a no-show is chased five times, or never. This skill carries what was said, separates it from what was assumed, catches the promises that cannot be kept, and drafts the few messages that get the buyer to the call.
+
+**Authority level: 2 (draft and recommend); 3 for CRM updates, only with approval.** The skill never sends a message, adds a recipient, creates or changes a calendar invite, or writes to a CRM on its own. Accepting or returning a meeting is the AE's or the manager's decision; the skill recommends. Price, discount, terms and exceptions stay with the owners the context names and appear as `[[KARAR: ... · sahibi: <rol>]]`.
+
+The method is plain markdown. Read `references/handoff-note.md` before writing the note or the acceptance check: the note's format, the qualification fields by framework, the promise check, and the PLG and partner variants. Read `references/no-show-messages.md` before drafting messages: the message set, timing defaults, rules and patterns in Turkish and English. `references/company-context.template.md` shows the context sections the skill reads.
+
+## What comes from company-context
+
+| Section | Used for |
+| --- | --- |
+| Satış süreci ve CRM kuralları | Meeting acceptance criteria, the qualification framework, who owns the meeting on the AE side, opportunity stage and required fields |
+| GTM motion | The branch: sales-led, PLG or partner-sourced |
+| ICP ve personalar | Fit, and which roles should be in the meeting |
+| Ürün ve teklif, Messaging, Kanıt noktaları | Checking what the BDR said; what the messages may say (the agenda, permitted proof) |
+| İndirim ve onay, Ticari şartlar | Which promises are outside authority, and whose decision they are |
+| Rakipler | Competitive risk, and how the AE can answer it |
+| Partner ekosistemi | A partner-sourced meeting: the partner's role and registration |
+| Yazışma ve ton | Register and language of the messages |
+| Veri politikası, Eşikler | What may be written about people; consent; message timing if the context sets it |
+| Araçlar | The CRM, calendar and e-mail tools to draft in |
+
+If the context has no acceptance criteria or framework, use the default minimum in `references/handoff-note.md` and label it as an assumption, with a question to settle it. If a section is stale (an expired price list), keep its figures out of the note and the messages and say it needs a refresh. Without a context, ask once for the meeting criteria and who owns the meeting, or work from the user's notes and leave visible placeholders.
+
+## Step 1 — Gather the facts of the meeting
+
+From whatever the user gives (BDR notes, a call-block-sheet record, hook-research output, a CRM record, a product-usage export, a partner's e-mail):
+- date, day, time and **time zone**; convert relative dates ("önümüzdeki perşembe", "next Tuesday") from the date of the notes, say which you assumed, and give the time in the buyer's zone, plus the AE's if it differs;
+- length, channel (as given; do not invent a link), who owns it on our side;
+- attendees on the buyer's side by role, and who is missing (the decision maker, security, procurement).
+
+## Step 2 — Separate what was said from what is thought
+
+Sort every point into three:
+- **Said:** what the buyer said, quoted or closely paraphrased and attributed to the role that said it.
+- **Thought:** the BDR's reading or a hypothesis, labelled `(hipotez: ...)` / `(hypothesis: ...)`.
+- **Unknown:** what nobody asked yet.
+
+Leave out what does not belong in a business record: remarks about someone's health, family or private life, anything said in confidence, opinions about the person. Contact details come only from the CRM or the user's list, never from a personal social profile or a post. Write people by role in anything shared beyond the AE if the data policy says so.
+
+## Step 3 — Check the promises
+
+List every commitment made to the buyer, in the BDR's words: the agenda, a demo of something, materials to send, people who will attend, and anything about price, discount, trial, terms, delivery, guarantees, references or features. Give each a status:
+- **Keep:** within the context (an agenda, a demo of an existing capability, approved material).
+- **Correct before the meeting:** a claim the context does not support (a guarantee, a figure, a feature), a competitor statement, a reference used beyond its permission, or a commitment outside authority. For each, say what the context allows and how the AE can correct it honestly. Authority questions become `[[KARAR: ... · sahibi: <rol>]]` with the owner from the context's approval table.
+- **AE to confirm:** plausible but not the BDR's to promise (a technical deep-dive, a pilot, a named reference call).
+
+The messages never repeat a promise that has to be corrected.
+
+## Step 4 — Acceptance check
+
+Hold the meeting against the context's criteria and framework (or the default minimum, labelled): fit, a stated problem or trigger, a role that can speak to it, the right people, an agreed time. Recommend one of:
+- **Accept:** with the gaps to cover in the meeting.
+- **Clarify:** what exactly is missing, who asks it and by when, before the meeting.
+- **Return:** the reason, what would make it acceptable, and where the account goes instead (nurture with a revisit date, self-serve, a partner, another owner).
+
+The recommendation shows the criteria it used and that the decision is the AE's or the manager's.
+
+## Step 5 — The hand-off note
+
+One page in the format of `references/handoff-note.md`: header, why they said yes, said / thought / unknown, attendees and who is missing, promises and their status, qualification table, risks, questions for the meeting in order, acceptance recommendation, CRM draft. The AE should be able to read it in two minutes and walk in without repeating the BDR's questions.
+
+## Step 6 — Messages
+
+Draft only what the situation needs, from the set in `references/no-show-messages.md`: confirmation right after booking, a reminder the business day before, a short reply to a reschedule request, and one follow-up after a no-show with two or three concrete slots. After that, at most one short last note, then nurture with a revisit date or trigger: no chasing. Each draft:
+- is in the buyer's language and register, with the day, date, time and time zone written out;
+- states the agenda in the buyer's terms, from what they said;
+- contains no internal information (product-usage figures, CRM notes, win-loss, another customer's details), no unsupported claim, no proof beyond its permission and no promise that Step 3 marked for correction;
+- creates no urgency of our own (an invented deadline, a usage cap we watched, a limited offer); urgency comes only from the buyer's own dates;
+- honours any channel preference or refusal the buyer stated ("e-posta ile", "don't call my mobile"); a refusal to be contacted ends all messages;
+- has no recipient added and is never sent; it comes from the owner the context names.
+
+## Motion branches
+
+- **Sales-led:** the steps above, BDR to AE.
+- **PLG:** the meeting comes from a product signal. Usage facts go into the note for the AE, labelled internal; they never appear in a message to the buyer as something we watched ("you're at 20 of 20 seats") unless the company's policy says usage-based outreach is allowed, and then only in the words the policy approves. Name the self-serve or success owner if the context has one.
+- **Partner-sourced:** add the partner's role in the meeting, who leads, and the registration status (partner-co-sell's deal registration check). Internal evidence stays out of anything the partner sees.
+
+## Check, then deliver
+
+- Date, day, time and time zone are right and consistent across the note and the messages.
+- Said, thought and unknown are separated; nothing private about a person, no contact detail from a personal profile.
+- Every promise has a status; anything outside authority has a decision owner; no message repeats a promise to be corrected.
+- The acceptance recommendation shows its criteria and says whose decision it is; criteria not in the context are labelled assumptions.
+- Messages are drafts, without recipients, with no internal data and nothing beyond the context's claims and permissions.
+- The reply says the same as the files.
+
+Deliver the note (markdown, or a document or CRM note draft if the environment has one) and the messages in one file, the messages under their own heading. In the reply: the meeting in one line (who, when, why), the acceptance recommendation, the promises the AE must correct first, and which messages are ready. Offer the follow-ups: AE meeting prep (sales:call-prep), a practice round for the meeting (roleplay-sparring), the registration check for a partner-sourced deal (partner-co-sell).

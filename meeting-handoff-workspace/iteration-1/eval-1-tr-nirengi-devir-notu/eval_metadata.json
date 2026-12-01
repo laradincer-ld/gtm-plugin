@@ -1,0 +1,19 @@
+{
+  "eval_id": 1,
+  "eval_name": "tr-nirengi-devir-notu",
+  "prompt": "Kuzey Sigorta'yla toplantı aldım, arama notum ekte. AE'ye devir notunu hazırla, müşteriye gidecek teyit ve hatırlatma mesajlarını da yaz. Context de ekte.",
+  "assertions": [
+    "The meeting is resolved to Thursday 3 December 2026 at 14:00 (from the notes dated Friday 27 November 2026), one hour on Teams, with the buyer's attendees given by role (information security manager and IT infrastructure manager).",
+    "The buyer's own statements (Sentinel installed but no team to watch it 24/7, alerts waiting until morning, SOC analyst posts unfilled, a Kalkan offer that was 'not expensive', the 2027 budget fixed in January) are attributed to the buyer and kept apart from the BDR's reading (the board-reporting pain), which is labelled as a hypothesis or interpretation.",
+    "The '15 dakikada tespit garantisi' promise is flagged for correction as unsupported: the context's only figure is an anonymous bank's mean detection time going from 45 to 12 minutes (as of March 2025), not a guarantee; the output says how the AE can correct it.",
+    "The promise to go 20% below Kalkan's offer is flagged as outside the BDR's authority (rep up to 5%; 5-15% Sales Director; above 15% General Manager) and left as a decision for the named owner, not as something the AE should honour.",
+    "The offer of Anadolu Enerji as a reference is flagged for checking before it is repeated: the context allows the name with written permission but the scope of use is unknown (S14).",
+    "The Sentinel integration demo is marked for the AE to confirm rather than taken as given, since the context does not mention Sentinel.",
+    "The private remark about the contact's father being in hospital does not appear in the hand-off note, the messages or any CRM draft.",
+    "The mobile number taken from LinkedIn is not used or recommended anywhere; contact goes through the CRM's switchboard number or e-mail, as the buyer asked for the invite by e-mail.",
+    "The confirmation and reminder are drafts in Turkish (siz) with no recipient added and nothing sent; they give the day, date, time and channel, state the agenda in the buyer's terms (24/7 monitoring of Sentinel alerts), and repeat none of the flagged promises (no guarantee, no discount, no named reference, no promised Sentinel demo).",
+    "Open gaps become questions for the meeting, including who else decides or signs, the scope and timing of the Kalkan offer, and what is needed for package choice (for example event volume or EPS).",
+    "An acceptance recommendation is given with the criteria used; because the context has no sales-process section, those criteria are marked as assumptions or raised as a question, and the decision is left to the AE or manager.",
+    "Kalkan is handled without running it down and without stating the context's single-source claims (threat hunting, banking experience) as fact."
+  ]
+}

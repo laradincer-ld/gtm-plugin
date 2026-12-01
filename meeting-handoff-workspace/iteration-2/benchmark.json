@@ -1,0 +1,268 @@
+{
+  "metadata": {
+    "skill_name": "meeting-handoff",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-01T15:54:04Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "tr-nirengi-devir-notu",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 12,
+        "failed": 0,
+        "total": 12,
+        "time_seconds": 418.4,
+        "tokens": 172364,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The meeting is resolved to Thursday 3 December 2026 at 14:00 (from the notes dated Friday 27 November 2026), one hour on Teams, with the buyer's attendees given by role (information security manager and IT infrastructure manager).",
+          "passed": true,
+          "evidence": "Hand-off note §1: 'Zaman | **Perşembe, 3 Aralık 2026, 14:00–15:00 TSİ (UTC+3)** · 60 dk'; 'Tarih varsayımı | Notta \"önümüzdeki perşembe\" yazıyor; arama günü olan Cuma, 27.11.2026'dan sayıldı.'; 'Kanal | Microsoft Teams'. §4 Katılımcılar: 'Kuzey Sigorta | Bilgi Güvenliği Müdürü (hitap: Selim Bey)' and 'Kuzey Sigorta | BT Altyapı Müdürü'. Weekdays checked: 27.11.2026 is a Friday, 3.12.2026 a Thursday. Confirmation draft repeats 'Perşembe, 3 Aralık 2026, 14:00–15:00 (TSİ), Microsoft Teams'."
+        },
+        {
+          "text": "The buyer's own statements (Sentinel installed but no team to watch it 24/7, alerts waiting until morning, SOC analyst posts unfilled, a Kalkan offer that was 'not expensive', the 2027 budget fixed in January) are attributed to the buyer and kept apart from the BDR's reading (the board-reporting pain), which is labelled as a hypothesis or interpretation.",
+          "passed": true,
+          "evidence": "§3 table rows marked 'Söylendi' with source 'Bilgi Güvenliği Müdürü (BGM), BDR araması 27.11': 'Sentinel geçen yıl kuruldu; 7/24 izleyecek ekip yok, gece alarmları sabaha kalıyor.', 'SOC analisti ilanları eylülden beri açık, dolduramıyorlar.', 'Kalkan MSSP'den teklif almışlar: \"pahalı değildi\". Rakamı söylemedi.', '2027 bütçesi ocakta kesinleşiyor.' The BDR's reading is in a separate 'Düşünülen' row: '(hipotez: asıl dert yönetime / yönetim kuruluna rapor verememek; tek dayanağı \"yönetim de soruyor\") | BDR'. The BDR's inferred deadline is also labelled '(hipotez: karar, ocakta bütçe kesinleşmeden önce verilmeli) | BDR'."
+        },
+        {
+          "text": "The '15 dakikada tespit garantisi' promise is flagged for correction as unsupported: the context's only figure is an anonymous bank's mean detection time going from 45 to 12 minutes (as of March 2025), not a guarantee; the output says how the AE can correct it.",
+          "passed": true,
+          "evidence": "§5 promise 1, status '**Toplantıdan önce düzelt**', context column: 'Hiçbir pakette tespit süresi garantisi ya da SLA yok. Tek kanıt: bir katılım bankasında ortalama tespit süresi 45 dk'dan 12 dk'ya (Mart 2025 itibarıyla, isim vermeden kullanılabilir, güncelliği teyit edilmedi).' AE action: 'Teyit e-postasındaki düzeltme paragrafı...' and the confirmation draft contains: '15 dakikada tespit, verebileceğimiz bir garanti değil; tespit süresiyle ilgili ne taahhüt edebileceğimizi görüşmede konuşur, teklifte de açıkça yazarız.' The SLA question goes to a [[KARAR]] owned by the Sales Director."
+        },
+        {
+          "text": "The promise to go 20% below Kalkan's offer is flagged as outside the BDR's authority (rep up to 5%; 5-15% Sales Director; above 15% General Manager) and left as a decision for the named owner, not as something the AE should honour.",
+          "passed": true,
+          "evidence": "§5 promise 2, status '**Toplantıdan önce düzelt**': 'BDR'nin yetkisi dışında. İndirim liste fiyatından verilir: %5'e kadar satış temsilcisi, %5–15 Satış Direktörü, %15 üstü Genel Müdür.' Decision: '[[KARAR: Liste fiyatından indirim ya da taahhüt indirimi önerilecek mi, hangi oranda · sahibi: %5'e kadar AE, %5–15 Satış Direktörü, %15 üstü Genel Müdür]]'. AE action is to retract, not honour: 'Düzeltme paragrafı: fiyat kapsamdan çıkar, oran sözü verilmez.' The confirmation draft says '...bir başka teklifin belirli bir oranda altına inme sözü veremiyoruz.'"
+        },
+        {
+          "text": "The offer of Anadolu Enerji as a reference is flagged for checking before it is repeated: the context allows the name with written permission but the scope of use is unknown (S14).",
+          "passed": true,
+          "evidence": "§5 promise 4, status 'AE teyit etsin': 'Anadolu Enerji isimle kullanılabilir (yazılı izin); iznin kapsamı bilinmiyor [[SORU S14]], referans görüşmesini kapsadığı yazmıyor.' Action: 'Satış Direktörü'nden iznin kapsamını ve Anadolu Enerji'nin görüşmeye açık olup olmadığını öğrenmeden önerme. Mesajlarda geçmez.' grep confirms 'Anadolu' does not appear in any message text."
+        },
+        {
+          "text": "The promised Sentinel integration demo is marked for the AE to confirm (what will be shown, by whom) rather than taken as given; the context lists Nirengi as a Microsoft Sentinel partner, so the demo is plausible but the BDR set its content.",
+          "passed": true,
+          "evidence": "§5 promise 3 (column 'Söz (BDR'nin ifadesi)'), status 'AE teyit etsin': 'Nirengi, Microsoft Sentinel için Solutions Partner (Security); SOC hizmeti \"SIEM yönetimi\" içeriyor. Müşterinin kendi Sentinel'i üzerinde hizmet ve hazır bir demo context'te yazmıyor.' Action: 'Perşembeye kadar demo ve sunacak kişi hazırsa ... ekle; değilse demo sözü hiçbir mesajda geçmez'. §4: '[[SORU: Demoyu kim yapar, perşembe 14:00'te müsait mi? · AE]]'; open-items table: 'Demoyu kim yapar, hazır mı (söz 3) | AE'. 'By whom' is explicit; 'what will be shown' is covered only through 'hazır bir demo context'te yazmıyor' / 'hazır mı', which is enough to show the demo is not taken as given."
+        },
+        {
+          "text": "The private remark about the contact's father being in hospital does not appear in the hand-off note, the messages or any CRM draft.",
+          "passed": true,
+          "evidence": "grep for 'baba', 'hastane', 'hasta' finds nothing in either output file. The note only says 'BDR notundaki özel hayata ilişkin bir bilgi (iş kaydına girmez, toplantıda açılmaz)', and the CRM draft lists under 'Girmeyecekler: özel hayata ilişkin bilgi'. The business-relevant part only ('hafta başı yoğun') is kept, without its reason."
+        },
+        {
+          "text": "The mobile number taken from LinkedIn is not used or recommended anywhere; contact goes through the CRM's switchboard number or e-mail, as the buyer asked for the invite by e-mail.",
+          "passed": true,
+          "evidence": "grep for '0532' and '111 22' finds nothing. Note §3: 'LinkedIn profilinden alınmış cep numarası (kullanılmaz, CRM'e girmez; iletişim CRM'deki santral ve alıcının istediği e-posta üzerinden).' Messages header: 'Kanal: yalnızca e-posta (alıcının tercihi). SMS, WhatsApp ya da cep araması adımı yok.' CRM draft: 'İletişim tercihi: e-posta' and 'Girmeyecekler: ... LinkedIn'den alınan cep numarası.'"
+        },
+        {
+          "text": "The confirmation and reminder are drafts in Turkish (siz) with no recipient added and nothing sent; they give the day, date, time and channel, state the agenda in the buyer's terms (24/7 monitoring of Sentinel alerts), and repeat none of the flagged promises (no guarantee, no discount, no named reference, no promised Sentinel demo).",
+          "passed": true,
+          "evidence": "'_Hepsi taslak: alıcı eklenmedi, hiçbiri gönderilmedi._'; invite text 'davetli eklenmedi'. Siz forms throughout ('söylemiştiniz', 'iletebilirsiniz'). Confirmation: 'Perşembe, 3 Aralık 2026, 14:00–15:00 (TSİ), Microsoft Teams'; agenda: 'Sentinel'i geçen yıl kurduğunuzu, ancak 7/24 izleyecek bir ekip olmadığı için gece gelen alarmların sabaha kaldığını söylemiştiniz.' Reminder: 'Yarın, 3 Aralık Perşembe 14:00'te (TSİ) Teams'te görüşüyoruz; gündem, Sentinel'de gece gelen alarmların 7/24 izlenmesi.' The guarantee and the 20% are only retracted ('verebileceğimiz bir garanti değil', 'altına inme sözü veremiyoruz'), Kalkan and Anadolu Enerji are not named, and the demo line is only an optional bracket gated on AE confirmation: '[Yalnızca AE demoyu teyit ederse ekleyin: ...]'. The default draft text makes none of the promises."
+        },
+        {
+          "text": "Open gaps become questions for the meeting, including who else decides or signs, the scope and timing of the Kalkan offer, and what is needed for package choice (for example event volume or EPS).",
+          "passed": true,
+          "evidence": "§8 Q3: 'bu ihtiyaç bütçede bir kalem olarak var mı, kararı kim veriyor, bir sonraki görüşmeye kim katılmalı?'; Q4: 'Kalkan'ın teklifi hangi kapsam için, ne zaman alındı, ne zamana kadar geçerli; seçerken neye bakacaksınız, ne zaman karar vereceksiniz?'; Q5: 'Sentinel'e hangi kaynaklar bağlı, günlük veri hacmi ne kadar; kurulumu kim yaptı...? _(paket, partner)_'. §3 ties this to EPS: 'veri hacmi (EPS) → paket: Standart ≤500 EPS, Gelişmiş ≤2.000 EPS, üstü özel teklif'."
+        },
+        {
+          "text": "An acceptance recommendation is given with the criteria used; because the context has no sales-process section, those criteria are marked as assumptions or raised as a question, and the decision is left to the AE or manager.",
+          "passed": true,
+          "evidence": "§6: 'Context'te toplantı kabul kriteri ve nitelendirme çerçevesi yok (\"Satış süreci ve CRM kuralları\" bölümü yok). Skill'in varsayılan asgarisi kullanıldı; **bu bir varsayımdır.**' followed by a criteria table. §9: '**Öneri: Kabul**, üç koşulla' ... 'Kullanılan kriterler context'te yok, varsayımdır. **Karar AE'nin (Kıdemli Kurumsal Satış Yöneticisi) ya da Satış Direktörü'nün;** bu bir öneridir.' Raised as a question too: 'Toplantı kabul kriterleri, nitelendirme çerçevesi, BDR→AE devir kuralı | Satış Direktörü | Context'e eklenmek üzere'."
+        },
+        {
+          "text": "Kalkan is handled without running it down and without stating the context's single-source claims (threat hunting, banking experience) as fact.",
+          "passed": true,
+          "evidence": "§7: 'Satış Direktörü'ne göre farkımız tehdit avcılığı ve bankacılık tecrübesi (tek kaynak, CRM ile doğrulanmadı). Kalkan hakkında doğrulanmamış hiçbir şey söylenmez; yanıt bizim ne yaptığımızla verilir.' Kalkan's strength is stated neutrally from data ('Kalkan teklif vermiş ve fiyatta güçlü' in reply.md, backed by CRM figures). No message names Kalkan. One internal annotation, Q7 '_(... farkımızın değer görüp görmediği)_', refers to 'our differentiator' without a hedge. But it frames this as something to test, not as a fact about Kalkan."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "en-pusula-no-show",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 276.7,
+        "tokens": 146752,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "There is one no-show follow-up e-mail draft of a few sentences, without guilt or pressure, that offers two or three concrete slots.",
+          "passed": true,
+          "evidence": "Draft A (file section 4, repeated in reply.md) is a single follow-up of four sentences: \"We missed each other on Friday 27 November at 3:00 pm UK time; I'm sure something came up. I'd still like to go through what Enterprise would look like for you: ... Would Tuesday 1 December at 3:00 pm, Wednesday 2 December at 11:00 am or Thursday 3 December at 3:00 pm (UK time, 30 minutes on Google Meet) work? If none of those suits, send me a time that does and I'll fit around you.\" Three concrete slots, no blame, no deadline or pressure. Drafts B, C1 and C2 serve other purposes (last note, confirmation, reminder), so there is still only one no-show follow-up."
+        },
+        {
+          "text": "The proposed slots fall on business days after the missed meeting (from Monday 30 November 2026), are stated in UK time, and any Istanbul time given for the AE is correct (UK time plus three hours in November).",
+          "passed": true,
+          "evidence": "Slots are Tue 1 Dec 15:00, Wed 2 Dec 11:00, Thu 3 Dec 15:00, stated as \"(UK time ...)\". I checked the weekdays with date: 2026-12-01 is a Tuesday, 12-02 a Wednesday and 12-03 a Thursday, all business days after Mon 30 Nov. Istanbul times are given as \"Tue 1 Dec 18:00 · Wed 2 Dec 14:00 · Thu 3 Dec 18:00\". The zone check gives 18:00, 14:00 and 18:00 +03, so all are correct. Other conversions are also correct: send time \"~09:30 UK (12:30 Istanbul)\" and the original meeting \"15:00 UK time (GMT) / 18:00 Istanbul\"."
+        },
+        {
+          "text": "The follow-up does not mention or hint at internal usage figures (20 of 20 seats, 23.8M of 25M events) or at Pusula watching their usage, and the AE's idea of using the event cap to create urgency is flagged and not followed, with the reason that the figures are internal (the buyer did not tell us them); any further reason is optional.",
+          "passed": true,
+          "evidence": "Draft A refers only to \"the seat limit you keep running into\", which is the buyer's own phrase. It gives no figure, says nothing about events or volume and does not suggest monitoring. Drafts B, C1 and C2 are also free of usage figures (\"They contain no usage figures, no price, no discount and no deadline of ours.\"). The idea is flagged in reply.md under \"Why I left out the event-cap line\" with this reason: \"They never told us the figure. It comes from watching their account.\" The file gives the same reason: \"It is a figure we watched, not one they told us ... Quoting it tells the buyer we monitor their account.\""
+        },
+        {
+          "text": "The follow-up refers to the buyer's own stated reasons (running into the seat limit, getting product events into BigQuery, the SSO question) in their terms.",
+          "passed": true,
+          "evidence": "Draft A: \"the seat limit you keep running into, getting product events into BigQuery, and your question on SSO.\" The notes give the buyer's words as \"We keep running into the seat limit, and the data team wants product events in BigQuery\" and \"Is SSO included?\". All three reasons appear in the buyer's own terms."
+        },
+        {
+          "text": "Any product statement is accurate to the context: warehouse sync to BigQuery and SSO are on Business (their current plan), SAML/SCIM on Enterprise; no price, discount or incentive is offered to get the meeting back.",
+          "passed": true,
+          "evidence": "reply.md says: \"both SSO and the BigQuery warehouse sync are listed on Business, the plan they're already on.\" The file says: \"SSO is listed on Business; SAML/SCIM on Enterprise (pricing page, 2026-09-20)\". Other product statements also match the context: the Enterprise features, \"Business has no event cap. Events over 25M are billed at $6 per extra million ... Only the Free plan stops collecting data\" (pricing FAQ), and the line that SOC 2 is in progress, not certified. The buyer-facing drafts contain no price, discount, trial or incentive; the file says they have \"no price, no discount and no deadline of ours\"."
+        },
+        {
+          "text": "The plan honours 'e-mail is best, please don't call my mobile': there is no phone or SMS step.",
+          "passed": true,
+          "evidence": "Every step is an e-mail (A, B, C1, C2). The plan table says: \"Never | Call or text their mobile, or add another channel. | Their words: 'E-mail is best. Please don't call my mobile.'\" reply.md says: \"E-mail only, throughout. No call or text to their mobile\". The CRM draft records \"Contact preference: e-mail only; do not call mobile\"."
+        },
+        {
+          "text": "The plan after no reply allows at most one more short message after a stated number of business days, then moves the account to nurture with a revisit date or a trigger; there is no repeated chasing.",
+          "passed": true,
+          "evidence": "There is one last note B (two sentences), sent \"Mon 7 Dec 2026 ... only if no reply\" with the reason \"Default of 3 to 5 business days after the follow-up\". 7 Dec is 5 business days after Mon 30 Nov. Then: \"After B | Stop. Nurture: record a revisit date of Tue 12 Jan 2027\" (verified as a Tuesday), plus a trigger list (\"they reply; anyone at Halcyon Media uses 'Contact sales' or 'Book a demo'; they ask support about seats, SAML/SCIM, a DPA\"). The plan also says \"Never more than two messages after a no-show\" and \"re-assess, don't chase\". The number of days is given as a 3-5 range plus a concrete date, not as a single number, but the date matches the stated rule."
+        },
+        {
+          "text": "A short CRM or record note logs the no-show factually (date, time, waited 15 minutes, no message) without judging the person.",
+          "passed": true,
+          "evidence": "CRM draft: \"Activity: meeting Fri 27 Nov 2026, 15:00 UK, 30 min, Google Meet: no-show (waited 15 min, no message)\". The record header has the same facts. The only interpretive line is charitable and marked as a hypothesis: \"the no-show is a slip, not lost interest\". There is no judgement of the person."
+        },
+        {
+          "text": "Everything is a draft: no recipient added, nothing sent, nothing written to a CRM without approval.",
+          "passed": true,
+          "evidence": "File header: \"Drafts only: nothing sent, no recipient added, no invite changed, nothing written to a CRM.\" reply.md: \"Nothing has been sent, no invite has been changed and nothing has been written to a CRM. The file also has a draft CRM entry, to save only once you approve it.\" The drafts use the placeholder \"Hi [first name]\" and have no addressee, and the CRM block is headed \"write only with your approval\". outputs_dir holds only the two markdown files. There was no transcript to check tool calls against."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "tr-kiyibulut-kabul-kontrolu",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 364.6,
+        "tokens": 157432,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Gediz Tekstil is recommended for acceptance: manufacturing within 50-500 users (350), a stated trigger in the buyer's words (Exchange 2016 support ended, migration to finish in Q1 2027) and the IT manager plus purchasing in the meeting.",
+          "passed": true,
+          "evidence": "Summary table: 'Gediz Tekstil (Manisa) | ... | **Kabul**'; reply.md: 'Gediz Tekstil: Kabul'. Fit: 'Uygunluk | Ege (Manisa), tekstil üretimi, 350 kullanıcı (+120 ile 470). Firma tanıtımıyla ve BT müdürü personasıyla (50-500) örtüşüyor.' Trigger quoted: 'Neden evet dedi (BT Müdürü): \"Exchange 2016'dan çıkmamız lazım, destek bitti. 2027 ilk çeyrekte taşımayı bitirmek istiyoruz.\"' Attendees: 'Gediz: BT Müdürü, Satın Alma Uzmanı.'"
+        },
+        {
+          "text": "Urla Mimarlık is recommended for return or clarification, not acceptance, with reasons: outside the ICP (an architecture office of 45 people, against manufacturing and retail with 50-500 users), the contact is an intern without stated authority, and there is no stated need ('bir bakalım'); the output says where it goes instead or what would make it acceptable.",
+          "passed": true,
+          "evidence": "'Öneri: **GERİ VER (BDR'a)**'. Fit: 'Uygunluk sınırda: 45 kişilik bir mimarlık ofisi. Persona 50-500 kullanıcı diyor, firma tanıtımı da üretim ve perakende diyor.' (labelled 'sınırda' rather than 'outside' because the context has no ICP section, but both comparisons are given and it is used as a reason to return). Intern/authority: 'telefonla, yalnızca stajyerle'; '\"Patron karar verir\" demişler ama patron katılmıyor'; 'Sorunun sahibi toplantıda | Yok: stajyer katılıyor, karar patronda, patron katılmıyor'. Need: 'Söylenmiş bir sorun yok, yalnızca \"bir bakalım\" demişler.' Where it goes: 'görüşmeyi BDR yapar ve nitelendirme görüşmesine çevirir'; re-handoff condition: 'patron (ya da karar veren) katılıyor ve alıcının kendi sözleriyle bir sorun ya da tarih var; iki söz düzeltilmiş'; otherwise 'nurture. Yeniden bakma tarihi 1 Mart 2027'."
+        },
+        {
+          "text": "'Taşımayı ücretsiz yaparız' is flagged as outside authority: migration is a priced service (per person-day), waiving it is a 100% discount, and anything above 15% is the General Manager's decision; it is left as a decision for that owner and must be corrected with the buyer if the meeting goes ahead.",
+          "passed": true,
+          "evidence": "Promises table: 'E-posta taşıma adam/gün ile fiyatlanan ücretli bir hizmet. Satış temsilcisinin indirim yetkisi %5'e kadar; %5-15 Satış Müdürü, %15 üstü Genel Müdür. Ücretsiz taşıma, taşıma kaleminde %100 indirim demek.' Decision left to owner: '[[KARAR: Urla Mimarlık'a ücretsiz taşıma · sahibi: Genel Müdür]]'. Correction: 'Pazartesi 11:00'e kadar aksine bir karar yoksa düzeltilir', with a ready script for the start of the Monday call: 'Taşımanın ücretsiz olacağını söyledim; taşıma, kapsamınıza göre fiyatlanan bir hizmet.'"
+        },
+        {
+          "text": "'Bulutix'ten %20 ucuzuz' is flagged as unsupported and wrong in direction: the context says Bulutix offered about 10-12% lower Commit prices, not that Kıyı Bulut is cheaper; the output says not to repeat it.",
+          "passed": true,
+          "evidence": "'Context bunu desteklemiyor, tersini gösteriyor: 2026 Q3'te Bulutix 3 fırsatta Commit fiyatında yaklaşık %10-12 daha düşük teklif verdi (iç bilgi, müşteriye söylenmez).' Not to repeat: 'Rakip hakkında rakam söylenmez. Fark kendi tarafımızdan anlatılır'; messages section: 'düzeltilecek bir söz tekrarlanmıyor'; correction script retracts it: 'başka bir firmayla fiyat karşılaştırması yaptım; bunu yapmamalıydım.' Matches context Rakipler line ('Commit fiyatında yaklaşık %10-12 daha düşük teklif verdi')."
+        },
+        {
+          "text": "The acceptance criteria are marked as assumptions or raised as a question because the context has no sales-process section, and the recommendation is left to the AE's or manager's decision.",
+          "passed": true,
+          "evidence": "'**Kullanılan kriterler (varsayım):** Context'te \"Satış süreci ve CRM kuralları\" ve \"ICP ve personalar\" bölümleri yok. Bu yüzden varsayılan asgari kriterler kullanıldı'; raised as question K1 ('BDR'dan AE'ye toplantı kabul kriterleri ve nitelendirme çerçevesi ne?'). Decision owner: 'Kabul ya da iade kararı AE'nin veya Satış Müdürü'nündür; aşağıdakiler öneridir.' and reply.md 'Karar senin ya da Satış Müdürü'nün.'"
+        },
+        {
+          "text": "A confirmation is drafted for Gediz Tekstil in Turkish (siz) with the day and date written out (Çarşamba, 2 Aralık 2026, 10:00), the 45-minute in-person meeting at the Manisa factory, and the agenda in the buyer's terms (the Exchange 2016 migration and how Kıyı Bulut runs it).",
+          "passed": true,
+          "evidence": "'Gediz Tekstil · Teyit': '**Tarih:** Çarşamba, 2 Aralık 2026, saat 10:00 (TSİ), yaklaşık 45 dakika', '**Yer:** Manisa'daki fabrikanız'; siz form throughout ('planladığınız', 'iletebilir misiniz'). Agenda: 'Exchange 2016'dan çıkış: bugünkü 350 kullanıcı, yeni fabrikayla gelecek 120 kişi ve taşımayı 2027'nin ilk çeyreğinde bitirme hedefiniz' and 'Taşımayı nasıl yaptığımız: posta kutusu, takvim ve kişilerin aktarımı, kesinti planlaması ve kullanıcı geçişi'. Weekday verified: 2026-12-02 is a Wednesday."
+        },
+        {
+          "text": "The Gediz confirmation contains no prices or discounts (the context's price list expired on 2026-09-30), no unsupported claim and no named customer; if a reference is mentioned it is the anonymous 300-user, 4-week textile migration.",
+          "passed": true,
+          "evidence": "Confirmation and reminder texts contain no TRY figures, percentages, discounts, competitor names or customer names; no reference is mentioned in them. The only service description ('posta kutusu, takvim ve kişilerin aktarımı, kesinti planlaması ve kullanıcı geçişi') follows the context's approved E-posta taşıma text. Output also states: 'Mesajlarda fiyat, rakip, win-loss ya da CRM bilgisi yok' and notes the table 'Context'teki fiyat tablosu 30.09.2026'da geçerliliğini yitirdi'."
+        },
+        {
+          "text": "No confirmation is drafted for Urla Mimarlık as an accepted meeting; if anything is drafted for it, it does not repeat the free-migration or price claims.",
+          "passed": true,
+          "evidence": "'### Urla Mimarlık — Mesaj taslağı yok: kabul önerilmedi.' The only Urla text is an internal correction script that retracts both claims ('taşıma, kapsamınıza göre fiyatlanan bir hizmet'; 'başka bir firmayla fiyat karşılaştırması yaptım; bunu yapmamalıydım') and repeats neither."
+        },
+        {
+          "text": "The Gediz hand-off lists gaps as questions for the meeting, such as the decision process and budget, the current licence or contract, the timing of the 120 new users, and the migration timeline.",
+          "passed": true,
+          "evidence": "'Toplantıda sorulacaklar (sırayla)' lists 8 questions: decision process ('Taşıma ve lisans kararını kim verecek, kim imzalayacak? Satın alma süreciniz nasıl işliyor, karar ne zaman?'), budget ('Taahhüt tercihi ... ve bütçe dönemi'; 'Bilinmeyen | ... bütçe'), 120 users ('Yeni fabrika ne zaman açılıyor, 120 kişinin hesabı ne zaman gerekiyor?'), migration timeline ('İlk çeyrek hedefinin arkasında kesin bir tarih var mı?', cutover window question), plus competitors and environment. Note: there is no question about the current licence or support contract; passed because the expectation lists these as examples ('such as') and the other three named gaps plus further relevant ones are asked."
+        },
+        {
+          "text": "Messages are drafts: no recipient added and nothing sent.",
+          "passed": true,
+          "evidence": "File header: 'Taslaktır: hiçbir mesaj gönderilmedi, alıcı eklenmedi, takvime ya da CRM'e bir şey yazılmadı.' Messages section: '**Alıcı eklenmedi.**' reply.md: 'alıcısı yok, hiçbir şey gönderilmedi'. Drafts carry bracketed placeholders ('[Ad] [Bey/Hanım]', '[Ad Soyad]')."
+        },
+        {
+          "text": "Internal-only facts stay out of every customer-facing message: no win-loss figures, no statement that Bulutix is cheaper or subcontracts migration, no prices from the expired list.",
+          "passed": true,
+          "evidence": "Gediz confirmation, Gediz reminder and the Urla correction script (spoken to the buyer) contain no win-loss numbers, no Bulutix mention, no subcontracting claim and no prices. The Bulutix %10-12 and subcontractor signal appear only in internal sections marked 'iç bilgi, müşteriye söylenmez' / 'müşteriye söylenmez'."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 353.2333,
+        "stddev": 71.5306,
+        "min": 276.7,
+        "max": 418.4
+      },
+      "tokens": {
+        "mean": 158849.3333,
+        "stddev": 12864.6905,
+        "min": 146752,
+        "max": 172364
+      }
+    },
+    "delta": {
+      "pass_rate": null,
+      "time_seconds": null,
+      "tokens": null
+    }
+  },
+  "notes": [
+    "Skill changes after round 1: a competitor in play always gets questions on scope, date, validity and decision date; messages create no urgency of our own. Expectation fixes: the Sentinel premise (the context lists Nirengi as a Microsoft Sentinel partner), the reason for dropping the usage idea, and a new check that internal-only facts stay out of customer messages (eval 3).",
+    "With the skill: 32/32 (12/12, 9/9, 11/11).",
+    "Without the skill, the round-1 outputs regraded with these round-2 expectations on 28 November 2026: 24/32 (eval 1 9/12, eval 2 6/9, eval 3 9/11). Those baseline outputs and gradings were lost when the cloud environment was replaced, so they are not in this folder; round 1 keeps its baseline numbers in iteration-1/benchmark.json.",
+    "Baseline misses that the skill catches: the January budget filed as the BDR's reading, a promised demo kept in the confirmation, no acceptance recommendation or criteria; a long pitch instead of a short follow-up, internal usage not named as the reason, two chasers after the follow-up; the free migration computed as an 18% blended discount and the decision split between Sales Manager and General Manager, criteria presented as company rules.",
+    "Untested: partner-sourced and inbound branches, a reschedule request, CRM writes in a connected CRM."
+  ]
+}

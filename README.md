@@ -21,6 +21,7 @@ Skills are written in English and work in Turkish and English.
 | hook-research | Pre-outreach account research: dated hooks, pain hypothesis, send / verify / hold |
 | call-block-sheet | Calling-block sheet before the block, outcome record after it |
 | roleplay-sparring | Sales role-play: scenario cards with a hidden buyer sheet, live practice with Claude as the buyer, scored debriefs |
+| meeting-handoff | Hand-off note from BDR to AE (said vs assumed, promises to correct), acceptance check, no-show messages |
 | partner-co-sell | Joint campaign plan and partner QBR (internal and partner-facing versions), deal registration check |
 
 ## Install
