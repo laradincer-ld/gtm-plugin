@@ -1,2 +1,0 @@
-claude-agent-sdk>=0.2.179,<0.3
-python-telegram-bot>=22.0,<23
