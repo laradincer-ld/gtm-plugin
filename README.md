@@ -57,7 +57,8 @@ plugin/gtm/                               the built plugin, committed so the rep
 .claude-plugin/marketplace.json           marketplace entry for plugin/gtm
 core/plugins.json                         plugin version, description and skill list
 core/skill-template.md                    checklist for writing a new skill
-core/company-context.template.md          canonical context template, synced into every skill
+core/company-context.template.md          canonical context template (Turkish), synced into every skill
+core/company-context.en.template.md       English context template, same sections; not synced by the build
 faz1-bitis-testi/                         end-to-end test on the fictional Kıyı Bulut
 ```
 
