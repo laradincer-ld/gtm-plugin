@@ -77,11 +77,12 @@ For more than ten contacts, lay out the calendar in code: real dates, holidays s
 - An import-ready CSV, written in code from the same plan so the two cannot disagree: one row per step (or per contact and step for a filled batch) with step, business day, date, channel, task type, subject, body, notes. Map to the context's sequencing tool only where its fields are known; otherwise a generic CSV with that note. LinkedIn and call rows are tasks, not automatic sends.
 
 Keep the cadence file usable; the rep reads it before a busy week:
-- The top fits on one screen: the shape, who enters when, what was left out of the request and why, and what must be confirmed before sending.
+- The top is one short summary of at most about 250 words, with no wide tables: the shape, who enters when, what was left out of the request and why, and what must be confirmed before sending. It is the only summary; later sections do not repeat it.
+- Accounts that do not enter get one line each with the reason; no drafts, plans or notes for them unless the user asks.
 - A step that is the same for every contact is written once with its slots; per contact, write only what differs (the filled first touch, a second hook).
 - Call steps carry the opener, one question and the voicemail; the full call sheet is call-block-sheet's job.
 - The calendar section shows the load per day and the moved dates; every single touch is in the CSV, not repeated in the file.
-- Aim for at most about 3,000 words for a batch of up to five accounts; a longer file means something is written twice.
+- Aim for at most about 2,500 words for a batch of up to five accounts; a longer file means something is written twice.
 - Code that lays out dates or computes rates is working material: deliver the files it produced, not the script, unless the user asks for it.
 
 ## Job B — Fill a cadence for a batch
