@@ -48,7 +48,7 @@ Take the accounts the user gives (a list, a CRM view, a file), with the person o
 Cheap checks first, so no research is spent on accounts that should not be contacted:
 
 - **Already ours:** an existing customer (the context's customers and proof points, the CRM) goes to its owner, not to cold outreach.
-- **Someone else is on it:** an open opportunity, an active sequence or an owner other than the user.
+- **Someone else is on it:** an open opportunity, an active sequence or an owner other than the user. Not researched for the user, and not dropped either: it goes under "Sahibine devret / Pass to the owner" with the owner, what is open, and anything the list or CRM already shows that the owner should act on (a promised date, a stalled step), so a teammate's live account is passed on, not lost.
 - **Touched recently:** a touch inside the recent-touch window.
 - **Asked not to be contacted:** an opt-out or a refusal recorded anywhere.
 - **Outside the ICP:** size, sector or region outside what the context describes, or a listed disqualifier.
@@ -94,7 +94,7 @@ Deliver, as a file when there are more than three accounts (markdown, or a sheet
 
 1. **Summary table:** account · decision · strongest hook and its age · pain hypothesis.
 2. **One card per researched account:** person hook, company hook, pain hypothesis, proof that may be used, decision, angle line, sources.
-3. **Filtered accounts** with reasons.
+3. **Filtered accounts** with reasons, and **Pass to the owner** (owner, what is open, what to tell them) as its own short list.
 4. **Signals to watch** for the "don't send" accounts, with dates.
 
 In the reply, two or three lines: how many to send, verify and hold, and the single best opening. Offer the next step: messages for the "send" accounts (sales:draft-outreach or biz-writing-kit), or a call block. Research notes are working material; they do not go into the CRM unless the user asks, and then as a short note without personal details.

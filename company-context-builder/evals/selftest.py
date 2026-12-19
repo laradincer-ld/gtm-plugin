@@ -28,3 +28,13 @@ t = subprocess.run([sys.executable, SCRIPT, os.path.join(HERE, "files", "test-en
                    capture_output=True, text=True, check=True).stdout
 assert t.startswith("| Section | Status") and "| missing |" in t and "Role addresses" in t and "Bölüm" not in t
 print("context_check self-test OK")
+
+# one question ID given to two different questions is caught; a bare reference is not
+r = subprocess.run([sys.executable, SCRIPT, os.path.join(HERE, "files", "test-question-ids.md"),
+                    "--today", "2026-09-27", "--json"], capture_output=True, text=True, check=True)
+q = json.loads(r.stdout)
+assert [x["id"] for x in q["duplicate_question_ids"]] == ["S14"], q["duplicate_question_ids"]
+assert len(q["duplicate_question_ids"][0]["questions"]) == 2
+r = subprocess.run([sys.executable, SCRIPT, os.path.join(HERE, "files", "test-question-ids.md"),
+                    "--today", "2026-09-27"], capture_output=True, text=True, check=True)
+assert "Aynı soru kimliği farklı sorularda" in r.stdout and "S14:" in r.stdout, r.stdout

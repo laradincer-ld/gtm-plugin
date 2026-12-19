@@ -66,7 +66,7 @@ Read `references/extraction-rules.md` first; it holds the rule for each kind of 
 
 ### 4. Gaps and questions
 
-Run `python3 scripts/context_check.py company-context.md` on the draft. It lists each section as dolu, kısmi, boş or yok, its age, the open questions, and anything that looks like personal data. Fix personal data before going further.
+Run `python3 scripts/context_check.py company-context.md` on the draft. It lists each section as dolu, kısmi, boş or yok, its age, the open questions, anything that looks like personal data, and any question ID given to two different questions. Fix personal data and duplicate IDs before going further.
 
 Turn the gaps into a **question list**: grouped by who can answer (satış yönetimi, finans, hukuk, pazarlama, ürün, müşteri başarısı; roles, not names unless the user gave them), ordered inside each group by what blocks the most work, with the five that matter most named at the top. What blocks most follows from the motion and from which skills use the section (the table at the top of the template): with no discount rules, no proposal can be priced; with no messaging, no outreach can be written. Keep it to the questions that matter, about 15 at most, each one specific enough to answer in a sentence ("Satış temsilcisi hangi orana kadar indirim verebilir, üstünü kim onaylar?", not "İndirim politikası nedir?").
 
@@ -125,7 +125,7 @@ Special cases:
 
 ## Before handing anything over
 
-- Run `context_check.py` on the final file and look at the result: no personal data suspects left unexplained, every filled section dated, open questions listed.
+- Run `context_check.py` on the final file and look at the result: no personal data suspects left unexplained, no question ID used twice, every filled section dated, open questions listed.
 - Every number in the price list matches its source document exactly.
 - No claim in the context that the materials do not support; hypotheses labelled.
 - The summary names what was left out and why.

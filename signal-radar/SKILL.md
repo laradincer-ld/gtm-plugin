@@ -56,7 +56,7 @@ From the offer, the ICP and `signal-types.md`, choose four to six signal types t
 
 No lookups yet:
 - **Already ours:** an existing customer (context, CRM) goes to its owner.
-- **Someone else is on it:** an open opportunity, an active sequence, an owner other than the user.
+- **Someone else is on it:** an open opportunity, an active sequence, an owner other than the user. Never in the tiers or the hand-off, and not dropped either: it goes under "Sahibine devret / Pass to the owner" with the owner and what is open. If the budget allows one lookup, add any dated signal found, so the owner hears about it.
 - **Asked not to be contacted:** an opt-out recorded anywhere.
 - **Touched recently:** inside the recent-touch window.
 - **Outside the ICP or this motion:** sector, size or region outside the context; an account too small for the sales motion goes to self-serve, where the company has one, rather than to the BDR list.
@@ -103,7 +103,7 @@ Answer the user's question directly: which account to start with, and why.
 - Every signal has a date, an age computed from today, and a source; nothing is said beyond the source.
 - No person's name, profile or contact detail is recorded; internal data is labelled internal.
 - Every held or out account has its reason; every C account has what to watch for.
-- The counts add up: rows in the list = duplicates merged + not companies + filtered + scanned, and scanned = A + B + C + hold + out after scanning + not found.
+- The counts add up: rows in the list = duplicates merged + not companies + filtered + passed to the owner + scanned, and scanned = A + B + C + hold + out after scanning + not found.
 - The reply says the same as the file.
 
 Deliver as a file (markdown, or a sheet if the environment has one):
@@ -111,6 +111,6 @@ Deliver as a file (markdown, or a sheet if the environment has one):
 2. **Signal map** used.
 3. **Ranked table:** tier · account · signal · date · age · source · fit note (with the stack, when the map has a stack part).
 4. **Hand-off list** for hook-research.
-5. **Held and out** with reasons; **watch list** with what to look for and when to scan again; **to check** (lookups the session could not make, such as MX records), with how to check them.
+5. **Pass to the owner** (teammates' accounts, with what to tell them); **held and out** with reasons; **watch list** with what to look for and when to scan again; **to check** (lookups the session could not make, such as MX records), with how to check them.
 
 In the reply, two or three lines: how many reached A and B, the strongest one, what is held and why. Offer the next step: hook-research on the hand-off list, or a call block (call-block-sheet) once the research is done.
