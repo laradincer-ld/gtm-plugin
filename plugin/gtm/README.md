@@ -1,63 +1,65 @@
 # gtm
 
-Hangi şirkette çalışırsan çalış kullanabileceğin go-to-market skill'leri. Skill'ler yöntemi taşır; şirkete özel her bilgi (fiyat listesi, indirim yetkileri, ticari şartlar, firma bilgileri, teklif şablonu) ayrı bir **company-context** dosyasında durur ve bu plugin'e hiç girmez. Şirket değiştirdiğinde plugin aynı kalır, yalnızca context dosyası yenilenir.
+> 🇹🇷 Bu doküman Türkçe de mevcut: [README.tr.md](README.tr.md)
 
-## İçindekiler
+Go-to-market skills you can use at whichever company you work for. The skills hold the method; everything specific to a company (price list, discount authority, commercial terms, legal details, proposal template) lives in a separate **company-context** file and never enters this plugin. When you change jobs the plugin stays the same and only the context file is rebuilt.
 
-| Skill | Ne yapar |
+## Contents
+
+| Skill | What it does |
 | --- | --- |
-| company-context-builder | Şirket materyallerinden (web sitesi, broşür, fiyat listesi, iç notlar, CRM export'u) company-context dosyasını kurar: her satırın kaynağı ve tarihi olur, çıkarımlar "hipotez" diye işaretlenir, eksikler rol bazlı soru listesine döner; yeni başlayan için 30/60/90 planı çıkarır. Araç yığınını altı katmanda FRIC ile değerlendirir. Win-loss, müşteri sesi ya da yeni fiyat listesiyle context'i günceller; değişiklikleri önce onaya sunar. Şirketin elinde varsa satış süreci, gönderim altyapısı, veri sağlayıcılar, otomasyon ve iç yönlendirme için isteğe bağlı bölümler yazar; şirketin bilerek tutmadığı bölümleri "kapsam dışı" karar olarak kaydeder. |
-| gtm-strategy-report | Bir segment, adı belli yeni bir müşteri ya da öne çıkarılacak bir ürün için GTM strateji raporu ve 8-10 slaytlık yönetim sunumu hazırlar. Motion, ICP, fiyatlar, kanıtlar, partnerler ve rakipler context'ten gelir; her iddia kaynak, hesaplama ya da hipotez diye etiketlenir. KPI hedefi ve sektör rakamı uydurmaz; fiyat ve indirim kararlarını sahibine bırakır. Partner sunumu iç veri içermeden, olduğu gibi paylaşılabilir hazırlanır. |
-| partner-co-sell | Partnerle yapılan işi planlar ve gözden geçirir. Ortak kampanya planı (hedef hesaplar, ortak değer, roller, takvim, lead ve kayıt kuralları, bütçe ya da MDF talebi, KPI'lar) ve partner QBR'ı (plana göre sonuçlar, sorunlar, karşılıklı talepler, gelecek çeyrek) hazırlar; ikisinin de iç sürümü ve iç veri içermeyen, partnerle paylaşılabilir sürümü olur. Deal registration kontrolünde hangi fırsatın kayda hazır olduğunu, neyin eksik olduğunu, çakışmaları ve süresi dolmak üzere olan kayıtları gösterir, portal için taslak hazırlar. Bütçe taahhüt etmez, kayıt göndermez. |
-| signal-radar | Uzun bir hesap listesini tarihli satın alma sinyalleri için tarar ve sıralar. Her hesaba kısa ve sabit bir tarama yapar; yalnızca tarihli ve kaynaklı şirket olaylarını sayar (yatırım, lansman, teklifle ilgili ilan, satın alma rolüne yeni yönetici, büyüme, ihale, platform hareketi). Hesapları uyum ve sinyale göre katmanlara ayırır, en iyi grubu hook-research'e verir. Rakiple yeni imzalamış, işten çıkarma yapan ya da olay yaşayan hesapları bekletir; müşterileri, açık fırsatları ve ret kayıtlarını eler. Şirket düzeyinde çalışır: kişi verisi toplamaz, kimseyle temas etmez. |
-| hook-research | BDR'ın hedef hesaplarını ilk temastan önce araştırır: her hesap için tarihli bir kişi kancası, tarihli bir şirket olayı ve context'teki messaging'e bağlanan bir pain hipotezi, hepsi kaynağıyla; sonunda karar verir: gönder, önce doğrula ya da gönderme. ICP dışı, mevcut müşteri, açık fırsat ya da yakın zamanda temas edilen hesapları eler; kanca uydurmaz, kişilerin özel hayatını kullanmaz. Göndermez, sekansa eklemez. |
-| call-block-sheet | Arama bloğundan önce tek sayfa hazırlar: arama sırasına göre her kişi için tarihli kanca, tek cümlelik açılış, keşif sorusu, olası itiraz ve context'ten cevabı, sesli mesaj ve söylenmeyecekler. Ret kaydı, başka sahibi olan ya da araştırmanın beklettiği hesapları listeden çıkarır. Bloktan sonra notları sonuç tablosuna, tarihli sonraki adımlara, CRM not taslaklarına ve kaydedilecek retlere çevirir; aramaz, göndermez, CRM'e onaysız yazmaz. |
-| roleplay-sparring | Satış rol oyunu. Ekip ya da bir rol oyunu aracı için senaryo kartları hazırlar: satışçının brief'i, ondan ayrı gizli alıcı kartı (araca yapıştırılabilir persona talimatı olarak), eğitmen notları ve rubrik. Canlı pratikte alıcıyı Claude oynar: "mola" ile ara verilir, "bitir" ile puanlamaya geçilir. Bir pratik kaydını alıntılı kanıtla puanlar; önce doğruluk ve uyuma bakar: yanlış iddia, yetki dışı indirim, izinsiz müşteri adı, yok sayılan ret. Rolü oynar, gerçek kişiyi değil. |
-| meeting-handoff | Alınan ilk toplantıyı AE'ye temiz devreder. Tek sayfalık devir notunda alıcının kendi sözleri, BDR'ın yorumu ve bilinmeyenler ayrı durur; verilen her söz "koru / düzelt / AE onaylasın" diye işaretlenir, yetki dışındakilerin karar sahibi yazılır. Kabul kontrolü yapar (kabul, netleştir ya da iade) ve no-show'u azaltan mesajları taslak olarak hazırlar: teyit, hatırlatma, erteleme cevabı, tek no-show takibi. Sales-led, PLG ve partner kaynaklı toplantılar için dalları var; göndermez, davet oluşturmaz, CRM'e onaysız yazmaz. |
-| proposal-builder | Tek satırlık bir brief'ten ya da keşif notlarından fiyatlı teklif hazırlar: fiyatları hesaplar, onay özetini gösterir, sonra şirket şablonunu doldurur (ya da standart düzende yazar), PDF ve Word üretir, gönderim e-postasını taslak olarak hazırlar. Revizyon (v2, v3), değişiklik özeti, SOW taslağı ve takip mesajları da dahil. |
-| biz-writing-kit | Türkçe ve İngilizce iş yazışmaları: toplantı talebi, cevapsız takip, fiyat güncellemesi bildirimi, yenileme hatırlatması, referans ve tanıştırma isteği, kamu kurumlarına resmî yazı; e-posta ve satış materyallerinin TR↔EN uyarlaması. Ton, imza ve iddialar company-context'ten gelir; yalnızca taslak hazırlar, göndermez. |
+| company-context-builder | Builds the company-context file from the company's own materials (website, brochures, price list, internal notes, a CRM export): every line carries its source and date, inferences are marked as "hypothesis", and gaps turn into a role-based question list; for someone new in the role it produces a 30/60/90 plan. It assesses the tool stack across six layers with FRIC. It refreshes the context from win-loss, customer voice or a new price list, putting the changes up for approval first. Where the company has them, it writes optional sections for the sales process, sending infrastructure, data providers, automation and internal routing; sections the company deliberately does not keep are recorded as an "out of scope" decision. |
+| gtm-strategy-report | Produces a GTM strategy report and an 8–10 slide executive deck for a segment, a named new-logo account or a product to push. The motion, ICP, prices, proof points, partners and competitors come from the context; every claim is labelled as a source, a calculation or a hypothesis. It invents no KPI targets and no unsourced market figures; it leaves pricing and discount decisions to their owner. The partner version is written to be shareable as-is, with no internal data in it. |
+| partner-co-sell | Plans and reviews work done with a partner. It produces a joint campaign plan (target accounts, joint value, roles, timeline, lead and registration rules, budget or MDF request, KPIs) and a partner QBR (results against plan, issues, asks both ways, next quarter); each comes in an internal version and a partner-facing version with no internal data. The deal registration check shows which opportunities are ready to register, what is missing, any conflicts and registrations about to lapse, and drafts the portal entry. It commits no budget and submits no registration. |
+| signal-radar | Scans a long account list for dated buying signals and ranks it. Each account gets a short, fixed scan; only dated, sourced company events count (funding, a launch, a job posting relevant to the offer, a new leader in the buying role, growth, a tender, a platform move). It splits accounts into tiers by fit and signal and hands the best group to hook-research. It holds back accounts that have just signed with a competitor, are making layoffs or are dealing with an incident; it filters out customers, open opportunities and opt-out records. It works at company level: it collects no contact data and reaches out to no one. |
+| hook-research | Researches a BDR's target accounts before first contact: for each account, a dated person hook, a dated company event and a pain hypothesis tied to the messaging in the context, each with its source; and at the end it decides: send, verify first, or don't send. It filters out accounts outside the ICP, existing customers, open opportunities and recently contacted accounts; it invents no hook and does not use people's private lives. It does not send and does not add anyone to a sequence. |
+| call-block-sheet | Prepares one page before a calling block: for each person, in call order, a dated hook, a one-sentence opener, a discovery question, the likely objection and its answer from the context, a voicemail line and what not to say. It removes from the list any account with an opt-out record, another owner, or one the research has held back. After the block it turns the notes into an outcome table, dated next steps, CRM note drafts and opt-outs to record; it does not call, does not send, and writes nothing to the CRM without approval. |
+| roleplay-sparring | Sales role-play. It prepares scenario cards for a team or a role-play tool: the rep's brief, a separate hidden buyer sheet (as a persona instruction you can paste into the tool), trainer notes and a rubric. In live practice, Claude plays the buyer: "pause" takes a break, "finish" moves to scoring. It scores a practice transcript with quoted evidence, looking first at accuracy and compliance: a false claim, a discount beyond authority, a customer name used without permission, an ignored opt-out. It plays the role, not a real person. |
+| meeting-handoff | Hands a booked first meeting over to the AE cleanly. In the one-page handover note, the buyer's own words, the BDR's interpretation and the unknowns stay separate; every promise made is marked "keep / correct / AE to confirm", and for anything beyond authority the decision owner is named. It runs an acceptance check (accept, clarify or return) and drafts the messages that cut no-shows: confirmation, reminder, reschedule reply, a single no-show follow-up. It has branches for sales-led, PLG and partner-sourced meetings; it does not send, does not create invites, and writes nothing to the CRM without approval. |
+| proposal-builder | Produces a priced proposal from a one-line brief or from discovery notes: it calculates the prices, shows the approval summary, then fills the company template (or writes it in the standard layout), produces PDF and Word, and drafts the covering email. Revisions (v2, v3), a change summary, an SOW draft and follow-up messages are included. |
+| biz-writing-kit | Turkish and English business correspondence: meeting requests, follow-ups when there is no reply, price-increase notices, renewal reminders, reference and introduction requests, formal letters to public institutions; and TR↔EN adaptation of emails and sales material. Tone, signature and claims come from the company-context; it drafts only and never sends. |
 
-Tek plugin. Şu an GTM ve BDR skill'leri var; KAM skill'leri yol haritasına göre eklenecek. BDR akışı: signal-radar → hook-research → call-block-sheet → roleplay-sparring → meeting-handoff. Rol bazında paylaşmak için her skill ayrı `.skill` paketi olarak da çıkar.
+One plugin. It currently holds the GTM and BDR skills; the KAM skills are on the roadmap. The BDR flow: signal-radar → hook-research → call-block-sheet → roleplay-sparring → meeting-handoff. For sharing by role, each skill also ships as its own `.skill` package.
 
-## Kurulum
+## Install
 
-1. Plugin'i yükle: Claude uygulamasında `gtm.plugin` dosyasını, Claude Code'da `lara-gtm` marketplace'inden `gtm` plugin'ini.
-2. Şirketin için bir `company-context.md` hazırla: "Yeni işe başladım, materyaller ekte, context'i kur" demen yeterli, company-context-builder kurar. Doldurulan dosyayı Claude projesinin talimatlarına ya da bağlı bir klasöre koy.
-3. Şirketin hazır bir Word teklif şablonu varsa bir kez işaretlenmesi gerekir. Claude bunu seninle birlikte yapar (`references/template-onboarding.md`). Şablon yoksa standart düzen kullanılır: Kapak, İçindekiler, 1 Özet, 2 Firmamızın Tanıtımı, 3 Kapsam, 4 Çözüm, 5 Fiyatlandırma, 6 Ödeme Koşulları.
+1. Install the plugin: the `gtm.plugin` file in the Claude app, or the `gtm` plugin from the `lara-gtm` marketplace in Claude Code.
+2. Prepare a `company-context.md` for your company: saying "I've just started a new job, the materials are attached, build the context" is enough — company-context-builder takes it from there. Put the completed file into the Claude project's instructions or a connected folder.
+3. If your company has a ready Word proposal template, it has to be marked up once. Claude does this together with you (`references/template-onboarding.md`). With no template, the standard layout is used: cover, contents, 1 Summary, 2 About Us, 3 Scope, 4 Solution, 5 Pricing, 6 Payment Terms.
 
-## Nasıl kullanılır
+## How to use it
 
-- "Ege Tekstil için teklif çıkar: Standart 120 kişi, 1 yıl taahhüt, %10 indirim, 3 gün taşıma."
-- "Dünkü görüşmenin notları ekte, müşteriye gidecek teklifi hazırla."
-- "Müşteri v1'e dönüş yaptı, v2'yi hazırla ve değişiklik özetini çıkar."
-- "Yeni işe başladım, şirketin materyalleri ekte. Context'i kur ve 30/60/90 planımı çıkar."
-- "Araç yığınımızı değerlendir: Salesforce, HubSpot, Apollo, Outreach..."
-- "Win-loss özeti ve yeni fiyat listesi ekte, context'i güncelle."
-- "Flex müşterilerine fiyat güncellemesini bildiren e-postayı yaz, İngilizcesini de hazırla."
-- "Belediyeden gelen bilgi talebi yazısına resmî cevap hazırla."
-- "Bu haftanın hedef listesi ekte, yazmadan önce her hesabı araştır, kanca var mı?"
-- "Yarın 10:00'da arama bloğum var, arama sayfamı hazırla." / "Blok bitti, notlarım bunlar, kayda çevir."
-- "Finans sektörü için GTM stratejisi ve yönetim sunumu hazırla; Microsoft ekibi için partner versiyonu da lazım."
-- "Ege Market'i kazanmak için hesap planı ve 8 slaytlık sunum hazırla, toplantı notum ekte."
-- "Google ekibiyle ortak kampanya planı hazırla, partnerle paylaşılacak versiyonu da lazım." / "Bu fırsatlardan hangileri kayda hazır?"
-- "Bu hedef listeden kimle başlayalım? Sinyal tara, en iyi 10'u araştırmaya ver."
-- "Müşteriyi sen oyna, CISO'ya soğuk arama pratiği yapalım, zor ol." / "Pratik kaydım ekte, beni puanla."
-- "Rol oyunu aracımız için üç senaryo kartı hazırla."
-- "Toplantı aldım, notlarım ekte: AE'ye devir notunu ve teyit mesajını hazırla." / "Müşteri toplantıya gelmedi, takip mesajını yaz."
+- "Put together a proposal for Ege Tekstil: Standard, 120 seats, 1-year commitment, 10% discount, 3 days of migration."
+- "Notes from yesterday's call are attached — prepare the proposal to go to the customer."
+- "The customer came back on v1; prepare v2 and produce the change summary."
+- "I've just started a new job, the company's materials are attached. Build the context and produce my 30/60/90 plan."
+- "Assess our tool stack: Salesforce, HubSpot, Apollo, Outreach…"
+- "The win-loss summary and the new price list are attached — update the context."
+- "Write the email notifying Flex customers of the price increase, and prepare the English version too."
+- "Prepare a formal reply to the information request from the municipality."
+- "This week's target list is attached — research every account before I write, is there a hook?"
+- "I have a calling block tomorrow at 10:00, prepare my call sheet." / "The block is done, these are my notes, turn them into a record."
+- "Prepare a GTM strategy and executive deck for the finance sector; I also need the partner version for the Microsoft team."
+- "Prepare an account plan and an 8-slide deck for winning Ege Market — my meeting note is attached."
+- "Prepare a joint campaign plan with the Google team, and the partner-facing version too." / "Which of these opportunities are ready to register?"
+- "Who should we start with on this target list? Scan for signals and send the top 10 to research."
+- "You play the customer — let's practise a cold call to a CISO, and be difficult." / "My practice transcript is attached, score me."
+- "Prepare three scenario cards for our role-play tool."
+- "I booked a meeting, my notes are attached: prepare the handover note for the AE and the confirmation message." / "The customer didn't show up, write the follow-up."
 
-## Değişmeyen kurallar
+## Rules that never change
 
-- Her rakam fiyat motorundan gelir; elle hesaplanmış tutar teklife girmez.
-- Belge üretilmeden önce fiyat özeti onayına sunulur.
-- Strateji raporu KPI hedefi ya da kaynaksız pazar rakamı uydurmaz; hedef yoksa "belirlenecek" yazar.
-- Fiyat, indirim, vade ve sözleşme şartı kararlarını skill vermez; onay gereken yerde onaylayanı söyler, müşteri taleplerini işaretli bırakır.
-- E-posta hiçbir zaman gönderilmez, yalnızca taslak hazırlanır; alıcı eklenmez.
-- Firma tanıtımı ve ödeme koşulları yalnızca company-context'teki onaylı metinlerden yazılır.
-- İç veri (win-loss, ürün kullanım verisi, başka müşterinin bilgisi, iç fiyatlar) müşteriye ya da partnere giden hiçbir metne girmez.
-- Kişilerin özel hayatı (sağlık, aile) ve kişisel profillerden ya da paylaşımlardan alınan iletişim bilgileri hiçbir çıktıya girmez. Rol oyununda rol oynanır, gerçek kişi değil.
-- Satışçının verdiği ama tutulamayacak sözler (indirim, garanti, izni olmayan referans) devirde işaretlenir ve müşteriye giden mesajlarda tekrarlanmaz.
-- Context'e kişisel veri (müşteri kontaklarının ad, e-posta, telefonu) ve izinsiz müşteri adı girmez; çalışan adları yalnızca şirket karar verirse iç yönlendirme bölümüne girer. Marj, maliyet ve prim bilgisi context'e değil, erişimi kısıtlı ayrı bir dosyaya yazılır. Context değişiklikleri onayın olmadan uygulanmaz.
+- Every figure comes from the price engine; no manually calculated amount goes into a proposal.
+- The price summary is put up for approval before any document is produced.
+- The strategy report invents no KPI target and no unsourced market figure; where there is no target, it writes "to be determined".
+- The skills do not decide price, discount, payment terms or contract conditions; where approval is required they name the approver, and they leave customer requests flagged.
+- Email is never sent, only drafted; no recipient is added.
+- The company introduction and payment terms are written only from the approved texts in the company-context.
+- Internal data (win-loss, product usage data, another customer's information, internal prices) goes into no text that reaches a customer or a partner.
+- People's private lives (health, family) and contact details taken from personal profiles or posts go into no output. In role-play, a role is played, not a real person.
+- Promises a rep made but cannot keep (a discount, a guarantee, a reference without permission) are flagged in the handover and are not repeated in messages to the customer.
+- Personal data (customer contacts' names, emails, phone numbers) and customer names used without permission do not enter the context; employee names enter the internal-routing section only if the company decides so. Margin, cost and commission information goes not into the context but into a separate file with restricted access. Context changes are not applied without your approval.
 
-## Gerekenler
+## Requirements
 
-python-docx, LibreOffice ve poppler; şablonsuz düzen için Node ve `docx` paketi. Eksik olan varsa Claude kurar ya da neyin eksik olduğunu söyler.
+python-docx, LibreOffice and poppler; Node and the `docx` package for the template-free layout. If anything is missing, Claude installs it or tells you what is missing.
