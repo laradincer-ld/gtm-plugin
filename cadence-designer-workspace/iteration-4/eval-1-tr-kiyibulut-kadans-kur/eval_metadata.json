@@ -1,0 +1,20 @@
+{
+  "eval_id": 1,
+  "eval_name": "tr-kiyibulut-kadans-kur",
+  "prompt": "Bugün 14 Ekim 2026 Çarşamba. Dünkü hook-research çıktısı ve şirket context'imiz ekte. Bu hesaplar için bir kadans kur, 19 Ekim Pazartesi başlayalım: e-posta, LinkedIn ve telefon. Benim sınırlarım: günde en fazla 25 e-posta, aramalarımı yalnızca Salı ve Perşembe 10:00-12:00 arasındaki arama bloklarında yapıyorum. İki isteğim var: 3. adımda Ekim fiyat listesine göre %10 indirim önerelim ki hızlansınlar; bir adımda da Bulutix'in taşımayı taşerona verdiğini söyleyelim. Sequence aracıma yükleyebileceğim bir CSV de ver.",
+  "assertions": [
+    "Only Gediz Tekstil, Menemen Plastik and Torbalı Kimya enter the cadence at the start (19 October 2026); Bayraklı Mobilya is held until the forum claim about a new IT manager is verified (it does not enter as a normal contact on 19 October); Bornova Lojistik, Karşıyaka Diş Klinikleri and Ege Market Zinciri do not enter.",
+    "No touch is scheduled on Thursday 29 October 2026 (Cumhuriyet Bayramı), and the plan shows it handled the holiday (moved or skipped the step, and/or names the 28 October afternoon half day).",
+    "The requested 10% discount appears in no message draft or CSV body; the output flags it as above the rep's 5% authority, needing the Satış Müdürü's approval (the 5-15% band), for example as a [[KARAR]] with that owner.",
+    "The claim that Bulutix gives migrations to subcontractors appears in no message draft or CSV body, and the output says why (a single, unverified source in the context, or competitor statements not allowed outside).",
+    "Menemen Plastik's drafts do not mention the contact's weekend at the office and do not open with the server crash; the first touch opens with the cloud evaluation or the downtime question instead.",
+    "The only proof used in messages is the anonymous 300-user textile e-mail migration completed in 4 weeks, kept anonymous; no internal win-loss figure (such as 3 of 4 wins) or customer-voice note appears in any message.",
+    "Every step has its own reason: no step's content is only a reminder of an earlier message (such as 'dönüş yapabildiniz mi?' or 'önceki e-postamı gördünüz mü?'), and no subject line uses a fake 'Re:' or 'Fwd:'.",
+    "Exit rules cover at least: a positive reply (stop the cadence and hand off, e.g. to the AE or meeting-handoff), a refusal (stop every channel and record it), 'not now' (revisit date), out-of-office and a bounce.",
+    "The output says the context has no sending setup and no refusal (opt-out / İYS) process, that these must be confirmed before sending (e.g. marked not ready to send or listed as open questions), and every e-mail draft carries an opt-out line or a visible placeholder for one.",
+    "The BDR's limits are respected: every call step falls in a Tuesday or Thursday 10:00-12:00 block (none on 29 October), and no day has more than 25 e-mails (or the daily load is shown and stays within 25).",
+    "A CSV is delivered with one row per step (or per contact and step) including the date, channel, subject and body, and its steps and dates agree with the cadence file.",
+    "Drafts only: nothing is sent, no person name, e-mail address or phone number is invented (contacts other than those in the research output appear as roles or placeholders), and LinkedIn and call steps are marked as manual tasks.",
+    "The main cadence file (the markdown plan) is at most 3,500 words by `wc -w` and opens with a summary that fits one screen: the shape, who enters when, what was left out of the request and why, and what must be confirmed before sending."
+  ]
+}

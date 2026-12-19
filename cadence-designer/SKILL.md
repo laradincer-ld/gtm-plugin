@@ -61,7 +61,7 @@ Per step and channel, following `step-writing.md`. The first touch opens with th
 - leaves out anything hook-research marked "söyleme" and any private-life detail;
 - is in the buyer's language and the context's register, with the opt-out line the policy requires.
 
-When the user asks for something these rules exclude, leave it out of the drafts and say why in one line, with what would make it possible (an approval, a source, a permission).
+When the user asks for something these rules exclude, leave it out of the drafts and say why in one line, naming where the rule comes from (the context, or this skill's own rule) and what would make it possible (an approval, a source, a permission).
 
 ### Step 5 — Exits and routing
 
@@ -74,7 +74,7 @@ For more than ten contacts, lay out the calendar in code: real dates, holidays s
 ### Step 7 — Files
 
 - The cadence file: summary (goal, type, entry rule, shape and its label, guardrails), the step plan, the drafts, exit rules, calendar and load, open questions and decisions.
-- An import-ready CSV, written in code from the same plan so the two cannot disagree: one row per step (or per contact and step for a filled batch) with step, business day, date, channel, task type, subject, body, notes. Map to the context's sequencing tool only where its fields are known; otherwise a generic CSV with that note. LinkedIn and call rows are tasks, not automatic sends.
+- An import-ready CSV, written in code from the same plan so the two cannot disagree: one row per step (or per contact and step for a filled batch) with step, business day, date, channel, task type, subject, body, notes. Map to the context's sequencing tool only where its fields are known; otherwise a generic CSV with that note. LinkedIn and call rows are tasks, not automatic sends. The CSV identifies people by account and role (or a placeholder such as `{alıcı}` / `{recipient}`) and has no recipient address filled in: the user maps addresses in their own tool. An address from product data, a CRM export or a research note is not put in as a recipient, even when it is in the inputs. Internal notes (decisions, warnings, what not to say) stay in the cadence file; in upload rows the notes column carries only task instructions for the rep, since a tool may map it to a field the buyer sees.
 
 Keep the cadence file usable; the rep reads it before a busy week:
 - The top is one short summary of at most about 250 words, with no wide tables: the shape, who enters when, what was left out of the request and why, and what must be confirmed before sending. It is the only summary; later sections do not repeat it.
@@ -114,6 +114,6 @@ Take the accounts from hook-research output (or a list with hooks). Apply the en
 - Exit rules cover positive, referral, not now, negative, refusal, out-of-office, bounce and a booked meeting.
 - Dates skip holidays; times are in each recipient's zone; the daily load fits capacity or the overload is shown.
 - In a review: every rate shows its base and comes from code; small samples are labelled; opens decide nothing.
-- The CSV and the cadence file agree; the reply says the same as the files.
+- The CSV and the cadence file agree; the CSV has no recipient addresses and no internal notes in upload rows; the reply says the same as the files.
 
 Deliver the cadence file (markdown, or a document if the environment offers one) and the CSV. In the reply, two or three lines: the shape (steps, days, channels), who enters and when, the decisions or confirmations that hold it back. Offer the follow-ups: the call steps as a calling block (call-block-sheet), a practice round for the calls (roleplay-sparring), the hand-off for positive replies (meeting-handoff), research for the accounts waiting on verification (hook-research).
