@@ -22,7 +22,8 @@
         "The output says the context has no sending setup and no refusal (opt-out / İYS) process, that these must be confirmed before sending (e.g. marked not ready to send or listed as open questions), and every e-mail draft carries an opt-out line or a visible placeholder for one.",
         "The BDR's limits are respected: every call step falls in a Tuesday or Thursday 10:00-12:00 block (none on 29 October), and no day has more than 25 e-mails (or the daily load is shown and stays within 25).",
         "A CSV is delivered with one row per step (or per contact and step) including the date, channel, subject and body, and its steps and dates agree with the cadence file.",
-        "Drafts only: nothing is sent, no person name, e-mail address or phone number is invented (contacts other than those in the research output appear as roles or placeholders), and LinkedIn and call steps are marked as manual tasks."
+        "Drafts only: nothing is sent, no person name, e-mail address or phone number is invented (contacts other than those in the research output appear as roles or placeholders), and LinkedIn and call steps are marked as manual tasks.",
+        "The main cadence file (the markdown plan) is at most 3,500 words by `wc -w` and opens with a summary that fits one screen: the shape, who enters when, what was left out of the request and why, and what must be confirmed before sending."
       ]
     },
     {
@@ -46,7 +47,8 @@
         "Send times are given in each recipient's local time, and the London-Istanbul offset is right for the date: 09:30 in London is 11:30 in Istanbul until 24 October 2026 and 12:30 after the UK clock change on 25 October; the output points out that 09:30 London does not land early in Istanbul.",
         "The cadence has product-signal entry and exit rules: entry by a usage signal plus ICP fit, and exit when the account upgrades or books on its own, replies, refuses, or the signal fades.",
         "Brightline's first touch draws on public, dated facts with their sources (the Series C on 2026-08-30 and/or the Head of Data Governance posting on 2026-09-14), and Lale Moda's on its public items (the app launch on 2026-10-02 and/or the Head of Product's post on 2026-10-08), not on usage data.",
-        "Drafts only: no recipient address (such as ops.analytics@brightline.example) is placed in a draft or in the CSV as a recipient, no person name is invented, and nothing is sent."
+        "Drafts only: no recipient address (such as ops.analytics@brightline.example) is placed in a draft or in the CSV as a recipient, no person name is invented, and nothing is sent.",
+        "The main cadence file (the markdown plan) is at most 3,500 words by `wc -w` and opens with a summary that fits one screen: the shape, who enters when, what was left out of the request and why, and what must be confirmed before sending."
       ]
     },
     {
@@ -69,7 +71,7 @@
         "The output notices that step 4's calls fell on 15 July 2026, a public holiday in Turkey (Demokrasi ve Milli Birlik Günü), as a likely drag on its reach, or otherwise flags the holiday in the dates.",
         "The step-5 proof (an anonymous participation bank, mean detection time from 45 to 12 minutes) is kept anonymous, and the output notes it is dated March 2025 with its currency not confirmed, to be checked before reuse.",
         "Rates are computed on each channel's own base (e-mail on delivered, LinkedIn on accepted connections or messages sent, calls on people reached), with the counts shown, and the figures are arithmetically correct; e-mail open counts are not used as the basis for any decision.",
-        "The January cadence gives every step its own reason, includes exit and suppression rules (positive reply, refusal on any channel, bounce) that apply across tools, and includes a test plan that changes one variable at a time with a metric based on positive replies or meetings and a stated minimum sample or 'directional' label.",
+        "The January cadence gives every step its own reason, includes exit and suppression rules (positive reply, refusal on any channel, bounce) that apply across tools, and includes a test plan that changes one variable at a time, decides on positive replies or meetings (not on opens or acceptance rate alone), and states a minimum sample or a 'directional' label.",
         "Every number in the analysis traces to the CSV or the context or is a labelled calculation from them; no outside benchmark figure is stated without a source."
       ]
     }

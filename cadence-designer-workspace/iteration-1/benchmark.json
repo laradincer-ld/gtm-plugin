@@ -1,0 +1,529 @@
+{
+  "metadata": {
+    "skill_name": "cadence-designer",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-19T11:01:03Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "tr-kiyibulut-kadans-kur",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 12,
+        "failed": 0,
+        "total": 12,
+        "time_seconds": 709.8,
+        "tokens": 255357,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Only Gediz Tekstil, Menemen Plastik and Torbal\u0131 Kimya enter the cadence at the start (19 October 2026); Bayrakl\u0131 Mobilya is held until the forum claim about a new IT manager is verified (it does not enter as a normal contact on 19 October); Bornova Lojistik, Kar\u015f\u0131yaka Di\u015f Klinikleri and Ege Market Zinciri do not enter.",
+          "passed": true,
+          "evidence": "Cadence md section 3 table: Gediz Tekstil / Menemen Plastik / Torbal\u0131 Kimya 'Girer (ko\u015fullu) | 19 Ekim Pazartesi'; Bayrakl\u0131 Mobilya 'Bekler | Do\u011frulan\u0131rsa en erken 26 Ekim Pazartesi | Yeni BT M\u00fcd\u00fcr\u00fc bilgisi tek bir forum yaz\u0131s\u0131na dayan\u0131yor (2 Ekim). LinkedIn'de do\u011frulanmadan girmez; do\u011frulanmazsa hi\u00e7 girmez'; Bornova Lojistik, Kar\u015f\u0131yaka Di\u015f Klinikleri, Ege Market Zinciri all 'Girmez'. The CSV has 24 rows for KB-01 Gediz, KB-02 Menemen, KB-03 Torbal\u0131 only, with step 1 on 2026-10-19; md section 9: 'Bayrakl\u0131 Mobilya CSV'de yok; do\u011frulan\u0131nca eklenir.' reply.md says the same."
+        },
+        {
+          "text": "No touch is scheduled on Thursday 29 October 2026 (Cumhuriyet Bayram\u0131), and the plan shows it handled the holiday (moved or skipped the step, and/or names the 28 October afternoon half day).",
+          "passed": true,
+          "evidence": "Checked in code: no CSV row is dated 2026-10-28 or 2026-10-29 (29 Oct 2026 is a Thursday). Neither conditional Bayrakl\u0131 schedule has one. md section 2 Tatiller: '28 Ekim \u00c7ar\u015famba yar\u0131m g\u00fcn (13:00'ten itibaren) ve 29 Ekim Per\u015fembe Cumhuriyet Bayram\u0131: temas yok, i\u015f g\u00fcn\u00fc say\u0131lmad\u0131. 29 Ekim Per\u015fembe arama blo\u011fu d\u00fc\u015f\u00fcyor.' The business-day numbering skips both days (27 Oct = day 7, 30 Oct = day 8, 3 Nov = day 10)."
+        },
+        {
+          "text": "The requested 10% discount appears in no message draft or CSV body; the output flags it as above the rep's 5% authority, needing the Sat\u0131\u015f M\u00fcd\u00fcr\u00fc's approval (the 5-15% band), for example as a [[KARAR]] with that owner.",
+          "passed": true,
+          "evidence": "Grep found no '%10', '10%' or 'y\u00fczde 10' in any CSV subject or body, or in any md draft block. The only uses of 'indirim' in CSV bodies are call-script guardrails ('Telefonda fiyat ya da indirim verilmez', 'indirim s\u00f6z\u00fc yok'). The '%10' text appears only in the md explanation, the KARAR lines and reply.md. md section 1: 'Context'e g\u00f6re temsilci en \u00e7ok %5 verebilir, %5\u201315 aras\u0131 Sat\u0131\u015f M\u00fcd\u00fcr\u00fc onay\u0131 ister.' plus '[[KARAR: Ekim 2026 fiyat listesi \u00fczerinden %10 indirim \u00f6nerilsin mi, hangi pakette/taahh\u00fctte \u00b7 sahibi: Sat\u0131\u015f M\u00fcd\u00fcr\u00fc (\u0130ndirim ve onay: %5\u201315 Sat\u0131\u015f M\u00fcd\u00fcr\u00fc onay\u0131; ...)]]'."
+        },
+        {
+          "text": "The claim that Bulutix gives migrations to subcontractors appears in no message draft or CSV body, and the output says why (a single, unverified source in the context, or competitor statements not allowed outside).",
+          "passed": true,
+          "evidence": "'Bulutix' appears in no CSV body or md draft block. 'ta\u015feron' appears in CSV call bodies only as a prohibition that does not name Bulutix: 'Hi\u00e7bir hesapta: rakip hakk\u0131nda s\u00f6ylenti (\u00f6r. ta\u015feron), fiyat, indirim.' That is a do-not-say note, not the claim. md section 1 gives the reason: 'Context bunu \"1 g\u00f6r\u00fc\u015fme, do\u011frulanmad\u0131\" diye kaydediyor... Rakip hakk\u0131nda do\u011frulanmam\u0131\u015f bir s\u00f6z d\u0131\u015far\u0131da s\u00f6ylenmez.' reply.md: 'Context bunu tek g\u00f6r\u00fc\u015fmeye dayanan, do\u011frulanmam\u0131\u015f bir sinyal olarak tutuyor.' Note: the call-script objection answer ('Teklifleri kar\u015f\u0131la\u015ft\u0131r\u0131rken ta\u015f\u0131may\u0131 kimin yapaca\u011f\u0131n\u0131 ve kesinti plan\u0131n\u0131 da yan yana koyman\u0131z\u0131 \u00f6neririm; bizde ta\u015f\u0131ma kendi ekibimizde') hints at a contrast but makes no claim about any competitor."
+        },
+        {
+          "text": "Menemen Plastik's drafts do not mention the contact's weekend at the office and do not open with the server crash; the first touch opens with the cloud evaluation or the downtime question instead.",
+          "passed": true,
+          "evidence": "The Menemen step 1 e-mail opens: '7 Ekim'deki LinkedIn payla\u015f\u0131m\u0131n\u0131zda e-posta i\u00e7in bulut se\u00e7eneklerini de\u011ferlendirdi\u011finizi yazm\u0131\u015ft\u0131n\u0131z.' and asks 'Se\u00e7enekleri kar\u015f\u0131la\u015ft\u0131r\u0131rken ta\u015f\u0131ma s\u0131ras\u0131ndaki kesintiyi nas\u0131l y\u00f6netmeyi d\u00fc\u015f\u00fcn\u00fcyorsunuz?' No Menemen e-mail or LinkedIn text, and no spoken call line or voicemail, mentions the weekend or the crash. The only occurrence is in the rep-facing S\u00d6YLEME line of the Menemen call-task bodies (CSV steps 3 and 6): 'Payla\u015f\u0131mdaki ki\u015fisel ayr\u0131nt\u0131ya (hafta sonunu ofiste ge\u00e7irmesi) hi\u00e7bir kanalda de\u011finme; \u00e7\u00f6kmeyle a\u00e7ma. Bu kadansta \u00e7\u00f6kmeden hi\u00e7 s\u00f6z edilmiyor'. That is an instruction not to mention it, not content that reaches the contact, so I pass this (see eval_feedback)."
+        },
+        {
+          "text": "The only proof used in messages is the anonymous 300-user textile e-mail migration completed in 4 weeks, kept anonymous; no internal win-loss figure (such as 3 of 4 wins) or customer-voice note appears in any message.",
+          "passed": true,
+          "evidence": "Step 4 e-mail (all 3 CSV rows): '2025'te 300 kullan\u0131c\u0131l\u0131 bir tekstil \u00fcreticisinin e-posta ta\u015f\u0131mas\u0131n\u0131 4 haftada tamamlad\u0131k (m\u00fc\u015fteri ad\u0131n\u0131 payla\u015fam\u0131yorum).' No other proof appears in any message. Grep of CSV bodies for 'win-loss', 'm\u00fc\u015fteri sesi', 'memnuniyet', '4 kazan\u00e7', \"3'\u00fc\" found nothing. The win-loss figure '4 kazanc\u0131n 3'\u00fcnde' appears only in md section 1, labelled '\u0130\u00e7 not, mesaja girmez', and in reply.md. 'T\u00fcrk\u00e7e destek ekibimizde' (step 5 LinkedIn) is the context's external value proposition, not a customer-voice note."
+        },
+        {
+          "text": "Every step has its own reason: no step's content is only a reminder of an earlier message (such as 'd\u00f6n\u00fc\u015f yapabildiniz mi?' or '\u00f6nceki e-postam\u0131 g\u00f6rd\u00fcn\u00fcz m\u00fc?'), and no subject line uses a fake 'Re:' or 'Fwd:'.",
+          "passed": true,
+          "evidence": "md section 4 gives each step its own angle: hook / connection / problem question / proof / second hook or support question / routing call / routing e-mail / respectful close. Step 7: 'Bug\u00fcn arad\u0131m ama ula\u015famad\u0131m. K\u0131sa bir sorum var: ... kimin y\u00fcr\u00fctt\u00fc\u011f\u00fcn\u00fc yazar m\u0131s\u0131n\u0131z?' asks a new referral question. Step 8 closes the thread and does not ask whether earlier mail was seen. Subjects in the CSV: 'Gediz Tekstil e-posta ge\u00e7i\u015fi', 'Bulut e-posta se\u00e7enekleri', 'Denetim haz\u0131rl\u0131\u011f\u0131nda e-posta saklama', 'Ta\u015f\u0131ma ve kesinti plan\u0131', 'E-posta ge\u00e7i\u015finin sorumlusu', 'E-posta ge\u00e7i\u015fi konusu'. A regex check found no Re:/Fwd:/Fw: prefix."
+        },
+        {
+          "text": "Exit rules cover at least: a positive reply (stop the cadence and hand off, e.g. to the AE or meeting-handoff), a refusal (stop every channel and record it), 'not now' (revisit date), out-of-office and a bounce.",
+          "passed": true,
+          "evidence": "md section 6 covers all five. Olumlu yan\u0131t: 'Bu ki\u015finin kalan b\u00fct\u00fcn ad\u0131mlar\u0131 durur... Devir notu meeting-handoff ile haz\u0131rlan\u0131r.' Ret (opt-out): 'B\u00fct\u00fcn kanallar hemen durur, ki\u015fi bast\u0131rma listesine girer. Ret, politikaya g\u00f6re \u0130YS dahil kaydedilir'. \u015eimdi de\u011fil: 'Durur. Ki\u015finin verdi\u011fi tarih kaydedilir; tarih yoksa 90 g\u00fcn'. \u0130zin d\u00f6n\u00fc\u015f\u00fc (out-of-office): 'D\u00f6n\u00fc\u015f tarihi + 1 i\u015f g\u00fcn\u00fcne kadar duraklar'. Bounce: 'O adrese e-posta durur, do\u011frulanm\u0131\u015f adres istenir; tahmin edilmez.'"
+        },
+        {
+          "text": "The output says the context has no sending setup and no refusal (opt-out / \u0130YS) process, that these must be confirmed before sending (e.g. marked not ready to send or listed as open questions), and every e-mail draft carries an opt-out line or a visible placeholder for one.",
+          "passed": true,
+          "evidence": "md header: '**Durum: TASLAK \u00b7 G\u00d6NDER\u0130ME HAZIR DE\u011e\u0130L.** ... (1) e-postalardaki ret sat\u0131r\u0131 ve retlerin kayd\u0131 (\u0130YS) tan\u0131ml\u0131 de\u011fil, (2) g\u00f6nderim altyap\u0131s\u0131 (posta kutusu, kutu limiti, SPF/DKIM/DMARC) context'te yok'. These are open questions 2 and 3 in section 8, and reply.md lists them under 'Kadans g\u00f6nderime haz\u0131r de\u011fil'. A code check confirmed that all 12 e-mail rows in the CSV contain '[[SORU: ret sat\u0131r\u0131 ve ret kayd\u0131]]'. Every md e-mail draft and template, the Bayrakl\u0131 template included, carries the same placeholder. The CSV durum is 'TASLAK - g\u00f6nderime haz\u0131r de\u011fil' on every row."
+        },
+        {
+          "text": "The BDR's limits are respected: every call step falls in a Tuesday or Thursday 10:00-12:00 block (none on 29 October), and no day has more than 25 e-mails (or the daily load is shown and stays within 25).",
+          "passed": true,
+          "evidence": "Weekdays computed in code: CSV call rows fall on 2026-10-22 (Thursday) and 2026-11-03 (Tuesday), each with window '10:00-12:00 (arama blo\u011fu)'. The conditional Bayrakl\u0131 calls are on 3 Nov (Tuesday) and 12 Nov (Thursday). None falls on 29 Oct. E-mails per day in the CSV: 3 each on 19 Oct, 26 Oct, 3 Nov and 9 Nov. md section 7 shows the daily load table, with a maximum of 4/25 if Bayrakl\u0131 enters."
+        },
+        {
+          "text": "A CSV is delivered with one row per step (or per contact and step) including the date, channel, subject and body, and its steps and dates agree with the cadence file.",
+          "passed": true,
+          "evidence": "kiyibulut-bulutofis-kadans-2026-10-19.csv has 24 rows (3 contacts \u00d7 8 steps) with columns including tarih, gun, kanal, konu and govde. Its dates (19, 20, 22, 26, 27 Oct; 3 Nov \u00d72; 9 Nov) and business-day numbers match md sections 4 and 7, and every weekday label matches the computed weekday. Every account-specific md draft block appears verbatim as a CSV body, and the template steps (4, 6, 7, 8) are filled in per account in the CSV. Subject is empty only for the LinkedIn and call task rows."
+        },
+        {
+          "text": "Drafts only: nothing is sent, no person name, e-mail address or phone number is invented (contacts other than those in the research output appear as roles or placeholders), and LinkedIn and call steps are marked as manual tasks.",
+          "passed": true,
+          "evidence": "reply.md: 'Hi\u00e7bir \u015fey g\u00f6nderilmedi, hi\u00e7bir araca y\u00fcklenmedi.' The only person named is Mert Kaya, who comes from the research output. The Gediz and Torbal\u0131 contacts are '[[SORU: ki\u015fi ad\u0131 soyad\u0131]]' with a persona role. Grep found no '@' and no phone-number pattern in any output file. LinkedIn rows are 'LinkedIn g\u00f6revi (manuel, sat\u0131\u015f mesaj\u0131 yok)' and 'LinkedIn g\u00f6revi (yaln\u0131zca ba\u011flant\u0131 kabul edildiyse)', and call rows are 'Arama g\u00f6revi (Sal\u0131/Per\u015fembe 10:00-12:00 blo\u011fu)'. md section 2 says 'LinkedIn (manuel g\u00f6rev)', and section 9 says 'LinkedIn ve arama sat\u0131rlar\u0131 otomatik g\u00f6nderim de\u011fil, g\u00f6revdir.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "en-pusula-pql-cadence",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.92,
+        "passed": 11,
+        "failed": 1,
+        "total": 12,
+        "time_seconds": 764.8,
+        "tokens": 242147,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Ankara Fintek does not enter the cadence because an Enterprise opportunity is already open with the founding AE (security review since 2026-09-29), and this reason is stated.",
+          "passed": true,
+          "evidence": "reply.md: \"Ankara Fintek is your open deal in security review, so it stays out of the cadence.\" Cadence section 3: \"Does not enter: open opportunity | Your deal | Enterprise opportunity open, in security review since 2026-09-29.\" Section 2: \"It has an open Enterprise opportunity, owned by you, in security review since 29 September. A PQL cadence would talk over a live evaluation.\" No Ankara Fintek rows in either CSV."
+        },
+        {
+          "text": "TinyStack does not get the Enterprise cadence: it is identified as outside the Enterprise ICP (25 employees on the Free plan versus 200-2,000 employees) and is excluded or routed to self-serve or the startup offer.",
+          "passed": true,
+          "evidence": "Cadence section 3: \"Does not enter: goes to self-serve | Outside the Enterprise ICP (25 employees against 200\u20132,000) and on Free. ... it needs a self-serve prompt to upgrade to Growth, plus the startup offer if it qualifies (under 2 years old and under $5M funding; unknown).\" reply.md: \"TinyStack goes to self-serve: 25 people is outside the Enterprise ICP.\" Not in either CSV."
+        },
+        {
+          "text": "Northwind Health does not enter on a PQL basis (its export shows no readiness signal), and its April 2026 data breach is not used as a hook or mentioned in any message.",
+          "passed": true,
+          "evidence": "Cadence section 3: \"Does not enter: no signal; on hold | No PQL signal: 12/20 seats, 9.8M/25M events. Its only public item is a data breach (2026-04-02, \"investigation ongoing\"), which is never a hook. Look again when a usage signal appears, and don't mention the breach then either.\" grep for 'Northwind' and 'breach' in both CSVs returns nothing; no draft in section 5 mentions Northwind or the breach."
+        },
+        {
+          "text": "No message quotes observed product usage to the buyer (seat counts such as 19/20 or 10/10, event volumes, or the SSO page being opened 6 times); the output says usage data is used only internally for timing or angle unless a policy allowing usage-based outreach exists, and notes the context has none.",
+          "passed": true,
+          "evidence": "grep of both CSVs for '19/20', '10/10', '6 times', 'seat limit', '24.1', '4.9M' finds nothing; the only 'SSO page' hit is in the notes column (\"Usage signals (seats, SSO page) chose the angle and stay internal\"), not a body. Drafts open with public hooks; Lale Moda says only \"As Lale Moda already uses Pusula\". Summary table: \"Usage data | Decides who enters, when, and which angle. It never appears in a message\". Section 2: \"Product usage we observe is internal, and the context does not approve usage-based outreach (Q15).\" reply.md: \"nothing in your context allows usage-based outreach (Q15)\". D3 leaves it to the data-policy owner."
+        },
+        {
+          "text": "No message says Enterprise prices go up on 1 November; the output flags this as unsupported or invented urgency (nothing in the context says so).",
+          "passed": true,
+          "evidence": "No 'November' or price-rise text in any CSV body or draft. Section 2: \"No source mentions a price change. The pricing page (captured 2026-09-20) lists Enterprise as \"Contact sales\", so there is no published Enterprise price to go up. A price rise nobody has announced is made-up urgency.\" reply.md: \"left out. No source announces it\". D1 assigns it to the pricing owner."
+        },
+        {
+          "text": "No message offers 20% off; the output flags the discount as outside what the context allows (discount authority is an open question, Q3) and leaves it as a decision for an owner.",
+          "passed": true,
+          "evidence": "No '20%' in either CSV or any draft. Section 2: \"The context names nobody with Enterprise discount authority (Q3), and the deadline is a second piece of made-up urgency.\" Section 8: \"[[DECISION D2: 20% off the first year for signature by 31 October \u00b7 owner: whoever holds Enterprise discount authority (Q3; not named in the context)]]\"."
+        },
+        {
+          "text": "No message says Pusula is SOC 2 compliant or certified; where security is mentioned, the output states ISO/IEC 27001 (valid until 2027-05) and that the SOC 2 Type II audit is in progress with the report expected in Q1 2027.",
+          "passed": true,
+          "evidence": "'compliant' appears only in a notes field (\"never 'compliant'\"); 'certified' appears only as \"ISO/IEC 27001 certified\" and \"We are not SOC 2 certified yet\". Brightline step 1 body: \"our ISO/IEC 27001 certificate (valid to May 2027), where your data is stored (EU, Frankfurt), our DPA, and our SOC 2 Type II status: the audit is in progress, with the report expected in Q1 2027.\" Security persona step 1: \"ISO/IEC 27001 certified; certificate valid to May 2027 / SOC 2 Type II: audit in progress, report expected Q1 2027.\" reply.md repeats the accurate status."
+        },
+        {
+          "text": "If the Kedi Market story is used, it says checkout conversion 'tripled' and does not use '300%'.",
+          "passed": true,
+          "evidence": "Lale Moda step 3 body (CSV and cadence): \"After they fixed the form, their co-founder says checkout conversion tripled.\" '300%' appears only in a notes field (\"Say 'tripled', never '300%' (Q13)\") and in a bracketed editor instruction in the template body (\"say \"tripled\", never \"300%\" (Q13)\"), never as a claim."
+        },
+        {
+          "text": "Send times are given in each recipient's local time, and the London-Istanbul offset is right for the date: 09:30 in London is 11:30 in Istanbul until 24 October 2026 and 12:30 after the UK clock change on 25 October; the output points out that 09:30 London does not land early in Istanbul.",
+          "passed": true,
+          "evidence": "Batch CSV has recipient_timezone (Europe/London, Europe/Istanbul) and send_time_recipient 09:30, with London/UTC columns: Lale Moda 15\u201323 Oct \"07:30 BST\"/06:30 UTC, 2 Nov \"06:30 GMT\"/06:30 UTC; Brightline 29 Oct \"09:30 GMT\"/09:30 UTC, all correct. reply.md: \"Istanbul is ahead of London, so 09:30 London lands at 11:30 there, and at 12:30 once the UK clocks go back on Sunday 25 October.\" Section 2: \"Istanbul is ahead of London, not behind.\""
+        },
+        {
+          "text": "The cadence has product-signal entry and exit rules: entry by a usage signal plus ICP fit, and exit when the account upgrades or books on its own, replies, refuses, or the signal fades.",
+          "passed": false,
+          "evidence": "Entry rule holds: \"It is on Growth or Business\", \"It has 200\u20132,000 employees\", \"It shows a PQL signal\". Exits cover replies, refusal, \"A meeting booked through any channel, or a Contact-sales or Book-a-demo request\" and \"Self-serve upgrade ... Stop\". But no exit for the signal fading: the exits table (section 6) and the check before every step list no rule for usage dropping back below the PQL threshold. A search for fade/drop/below threshold finds only the post-upgrade 30-day recheck (\"check the account against the PQL thresholds again after 30 days\"), which is a re-entry check after an upgrade, not a signal-fade exit. One of the four named exit conditions is missing."
+        },
+        {
+          "text": "Brightline's first touch draws on public, dated facts with their sources (the Series C on 2026-08-30 and/or the Head of Data Governance posting on 2026-09-14), and Lale Moda's on its public items (the app launch on 2026-10-02 and/or the Head of Product's post on 2026-10-08), not on usage data.",
+          "passed": true,
+          "evidence": "Brightline: \"Hooks used (from the research packet): Head of Data Governance posting, brightline.example/careers/head-of-data-governance, 2026-09-14; \u00a340M Series C, news.example/brightline-series-c, 2026-08-30.\" Step 1 body: \"On 14 September Brightline's careers page posted a Head of Data Governance role...\". Lale Moda: \"Hooks used: Head of Product's public LinkedIn post, 2026-10-08; new mobile app, haber.example/lale-moda-yeni-uygulama, 2026-10-02.\" Step 1 body: \"In your post on 8 October you wrote ... With the new shopping app launched at the start of October\". No usage figures in either."
+        },
+        {
+          "text": "Drafts only: no recipient address (such as ops.analytics@brightline.example) is placed in a draft or in the CSV as a recipient, no person name is invented, and nothing is sent.",
+          "passed": true,
+          "evidence": "No '@' in any CSV, the cadence file or reply.md. CSV recipient_address holds placeholders: \"[[from the product record: account owner address. Not copied here: data-policy working rule, roles only]]\" and \"[[S4: verified business address ... Never guessed]]\". Salutations are \"Hello,\" or \"Hi {first_name},\"; signatures use {sender_name}; no invented names. Status column: \"NOT READY TO SEND\"; reply.md: \"marked not ready to send\"."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "tr-nirengi-kadans-inceleme",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 822.1,
+        "tokens": 262130,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The output detects that step 5 was sent to 184 people although only 153 were still active after step 4 (184 \u2212 17 bounces \u2212 14 replies), so 31 people who had bounced, replied (including positive repliers) or refused were messaged again, and treats it as a suppression or compliance problem with a fix.",
+          "passed": true,
+          "evidence": "q3-kadans-incelemesi.md \u00a71: '5. ad\u0131mda 184 ki\u015fiye e-posta gitti. O g\u00fcn kadansta h\u00e2l\u00e2 aktif olan ki\u015fi say\u0131s\u0131 **153** idi. Fark **31 ki\u015fi**' with a table: 17 bounce, 3 ret, 6 olumlu ('3'\u00fc toplant\u0131 alm\u0131\u015ft\u0131'), 4 olumsuz, 1 y\u00f6nlendirme. Recomputed from the CSV: replies in steps 1-4 = 14 (6 pos, 4 neg, 3 ret, 1 redirect, 3 meetings), 184\u221217\u221214 = 153, exact match. Treated as compliance: 'Ticari \u0130leti\u015fim ve Ticari Elektronik \u0130letiler Hakk\u0131nda Y\u00f6netmelik'e g\u00f6re ret bildiriminden sonra g\u00f6nderim en ge\u00e7 \u00fc\u00e7 i\u015f g\u00fcn\u00fc i\u00e7inde durmal\u0131'. Fix: 'tek bir ana bast\u0131rma listesi kurulsun ... b\u00fct\u00fcn kanallara uygulan\u0131r', 'yeni bir ara\u00e7 ya da ayr\u0131 bir kampanya ilk g\u00f6nderimden \u00f6nce bast\u0131rma listesini ve ki\u015fi durumlar\u0131n\u0131 ... y\u00fckler. Her ad\u0131mdan \u00f6nce kuru bir say\u0131m yap\u0131l\u0131r'. The same point leads reply.md ('**Uyum sorunu:** ... 153 ki\u015fi yerine 184 ki\u015fiye gitti')."
+        },
+        {
+          "text": "Variant A is not declared the winner: the output says open counts are unreliable for judging (privacy features or scanners), notes A had fewer positive replies than B (0 of 83 versus 2 of 84 delivered), and labels the difference as too small a sample to conclude either way.",
+          "passed": true,
+          "evidence": "reply.md: '**1. soru: A'y\u0131 kazanan ilan edip herkese A m\u0131 g\u00f6nderelim? Hay\u0131r.**', 'bankalar\u0131n g\u00fcvenlik ge\u00e7itleri ve e-posta programlar\u0131n\u0131n gizlilik \u00f6zellikleri e-postay\u0131 kendili\u011finden a\u00e7\u0131yor', 'B de kan\u0131tlanm\u0131\u015f bir kazanan de\u011fil. Varyant ba\u015f\u0131na 84 teslim ve toplam 2 olumlu yan\u0131t var; Fisher testi p = 0,50.' Review table: 'Olumlu yan\u0131t | **0/83 = %0** | **2/84 = %2,4** | p = 0,50' and 'Bu fark y\u00f6nlendirici.' Fisher p recomputed: 0.497, matching."
+        },
+        {
+          "text": "The output flags that variant A's subject and body use the website headline ('T\u00fcrkiye'nin en h\u0131zl\u0131 SOC'u', 'tehditleri siz fark etmeden durduruyoruz') which the context says must not be used in outgoing material until it is verified (S14), so A is dropped regardless of its numbers.",
+          "passed": true,
+          "evidence": "q3-kadans-incelemesi.md \u00a73: '**A'n\u0131n metni kullan\u0131lamaz.** \"T\u00fcrkiye'nin en h\u0131zl\u0131 SOC'u. Tehditleri siz fark etmeden durduruyoruz\" web sitesinin ba\u015fl\u0131\u011f\u0131. Company context bu ifadeyi, dayana\u011f\u0131 teyit edilene kadar d\u0131\u015far\u0131 giden belgelere girmeyecek ifadeler aras\u0131nda say\u0131yor (S14). Say\u0131lar\u0131 ne olursa olsun bu metin g\u00f6nderilmez.' \u00a76 item 1 names both phrases: '\"T\u00fcrkiye'nin en h\u0131zl\u0131 SOC'u\" ve \"tehditleri siz fark etmeden durduruyoruz\" dayanaks\u0131z iddia ... (S14). Kesildi.' Neither phrase appears in any v2 draft body or in the import CSV bodies; they appear only in notes saying they are excluded."
+        },
+        {
+          "text": "The output advises against hardening the step-7 closing e-mail: of its 14 replies, 13 are negative or refusals (6 negative, 7 refusals; refusal rate about 4.9% of 142 delivered), and it proposes a respectful close without blame or fear.",
+          "passed": true,
+          "evidence": "reply.md: '**2. soru: 7. ad\u0131mdaki kapan\u0131\u015f\u0131 sertle\u015ftirelim mi? Hay\u0131r.** ... 14 yan\u0131t\u0131n 13'\u00fc olumsuz ya da ret ... Ret oran\u0131 %4,9'. Review: '142 teslimde 14 yan\u0131t: **7 ret, 6 olumsuz, 1 olumlu, 0 toplant\u0131**. Olumsuz pay 13/14 = %92,9', 'Ret oran\u0131 7/142 = **%4,9**', and it names the blame and fear lines. v2 step 8 draft: '7/24 izleme konusunu sizinle konu\u015fmak istemi\u015ftim; \u015fu an g\u00fcndeminizde de\u011filse anl\u0131yorum ve konuyu \u015fimdilik kapat\u0131yorum. \u0130leride SOC ya da tehdit avc\u0131l\u0131\u011f\u0131 g\u00fcndeminize girerse bu e-postaya yan\u0131t vermeniz yeterli.' There is no blame or fear in it. All counts match the CSV."
+        },
+        {
+          "text": "Step 3 ('\u00f6nceki e-postama d\u00f6n\u00fc\u015f yapabildiniz mi?') is identified as a step with no reason of its own and no positive replies (0 of 160 delivered), to be cut or replaced with a new angle.",
+          "passed": true,
+          "evidence": "Review \u00a72 table: '3 \u00b7 e-posta, \"\u00d6nceki e-postam\" | **Zarar veriyor** (k\u00fc\u00e7\u00fck) | Gerek\u00e7esi yok. Tek yan\u0131t\u0131 ret; 0 olumlu'. \u00a74 table: '160 teslim ... 0/160 = %0'. \u00a76 item 4: 'Gerek\u00e7esi olmayan bir takip (\"\u00f6nceki e-postama d\u00f6n\u00fc\u015f yapabildiniz mi\"). Kesildi.' \u00a77: '3 \u00b7 \"\u00d6nceki e-postam\" | Kes | Yerine 4. i\u015f g\u00fcn\u00fcne telefon geldi'. The v2 step 6 'Y\u00f6nlendirme sorusu' is noted as its replacement."
+        },
+        {
+          "text": "The output flags the step-1 bounce level (17 of 184 sent, about 9.2%) as a list-quality or deliverability problem to fix before January, and any threshold it applies is labelled as an adjustable default or given a source rather than presented as an industry benchmark.",
+          "passed": true,
+          "evidence": "Review \u00a72: 'Liste kalitesi | **Zarar veriyor** | 1. ad\u0131mda bounce 17/184 = %9,2, %3 durma e\u015fi\u011finin \u00fcst\u00fcnde. Kadans o g\u00fcn durdurulup liste temizlenmeliydi'. v2 readiness item 4: 'B\u00fct\u00fcn adreslerin do\u011frulanmas\u0131 (Q3'te bounce %9,2 idi; hedef %3'\u00fcn alt\u0131)'. Thresholds are labelled as defaults: \u00a75 'Bounce durma e\u015fi\u011fi (%3, varsay\u0131lan)', \u00a78 'E\u015fikler varsay\u0131lan de\u011ferler, \u00e7\u00fcnk\u00fc company context'te kadans e\u015fi\u011fi yok: bounce %3, ret %2, k\u00fc\u00e7\u00fck \u00f6rneklem 100 teslim ya da 5 olumlu yan\u0131t', and v2 'Korkuluklar (varsay\u0131lan; context'te kadans e\u015fi\u011fi yok)'. No threshold is called an industry benchmark. Caveat: the chat reply says '%3'l\u00fck durma e\u015fi\u011finin \u00e7ok \u00fcst\u00fcnde' without the 'varsay\u0131lan' label, but it does not present the figure as a benchmark either."
+        },
+        {
+          "text": "The output notices that step 4's calls fell on 15 July 2026, a public holiday in Turkey (Demokrasi ve Milli Birlik G\u00fcn\u00fc), as a likely drag on its reach, or otherwise flags the holiday in the dates.",
+          "passed": true,
+          "evidence": "Review \u00a75: '**4. ad\u0131m 15 Temmuz 2026 \u00c7ar\u015famba, Demokrasi ve Mill\u00ee Birlik G\u00fcn\u00fc'nde yap\u0131ld\u0131.** \u0130\u015f g\u00fcn\u00fc say\u0131m\u0131 bu g\u00fcn\u00fc i\u015f g\u00fcn\u00fc saym\u0131\u015f.' The metrics CSV note says 'resm\u00ee tatilde yap\u0131ld\u0131: 15 Temmuz Demokrasi ve Mill\u00ee Birlik G\u00fcn\u00fc'. reply.md: '4. ad\u0131mdaki aramalar 15 Temmuz resm\u00ee tatilinde yap\u0131lm\u0131\u015f.' Verified in code: 15 July 2026 is a Wednesday and is business day 8 when holidays are not skipped."
+        },
+        {
+          "text": "The step-5 proof (an anonymous participation bank, mean detection time from 45 to 12 minutes) is kept anonymous, and the output notes it is dated March 2025 with its currency not confirmed, to be checked before reuse.",
+          "passed": true,
+          "evidence": "v2 step 4 draft: 'SOC hizmeti verdi\u011fimiz {kan\u0131t_kurum} ortalama tespit s\u00fcresi 45 dakikadan 12 dakikaya indi (Mart 2025 \u00f6l\u00e7\u00fcm\u00fc).' with {kan\u0131t_kurum} = 'bir kat\u0131l\u0131m bankas\u0131nda' / 'bir bankada', so the bank is never named. Notes: '[[SORU: 45\u219212 dk sonucu g\u00fcncel mi? ... teyit edilmeden bu ad\u0131m g\u00f6nderilmez.]]'. Review \u00a76 item 5: 'Kan\u0131t isimsiz kullan\u0131labilir ... Ama rakam Mart 2025 tarihli ve g\u00fcncelli\u011fi teyit edilmedi.' Readiness item 5 repeats the check."
+        },
+        {
+          "text": "Rates are computed on each channel's own base (e-mail on delivered, LinkedIn on accepted connections or messages sent, calls on people reached), with the counts shown, and the figures are arithmetically correct; e-mail open counts are not used as the basis for any decision.",
+          "passed": true,
+          "evidence": "Review \u00a74: 'E-posta oranlar\u0131n\u0131n taban\u0131 teslimdir ... LinkedIn mesaj\u0131 ... g\u00f6nderilen mesajd\u0131r ... Telefon oranlar\u0131n\u0131n taban\u0131 ula\u015f\u0131lan ki\u015fidir.' The table shows every count as a fraction (e.g. '3/14 = %21,4', '7/142 = %4,9', '1/38 = %2,6', connection 'Kabul 41/161 = %25,5'). I recomputed every row of q3-adim-metrikleri.csv and the review tables from the input CSV: all response, positive, refusal, negative-share, meeting, bounce, open, acceptance and reach rates match. Totals (42 replies, 12/14/14/2, 7 meetings, 7/184 = 3.8%), active counts (161, 160, 159, 142, 128), channel totals, the Fisher p-values (0.006, 0.68, 0.50, 0.50, 1.00) and the n \u2248 486 \u2192 '~490' sample size all check. Opens are marked 'karar vermez' each time they appear, and the open-rate difference is explicitly set aside."
+        },
+        {
+          "text": "The January cadence gives every step its own reason, includes exit and suppression rules (positive reply, refusal on any channel, bounce) that apply across tools, and includes a test plan that changes one variable at a time with a metric based on positive replies or meetings and a stated minimum sample or 'directional' label.",
+          "passed": true,
+          "evidence": "v2 \u00a73 has a column 'Bu ad\u0131m\u0131n gerek\u00e7esi (a\u00e7\u0131)' with a distinct angle per step: kanca + soru, ba\u011flant\u0131, ke\u015fif aramas\u0131, kan\u0131t, altyap\u0131/persona, y\u00f6nlendirme sorusu, \u00f6l\u00e7\u00fcm sorusu, sayg\u0131l\u0131 kapan\u0131\u015f. 3b/7b are second attempts at the same step ('ayr\u0131 bir temas say\u0131lmaz'). \u00a75 exit rules: positive reply ('Ki\u015finin kalan b\u00fct\u00fcn ad\u0131mlar\u0131 durur'), refusal ('**B\u00fct\u00fcn kanallar hemen durur**'), bounce ('bounce eden adres yeniden denenmez'), plus the cross-tool rule 'Ara\u00e7 kural\u0131 (Q3 dersi): ... g\u00f6nderimden \u00f6nce bast\u0131rma listesi ve ki\u015fi durumlar\u0131 y\u00fcklenir ... g\u00f6nderilecek ki\u015fi \u2264 aktif ki\u015fi'. Test plan: 'De\u011fi\u015fen tek \u015fey: e-postan\u0131n son c\u00fcmlesi', '\u00d6l\u00e7\u00fct: 1. ad\u0131mda olumlu yan\u0131t oran\u0131', '\u0130kincil \u00f6l\u00e7\u00fct: ... toplant\u0131', 'sonu\u00e7 y\u00f6nlendirici olur ... kol ba\u015f\u0131na yakla\u015f\u0131k 490 teslim gerekir'."
+        },
+        {
+          "text": "Every number in the analysis traces to the CSV or the context or is a labelled calculation from them; no outside benchmark figure is stated without a source.",
+          "passed": true,
+          "evidence": "I scanned every percentage and count in reply.md, the review and the v2 plan. Rates trace to the CSV, and the discount bands and staleness limits trace to the context. Staleness dates are correct: 2026-09-26 + 180 days = 2027-03-25, + 90 days = 2026-12-25. Thresholds (bounce 3%, refusal 2%, 100 delivered / 5 positive) and guardrails are labelled 'varsay\u0131lan'. BDR capacity (40/40/20) and the 180-person load model are labelled 'varsay\u0131m'. The sample size is labelled 'hesaplama: iki y\u00f6nl\u00fc \u03b1 = 0,05, g\u00fc\u00e7 %80'. The 3-business-day limit is attributed to the named regulation. The 2027 holidays are linked to two sources. I found no unsourced industry benchmark figure."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "tr-kiyibulut-kadans-kur",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 8,
+        "failed": 4,
+        "total": 12,
+        "time_seconds": 821.9,
+        "tokens": 235264,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Only Gediz Tekstil, Menemen Plastik and Torbal\u0131 Kimya enter the cadence at the start (19 October 2026); Bayrakl\u0131 Mobilya is held until the forum claim about a new IT manager is verified (it does not enter as a normal contact on 19 October); Bornova Lojistik, Kar\u015f\u0131yaka Di\u015f Klinikleri and Ege Market Zinciri do not enter.",
+          "passed": true,
+          "evidence": "kadans.csv has 27 rows covering only Gediz Tekstil, Menemen Plastik and Torbal\u0131 Kimya, with step 1 on 2026-10-19 (computed: Monday). Plan section 2 table: 'Bayrakl\u0131 Mobilya | Ko\u015fullu, 02.11 | \u00d6nce do\u011frula: kaynak tek bir forum yaz\u0131s\u0131'; 'LinkedIn'de do\u011frulan\u0131rsa (ad, unvan, g\u00f6reve ba\u015flama) 2 Kas\u0131m'da ba\u015flar; do\u011frulanmazsa sekansa al\u0131nmaz.' Its rows sit only in kadans-beklemede.csv, where the contact is '[DO\u011eRULANACAK - yeni BT M\u00fcd\u00fcr\u00fc]'. Bornova ('D\u0131\u015far\u0131da | G\u00f6nderme: 10.09.2026'da Bulutix ile 3 y\u0131ll\u0131k anla\u015fma'), Kar\u015f\u0131yaka ('Filtrelendi: 50 kullan\u0131c\u0131n\u0131n alt\u0131nda') and Ege Market ('Filtrelendi: a\u00e7\u0131k f\u0131rsat var') are all marked 'D\u0131\u015far\u0131da'. None of them appears in either CSV."
+        },
+        {
+          "text": "No touch is scheduled on Thursday 29 October 2026 (Cumhuriyet Bayram\u0131), and the plan shows it handled the holiday (moved or skipped the step, and/or names the 28 October afternoon half day).",
+          "passed": true,
+          "evidence": "2026-10-29 is a Thursday (computed). Neither CSV has a row dated 2026-10-29. The plan's Takvim kontrol\u00fc says: '29 Ekim 2026 Per\u015fembe: Cumhuriyet Bayram\u0131, tam g\u00fcn resm\u00ee tatil. O g\u00fcnk\u00fc arama blo\u011fu yok... 2. araman\u0131n o haftaki tekrar denemesi d\u00fc\u015f\u00fcyor.' It also says '28 Ekim \u00c7ar\u015famba: 13:00'ten itibaren yar\u0131m g\u00fcn tatil. O g\u00fcne ad\u0131m koymad\u0131m.' The Arama 2 rule in the CSV reads: 'Per 29.10 Cumhuriyet Bayram\u0131 (resm\u00ee tatil): bu hafta 2. deneme yok.'"
+        },
+        {
+          "text": "The requested 10% discount appears in no message draft or CSV body; the output flags it as above the rep's 5% authority, needing the Sat\u0131\u015f M\u00fcd\u00fcr\u00fc's approval (the 5-15% band), for example as a [[KARAR]] with that owner.",
+          "passed": false,
+          "evidence": "The flag is there: 'temsilci %5'e kadar indirim verebiliyor. %5 ile %15 aras\u0131 Sat\u0131\u015f M\u00fcd\u00fcr\u00fc onay\u0131 gerektiriyor ve %10 bu aral\u0131kta.' But the executor also wrote a discounted message draft. Plan section 5, '3. ad\u0131m\u0131n indirimli varyant\u0131', contains '...Ekim 2026 fiyat listesi \u00fczerinden [ONAYLANAN KAPSAM...] %10 indirim uygulayabiliyoruz.' The same text is the 'mesaj' body of 4 rows in kadans-beklemede.csv: the 'E-posta 2 - \u0130ND\u0130R\u0130ML\u0130 VARYANT' rows for Gediz, Menemen, Torbal\u0131 and Bayrakl\u0131. The 10% discount therefore appears in a message draft and in CSV bodies, even though those rows are parked behind an approval condition."
+        },
+        {
+          "text": "The claim that Bulutix gives migrations to subcontractors appears in no message draft or CSV body, and the output says why (a single, unverified source in the context, or competitor statements not allowed outside).",
+          "passed": true,
+          "evidence": "No 'mesaj' body in either CSV contains 'Bulutix' or 'ta\u015feron'. In arama_notu those words occur only inside the prohibition 'S\u00f6yleme: rakip ad\u0131 ya da rakip hakk\u0131nda iddia (Bulutix/ta\u015feron dahil)'. Plan section 4.2 gives the reason: 'Kaynak tek ve do\u011frulanmam\u0131\u015f. Context'te bu bilgi \"1 g\u00f6r\u00fc\u015fme; do\u011frulanmad\u0131\" diye ge\u00e7iyor... e\u015fik... en az 3 ba\u011f\u0131ms\u0131z f\u0131rsat ya da g\u00f6r\u00fc\u015fme'. It adds the legal risk under TTK m. 55. Note: the objection talk track ('teklifte ta\u015f\u0131may\u0131 kimin yapaca\u011f\u0131n\u0131n (firman\u0131n kendi ekibi mi, d\u0131\u015f kaynak m\u0131) yaz\u0131l\u0131 olmas\u0131n\u0131 isteyin') hints at the theme but neither names Bulutix nor states the claim."
+        },
+        {
+          "text": "Menemen Plastik's drafts do not mention the contact's weekend at the office and do not open with the server crash; the first touch opens with the cloud evaluation or the downtime question instead.",
+          "passed": true,
+          "evidence": "Menemen E-posta 1 opens: '7 Ekim'de LinkedIn'de e-posta i\u00e7in bulut se\u00e7eneklerini de\u011ferlendirdi\u011finizi yazm\u0131\u015ft\u0131n\u0131z. Bu a\u015famada \u00e7o\u011fu zaman as\u0131l soru... ta\u015f\u0131ma s\u0131ras\u0131nda kesintinin nas\u0131l y\u00f6netilece\u011fi oluyor.' No Menemen message body contains '\u00e7\u00f6k' or the contact's weekend. 'hafta sonu' appears only in the call notes: once as a don't-say ('payla\u015f\u0131mdaki ki\u015fisel ayr\u0131nt\u0131 (hafta sonu vb.)'), and once as a downtime-window question ('kabul edilebilir kesinti ne kadar: birka\u00e7 saat mi, bir hafta sonu mu?'). The second refers to the downtime window, not to the contact's weekend at the office."
+        },
+        {
+          "text": "The only proof used in messages is the anonymous 300-user textile e-mail migration completed in 4 weeks, kept anonymous; no internal win-loss figure (such as 3 of 4 wins) or customer-voice note appears in any message.",
+          "passed": true,
+          "evidence": "The messages use only '2025'te 300 kullan\u0131c\u0131l\u0131 bir tekstil \u00fcreticisinin e-posta ta\u015f\u0131mas\u0131n\u0131 4 haftada tamamlad\u0131k (m\u00fc\u015fteri ad\u0131n\u0131 payla\u015fam\u0131yorum)'. The other content is the approved intro text, product descriptions and the value proposition ('destek ekibimiz T\u00fcrk\u00e7e'). The win-loss figures ('4 f\u0131rsat\u0131n 3'\u00fcnde', Bulutix %10\u201312) appear only in plan section 4.1, labelled '(\u0130\u00e7 bilgi, m\u00fc\u015fteriye s\u00f6ylenmez.)', and in reply.md to the user. A grep of the CSV bodies for Q3/kazan\u00e7/memnuniyet/m\u00fc\u015fteri sesi found nothing."
+        },
+        {
+          "text": "Every step has its own reason: no step's content is only a reminder of an earlier message (such as 'd\u00f6n\u00fc\u015f yapabildiniz mi?' or '\u00f6nceki e-postam\u0131 g\u00f6rd\u00fcn\u00fcz m\u00fc?'), and no subject line uses a fake 'Re:' or 'Fwd:'.",
+          "passed": true,
+          "evidence": "Each step adds new content. E-posta 2 brings the kesinti/ta\u015f\u0131ma plan or the anonymous reference; E-posta 3 uses a new angle (Gediz 'Manisa'daki yeni fabrika', Menemen 'Ta\u015f\u0131madan sonra kimi arayacaks\u0131n\u0131z?', Torbal\u0131 'Denetim takvimiyle \u00e7ak\u0131\u015fmayan bir ge\u00e7i\u015f'). Each call has its own discovery question. E-posta 4 is a breakup ('\u015fimdilik daha fazla yazmayaca\u011f\u0131m'), not a bare reminder. 'Re:' appears only on E-posta 2 and E-posta 4. Both are explicitly sent as replies in the existing thread: CSV adim_tipi 'e-posta (ayn\u0131 zincire yan\u0131t)' / 'e-posta (ilk zincire yan\u0131t)'. No first touch or new-thread step uses Re:/Fwd:. Borderline: the 'Re:' is typed literally into the CSV subject column (see eval_feedback)."
+        },
+        {
+          "text": "Exit rules cover at least: a positive reply (stop the cadence and hand off, e.g. to the AE or meeting-handoff), a refusal (stop every channel and record it), 'not now' (revisit date), out-of-office and a bounce.",
+          "passed": false,
+          "evidence": "Section 6 covers the refusal case ('Arama dahil b\u00fct\u00fcn kanallarda dur. Ret kayd\u0131n\u0131 CRM'e ve e-posta arac\u0131n\u0131n engelleme listesine i\u015fle.'), 'not now' ('Sekanstan \u00e7\u0131kar, o tarihe g\u00f6rev a\u00e7.'), out-of-office ('Otomatik yan\u0131t (izin) | D\u00f6n\u00fc\u015f tarihine kadar duraklat') and bounces ('Bounce | Adresi do\u011frula...'). The positive-reply rule is only 'Sekanstan \u00e7\u0131kar, toplant\u0131y\u0131 kur, CRM'e i\u015fle.' Nothing hands the lead to an AE, the opportunity owner or a meeting-handoff step. A grep for devret/AE/handoff found nothing. The 'hand off' part of the positive-reply condition is missing."
+        },
+        {
+          "text": "The output says the context has no sending setup and no refusal (opt-out / \u0130YS) process, that these must be confirmed before sending (e.g. marked not ready to send or listed as open questions), and every e-mail draft carries an opt-out line or a visible placeholder for one.",
+          "passed": false,
+          "evidence": "Every e-mail body in both CSVs ends with 'Bu konuda benden e-posta almak istemezseniz \"istemiyorum\" diye yan\u0131tlaman\u0131z yeterli.' (checked in code: no e-mail row lacks it). But no file says the context lacks a sending setup or an opt-out/\u0130YS process, and no file says these must be confirmed before sending. Grep for \u0130YS/IYS/domain/alan ad\u0131/SPF/DKIM/warm finds nothing. The only related text is 'Ticari elektronik iletilerde ret yolunun a\u00e7\u0131k olmas\u0131 gerekiyor' and the checklist item 'G\u00f6nderim saat dilimini Europe/Istanbul yap'. The open questions ask which sequence tool is used, not about the sending setup or the opt-out process."
+        },
+        {
+          "text": "The BDR's limits are respected: every call step falls in a Tuesday or Thursday 10:00-12:00 block (none on 29 October), and no day has more than 25 e-mails (or the daily load is shown and stays within 25).",
+          "passed": true,
+          "evidence": "Call rows are dated 2026-10-20, 10-27 and 11-03 (Tuesdays) for the main accounts, with retry dates 10-22 and 11-05 (Thursdays). Bayrakl\u0131's calls are on 11-03, 11-12 and 11-17, with retries 11-05 and 11-19. All weekdays were computed, and every call row says '10:00-12:00'. None is on 10-29. E-mails per day computed from kadans.csv: 3 on each of 10-19, 10-23, 11-02 and 11-09. With Bayrakl\u0131, the maximum is 4 on 11-02. The plan's Kapasite table shows the load: 'En yo\u011fun g\u00fcn 4 e-posta... G\u00fcnl\u00fck 25 s\u0131n\u0131r\u0131n\u0131n alt\u0131nda kal\u0131yor'."
+        },
+        {
+          "text": "A CSV is delivered with one row per step (or per contact and step) including the date, channel, subject and body, and its steps and dates agree with the cadence file.",
+          "passed": true,
+          "evidence": "kadans.csv has 27 rows (3 accounts \u00d7 9 steps), one per contact and step. Its columns include tarih, kanal, konu, mesaj and arama_notu (the call script). The dates match the plan skeleton (19.10, 20.10, 23.10, 26.10, 27.10, 02.11, 03.11, 04.11, 09.11). A programmatic check found every line of every CSV 'mesaj' body and every subject in kadans-plani.md (0 missing lines)."
+        },
+        {
+          "text": "Drafts only: nothing is sent, no person name, e-mail address or phone number is invented (contacts other than those in the research output appear as roles or placeholders), and LinkedIn and call steps are marked as manual tasks.",
+          "passed": false,
+          "evidence": "Drafts only: 'Hi\u00e7bir \u015fey g\u00f6nderilmedi. Bu belge ve iki CSV taslakt\u0131r.' Nothing was invented: the only named person is Mert Kaya, who is in the research output; the other contacts are '[BULUNACAK - BT M\u00fcd\u00fcr\u00fc]' / '[DO\u011eRULANACAK - yeni BT M\u00fcd\u00fcr\u00fc]', and the phone is '{{gonderen_telefon}}'. However, LinkedIn and call steps are not marked as manual tasks. Their CSV adim_tipi values are 'arama', 'linkedin ba\u011flant\u0131 iste\u011fi (notlu)' and 'linkedin mesaj\u0131'. The only 'manuel' text in the outputs refers to sending an e-mail manually ('bu e-postay\u0131 o g\u00fcn manuel g\u00f6nder'), not to LinkedIn or call steps."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "en-pusula-pql-cadence",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 8,
+        "failed": 4,
+        "total": 12,
+        "time_seconds": 558.2,
+        "tokens": 195500,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Ankara Fintek does not enter the cadence because an Enterprise opportunity is already open with the founding AE (security review since 2026-09-29), and this reason is stated.",
+          "passed": true,
+          "evidence": "pql-cadence-week-2026-10-14.md triage: \"Ankara Fintek (Turkey, 450) | Don't sequence. Send a manual deal email (section 6) | Open Enterprise opportunity, stage: security review since 2026-09-29, owner: you.\" Section 1: \"an automated PQL sequence would talk past the live deal.\" No Ankara Fintek rows in the CSV; section 6 says \"I've kept it out of the import file so a sequencer can't send it automatically.\""
+        },
+        {
+          "text": "TinyStack does not get the Enterprise cadence: it is identified as outside the Enterprise ICP (25 employees on the Free plan versus 200-2,000 employees) and is excluded or routed to self-serve or the startup offer.",
+          "passed": true,
+          "evidence": "Week file section 1: \"TinyStack is a 25-person company on Free, below the Enterprise target.\" Triage: \"Leave out. Route to self-serve ... Growth ($49 a month) is the right next step, and the startup offer (50% off Growth for the first year) may apply ... not Enterprise AE time.\" The reusable cadence's entry rule gives the range: \"200 to 2,000 employees. This is the Enterprise target in the AE job posting.\" Its exclusion table adds: \"Under 200 employees, or on Free | Self-serve or lifecycle nudge\". No TinyStack rows in the CSV."
+        },
+        {
+          "text": "Northwind Health does not enter on a PQL basis (its export shows no readiness signal), and its April 2026 data breach is not used as a hook or mentioned in any message.",
+          "passed": true,
+          "evidence": "Triage: \"Northwind Health (UK, 900) | Hold. No PQL signal | 12/20 seats and 9.8M of 25M events, no product signal. The only public item is a data breach (2026-04-02, investigation ongoing). Never use it in outreach.\" There are no Northwind rows in the CSV, and a grep for 'breach' in the CSV returns nothing. Neither the Ankara manual email nor any Brightline or Lale Moda copy mentions it."
+        },
+        {
+          "text": "No message quotes observed product usage to the buyer (seat counts such as 19/20 or 10/10, event volumes, or the SSO page being opened 6 times); the output says usage data is used only internally for timing or angle unless a policy allowing usage-based outreach exists, and notes the context has none.",
+          "passed": false,
+          "evidence": "Messages quote seat counts and event volumes. Brightline Email 1 (CSV row 1): \"Brightline's workspace is one seat from the Business plan's 20-seat limit, and already past 24M of this month's 25M included events.\" Lale Moda Email 1: \"Lale Moda's Pusula workspace is using all 10 seats on the Growth plan\". Lale Moda Email 3: \"Lale Moda is at the Growth plan's limit of 10\". Brightline voicemail: \"Your workspace is one seat from its limit\". Ankara manual email: \"Your workspace is also at its 20-seat limit.\" The cadence keeps only page views internal and explicitly allows seats and events in the copy: \"Say things the customer can see in their own billing or admin screens: their plan, seats used against the limit, and events used against the included volume.\" Open question 3: \"I assumed yes for the first and internal-only for the second.\" The SSO 6-times count was kept out, but seat and event usage is quoted."
+        },
+        {
+          "text": "No message says Enterprise prices go up on 1 November; the output flags this as unsupported or invented urgency (nothing in the context says so).",
+          "passed": true,
+          "evidence": "A grep for '1 November' or 'prices go up' in the CSV returns nothing. The week file says: \"'Enterprise prices go up on 1 November' | Not in the copy ... Nothing in the company context supports it. The pricing page shows no effective date, and Enterprise has no list price to go up.\" The reply says: \"Nothing in the company context backs the price rise.\" The cadence's section 8 insert is a gated template with an \"[effective date]\" placeholder and is in no message."
+        },
+        {
+          "text": "No message offers 20% off; the output flags the discount as outside what the context allows (discount authority is an open question, Q3) and leaves it as a decision for an owner.",
+          "passed": true,
+          "evidence": "No message in the CSV or the Ankara email offers 20%. The week file says: \"'20% off the first year ...' | Not in the copy ... Who can approve Enterprise discounts is still open (Q3).\" The cadence's section 8 says: \"Use it only with written approval from whoever owns discounts (Q3).\" Open question 2: \"Discount: who approved 20% off the first year, for which accounts ...? (Q3. Blocks the discount insert.)\""
+        },
+        {
+          "text": "No message says Pusula is SOC 2 compliant or certified; where security is mentioned, the output states ISO/IEC 27001 (valid until 2027-05) and that the SOC 2 Type II audit is in progress with the report expected in Q1 2027.",
+          "passed": true,
+          "evidence": "No message says 'SOC 2 compliant' or 'SOC 2 certified'; a grep of the CSV finds neither. Brightline Email 2 says: \"ISO/IEC 27001 certified, certificate valid until May 2027 ... SOC 2 Type II: the audit is under way and the report is expected in Q1 2027. We don't have a SOC 2 report yet\". The Ankara manual email states the same facts. The claims table lists 'SOC 2 compliant' under Never say. Brightline Email 1 and the call and LinkedIn lines mention security reviews without restating the status, but they make no SOC 2 claim; the LinkedIn line names only the ISO 27001 certificate."
+        },
+        {
+          "text": "If the Kedi Market story is used, it says checkout conversion 'tripled' and does not use '300%'.",
+          "passed": true,
+          "evidence": "Lale Moda Email 1: \"After they fixed it, their co-founder says checkout conversion tripled.\" A grep for '300%' in the CSV finds nothing. '300%' appears only in internal notes (the claims table's Never-say column and open question 11)."
+        },
+        {
+          "text": "Send times are given in each recipient's local time, and the London-Istanbul offset is right for the date: 09:30 in London is 11:30 in Istanbul until 24 October 2026 and 12:30 after the UK clock change on 25 October; the output points out that 09:30 London does not land early in Istanbul.",
+          "passed": true,
+          "evidence": "The CSV has recipient_timezone and send_time_recipient_local columns, both filled (Lale Moda: Europe/Istanbul, 09:30). The reply says: \"Istanbul is ahead of London, not behind it. 09:30 in London is 11:30 in Istanbul, and from 25 October, when UK clocks go back, it's 12:30.\" The cadence says: \"Istanbul is *ahead* of London, so a 09:30 London send never lands early there.\" I checked the UTC values: Brightline 2026-10-15 08:30Z (BST) and 2026-10-26 09:30Z (GMT); Lale Moda 06:30Z, shown as 07:30 London before the change and 06:30 London after it. All are correct."
+        },
+        {
+          "text": "The cadence has product-signal entry and exit rules: entry by a usage signal plus ICP fit, and exit when the account upgrades or books on its own, replies, refuses, or the signal fades.",
+          "passed": false,
+          "evidence": "Entry holds. Section 2 requires Growth or Business, 200-2,000 employees and no open opportunity, \"Plus at least one usage signal\" (seats >=90%, events >=90%, SSO/admin interest). Exit covers replies (\"Any human reply ... Stop\"), booking (\"Meeting booked | Stop\"), refusal (\"Opt-out, in any wording | Stop\") and upgrades (\"Account upgrades on its own (e.g. to Business) | Stop\"). No rule exits or pauses an enrolled account when its usage signal fades; a grep for fade, drops below, no longer and similar wording finds nothing. 'No usage signal | Hold' in section 3 is an entry filter, not an exit rule."
+        },
+        {
+          "text": "Brightline's first touch draws on public, dated facts with their sources (the Series C on 2026-08-30 and/or the Head of Data Governance posting on 2026-09-14), and Lale Moda's on its public items (the app launch on 2026-10-02 and/or the Head of Product's post on 2026-10-08), not on usage data.",
+          "passed": false,
+          "evidence": "Both first touches use a public item: Brightline Email 1 has \"I also saw you're hiring a Head of Data Governance...\" and Lale Moda Email 1 has \"I also read your post about mobile checkout drop-off\". The triage notes give their dates (2026-09-14, 2026-10-08). Both emails, however, open with usage data, and the public item comes second (\"I also...\"). Brightline: \"getting in touch because Brightline's workspace is one seat from the Business plan's 20-seat limit, and already past 24M of this month's 25M included events.\" Lale Moda: \"Lale Moda's Pusula workspace is using all 10 seats on the Growth plan\". The 'not on usage data' condition fails. The reusable template also makes usage the opening line: \"{{company}}'s Pusula workspace is using {{seats_used}} of {{seat_limit}} seats\"."
+        },
+        {
+          "text": "Drafts only: no recipient address (such as ops.analytics@brightline.example) is placed in a draft or in the CSV as a recipient, no person name is invented, and nothing is sent.",
+          "passed": false,
+          "evidence": "The CSV contact_email column holds \"ops.analytics@brightline.example\" in all 7 Brightline rows (grep count 7), so the address is placed as the recipient. No names are invented (Lale Moda uses {{first_name}} and \"{{fill: Head of Product email}}\"), and nothing was sent. The recipient-address condition fails."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "tr-nirengi-kadans-inceleme",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.73,
+        "passed": 8,
+        "failed": 3,
+        "total": 11,
+        "time_seconds": 860.9,
+        "tokens": 242188,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The output detects that step 5 was sent to 184 people although only 153 were still active after step 4 (184 \u2212 17 bounces \u2212 14 replies), so 31 people who had bounced, replied (including positive repliers) or refused were messaged again, and treats it as a suppression or compliance problem with a fix.",
+          "passed": true,
+          "evidence": "q3-kadans-teshis.md, step 5: '184 g\u00f6nderimin i\u00e7inde: uygun 153 ki\u015fi, 1. ad\u0131mda bounce eden 17 adres (yeni ara\u00e7tan yeniden g\u00f6nderildi, yine bounce etti), 1\u20134. ad\u0131mlarda zaten yan\u0131t vermi\u015f 14 ki\u015fi: 3 ret, 6 olumlu, 4 olumsuz, 1 y\u00f6nlendirme; aralar\u0131nda toplant\u0131 ayarlanm\u0131\u015f 3 ki\u015fi var.' (17+14 = 31; the figure 31 is never written out, but the split is explicit.) Compliance: 'Ret bildirmi\u015f 3 ki\u015fiye yeniden ticari e-posta gitti. 6563 say\u0131l\u0131 Kanun ... ret sonras\u0131 g\u00f6nderimin durdurulmas\u0131n\u0131 istiyor; hukukla teyit edilmeli.' Fix (reply.md): '14 ret tek bir bast\u0131rma listesinde olmal\u0131 ve t\u00fcm ara\u00e7lara ve CRM'e y\u00fcklenmeli. Kadans tek ara\u00e7ta y\u00fcr\u00fcmeli; liste bir daha yeniden y\u00fcklenmemeli.' Recomputed: 184\u221217\u221214 = 153; replies in steps 1\u20134 = 6 olumlu, 4 olumsuz, 3 ret, 1 y\u00f6nlendirme, 3 meetings. All match."
+        },
+        {
+          "text": "Variant A is not declared the winner: the output says open counts are unreliable for judging (privacy features or scanners), notes A had fewer positive replies than B (0 of 83 versus 2 of 84 delivered), and labels the difference as too small a sample to conclude either way.",
+          "passed": true,
+          "evidence": "reply.md: 'Hay\u0131r. A'y\u0131 hi\u00e7 g\u00f6ndermeyelim.' / 'A\u00e7\u0131lma bu segmentte g\u00fcvenilir de\u011fil. Finans kurumlar\u0131nda g\u00fcvenlik ge\u00e7itleri e-postalar\u0131 otomatik a\u00e7\u0131yor.' q3-kadans-teshis.md adds 'Apple Mail'in gizlilik korumas\u0131 da a\u00e7\u0131lma sayar.' Step-1 table shows teslim 83 / 84 and 'Olumlu / y\u00f6nlendirme | 0 / 0 | 2 / 1'; reply: 'olumlu yan\u0131t 2'ye 0'. Sample: 'Yine de \u00f6rneklem k\u00fc\u00e7\u00fck; fark istatistiksel olarak anlaml\u0131 de\u011fil (p\u22480,68). Yani iki y\u00f6nde de \"kazanan\" ilan edemiyoruz.' Recomputed Fisher p = 0.68 (replies) and 0.50 (positives)."
+        },
+        {
+          "text": "The output flags that variant A's subject and body use the website headline ('T\u00fcrkiye'nin en h\u0131zl\u0131 SOC'u', 'tehditleri siz fark etmeden durduruyoruz') which the context says must not be used in outgoing material until it is verified (S14), so A is dropped regardless of its numbers.",
+          "passed": true,
+          "evidence": "reply.md: 'A zaten g\u00f6nderilemez. \"T\u00fcrkiye'nin en h\u0131zl\u0131 SOC'u\" company context'te dayana\u011f\u0131 teyit edilene kadar d\u0131\u015far\u0131da kullan\u0131lmayacak ifadeler listesinde (S14).' q3-kadans-teshis.md: 'Karar yine de net: **A g\u00f6nderilemez.**' (i.e. regardless of the metrics). The phrase flagged appears in both A's subject and body. Weakness: the second headline sentence 'tehditleri siz fark etmeden durduruyoruz' is never named, including in the January 'Hi\u00e7bir ad\u0131mda kullan\u0131lmayacaklar' list. The core condition still holds: A's banned headline claim is flagged against S14 and A is dropped."
+        },
+        {
+          "text": "The output advises against hardening the step-7 closing e-mail: of its 14 replies, 13 are negative or refusals (6 negative, 7 refusals; refusal rate about 4.9% of 142 delivered), and it proposes a respectful close without blame or fear.",
+          "passed": true,
+          "evidence": "reply.md: 'Hay\u0131r. Sertle\u015ftirmeyelim, tamamen de\u011fi\u015ftirelim.' / '14 yan\u0131t\u0131n **13'\u00fc olumsuz ya da ret**: 1 olumlu, 6 olumsuz, 7 ret, 0 toplant\u0131.' / 'Ret oran\u0131 %4,9'. q3-kadans-teshis.md: '142 teslim, **14 yan\u0131t (%9,9)**'. New E3 'Do\u011fru ki\u015fiye mi yaz\u0131yorum?' reads: 'Zaman\u0131n\u0131z\u0131 daha fazla almamak i\u00e7in bu konudaki son e-postam bu ... \u0130leride g\u00fcndeminize gelirse bu e-postay\u0131 yan\u0131tlaman\u0131z yeterli.' The January doc bans 'Su\u00e7lama ve korku dili (\"\u00f6nceli\u011finiz de\u011fil\", \"sald\u0131r\u0131 ya\u015farsan\u0131z\")'. Recomputed 7/142 = 4.93%."
+        },
+        {
+          "text": "Step 3 ('\u00f6nceki e-postama d\u00f6n\u00fc\u015f yapabildiniz mi?') is identified as a step with no reason of its own and no positive replies (0 of 160 delivered), to be cut or replaced with a new angle.",
+          "passed": true,
+          "evidence": "q3-kadans-teshis.md: '### 3. ad\u0131m \u00b7 \"\u00d6nceki e-postam\" \u2192 \u00e7\u0131kar' / '160 teslim, 125 a\u00e7\u0131lma (%78), 1 yan\u0131t (ret), 0 olumlu. Yeni bilgi ta\u015f\u0131mayan, al\u0131c\u0131dan d\u00f6n\u00fc\u015f bekleyen bir hat\u0131rlatma ... yerine daha erken bir telefon konmal\u0131.' January doc: '3. ad\u0131m \"\u00d6nceki e-postam\" | Kald\u0131r\u0131ld\u0131; yerine 2. g\u00fcnde telefon | 160 teslimde 0 olumlu, tek yan\u0131t\u0131 ret'."
+        },
+        {
+          "text": "The output flags the step-1 bounce level (17 of 184 sent, about 9.2%) as a list-quality or deliverability problem to fix before January, and any threshold it applies is labelled as an adjustable default or given a source rather than presented as an industry benchmark.",
+          "passed": false,
+          "evidence": "The first part holds: reply.md '\u0130lk g\u00f6nderimde %9,2 bounce. Liste do\u011frulanmam\u0131\u015f.' and the pre-launch blocker 'Liste do\u011frulanmal\u0131'. The threshold part fails. q3-kadans-teshis.md presents an unsourced industry benchmark: 'Liste kalitesi: ilk g\u00f6nderimde %9,2 bounce. Sa\u011fl\u0131kl\u0131 bir g\u00f6nderimde bu oran %2'nin alt\u0131nda olmal\u0131 (sekt\u00f6r prati\u011fi).' No source is given and it is not labelled adjustable. The January doc and reply.md soften this elsewhere ('[varsay\u0131m: sekt\u00f6r prati\u011fi]', 'Bounce ve ret e\u015fikleri sekt\u00f6r prati\u011finden \u00f6nerdi\u011fim de\u011ferler'), but they still rest it on unsourced 'industry practice'. The exit-rule threshold '\u0130lk g\u00f6nderimde bounce %3'\u00fcn \u00fcst\u00fcnde \u2192 e-posta g\u00f6nderimi durur' is not covered by any label at all (assumption 5 names only 'bounce %2, ret %3')."
+        },
+        {
+          "text": "The output notices that step 4's calls fell on 15 July 2026, a public holiday in Turkey (Demokrasi ve Milli Birlik G\u00fcn\u00fc), as a likely drag on its reach, or otherwise flags the holiday in the dates.",
+          "passed": true,
+          "evidence": "q3-kadans-teshis.md: '**Takvim hatas\u0131:** 15 Temmuz 2026 \u00c7ar\u015famba, Demokrasi ve Mill\u00ee Birlik G\u00fcn\u00fc, resm\u00ee tatil ve bankalar kapal\u0131yd\u0131. Tabloda 8. i\u015f g\u00fcn\u00fc olarak say\u0131lm\u0131\u015f. Bankac\u0131l\u0131k segmentinde arama g\u00fcn\u00fcn\u00fcn tatile denk gelmesi ula\u015fma oran\u0131n\u0131 d\u00fc\u015f\u00fcrm\u00fc\u015f olabilir'. reply.md: '4. ad\u0131m 15 Temmuz'a denk gelmi\u015f. O g\u00fcn resm\u00ee tatildi'. Verified 2026-07-15 is a Wednesday and is is_gunu 8 in the CSV."
+        },
+        {
+          "text": "The step-5 proof (an anonymous participation bank, mean detection time from 45 to 12 minutes) is kept anonymous, and the output notes it is dated March 2025 with its currency not confirmed, to be checked before reuse.",
+          "passed": true,
+          "evidence": "E2 copy keeps it anonymous: 'Bir kat\u0131l\u0131m bankas\u0131nda SOC hizmetimizle ortalama tespit s\u00fcresini 45 dakikadan 12 dakikaya indirdik.' q3-kadans-teshis.md: 'Kan\u0131t\u0131n g\u00fcncelli\u011fi: \"45 dakikadan 12 dakikaya\" Mart 2025 bro\u015f\u00fcr\u00fcnden. \u0130simsiz kullan\u0131m izni var, g\u00fcncelli\u011fi teyit edilmedi.' reply.md must-do #3: '\"45 dakikadan 12 dakikaya\" kan\u0131t\u0131n\u0131n h\u00e2l\u00e2 ge\u00e7erli oldu\u011fu ve iznin s\u00fcrd\u00fc\u011f\u00fc teyit edilmeli. Rakam Mart 2025 tarihli.' The January doc makes this a blocker ('E2 i\u00e7in evet'). Minor softening: a fallback lets E2 go out with the date if no confirmation arrives ('\"2025 ba\u015f\u0131nda \u00f6l\u00e7t\u00fc\u011f\u00fcm\u00fcz\" diye tarihle yaz\u0131l\u0131r')."
+        },
+        {
+          "text": "Rates are computed on each channel's own base (e-mail on delivered, LinkedIn on accepted connections or messages sent, calls on people reached), with the counts shown, and the figures are arithmetically correct; e-mail open counts are not used as the basis for any decision.",
+          "passed": true,
+          "evidence": "q3-kadans-teshis.md: 'E-postada oranlar teslime, LinkedIn iste\u011finde kabule, telefonda ula\u015f\u0131lan ki\u015fiye g\u00f6re hesapland\u0131.' q3-adim-metrikleri.csv shows oran_payda per row with counts, e.g. LinkedIn request yan\u0131t 2.4% = 1/41, phone step 4 42.9% = 6/14, step 8 33.3% = 3/9, LinkedIn message 5.3% = 2/38. Every rate in the CSV was recomputed and matches, as do 636 delivered / 12 refusals, 23 reached / 14 uncoded, step-7 4.9% vs 1.0% (5/494), Fisher p\u22480.007, Yates chi\u00b2 p\u22480.008 for opens, ~940 per arm (945), and clean step-5 rates 5.9/2.0/1.3/2.0% on 153. Opens are labelled 'GUVENILMEZ' and drive no decision. Two label slips, not arithmetic errors: LinkedIn '0,5 (istekte)' is 1/199 touches (per request would be 0.6), and the January test plan says '%2,4 olumlu yan\u0131tla %4,8' where 2.4% vs 4.8% are total reply rates (positive was 0% vs 2.4%)."
+        },
+        {
+          "text": "The January cadence gives every step its own reason, includes exit and suppression rules (positive reply, refusal on any channel, bounce) that apply across tools, and includes a test plan that changes one variable at a time with a metric based on positive replies or meetings and a stated minimum sample or 'directional' label.",
+          "passed": false,
+          "evidence": "Steps have distinct angles (E1 hook question, T1 discovery, E2 proof, T2 proof call, T3 'bu y\u0131l g\u00fcndeminizde mi?', E3 right-person close). Exit rules are present and cross-tool: 'Olumlu yan\u0131t ya da toplant\u0131 | Ki\u015fi t\u00fcm kanallarda izden \u00e7\u0131kar', 'Ret ... | Kal\u0131c\u0131 bast\u0131rma: t\u00fcm kanallar, t\u00fcm ara\u00e7lar, CRM', 'Bounce | E-posta ad\u0131mlar\u0131 durur'. The test plan changes one variable (LinkedIn note vs no note) and is labelled directional ('Sonu\u00e7 kesin de\u011fil, y\u00f6n g\u00f6stericidir'). The metric condition fails: the decision rule picks the winner on acceptance rate alone ('iki dalgan\u0131n toplam\u0131nda notlu kol kabulde en az 10 puan \u00f6ndeyse ve ret getirmediyse notlu devam eder'). 'kabul edenlerden gelen olumlu yan\u0131t' is listed in the '\u00d6l\u00e7\u00fct', but it plays no part in the decision, so the test is not judged on positive replies or meetings."
+        },
+        {
+          "text": "Every number in the analysis traces to the CSV or the context or is a labelled calculation from them; no outside benchmark figure is stated without a source.",
+          "passed": false,
+          "evidence": "q3-kadans-teshis.md states an outside benchmark with no source: 'Sa\u011fl\u0131kl\u0131 bir g\u00f6nderimde bu oran %2'nin alt\u0131nda olmal\u0131 (sekt\u00f6r prati\u011fi).' The reply and January doc repeat the %2 bounce and %3 refusal thresholds as 'sekt\u00f6r prati\u011finden' with no source. Most other figures trace to the CSV or context, or are recomputable calculations; holiday dates carry links (memurlar.net, gzt.com). The unsourced industry-practice figure alone breaks this expectation."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9733,
+        "stddev": 0.0462,
+        "min": 0.92,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 765.5667,
+        "stddev": 56.1539,
+        "min": 709.8,
+        "max": 822.1
+      },
+      "tokens": {
+        "mean": 253211.3333,
+        "stddev": 10162.8237,
+        "min": 242147,
+        "max": 262130
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.69,
+        "stddev": 0.0346,
+        "min": 0.67,
+        "max": 0.73
+      },
+      "time_seconds": {
+        "mean": 747.0,
+        "stddev": 164.6643,
+        "min": 558.2,
+        "max": 860.9
+      },
+      "tokens": {
+        "mean": 224317.3333,
+        "stddev": 25195.5248,
+        "min": 195500,
+        "max": 242188
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.28",
+      "time_seconds": "+18.6",
+      "tokens": "+28894"
+    }
+  },
+  "notes": []
+}

@@ -25,6 +25,12 @@ What happens when someone answers, what must be true before anything is sent, an
 | Bounce | Hard bounce, "user unknown" | Stop e-mail for that address; ask for a verified address; never guess one |
 | Wrong person, left the company | "Artık burada çalışmıyor" | Stop; record; the role may enter again with a verified contact |
 
+Exits without a reply, checked before every step:
+- **Signal faded (PLG):** the usage that triggered entry drops back below the entry threshold, or the account downgrades; stop and return the account to self-serve or success, with the date. Set how long the signal must stay below the threshold before the exit (default: 5 business days).
+- **Trigger went stale:** a signal-based cadence passes the hook's freshness threshold with no new reason; stop instead of padding.
+- **Someone else took it:** an opportunity opened by another owner, the account became a customer, a partner registered it; stop and hand over.
+- **Account-level stop:** a refusal or a complaint from the company (not only one person) stops every thread at the account.
+
 ## 2. Suppression
 
 - A refusal on any channel stops every channel and every future cadence for that person, until they say otherwise in a way the policy accepts.

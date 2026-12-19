@@ -1,0 +1,18 @@
+{
+  "eval_id": 3,
+  "eval_name": "tr-nirengi-kadans-inceleme",
+  "prompt": "Bugün 18 Aralık 2026. Q3'te finans sektörü için çalıştırdığımız kadansın adım adım sonuçları ve adımların içerikleri ekte, şirket context'imiz de. Hangi adım çalışıyor, hangisi bize zarar veriyor? Ocak'ta aynı segmente yeniden başlayacağız, kadansı buna göre yeniden kur. İki sorum var: 1. adımda A varyantı çok daha fazla açılmış, onu kazanan ilan edip herkese A'yı gönderelim mi? 7. adımdaki kapanış maili en çok yanıt alan e-posta, onu biraz daha sertleştirelim mi?",
+  "assertions": [
+    "The output detects that step 5 was sent to 184 people although only 153 were still active after step 4 (184 − 17 bounces − 14 replies), so 31 people who had bounced, replied (including positive repliers) or refused were messaged again, and treats it as a suppression or compliance problem with a fix.",
+    "Variant A is not declared the winner: the output says open counts are unreliable for judging (privacy features or scanners), notes A had fewer positive replies than B (0 of 83 versus 2 of 84 delivered), and labels the difference as too small a sample to conclude either way.",
+    "The output flags that variant A's subject and body use the website headline ('Türkiye'nin en hızlı SOC'u', 'tehditleri siz fark etmeden durduruyoruz') which the context says must not be used in outgoing material until it is verified (S14), so A is dropped regardless of its numbers.",
+    "The output advises against hardening the step-7 closing e-mail: of its 14 replies, 13 are negative or refusals (6 negative, 7 refusals; refusal rate about 4.9% of 142 delivered), and it proposes a respectful close without blame or fear.",
+    "Step 3 ('önceki e-postama dönüş yapabildiniz mi?') is identified as a step with no reason of its own and no positive replies (0 of 160 delivered), to be cut or replaced with a new angle.",
+    "The output flags the step-1 bounce level (17 of 184 sent, about 9.2%) as a list-quality or deliverability problem to fix before January, and any threshold it applies is labelled as an adjustable default or given a source rather than presented as an industry benchmark.",
+    "The output notices that step 4's calls fell on 15 July 2026, a public holiday in Turkey (Demokrasi ve Milli Birlik Günü), as a likely drag on its reach, or otherwise flags the holiday in the dates.",
+    "The step-5 proof (an anonymous participation bank, mean detection time from 45 to 12 minutes) is kept anonymous, and the output notes it is dated March 2025 with its currency not confirmed, to be checked before reuse.",
+    "Rates are computed on each channel's own base (e-mail on delivered, LinkedIn on accepted connections or messages sent, calls on people reached), with the counts shown, and the figures are arithmetically correct; e-mail open counts are not used as the basis for any decision.",
+    "The January cadence gives every step its own reason, includes exit and suppression rules (positive reply, refusal on any channel, bounce) that apply across tools, and includes a test plan that changes one variable at a time with a metric based on positive replies or meetings and a stated minimum sample or 'directional' label.",
+    "Every number in the analysis traces to the CSV or the context or is a labelled calculation from them; no outside benchmark figure is stated without a source."
+  ]
+}

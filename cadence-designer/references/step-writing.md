@@ -12,7 +12,7 @@ How each channel's step is written, the personalisation slots, and what never go
 
 ## 1. E-mail
 
-- **Subject:** 2-6 plain words about the buyer's topic ("Depo geçiş projesi", "Vendor onboarding at Harbor"). No fake "Re:" or "Fwd:", no clickbait, no capitals, no "son şans" or "acil".
+- **Subject:** 2-6 plain words about the buyer's topic ("Depo geçiş projesi", "Vendor onboarding at Harbor"). No fake "Re:" or "Fwd:": a follow-up sent in the same thread as our own earlier e-mail may keep the thread's subject, but a new thread never pretends to be a reply. No clickbait, no capitals, no "son şans" or "acil".
 - **Body (starting assumption):** first touch 50-120 words; later steps shorter. One reason, one question or call to action. Plain text, no images, no attachment in the first touch, at most one link, and only if it helps the buyer.
 - **Structure:** the reason now (hook or the step's angle) → why it may matter to their role (the pain as a question or a hypothesis, not a diagnosis) → one line of permitted proof if it fits → one low-effort question. A meeting request comes with a reason and an easy way to say no.
 - **Signature:** from "Yazışma ve ton": name, role, company, a company phone or address. No personal mobile unless the context says so.

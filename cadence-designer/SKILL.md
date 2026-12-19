@@ -65,7 +65,7 @@ When the user asks for something these rules exclude, leave it out of the drafts
 
 ### Step 5 — Exits and routing
 
-From `exits-and-metrics.md`: a positive reply, a booked meeting or a self-serve upgrade stops every remaining step and goes to the hand-off (meeting-handoff); a referral stops this person and starts the named role at step 1 after the exclusion checks; "not now" stops with a revisit date; a refusal stops every channel at once, goes on the suppression list and is recorded as the policy says; out-of-office pauses until the return date; a bounce stops e-mail for that address and asks for a verified one (never a guessed address). Say whether a positive reply from one person pauses the others at the same account (default: yes).
+From `exits-and-metrics.md`: a positive reply, a booked meeting or a self-serve upgrade stops every remaining step and goes to the hand-off (meeting-handoff); a referral stops this person and starts the named role at step 1 after the exclusion checks; "not now" stops with a revisit date; a refusal stops every channel at once, goes on the suppression list and is recorded as the policy says; out-of-office pauses until the return date; a bounce stops e-mail for that address and asks for a verified one (never a guessed address). Exits also happen without a reply: a product signal that fades, a trigger that goes stale, an opportunity opened by another owner, an account that became a customer. Say whether a positive reply from one person pauses the others at the same account (default: yes).
 
 ### Step 6 — Calendar and load
 
@@ -75,6 +75,14 @@ For more than ten contacts, lay out the calendar in code: real dates, holidays s
 
 - The cadence file: summary (goal, type, entry rule, shape and its label, guardrails), the step plan, the drafts, exit rules, calendar and load, open questions and decisions.
 - An import-ready CSV, written in code from the same plan so the two cannot disagree: one row per step (or per contact and step for a filled batch) with step, business day, date, channel, task type, subject, body, notes. Map to the context's sequencing tool only where its fields are known; otherwise a generic CSV with that note. LinkedIn and call rows are tasks, not automatic sends.
+
+Keep the cadence file usable; the rep reads it before a busy week:
+- The top fits on one screen: the shape, who enters when, what was left out of the request and why, and what must be confirmed before sending.
+- A step that is the same for every contact is written once with its slots; per contact, write only what differs (the filled first touch, a second hook).
+- Call steps carry the opener, one question and the voicemail; the full call sheet is call-block-sheet's job.
+- The calendar section shows the load per day and the moved dates; every single touch is in the CSV, not repeated in the file.
+- Aim for at most about 3,000 words for a batch of up to five accounts; a longer file means something is written twice.
+- Code that lays out dates or computes rates is working material: deliver the files it produced, not the script, unless the user asks for it.
 
 ## Job B — Fill a cadence for a batch
 
