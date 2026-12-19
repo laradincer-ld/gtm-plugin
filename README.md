@@ -47,6 +47,8 @@ Claude apps without the plugin command: upload `out/gtm.plugin` (built with `pyt
 
 Start with "Yeni işe başladım, şirketin materyalleri ekte. Context'i kur." and the company-context-builder skill takes it from there.
 
+`faz2-bitis-testi/` runs the BDR chain on Poyraz Veri, a fictional backup provider, over a list of 14 Trakya accounts: signal-radar → hook-research → cadence-designer (design, then two daily runs on a Google Sheets tracker) → roleplay-sparring → meeting-handoff. Inputs are in `girdi/`, each step's output in `cikti/`, the grading notes in `puanlama-notlari.md` and the summary in `rapor.md`.
+
 ## Layout
 
 ```
@@ -61,6 +63,7 @@ core/skill-template.md                    checklist for writing a new skill
 core/company-context.template.md          canonical context template (Turkish), synced into every skill
 core/company-context.en.template.md       English context template, same sections; not synced by the build
 faz1-bitis-testi/                         end-to-end test on the fictional Kıyı Bulut
+faz2-bitis-testi/                         BDR chain test on the fictional Poyraz Veri
 ```
 
 ## Build

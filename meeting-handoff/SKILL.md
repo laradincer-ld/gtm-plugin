@@ -71,7 +71,7 @@ The recommendation shows the criteria it used and that the decision is the AE's 
 
 ## Step 5 — The hand-off note
 
-One page in the format of `references/handoff-note.md`: header, why they said yes, said / thought / unknown, attendees and who is missing, promises and their status, qualification table, risks, questions for the meeting in order, acceptance recommendation, CRM draft. The AE should be able to read it in two minutes and walk in without repeating the BDR's questions.
+One page, about 400-600 words not counting the message drafts, in the format of `references/handoff-note.md`: header, why they said yes, said / thought / unknown, attendees and who is missing, promises and their status, qualification table, risks, questions for the meeting in order, acceptance recommendation, CRM draft. The AE should be able to read it in two minutes and walk in without repeating the BDR's questions.
 
 ## Step 6 — Messages
 
@@ -96,6 +96,7 @@ Draft only what the situation needs, from the set in `references/no-show-message
 - Every promise has a status; anything outside authority has a decision owner; no message repeats a promise to be corrected.
 - The acceptance recommendation shows its criteria and says whose decision it is; criteria not in the context are labelled assumptions.
 - Messages are drafts, without recipients, with no internal data and nothing beyond the context's claims and permissions.
-- The reply says the same as the files.
+- The note, without the messages, is about 600 words or fewer (count them); if longer, cut repeats between sections first, then the qualification table to its gaps.
+- The reply says the same as the files, in at most about 250 words.
 
 Deliver the note (markdown, or a document or CRM note draft if the environment has one) and the messages in one file, the messages under their own heading. In the reply: the meeting in one line (who, when, why), the acceptance recommendation, the promises the AE must correct first, and which messages are ready. Offer the follow-ups: AE meeting prep (sales:call-prep), a practice round for the meeting (roleplay-sparring), the registration check for a partner-sourced deal (partner-co-sell).

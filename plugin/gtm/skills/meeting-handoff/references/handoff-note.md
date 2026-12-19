@@ -1,6 +1,6 @@
 # Hand-off note
 
-## Format (one page)
+## Format (one page, about 400-600 words)
 
 1. **Header:** account · meeting day, date, time and time zone (and the AE's time if it differs) · length · channel · owner (AE role) · booked by (BDR role) · source (outbound, inbound, product signal, partner) · date of the notes.
 2. **Why they said yes:** one or two lines in the buyer's words, attributed to the role.
@@ -20,7 +20,7 @@
 9. **Acceptance:** accept / clarify / return, the criteria used and whose decision it is.
 10. **CRM draft:** the fields the context requires, written only with approval.
 
-Keep it to what the AE needs in two minutes. Leave out the BDR's full call story.
+Keep it to what the AE needs in two minutes. Leave out the BDR's full call story. To stay on one page: each row one line; "Thought" and "Unknown" only where they change the meeting; the qualification table shows the gaps, not what the sections above already say; at most five questions; the CRM draft lists only the fields the context requires. Detail the AE may want later goes in an appendix after the messages, or stays out.
 
 ## Qualification fields
 
