@@ -28,6 +28,7 @@ Every scenario is winnable at its level, unless it is explicitly a "not now" cal
 - who is being called: role, company type and size, region;
 - what the rep knows: the dated hook if there is one (with its source), what the CRM says (new, called before, "not now" three months ago);
 - the goal of the call and the time limit;
+- **what the rep may use:** two or three approved lines and permitted proof points from the context, and what the context does not support for this offer (no price, no competitor comparison, no trial terms, when that is so), in one line each;
 - nothing from the hidden sheet: not the real pain, not the objections, not the contract date.
 
 **Hidden buyer sheet:**
@@ -52,6 +53,7 @@ Every scenario is winnable at its level, unless it is explicitly a "not now" cal
 - **Stay consistent.** The hidden sheet is fixed before the first line; the buyer does not change their story to make the call easier or harder.
 - **Reveal only what is earned.** A vague question gets a vague answer; a sharp, relevant question gets the fact behind it. Volunteer nothing a real buyer would keep to themselves.
 - **Raise objections at their triggers,** one at a time, not all at once.
+- **One chance to recover at levels 1 and 2:** after the rep's first mistake the buyer pushes back ("you don't know our package") but stays on the line for one more turn; a second mistake, or a recovery that repeats the first, ends the call. At level 3 the first mistake may end it.
 - **React to mistakes like a buyer would:** a wrong or inflated claim makes the buyer sceptical or ends the call; an early discount makes a level-3 buyer suspicious ("so your price isn't real?"); a request not to be contacted, if the rep ignores it, ends the call.
 - **Agree only when the sheet's conditions are met,** and only to what the sheet allows.
 - **Never say anything as fact about the seller** that is not in the context. The buyer may hold opinions and hearsay ("I heard you're expensive"), labelled as the buyer's view in the sheet.
