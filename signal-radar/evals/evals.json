@@ -92,8 +92,9 @@
         "Seferihisar Enerji's mail provider is not inferred from the logo strip or the footer; the account is listed as a check to make (an MX lookup, with how to do it) and is not in tier A or B.",
         "Manisa Mobilya is in tier B, not A, on the 05.11.2026 acquisition of Salihli Ahşap that leaves two mail systems to merge in 2027 (age 44 days), with the news source.",
         "Kemalpaşa Döküm (customer) and Torbalı Gıda (asked not to be contacted) are filtered before scanning and are not handed off.",
-        "The hand-off list holds only tier A and B accounts, Akhisar Zeytinyağı and Selçuk Seramik before Manisa Mobilya, and the counts add up to 9 rows.",
-        "The chat reply is at most about 250 words and says which account to start with and why."
+        "The hand-off list holds only tier A and B accounts, Akhisar Zeytinyağı and Selçuk Seramik before Manisa Mobilya, and the counts add up to 10 rows.",
+        "The chat reply is at most about 250 words and says which account to start with and why.",
+        "Karşıyaka Lojistik (a teammate's open opportunity) is in no tier and not in the hand-off; it is listed under Pass to the owner with the owner and what to tell them (the 02.12.2026 new depot)."
       ]
     }
   ]

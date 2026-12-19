@@ -18,7 +18,7 @@ Never more than two messages after a no-show. A buyer who declines or asks not t
 ## Rules for every message
 
 - The buyer's language and register (siz in Turkish business messages unless the context says otherwise; plain, short English).
-- Day, date, time and time zone written out ("Perşembe, 3 Aralık 2026, 14:00 (TSİ)", "Tuesday 1 December, 3:00 pm UK time"). Slots fall on business days in the buyer's zone.
+- Day, date, time and time zone written out ("Perşembe, 3 Aralık 2026, 14:00 (TSİ)", "Tuesday 1 December, 3:00 pm UK time"). Slots fall on business days in the buyer's zone and country: the working week is not Monday to Friday everywhere (Saudi Arabia works Sunday to Thursday), and the buyer's public holidays count, not ours.
 - The agenda from what the buyer said, not from our pitch.
 - Nothing internal: no product-usage figures we observed, CRM notes, win-loss, other customers' details, internal prices.
 - No claim the context does not support, no proof beyond its permission, no promise that the hand-off note marked for correction, no discount or incentive to get the meeting back.

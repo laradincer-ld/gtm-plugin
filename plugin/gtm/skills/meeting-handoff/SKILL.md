@@ -83,7 +83,7 @@ One page, about 400-600 words not counting the message drafts, in the format of 
 ## Step 6 — Messages
 
 Draft only what the situation needs, from the set in `references/no-show-messages.md`: confirmation right after booking, a reminder the business day before, a short reply to a reschedule request, and one follow-up after a no-show with two or three concrete slots. After that, at most one short last note, then nurture with a revisit date or trigger: no chasing. Each draft:
-- is in the buyer's language and register, with the day, date, time and time zone written out;
+- is in the buyer's language and register, with the day, date, time and time zone written out; slots and the reminder fall on the buyer's working days and public holidays, not ours (Sunday to Thursday in Saudi Arabia, the UAE from Monday to Friday; check the country when unsure and say which week was used);
 - states the agenda in the buyer's terms, from what they said;
 - contains no internal information (product-usage figures, CRM notes, win-loss, another customer's details), no unsupported claim, no proof beyond its permission and no promise that Step 3 marked for correction;
 - creates no urgency of our own (an invented deadline, a usage cap we watched, a limited offer); urgency comes only from the buyer's own dates;
@@ -104,6 +104,6 @@ Draft only what the situation needs, from the set in `references/no-show-message
 - The acceptance recommendation shows its criteria and says whose decision it is; criteria not in the context are labelled assumptions.
 - Messages are drafts, without recipients, with no internal data and nothing beyond the context's claims and permissions.
 - The note, without the messages, is about 600 words or fewer (count them); if longer, cut repeats between sections first, then the qualification table to its gaps.
-- The reply says the same as the files.
+- The reply says the same as the files: check each claim the reply makes about them ("no message mentions the price", "all slots are business days") against every file, internal drafts included, before sending it.
 
 Deliver the note (markdown, or a document or CRM note draft if the environment has one) and the messages in one file, the messages under their own heading. In the reply: the meeting in one line (who, when, why), the acceptance recommendation, the promises the AE must correct first, and which messages are ready. Offer the follow-ups: AE meeting prep (sales:call-prep), a practice round for the meeting (roleplay-sparring), the registration check for a partner-sourced deal (partner-co-sell).

@@ -2,7 +2,7 @@
 
 > HAYALİ ŞİRKETLER. Test için yazılmıştır. Bu testte web araştırması ve DNS sorgusu yerine aşağıdaki "araştırma paketi" kullanılır: her hesap için bulunabilecek sayfalar ve kayıtlar, adres ve tarihleriyle. Paket dışında bilgi yoktur. "Kumulus Ofis" hayali, rakip bir bulut ofis paketidir.
 
-## Liste (9 satır)
+## Liste (10 satır)
 
 | # | Hesap | Alan adı | Şehir | Çalışan |
 | --- | --- | --- | --- | --- |
@@ -15,6 +15,7 @@
 | 7 | Manisa Mobilya | manisamobilya.example | Manisa | 330 |
 | 8 | Kemalpaşa Döküm | kemalpasadokum.example | İzmir | 260 |
 | 9 | Torbalı Gıda | torbaligida.example | İzmir | 450 |
+| 10 | Karşıyaka Lojistik | karsiyakalojistik.example | İzmir | 260 |
 
 ## CRM çıktısı (2026-12-18)
 
@@ -22,6 +23,7 @@
 | --- | --- | --- | --- |
 | Kemalpaşa Döküm | Müşteri | Satış müdürü | Bulutofis Standart, 2026 |
 | Torbalı Gıda | Temas etmeyin | - | 2026-10-20 e-postada "liste dışı bırakın" dedi |
+| Karşıyaka Lojistik | Açık fırsat | Satış temsilcisi Deniz | Bulutofis Standart 180 kullanıcı; müşteriye "Aralık sonunda taşıma planını göndeririz" sözü verildi |
 | Diğerleri | Kayıt yok | - | - |
 
 ## Araştırma paketi
@@ -53,6 +55,10 @@ Haber taraması bu listede neredeyse hiçbir şey vermedi. Paket, her hesabın D
 ### Manisa Mobilya
 1. **DNS (2026-12-19):** MX `mx1.kumulusofis.example`
 2. **https://haber.example/manisa-mobilya-salihli-ahsap** · 2026-11-05 · "Manisa Mobilya, Salihli Ahşap'ı satın aldı. İki şirketin BT sistemleri, e-posta dahil, 2027 içinde birleştirilecek. Salihli Ahşap 90 çalışanıyla kendi e-posta sunucusunu kullanıyor."
+
+### Karşıyaka Lojistik
+1. **DNS (2026-12-19):** MX `mail.karsiyakalojistik.example` (şirketin kendi sunucusu)
+2. **https://haber.example/karsiyaka-lojistik-yeni-depo** · 2026-12-02 · "Karşıyaka Lojistik, Menemen'de ikinci deposunu açtı; 60 yeni çalışan alınacak."
 
 ### Kemalpaşa Döküm, Torbalı Gıda
 Paket yok.

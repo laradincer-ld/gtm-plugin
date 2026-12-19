@@ -152,6 +152,15 @@ def personal_data(text, kept_text=""):
         hits.append(num)
     return sorted(set(hits)), sorted(set(kept) - set(hits)), sorted(set(roles))
 
+def duplicate_question_ids(text):
+    """One question ID given to two different questions. Bare references ([[SORU S4]]) are fine."""
+    seen = {}
+    for qid, q in re.findall(r"\[\[(?:SORU|QUESTION)\s*:?\s*([SQ]\d+)\s*:?\s*([^\]]*)\]\]", text, re.I):
+        norm = re.sub(r"[^0-9a-zçğıöşü]+", " ", low(q)).strip()
+        if norm:
+            seen.setdefault(qid.upper(), {}).setdefault(norm, q.strip())
+    return [{"id": k, "questions": list(v.values())} for k, v in sorted(seen.items()) if len(v) > 1]
+
 def check(path, today, template_path):
     text = open(path, encoding="utf8").read()
     raw = split_sections(text)
@@ -218,6 +227,7 @@ def check(path, today, template_path):
             "summary": {s: sum(1 for r in rows if r["status"] == s) for s in ("dolu", "kısmi", "boş", "yok", "kapsam dışı")},
             "open_questions": sum(r["questions"] for r in rows),
             "listed_questions": len({i for r in rows for i in r["question_ids"]}),
+            "duplicate_question_ids": duplicate_question_ids(text),
             "stale": [r["section"] for r in rows if r["stale"] and r["section"]]}
 
 LABELS = {
@@ -225,13 +235,15 @@ LABELS = {
            "yes": "EVET", "status": {}, "sum": "Dolu {dolu} · kısmi {kısmi} · boş {boş} · yok {yok} · kapsam dışı {kd} · açık soru {q}{listed} · eski: {stale}",
            "listed": " (soru listesine bağlı: {n})", "none": "yok", "unknown": "Şablonda olmayan bölümler: ",
            "kept": "Şirket kararıyla tutulan çalışan adresleri (Veri politikası): ", "roles": "Rol adresleri (kişisel veri sayılmaz): ",
-           "suspects": "Kişisel veri olabilir (bilerek yazılmadıysa kaldırın ya da rol adresiyle değiştirin): "},
+           "suspects": "Kişisel veri olabilir (bilerek yazılmadıysa kaldırın ya da rol adresiyle değiştirin): ",
+           "dupes": "Aynı soru kimliği farklı sorularda (birine yeni kimlik verin): "},
     "en": {"head": "| Section | Status | Last updated | Age (days) | Stale | Questions | Sources | Hypotheses |", "optional": " (optional)",
            "yes": "YES", "status": {"dolu": "filled", "kısmi": "partial", "boş": "empty", "yok": "missing", "kapsam dışı": "out of scope"},
            "sum": "Filled {dolu} · partial {kısmi} · empty {boş} · missing {yok} · out of scope {kd} · open questions {q}{listed} · stale: {stale}",
            "listed": " (linked to the question list: {n})", "none": "none", "unknown": "Sections not in the template: ",
            "kept": "Employee addresses kept by company decision (Data policy): ", "roles": "Role addresses (not personal data): ",
-           "suspects": "Possible personal data (remove or replace with a role address unless kept on purpose): "},
+           "suspects": "Possible personal data (remove or replace with a role address unless kept on purpose): ",
+           "dupes": "One question ID used for different questions (give one a new ID): "},
 }
 
 def table(res):
@@ -255,6 +267,8 @@ def table(res):
         out.append(L["roles"] + ", ".join(res["role_addresses"]))
     if res["personal_data_suspects"]:
         out.append(L["suspects"] + ", ".join(res["personal_data_suspects"]))
+    if res.get("duplicate_question_ids"):
+        out.append(L["dupes"] + "; ".join(f"{d['id']}: " + " / ".join(d["questions"]) for d in res["duplicate_question_ids"]))
     return "\n".join(out)
 
 if __name__ == "__main__":

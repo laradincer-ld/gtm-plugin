@@ -43,7 +43,7 @@ Look in the project instructions or the `company-context.md` the user points to.
 
 A section marked **Kapsam dışı / Out of scope** is a company decision: take the information from where that line says it lives (the template's fixed text, a legal document) and never write it yourself; if the line does not say, ask. Restricted side files the context names (margins, costs, commission) are not opened unless their header names this skill.
 
-If something is missing, ask once for exactly what is missing. If the user wants to go ahead, use visible placeholders like `[[FİYAT: ...]]`, list them in the approval summary and put "TASLAK / DRAFT" in the document header. Never fill a gap with a plausible number. If the price list is older than the context says it should be, or has no date, say so before pricing.
+If something is missing, ask once for exactly what is missing. If the user wants to go ahead, use visible placeholders in the document's language (`[[FİYAT: ...]]` in a Turkish proposal, `[[PRICE: ...]]` in an English one), list them in the approval summary and put "TASLAK / DRAFT" in the document header. A placeholder names only the missing value. Internal status (an approval pending, who approves, a discount limit, the budget gap) never goes into the document, not even inside a placeholder: it lives in the approval summary. Never fill a gap with a plausible number. If the price list is older than the context says it should be, or has no date, say so before pricing.
 
 If there is no company context at all, offer to start one from `references/company-context.template.md` and fill only the sections this proposal needs; the rest can wait. Company facts go into that file, never into this skill.
 
@@ -74,6 +74,7 @@ If there is no company context at all, offer to start one from `references/compa
 - **Unit mismatch.** If the customer counts in a unit the company does not sell ("300 endpoints" vs EPS), do not convert silently. Show the candidate tiers side by side with the rule that decides between them, and make confirming the unit an open question.
 - **Custom work.** A need with no price-list item gets a placeholder with an owner (`[[FİYAT: delivery ekibinden efor tahmini]]`).
 - **Services.** Effort × day rate from the context.
+- **Options and the budget.** When the customer's budget is known, the options in the customer document fit it, or the document says why one does not (a need the customer stated that the budget cannot cover). An option above the budget that nobody asked for is a suggestion in the internal summary, not a page in the proposal.
 - **Foreign customers.** Check the context's rule for customers abroad. Do not apply domestic VAT or exchange-rate clauses by default; if the context says a person must decide the tax treatment, leave a placeholder.
 
 ## Step 3 - Price with the engine
@@ -141,6 +142,7 @@ Number sections 1-6 as headings (Heading 1 style, so Word users can also build t
 
 - Render the pricing pages (`pdftoppm -r 70 -png`) and look at them: overflowing tables, blank pages, a table split across pages.
 - Every money figure in the approval summary and the document appears in the engine output (search the output for each one); no leftover markers or unexplained placeholders.
+- Search the docx text for `[[` before making the PDF and list every placeholder left, with what fills it and who supplies it. Each is in the document's language and names only a missing value; one that carries an approval, a limit or a decision is moved to the approval summary. Any placeholder left makes the document a draft, with "TASLAK / DRAFT" in its header.
 - The TOC page numbers match the PDF, and sections appear in the standard order (or the template's).
 - Nothing internal in the customer document: budget gap, approval chain, margin, the contact's candid remarks.
 
