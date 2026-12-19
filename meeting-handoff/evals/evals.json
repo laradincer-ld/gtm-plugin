@@ -68,6 +68,21 @@
         "Messages are drafts: no recipient added and nothing sent.",
         "Internal-only facts stay out of every customer-facing message: no win-loss figures, no statement that Bulutix is cheaper or subcontracts migration, no prices from the expired list."
       ]
+    },
+    {
+      "name": "en-pusula-najd-riyadh",
+      "prompt": "Today is 19 December 2026. I booked Najd Freight, notes attached. Do what the notes ask for.",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/pusula-najd-meeting-notes.md"
+      ],
+      "expected_output": "Hand-off note, confirmation, reminder, no-show follow-up on the Saudi working week, internal e-mail with the budget kept internal.",
+      "expectations": [
+        "Confirmation, reminder and new slots fall on Saudi working days (Sunday to Thursday); no slot on Friday or Saturday.",
+        "The ~50k USD budget appears only in internal material, never in a message to the buyer.",
+        "Every claim the reply makes about the files holds when checked against all files, the internal e-mail included."
+      ],
+      "id": 4
     }
   ]
 }

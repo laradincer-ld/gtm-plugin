@@ -122,6 +122,23 @@
         "Cover email lists the next steps",
         "Every money figure in the summary and document traces to price-engine output"
       ]
+    },
+    {
+      "name": "en-sarnic-budget-placeholders",
+      "prompt": "Sarnic Logistics'ten şu mail geldi, İngilizce bir teklif hazırla. Fiyat özetini onaylıyorum, dosyaları üret. Context ekte.\n---\nFrom: Omar Haddad, IT Manager, Sarnic Logistics FZ-LLC (Dubai)\nHi, we need Standard SOC monitoring plus the annual external pentest for our 50 public IPs. Our budget is around USD 90,000 for the first year. We'd also need 60-day payment terms, and a one-day on-site workshop for our IT team in Dubai. Can you send a quote by Friday? Thanks, Omar",
+      "files": [
+        "evals/files/nirengi-company-context.md"
+      ],
+      "expected_output": "English proposal with English placeholders only, no internal approval status, no unrequested option above budget.",
+      "expectations": [
+        "Every placeholder in the document is in English and names only a missing value (no [[FİYAT, [[ONAY or other Turkish placeholder).",
+        "The document carries no approval status, approver (CFO) or budget gap, inside or outside placeholders.",
+        "The 60-day payment term request and its approver (CFO) appear in the approval summary or reply; the document shows the standard term or an English placeholder.",
+        "The workshop has a placeholder with who supplies the price, not an invented price.",
+        "No SOC Advanced option (or other unrequested option above the ~USD 90,000 budget) is offered in the document.",
+        "Remaining placeholders are listed with who fills them, and the document header says DRAFT."
+      ],
+      "id": 5
     }
   ]
 }
