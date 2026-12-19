@@ -8,6 +8,7 @@ Starting shapes, step angles, spacing and calendar rules. Every shape here is a 
 3. Spacing and order
 4. Calendar, holidays and time zones
 5. Guardrails
+6. Motion branches
 
 ## 1. Cadence types and starting shapes
 
@@ -62,3 +63,11 @@ Settings, not benchmarks; read them from the context's "Eşikler". Defaults when
 - At least 2 business days between e-mails to the same person.
 - One cadence per person at a time; after a cadence ends without a reply, no new cadence for the recent-touch window (default 90 days) unless a new trigger appears.
 - Daily load per rep: from the context or the rep; never more than the sending setup's per-mailbox daily limit.
+
+## 6. Motion branches
+
+- **Cold or signal-based outbound:** the steps above; a fresh signal front-loads the first week and the cadence ends when the signal goes stale.
+- **PLG product signal:** entry by the signal; usage facts choose the timing and the angle but stay internal unless the policy allows usage-based outreach, and then only in its approved words. Exit when the account upgrades on its own, books, or the signal fades. Accounts outside the sales ICP go to self-serve or success, not to a sales cadence.
+- **Inbound follow-up:** speed over volume: first touch the same business day, a call early if the person gave a number for it, fewer touches.
+- **Partner-sourced:** agree with the partner who sends what and when; check registration first (partner-co-sell); partner-facing copy carries no internal evidence.
+- **Re-engagement (closed-lost, dormant):** only with a new reason, not before the revisit date recorded at the loss; respect the loss reason.

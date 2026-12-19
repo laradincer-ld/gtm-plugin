@@ -10,6 +10,7 @@ What happens when someone answers, what must be true before anything is sent, an
 5. Sanity checks
 6. Judging steps and small samples
 7. Test plan
+8. Review procedure (Job C)
 
 ## 1. Reply classes and actions
 
@@ -87,3 +88,11 @@ Run before any judgement:
 ## 7. Test plan
 
 For each test: the one variable that changes (subject, first line, angle, call to action, channel order, a step's day), the hypothesis, the metric (positive reply rate or meetings per contact, never opens), the sample per arm and how long it takes to reach at the current volume, the stop rule (a stop level from section 3), and who owns it. Everything else stays the same during the test. One test at a time per cadence.
+
+## 8. Review procedure (Job C)
+
+1. **Read the data and fix the bases.** Per step: sent, bounced, delivered (e-mail); requests sent and accepted (LinkedIn); dialled, reached, conversations (calls); replies by class; meetings. Compute every rate in code on the step's own base, as defined in `exits-and-metrics.md`. Show the numbers each rate comes from.
+2. **Sanity checks** before any judgement: a step sent to more people than were still active after the step before means exits were not applied (replied, bounced or refused people were contacted again); totals that do not add up; bounced addresses retried. A suppression failure is reported first, as a compliance issue, with the fix.
+3. **Judge each step** on replies, positive replies, refusals and meetings, never on opens (privacy features and security scanners open mail on their own). A step with many replies that are mostly refusals or negatives is costing, not working. Below the small-sample limit a difference is "yönlendirici / directional", not a winner; never declare one from a handful of replies.
+4. **Audit the content** against the context: unsupported or unverified claims, proof beyond permission or out of date, guilt-tripping closes, internal data in messages. These are fixed regardless of performance.
+5. **The next version and a test plan:** keep, rewrite, move or cut each step with its reason; then tests that change one variable at a time, each with a hypothesis, the metric (positive replies or meetings), the sample per arm, the duration and who owns it.

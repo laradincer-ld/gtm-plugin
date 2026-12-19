@@ -6,7 +6,8 @@
 
 For each plugin in core/plugins.json it:
   1. copies each listed skill's SKILL.md, references/ and scripts/ from its source folder (never evals/),
-  2. puts the canonical core/company-context.template.md into every skill's references/,
+  2. puts the canonical core/company-context.template.md into every skill's references/, and core/writing-voice.md
+     into the references/ of every skill that writes for buyers (all but company-context-builder),
   3. checks the plugin description (at most 500 characters) and every skill description (at most 980, below the
      1,024 limit on purpose, no angle brackets), that each skill's name matches its folder, and that the shared block
      "How context lines are read" is present and worded the same in every skill that reads the context,
@@ -27,6 +28,7 @@ import json, os, re, shutil, subprocess, sys, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(ROOT, "core")
 TEMPLATE = os.path.join(CORE, "company-context.template.md")
+VOICE = os.path.join(CORE, "writing-voice.md")
 MARKETPLACE = "lara-gtm"
 DESC_LIMIT = 980
 SHARED_HEAD = "**How context lines are read** (the same in every gtm skill):"
@@ -172,6 +174,7 @@ def build(check_only):
     plugins = json.load(open(os.path.join(CORE, "plugins.json"), encoding="utf8"))
     words = forbidden_words()
     template = open(TEMPLATE, encoding="utf8").read()
+    voice = open(VOICE, encoding="utf8").read()
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
     for pname, spec in plugins.items():
         print(f"{pname} {spec['version']}")
@@ -197,6 +200,14 @@ def build(check_only):
                     fail(f"{skill}: template copy differs from core (run without --check to sync)")
                 shutil.copy(TEMPLATE, copy)
                 print(f"  {skill}: template copy synced")
+            if skill not in SHARED_EXEMPT:  # skills that write for buyers carry the shared writing-voice guide
+                vcopy = os.path.join(src, "references", "writing-voice.md")
+                if not os.path.exists(vcopy) or open(vcopy, encoding="utf8").read() != voice:
+                    if check_only:
+                        fail(f"{skill}: writing-voice.md missing or differs from core (run without --check to sync)")
+                    os.makedirs(os.path.dirname(vcopy), exist_ok=True)
+                    shutil.copy(VOICE, vcopy)
+                    print(f"  {skill}: writing-voice.md synced")
         hits = [h for s in spec["skills"] for h in scan(os.path.join(ROOT, s), words)
                 if not h.startswith("evals")]
         if hits:

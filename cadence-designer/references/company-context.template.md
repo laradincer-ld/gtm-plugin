@@ -117,6 +117,7 @@ _Son güncelleme: YYYY-AA-GG · Kaynak: _
 - Kapanış ve imza bloğu (ad, unvan, şirket, kurumsal telefon ya da adres)
 - Marka ve ürün adlarının yazımı
 - Kaçınılacak ifadeler ve verilmeyecek sözler
+- Örnek mesajlar: şirketten birinin gönderdiği ve yanıt alan 3-5 gerçek mesaj (ilk temas, takip, teklif sonrası gibi türüyle ve diliyle; müşteri adı ve kişisel bilgi çıkarılmış ya da izinli). Skill'ler taslakları bu mesajların uzunluğuna, hitabına, kapanışına ve soru soruş biçimine göre yazar
 - E-posta alt bilgisi (gizlilik, KVKK, ticari ileti ret metni gerekiyorsa)
 - Resmî yazılarda antet, sayı düzeni ve imza yetkilisi
 

@@ -1,15 +1,15 @@
 ---
 name: cadence-designer
-description: Designs multi-touch outreach cadences for BDRs and reviews how they perform. Three jobs - a cadence for a segment, signal or motion (who enters, channels and order, touches and spacing in business days, a reason for every step, drafts, exit rules for replies, opt-outs, bounces and out-of-office, holidays, time zones, daily load) with an import-ready CSV; filling it from hook-research output so only send-ready accounts enter; and a review of step-level results that computes each step's rates on the right base, finds steps that cost replies and plans one-variable tests. Reads ICP, messaging, proof, authority limits and sending rules from company-context; drafts only, never sends or loads a sequence. Use it for "kadans kur", "sekans tasarla", "takip adımları", "outreach cadence", "kadans sonuçlarını incele". Not for one e-mail (sales:draft-outreach), marketing nurture, loading contacts (apollo:sequence-load) or research (hook-research).
+description: Designs multi-touch outreach cadences for BDRs, runs them without a sequencing tool and reviews how they perform. Four jobs - a cadence for a segment, signal or motion (who enters, channels, touches and spacing, a reason for every step, drafts in the sender's voice, exit rules, holidays, time zones, daily load); filling it from hook-research output so only send-ready accounts enter; a daily run from a tracker (replies and bounces found in the mailbox, that day's e-mails as drafts, call and LinkedIn tasks); and a review of step-level results with one-variable tests. Reads ICP, messaging, proof, authority and sending rules from company-context; never sends, adds recipients or loads a sequence. Use it for "kadans kur", "sekans tasarla", "bugünkü kadans işleri", "kadansı çalıştır", "kadans sonuçlarını incele". Not for one e-mail (sales:draft-outreach), marketing nurture, loading contacts (apollo:sequence-load) or research (hook-research).
 ---
 
 # Cadence Designer
 
 An outreach cadence usually fails in predictable ways: six touches with one reason and five "just following up" notes; a borrowed "proven" template carrying claims the company cannot back; touches piling up on one day beyond what the rep can do, or landing on a public holiday; people who replied, bounced or opted out still getting the next step; a "breakup" e-mail that guilt-trips and burns the account and the domain; and winners declared from open rates or from two replies against zero. This skill gives every step its own reason, keeps the cadence inside what the rep, the company's claims and the rules allow, and judges results on the right base.
 
-**Authority level: 2 (design and draft).** The skill never sends a message, adds a contact or recipient, loads a sequence into a tool, or changes the CRM. LinkedIn and call steps are tasks for a person. Price, discount, terms and any commitment stay with the owners the context names and appear as `[[KARAR: ... · sahibi: <rol>]]`. The starting shapes in the references are hypotheses to test, not benchmarks; the output labels them so.
+**Authority level: 2 (design and draft).** The skill never sends a message, adds a contact or recipient, loads a sequence into a tool, or changes the CRM. LinkedIn and call steps are tasks for a person. In a daily run it creates drafts and updates its own tracker; outcomes it finds in the mailbox change the tracker only after the rep confirms. Price, discount, terms and any commitment stay with the owners the context names and appear as `[[KARAR: ... · sahibi: <rol>]]`. The starting shapes in the references are hypotheses to test, not benchmarks; the output labels them so.
 
-The method is plain markdown. Read `references/cadence-patterns.md` before Step 2: cadence types and their starting shapes, step angles, spacing, calendar and time-zone rules. Read `references/step-writing.md` before Step 4: what each channel's step looks like in Turkish and English, the personalisation slots, and what never goes into a message. Read `references/exits-and-metrics.md` before Step 5 and for every review: reply classes and their actions, suppression, deliverability and compliance checks, metric definitions, sanity checks and test rules. `references/company-context.template.md` shows the context sections the skill reads.
+The method is plain markdown. Read `references/cadence-patterns.md` before Step 2: cadence types and their starting shapes, step angles, spacing, calendar and time-zone rules. Read `references/step-writing.md` before Step 4: what each channel's step looks like in Turkish and English, the personalisation slots, and what never goes into a message. Read `references/exits-and-metrics.md` before Step 5 and for every review: reply classes and their actions, suppression, deliverability and compliance checks, metric definitions, sanity checks and test rules. Read `references/running-a-cadence.md` for Job D. `references/writing-voice.md` sets the voice of every draft. `references/company-context.template.md` shows the context sections the skill reads.
 
 ## What comes from company-context
 
@@ -38,6 +38,7 @@ Missing sections change what the output may claim, not whether it is produced:
 - A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
 - No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
 - A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
+- Drafts are written in the sender's voice, following `references/writing-voice.md`: the user's own messages and the example messages under Yazışma ve ton outrank this skill's phrasing, and the tells it lists are removed before a draft is shown.
 
 ## Job A — Design a cadence
 
@@ -58,7 +59,7 @@ One table: step · business day and date · channel · task type (automatic e-ma
 
 ### Step 4 — Drafts
 
-Per step and channel, following `step-writing.md`. The first touch opens with the account's hook (hook-research's angle line); later steps bring new information, proof, a question for another role, a useful resource, a referral question or a respectful close. Every draft:
+Per step and channel, following `step-writing.md`, in the sender's voice (`writing-voice.md`): read the user's own messages and the example messages in the context first, and let the steps differ in length and shape the way a person's messages do. The first touch opens with the account's hook (hook-research's angle line); later steps bring new information, proof, a question for another role, a useful resource, a referral question or a respectful close. Every draft:
 - states only what the context, the user or a dated source supports; proof only within its permission; an anonymous reference stays anonymous;
 - carries no internal material: CRM notes, win-loss figures, customer-voice notes, product usage we watched ("you visited our pricing page three times this week");
 - has no invented urgency (a price rise, a deadline, a "last chance" nobody announced), no fake "Re:" or "Fwd:", no pretended earlier conversation;
@@ -80,7 +81,7 @@ For more than ten contacts, lay out the calendar in code: real dates, holidays s
 ### Step 7 — Files
 
 - The cadence file: summary (goal, type, entry rule, shape and its label, guardrails), the step plan, the drafts, exit rules, calendar and load, open questions and decisions.
-- An import-ready CSV, written in code from the same plan so the two cannot disagree: one row per step (or per contact and step for a filled batch) with step, business day, date, channel, task type, subject, body, notes. Map to the context's sequencing tool only where its fields are known; otherwise a generic CSV with that note. LinkedIn and call rows are tasks, not automatic sends. The CSV identifies people by account and role (or a placeholder such as `{alıcı}` / `{recipient}`) and has no recipient address filled in: the user maps addresses in their own tool. An address from product data, a CRM export or a research note is not put in as a recipient, even when it is in the inputs. Internal notes (decisions, warnings, what not to say) stay in the cadence file; in upload rows the notes column carries only task instructions for the rep, since a tool may map it to a field the buyer sees.
+- For a sequencing tool, an import-ready CSV: only when the context's Araçlar names such a tool or the user asks for one; otherwise offer the tracker of Job D instead. Written in code from the same plan so the two cannot disagree: one row per step (or per contact and step for a filled batch) with step, business day, date, channel, task type, subject, body, notes. Map to the context's sequencing tool only where its fields are known; otherwise a generic CSV with that note. LinkedIn and call rows are tasks, not automatic sends. The CSV identifies people by account and role (or a placeholder such as `{alıcı}` / `{recipient}`) and has no recipient address filled in: the user maps addresses in their own tool. An address from product data, a CRM export or a research note is not put in as a recipient, even when it is in the inputs. Internal notes (decisions, warnings, what not to say) stay in the cadence file; in upload rows the notes column carries only task instructions for the rep, since a tool may map it to a field the buyer sees.
 
 Keep the cadence file usable; the rep reads it before a busy week:
 - The top is one short summary of at most about 250 words, with no wide tables: the shape, who enters when, what was left out of the request and why, and what must be confirmed before sending. It is the only summary; later sections do not repeat it.
@@ -97,19 +98,21 @@ Take the accounts from hook-research output (or a list with hooks). Apply the en
 
 ## Job C — Review a running or finished cadence
 
-1. **Read the data and fix the bases.** Per step: sent, bounced, delivered (e-mail); requests sent and accepted (LinkedIn); dialled, reached, conversations (calls); replies by class; meetings. Compute every rate in code on the step's own base, as defined in `exits-and-metrics.md`. Show the numbers each rate comes from.
-2. **Sanity checks** before any judgement: a step sent to more people than were still active after the step before means exits were not applied (replied, bounced or refused people were contacted again); totals that do not add up; bounced addresses retried. A suppression failure is reported first, as a compliance issue, with the fix.
-3. **Judge each step** on replies, positive replies, refusals and meetings, never on opens (privacy features and security scanners open mail on their own). A step with many replies that are mostly refusals or negatives is costing, not working. Below the small-sample limit a difference is "yönlendirici / directional", not a winner; never declare one from a handful of replies.
-4. **Audit the content** against the context: unsupported or unverified claims, proof beyond permission or out of date, guilt-tripping closes, internal data in messages. These are fixed regardless of performance.
-5. **The next version and a test plan:** keep, rewrite, move or cut each step with its reason; then tests that change one variable at a time, each with a hypothesis, the metric (positive replies or meetings), the sample per arm, the duration and who owns it.
+Follow the review procedure in `references/exits-and-metrics.md` (section 8): fix each step's base and compute every rate in code; run the sanity checks before any judgement and report a suppression failure first, as a compliance issue; judge steps on replies, positive replies, refusals and meetings, never on opens, and label small samples as directional; audit the content against the context whatever the numbers say; then the next version and a test plan that changes one variable at a time.
+
+## Job D — Run a cadence without a sequencing tool
+
+For a rep with no sequencing tool, follow `references/running-a-cadence.md`:
+1. **Tracker, once:** from the cadence (Job A or B), a spreadsheet the rep can open (a connected Google Sheets first, otherwise a file) with one row per contact and step, a contacts sheet and a suppression list; no addresses or numbers filled in by the skill.
+2. **Daily run** ("bugünkü kadans işleri", "kadansı çalıştır", or a scheduled morning run): exits first (replies, refusals, bounces, out-of-office found by a read-only mailbox search, or reported by the rep), held and listed for the rep to confirm; then today's e-mails as drafts without recipients, the call list and the LinkedIn checklist; then a short morning summary.
+3. **Logging:** what the rep did updates the rows; a booked meeting goes to meeting-handoff, a refusal stops every channel.
+4. **Catching up:** missed days are re-planned inside the daily capacity, never piled onto today.
+
+Offer once to set up a weekday morning run where the environment allows scheduled tasks; create it only after the rep says yes.
 
 ## Motion branches
 
-- **Cold or signal-based outbound:** the steps above; a fresh signal front-loads the first week and the cadence ends when the signal goes stale.
-- **PLG product signal:** entry by the signal; usage facts choose the timing and the angle but stay internal unless the policy allows usage-based outreach, and then only in its approved words. Exit when the account upgrades on its own, books, or the signal fades. Accounts outside the sales ICP go to self-serve or success, not to a sales cadence.
-- **Inbound follow-up:** speed over volume: first touch the same business day, a call early if the person gave a number for it, fewer touches.
-- **Partner-sourced:** agree with the partner who sends what and when; check registration first (partner-co-sell); partner-facing copy carries no internal evidence.
-- **Re-engagement (closed-lost, dormant):** only with a new reason, not before the revisit date recorded at the loss; respect the loss reason.
+Cold or signal-based outbound, PLG product signal, inbound follow-up, partner-sourced and re-engagement each change the entry rule, the shape and the exits: read the branch in `references/cadence-patterns.md` (section 6) before Step 2.
 
 ## Check, then deliver
 

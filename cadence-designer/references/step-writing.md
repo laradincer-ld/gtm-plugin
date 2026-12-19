@@ -1,6 +1,6 @@
 # Step writing
 
-How each channel's step is written, the personalisation slots, and what never goes into a message. Turkish and English are each written natively; neither is a translation of the other.
+How each channel's step is written, the personalisation slots, and what never goes into a message. Turkish and English are each written natively; neither is a translation of the other. The voice comes from `writing-voice.md` first (the user's own messages, the context's example messages); this file adds the channel rules, and where the examples differ from a default here (length, greeting, closing), the examples win.
 
 ## Contents
 1. E-mail

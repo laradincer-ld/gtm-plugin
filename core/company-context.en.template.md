@@ -127,6 +127,7 @@ _Last updated: YYYY-MM-DD · Source: _
 - Closing and signature block (name, title, company, corporate phone or address)
 - How brand and product names are written
 - Expressions to avoid and promises never to make
+- Example messages: 3-5 real messages someone at the company sent that got replies (with their type, such as first touch, follow-up or after a proposal, and their language; customer names and personal details removed or permitted). Skills write drafts to match their length, greeting, closing and the way they ask
 - Email footer (confidentiality, data protection, commercial-message opt-out text where required)
 - Letterhead, reference numbering and authorised signatory for formal letters
 
