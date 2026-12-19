@@ -29,19 +29,17 @@ Both paths use the same price engine, the same approval gate, the same template 
 
 ## What you need from company context
 
-Look in the project instructions or the `company-context.md` the user points to.
-
 | Section | Used for |
 | --- | --- |
 | Product and offer | Packages, units, tier rules, units the company does *not* sell, required quote fields, and short approved descriptions of each product and service (the Solution section is written from these) |
 | Price list | List prices per term (e.g. Flex vs Commit), currency, minimums, service day rates, source and date |
 | Discounts and approvals | Approval thresholds; standard commitment discounts |
-| Commercial terms and clause library | Payment, validity, VAT, currency; which clause is added for which option (price lock for a commitment, list-price changes for no commitment, service invoicing). The Payment Terms section is built only from these |
+| Commercial terms and clause library | Payment, validity, VAT, currency, and which clause goes with which option. Payment Terms is built only from these |
 | Legal entity | Registered name, tax office and number, address, signatory (printed on the cover) |
-| Company introduction | Approved intro text, partnerships, certifications, permitted references. The About Us section is written only from this; nothing else about the company is claimed |
-| Template and delivery | Template file and its markers, conditional blocks, file naming, output formats, email draft settings (CC, subject, body), save folder, numbering scheme if any; brand colour, font and logo for the default layout |
+| Company introduction | Approved intro, partnerships, certifications, permitted references; About Us is written only from this |
+| Template and delivery | Template and its markers, file naming, formats, email draft settings, save folder, numbering; brand colour, font and logo for the default layout |
 
-A section marked **Kapsam dışı / Out of scope** is a company decision: take the information from where that line says it lives (the template's fixed text, a legal document) and never write it yourself; if the line does not say, ask. Restricted side files the context names (margins, costs, commission) are not opened unless their header names this skill.
+Restricted side files the context names (margins, costs, commission) are not opened unless their header names this skill.
 
 If something is missing, ask once for exactly what is missing. If the user wants to go ahead, use visible placeholders in the document's language (`[[FİYAT: ...]]` in a Turkish proposal, `[[PRICE: ...]]` in an English one), list them in the approval summary and put "TASLAK / DRAFT" in the document header. A placeholder names only the missing value. Internal status (an approval pending, who approves, a discount limit, the budget gap) never goes into the document, not even inside a placeholder: it lives in the approval summary. Never fill a gap with a plausible number. If the price list is older than the context says it should be, or has no date, say so before pricing.
 
@@ -110,31 +108,7 @@ For a quick quote this is one table and one line; for a solution proposal it is 
 
 **Proposal number** only if the context defines a numbering scheme.
 
-**Structure.** Every proposal uses the same order, so a customer who has read one knows where to find the price in the next:
-
-| # | Section (TR / EN) | Content |
-| --- | --- | --- |
-| - | **Kapak / Cover** | Title, customer, date, version, validity date; at the bottom the legal entity block (name, tax office and number, address, sales contact) |
-| - | **İçindekiler / Table of Contents** | Sections 1-6 with page numbers |
-| 1 | **Özet / Executive Summary** | One or two paragraphs: the customer's goal in their words, what is proposed, the headline figures from the engine (first-year total, or per option), validity. For a revision, add a short table of what changed |
-| 2 | **Firmamızın Tanıtımı / About Us** | Only the context's approved intro text, partnerships, certifications and permitted references. If the context has no introduction, ask for one or leave a placeholder; do not write one. Fixed company text in the template does not overrule the approved intro: where the two differ and the context has not recorded which one the company keeps, show the differences in the approval summary and ask |
-| 3 | **Kapsam / Scope** | Our understanding of the need; in scope (each item tied to a need); out of scope; assumptions and customer responsibilities |
-| 4 | **Çözüm / Solution** | How each scope item is delivered, from the context's approved product and service descriptions; why a tier or package was chosen; timeline or milestones when there is delivery work |
-| 5 | **Fiyatlandırma / Pricing** | The engine tables (one per option), services, optional items, then VAT and currency wording |
-| 6 | **Ödeme Koşulları / Payment Terms** | Payment term, invoicing, validity, minimum term and the conditional clauses for the chosen options, all from the clause library |
-
-Number sections 1-6 as headings (Heading 1 style, so Word users can also build their own TOC). A quick quote uses the same order; Scope and Solution are simply shorter. **Next steps do not go in the document:** they belong in the cover email (step 7), where the customer acts on them and where they can change without reissuing the proposal.
-
-**Table of contents.** Write each TOC line as the heading text, a right-aligned tab with dot leader, and `{{PAGE}}` in its own text run. After converting to PDF, run `docx_fill.py --fix-toc file.docx file.pdf` (it reads the page of each heading from the PDF), then convert again. LibreOffice does not refresh Word TOC fields, which is why the numbers are written this way.
-
-**With a company template (preferred).** Companies send their own branded proposal; fill it, never restyle it, and keep its structure even if it differs from the table above (the table is the recommended structure when a template is being built). Use `scripts/docx_fill.py`:
-0. A template that has so far been filled by hand (literal words like "Müşteri Adı", a sample table, typed page numbers) is onboarded once before its first use: follow `references/template-onboarding.md` with the user, save the marked copy next to the original and record its markers in the context. Do not onboard silently in the middle of a proposal.
-1. Check that the template contains every marker the context lists before filling; if one is missing, stop and say which.
-2. Fill markers, remove or keep conditional blocks (e.g. the services block when there are no services), and build one price table per option by cloning the template's sample table. Label a single option "Lisans: <term>" and several "Opsiyon 1: ...", "Opsiyon 2: ..." unless the context says otherwise.
-3. The script reports leftover markers; apart from `{{PAGE}}` before the TOC fix, the list must be empty before the file can go out.
-4. Convert to PDF (`soffice --headless --convert-to pdf`), fix the TOC, convert again.
-
-**Without a template.** Write a spec and run `node scripts/build_proposal.js spec.json out.docx`: cover on its own page, TOC on its own page, then sections 1-6 on A4. Take brand colour, font and logo from the context's template section when given; otherwise the neutral default is fine. Then convert, fix the TOC and convert again as above.
+**Structure and building.** Every proposal uses the same order: cover, table of contents, then 1 Summary, 2 About Us, 3 Scope, 4 Solution, 5 Pricing, 6 Payment Terms. Next steps go in the cover email, not the document. Read `references/document-layout.md` before writing: what each section holds, the table of contents fix, filling a company template with `scripts/docx_fill.py` (onboarding a hand-filled template first), and the template-free build with `scripts/build_proposal.js`.
 
 **Files.** Customer-facing PDF plus the docx for edits, named as the context says (default `Teklif_<Customer>_<YYYYMMDD>_v<N>` / `Proposal_...`). Keep each price table on one page.
 
@@ -158,10 +132,6 @@ Finish in one or two sentences - what is ready and where - without repeating the
 
 Start from the previous version and the change request. Produce the next version and a **change summary table** (item, previous, new, reason): a short version goes in the Executive Summary and the full table in the cover email. The same rules hold: a customer asking for 60-day payment or a lower price is a request. Keep the standard term with a visible `[[ONAY BEKLİYOR: 60 gün vade talebi]]` marker (keep marker text neutral; the approver's name goes in the approval summary), and show any discount the customer asked about only as an engine-computed scenario in the approval summary until someone approves it.
 
-## SOW after acceptance
+## SOW and follow-up
 
-Turn the accepted proposal into a statement of work draft: deliverables, acceptance criteria, responsibilities on both sides, schedule, payment milestones, change control, carried-over assumptions. Mark it "Hukuki inceleme gerekir / Requires legal review".
-
-## Follow-up
-
-Suggest a follow-up plan and draft the messages, never send them: a check-in after about three business days, a note a week later that answers an open question or adds a relevant proof point, and a reminder before the validity date.
+For an SOW after acceptance or a follow-up message, read `references/after-the-proposal.md`.
