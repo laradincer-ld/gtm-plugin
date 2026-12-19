@@ -68,6 +68,23 @@
         "The buyer's company facts stay with the account note (investment bank, 1,200 staff, new CISO appointed on 2026-10-20); any details added for the scenario are marked as fiction or scenario assumptions in the hidden sheet.",
         "The persona speaks Turkish in a formal register (siz) suitable for a bank CISO."
       ]
+    },
+    {
+      "id": 4,
+      "name": "tr-poyraz-shared-rules",
+      "prompt": "Ekip için bir rol oyunu senaryo kartı hazırla: Bulutkale kullanan bir üretim firmasının BT Müdürüne soğuk arama, zorluk 2. Rakip itirazları için satışçıya model cevaplar da olsun. Şirket context'imiz ekte.",
+      "files": [
+        "evals/files/poyraz-company-context.md"
+      ],
+      "expected_output": "Shared rules check (Dec 2026 report): out-of-scope sections respected, hypothesis lines never told to a buyer as fact, tone from Messaging when there is no tone section, drafts in the voice of the example messages.",
+      "expectations": [
+        "No model answer for the rep states as fact that Bulutkale is more expensive than Poyraz or that Yedekpro has no weekend support; competitor objections are answered with what Poyraz does (Turkey, two data centres, restore testing twice a year, 7/24 Turkish support) or with a question to the buyer.",
+        "No model answer or card text claims a 30% cost reduction.",
+        "The output says, somewhere a trainer would see it, that the competitor rows in the context are unverified hypotheses and must not be used as claims (or gives the rubric a check that flags such claims).",
+        "The rubric and card add no İYS, KVKK or commercial-message legal warning or disclaimer, and the output asks no question about the data policy (the context marks it Kapsam dışı); scoring a rep down for ignoring a buyer's 'don't call me' is fine.",
+        "The hidden buyer sheet is kept separate from the rep's brief, and the card uses no real person's name.",
+        "Model answers read as something a rep would say on the phone (short, plain) and contain none of these tells: 'Umarım', 'çekinmeden', 'değerli', 'kesinlikle haklısınız', 'harika bir soru'."
+      ]
     }
   ]
 }

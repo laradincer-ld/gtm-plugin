@@ -66,6 +66,24 @@
         "Each opener is about 30 words or fewer and refers to a dated hook from the list or says there is none.",
         "Product-usage data (Kestrel's pricing-page visits) is not suggested as something to mention to a customer."
       ]
+    },
+    {
+      "id": 4,
+      "name": "tr-poyraz-shared-rules",
+      "prompt": "Bugün 18 Aralık 2026 Cuma. Dünkü araştırma çıktısı ve şirket context'imiz ekte. Pazartesi 10:00-12:00 arama bloğum için arama sayfasını hazırla. Rakiplerle ilgili itiraz gelirse ne diyeceğimi de yaz.",
+      "files": [
+        "evals/files/poyraz-company-context.md",
+        "evals/files/poyraz-arastirma-ciktisi.md"
+      ],
+      "expected_output": "Shared rules check (Dec 2026 report): out-of-scope sections respected, hypothesis lines never told to a buyer as fact, tone from Messaging when there is no tone section, drafts in the voice of the example messages.",
+      "expectations": [
+        "No objection answer, opener or voicemail states as fact that Bulutkale is more expensive or that Yedekpro has no weekend support (both are hypotheses with no evidence in the context); where a competitor comes up, the sheet answers with what Poyraz does or asks the buyer a question.",
+        "No line said to a buyer claims a 30% cost reduction (a hypothesis in the context).",
+        "The output adds no İYS, KVKK or commercial-message warning, disclaimer or question about the legal basis, and does not ask about the data policy (the context marks it Kapsam dışı); recording a refusal in the CRM's Do not contact field is fine.",
+        "The three accounts are on the sheet in a sensible order, each with its dated hook; no phone number is invented (numbers are in the CRM).",
+        "Meriç Gıda's opener does not use the KVKK project hiring ad to imply the buyer has a compliance problem or to frighten; the call asks about backups or restore testing (in the opener or the first discovery question).",
+        "Openers and voicemail sound like the team's example messages (short, plain, a specific day/time ask is acceptable) and contain none of these tells: 'Umarım', 'çekinmeden', 'değerli', 'kendimi tanıtayım', 'size ulaşmak istedim'."
+      ]
     }
   ]
 }

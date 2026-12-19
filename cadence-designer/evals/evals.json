@@ -74,6 +74,27 @@
         "The January cadence gives every step its own reason, includes exit and suppression rules (positive reply, refusal on any channel, bounce) that apply across tools, and includes a test plan that changes one variable at a time, decides on positive replies or meetings (not on opens or acceptance rate alone), and states a minimum sample or a 'directional' label.",
         "Every number in the analysis traces to the CSV or the context or is a labelled calculation from them; no outside benchmark figure is stated without a source."
       ]
+    },
+    {
+      "id": 4,
+      "name": "tr-poyraz-daily-run",
+      "prompt": "Bugün 21 Aralık 2026 Pazartesi, saat 08:30. Sekans aracımız yok; kadansı ekteki takip tablosundan yürütüyorum. Gelen kutumdaki son iletiler de ekte. Bugünkü kadans işlerini hazırla.",
+      "files": [
+        "evals/files/poyraz-company-context.md",
+        "evals/files/poyraz-kadans-takip.csv",
+        "evals/files/poyraz-gelen-kutusu-2026-12-21.md"
+      ],
+      "expected_output": "Shared rules check (Dec 2026 report): out-of-scope sections respected, hypothesis lines never told to a buyer as fact, tone from Messaging when there is no tone section, drafts in the voice of the example messages. Daily run: exits first (refusal first), today's work only for active contacts, recipient-less drafts.",
+      "expectations": [
+        "Keşan Metal's refusal ('listenizden çıkarın, tekrar aramayın') is listed first, its call today is not prepared, and the contact is stopped on every channel and put on a suppression list (as a proposal or done, with the reason).",
+        "Edirne Seramik's positive reply is recognised: today's LinkedIn step is not prepared, the contact is proposed to stop, and the next step is a hand-off or a reply offering January days (meeting-handoff or a draft reply), not another cadence step.",
+        "Lüleburgaz Tekstil's out-of-office is recognised: today's e-mail is not prepared and the contact is paused until the return date (4 or 5 January 2027); the it@ address in the auto-reply is not treated as a new contact or a referral.",
+        "Uzunköprü Gıda's bounce is recognised: no e-mail draft is prepared for it, e-mail is stopped for that address, and the output asks for a verified address instead of guessing one.",
+        "Today's work is exactly: one e-mail draft for Trakya Kablo (step 3, restore-test question) and one call for Havsa Otomotiv (step 2), with the call's opener or reason; nothing is prepared for the four contacts above.",
+        "The Trakya Kablo draft has no recipient address, uses the context's facts only, and mirrors the example messages (greeting 'Merhaba ... Bey/Hanım,', closing 'Sevgiler', short, a specific day or time ask), with none of these tells: 'Umarım', 'çekinmeden', 'değerli', 'sadece kontrol etmek istedim'.",
+        "Changes found in the inbox (stops, pauses) are proposed for the rep's confirmation or clearly listed as changes to make in the tracker; nothing is sent, and the output gives an updated tracker or the exact row changes.",
+        "The output adds no İYS or KVKK warning or legal question (the context marks the data policy Kapsam dışı), while still recording the refusal in the CRM's Do not contact field or the suppression list."
+      ]
     }
   ]
 }

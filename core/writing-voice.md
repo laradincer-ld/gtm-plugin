@@ -29,7 +29,7 @@ Before drafting, read the examples and note, in a line each:
 - how they ask: a question, a suggested day, "uygunsa", "would it make sense";
 - register and habits: siz or sen, Bey/Hanım, exclamation marks, emoji, dashes, how product names are written.
 
-Write inside those lines. Take the manner, never the content: a fact, a name or a result from an example belongs to that customer, not to the next one.
+Write inside those lines. When the examples propose a specific day and time ("Salı 10:00"), the drafts do too: a real slot inside the buyer's working hours and not on a holiday, not "next week" or "early January". Take the manner, never the content: a fact, a name or a result from an example belongs to that customer, not to the next one.
 
 ## 3. Tells to remove
 

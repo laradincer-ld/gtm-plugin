@@ -19,7 +19,7 @@ Skills are written in English and work in Turkish and English.
 | biz-writing-kit | Turkish and English business writing |
 | signal-radar | Scans a long account list for dated buying signals, ranks it and hands the top batch to hook-research |
 | hook-research | Pre-outreach account research: dated hooks, pain hypothesis, send / verify / hold |
-| cadence-designer | Multi-touch outreach cadences: a reason for every step, exit rules, holidays and time zones, daily load, an import-ready CSV; reviews step-level results on the right base |
+| cadence-designer | Multi-touch outreach cadences: a reason for every step, drafts in the sender's voice, exit rules, holidays and time zones, daily load; runs a cadence day by day without a sequencing tool (a Google Sheets tracker, recipient-less drafts, call and LinkedIn tasks, replies checked); reviews step-level results on the right base |
 | call-block-sheet | Calling-block sheet before the block, outcome record after it |
 | roleplay-sparring | Sales role-play: scenario cards with a hidden buyer sheet, live practice with Claude as the buyer, scored debriefs |
 | meeting-handoff | Hand-off note from BDR to AE (said vs assumed, promises to correct), acceptance check, no-show messages |

@@ -59,7 +59,7 @@ Triggered by "bugünkü kadans işleri", "kadansı çalıştır", "today's caden
    - E-mails: one draft per due e-mail step in the connected mail client, with subject and body, no recipient. The rep adds the recipient; for a follow-up meant for the same thread, the note says so and the rep pastes the text as a reply there. Set the row to "taslak hazır".
    - Calls: today's calls in call order with why now, the opener, one question and the voicemail line; for more than a few calls, hand the list to call-block-sheet.
    - LinkedIn: a checklist with the person and company to look up and the text to paste. Profile links only when the research gave them.
-5. **Morning summary**, short, in this order: proposed exits (refusals first), what was held, today's work by channel with counts, drafts created (with their subjects), the call list, the LinkedIn checklist, and anything that moved because of a holiday or the daily load.
+5. **Morning summary**, short, in this order (a readiness note about the sending setup belongs to the day the tracker is built, not to every morning; repeat it only if something in it changed): proposed exits (refusals first), what was held, today's work by channel with counts, drafts created (with their subjects), the call list, the LinkedIn checklist, and anything that moved because of a holiday or the daily load.
 
 ## 4. Logging what happened
 
