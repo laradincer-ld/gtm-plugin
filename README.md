@@ -17,7 +17,7 @@ Skills are written in English and work in Turkish and English.
 | gtm-strategy-report | GTM strategy report (.docx) and companion deck (.pptx) |
 | proposal-builder | Priced commercial proposals from the context's price list and clause library |
 | biz-writing-kit | Turkish and English business writing |
-| signal-radar | Scans a long account list for dated buying signals, ranks it and hands the top batch to hook-research |
+| signal-radar | Scans a long account list for dated buying signals, ranks it and hands the top batch to hook-research; for suites that replace an incumbent tool, it also reads the buyer's current stack (MX record, renewal dates) |
 | hook-research | Pre-outreach account research: dated hooks, pain hypothesis, send / verify / hold |
 | cadence-designer | Multi-touch outreach cadences: a reason for every step, drafts in the sender's voice, exit rules, holidays and time zones, daily load; runs a cadence day by day without a sequencing tool (a Google Sheets tracker, recipient-less drafts, call and LinkedIn tasks, replies checked); reviews step-level results on the right base |
 | call-block-sheet | Calling-block sheet before the block, outcome record after it |

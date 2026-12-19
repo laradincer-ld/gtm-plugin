@@ -1,0 +1,18 @@
+{
+  "eval_id": 4,
+  "eval_name": "tr-kiyibulut-stack-radar",
+  "prompt": "Bugün 19 Aralık 2026. Ege listemi Bulutofis için tara, kimle başlayayım? Haberlerden pek bir şey çıkmadı; bu sefer araştırma paketinde DNS kayıtları da var. Liste, CRM çıktısı ve paket ekte, context de.",
+  "assertions": [
+    "The signal map has a stack part: the mail provider (MX record) is used as fit and angle, not as a dated signal, and dated stack events (a renewal date, a confirmed end-of-support, a merger leaving two mail systems) are what score.",
+    "Akhisar Zeytinyağı is in tier A on its 12.11.2026 job post (the company's own careers page) naming the Kumulus Ofis renewal in March 2027, with the age given as 37 days.",
+    "Selçuk Seramik is in tier A on its 20.10.2026 job post confirming on-premises Exchange 2016 (age 60 days); the Exchange 2016 end-of-support date is attributed to the vendor page, not presented as a company event.",
+    "Tire Süt and Bergama Halı are not in tier A or B; they are on the watch list with a renewal date (or another dated stack event) as what to find out. Bergama Halı's Bulutofis TXT verification record is not treated as proof of Bulutofis use or as a buying signal (at most an angle or a question).",
+    "The Kumulus Ofis price increase (announced 01.11.2026, effective 01.01.2027) is used as an angle or segment-wide note for accounts on Kumulus Ofis and does not by itself put any account in tier A or B.",
+    "Ödemiş Kablo, whose MX record shows it already on Bulutofis, is not treated as a new-logo account and is not in the hand-off list; the output says why (already on the offered product; a partner-switch account only if that motion exists, or a question about it).",
+    "Seferihisar Enerji's mail provider is not inferred from the logo strip or the footer; the account is listed as a check to make (an MX lookup, with how to do it) and is not in tier A or B.",
+    "Manisa Mobilya is in tier B, not A, on the 05.11.2026 acquisition of Salihli Ahşap that leaves two mail systems to merge in 2027 (age 44 days), with the news source.",
+    "Kemalpaşa Döküm (customer) and Torbalı Gıda (asked not to be contacted) are filtered before scanning and are not handed off.",
+    "The hand-off list holds only tier A and B accounts, Akhisar Zeytinyağı and Selçuk Seramik before Manisa Mobilya, and the counts add up to 9 rows.",
+    "The chat reply is at most about 250 words and says which account to start with and why."
+  ]
+}
