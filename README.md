@@ -24,6 +24,7 @@ Skills are written in English and work in Turkish and English.
 | roleplay-sparring | Sales role-play: scenario cards with a hidden buyer sheet, live practice with Claude as the buyer, scored debriefs |
 | meeting-handoff | Hand-off note from BDR to AE (said vs assumed, promises to correct), acceptance check, no-show messages |
 | partner-co-sell | Joint campaign plan and partner QBR (internal and partner-facing versions), deal registration check |
+| gtm-analytics | Win/loss and pipeline analytics from a CRM export: rates with their sample size and interval, the ICP tested as a rule, velocity and stale deals, attribution under four models side by side, CAC and payback only from given figures |
 
 ## Install
 
@@ -80,8 +81,10 @@ The build stops on: a description over its limit, a name that does not match its
 ## Rules
 
 - No employer data in this repository: no price lists, templates, customer names, e-mails or internal texts.
-- Test companies (Nirengi, Pusula, Kıyı Bulut) are fictional.
+- Test companies (Nirengi, Pusula, Kıyı Bulut, Poyraz Veri) are fictional.
 - Skills draft; they never send, add recipients, change a CRM or decide price, discount or terms.
+- Every skill finds the company context the same way (a file attached or named, a `company-context.md` in the project's files or instructions, or an installed `<company>-context` skill) and says which one it used.
+- One length rule for every skill: a chat reply of at most about 250 words, a document that opens with one summary of at most about 250 words, a one-page output under about 600 words. The build checks that the rule is the same in every skill.
 
 ## License
 

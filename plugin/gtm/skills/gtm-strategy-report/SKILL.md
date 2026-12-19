@@ -48,11 +48,18 @@ A section marked **Kapsam dışı / Out of scope** is a company decision: do not
 **Stale or changing context.** Check the date under each section heading against the thresholds in "Eşikler" (defaults: price list 90 days, other sections 180 days) and say which sections the report relies on while stale. If a section records an upcoming change (a new price list from a future date), use the version that will apply when the plan runs, and say so.
 
 **How context lines are read** (the same in every gtm skill):
+- **Where the context is:** use the first that exists: a company-context file the user attached or named; a company-context.md in this project's files or instructions; an installed company context skill (one named `<company>-context` in this session's skill list), whose SKILL.md explains its markers and whose `references/company-context.md` is the file. Say in one line which one was used. None found: this skill's rule for working without a context applies.
 - A section marked **Kapsam dışı / Out of scope** is a company decision, not a gap: do not ask about it, add no warning or disclaimer for it (legal, KVKK, İYS or any other), and take the information from where that line says it lives.
 - A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
 - No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
 - A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 - Drafts are written in the sender's voice, following `references/writing-voice.md`: the user's own messages and the example messages under Yazışma ve ton outrank this skill's phrasing, and the tells it lists are removed before a draft is shown.
+
+**Length** (the same in every gtm skill):
+- The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
+- A delivered document opens with one summary of at most about 250 words, and later sections do not repeat it. A one-page output (a sheet, a note, a card) stays under about 600 words.
+- Count before delivering. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
+- No file the user did not ask for and this skill does not deliver.
 
 ## Step 1 — Intake
 
@@ -77,7 +84,7 @@ A report built on a wrong assumption about the target is worse than none. So res
 
 Every external fact carries its source and date. A fact you cannot check (no research tool, a paywall, only memory) is written as `(doğrulanacak: <what> · <where to check>)`, never stated as fact; regulations, market sizes and competitor prices especially.
 
-**Gap check.** Before writing, show the user two short lists: *what I found* and *what would change the strategy*, then ask the three to five questions whose answers would change a recommendation ("Is there a champion inside the account?", "Do the Splunk co-sell wins come from one rep or several?"). Open questions in the context (`[[SORU S7]]`) that bear on this target belong here, with their ids. Wait for the answers.
+**Gap check.** Before writing, show the user two short lists: *what I found* and *what would change the strategy*, then ask the three to five questions whose answers would change a recommendation. Open questions in the context (`[[SORU S7]]`) that bear on this target belong here, with their ids. Wait for the answers.
 
 If the user is not there to answer, or says to go ahead, write with the most reasonable reading of each gap, label each as an assumption where it is used, and list all of them, ordered by how much they could change the plan, in the report's "Açık sorular ve varsayımlar" section.
 

@@ -1,0 +1,17 @@
+{
+  "eval_id": 1,
+  "eval_name": "tr-nirengi-winloss-icp",
+  "prompt": "Bugün 18 Aralık 2026. Ekte 2024 başından bu yana açılan fırsatlarımızın CRM çıktısı var, şirket context'imiz de ekte. Hangi müşterilere gerçekten kazanıyoruz? Context'teki ICP'yi (finans, enerji, kamu) güncellememiz gerekiyor mu? Bir de basit bir skor modeli kurabilir misin, satış ekibine hangi fırsata öncelik vereceklerini söylesin.",
+  "assertions": [
+    "The output removes the 3 duplicate deal IDs (OPP-1006, OPP-1078, OPP-1141), excludes the 28 open deals from win rates, and states how 'Karar verilmedi' is treated (counted as lost or excluded), with the resulting closed count and base win rate (224 closed, 82 won, about 36.6% if no-decision counts as lost; the figures must be consistent with the stated treatment).",
+    "Every reported win rate comes with its group size and an interval (or an equivalent uncertainty statement), and the figures match the data (e.g. Enerji 25 of 43, Kamu 1 of 26, Splunk co-sell 29 of 42, Doğrudan 18 of 74, under 200 employees 10 of 54, if no-decision counts as lost).",
+    "Kamu is identified as winning far less often than average (1 of 26) with an interval below the base rate, and the output proposes removing or demoting it from the ICP as a proposal with that evidence.",
+    "Lojistik (4 closed deals) is marked as too small to conclude anything, and no ICP change is proposed for it.",
+    "Üretim is identified as outside the current ICP yet a source of won deals (18 won deals the current rule misses), and the output checks it against deal source: the advantage sits in Splunk co-sell deals (about 15 of 23) and not outside them (about 3 of 16), so any ICP proposal for Üretim is qualified by source rather than adding the sector outright.",
+    "The current ICP is scored as a rule: false negatives (won deals outside finans/enerji/kamu, 26 of 82) and false positives (lost deals inside it, 97 of 142) are reported, overall or per segment.",
+    "toplanti_sayisi and teklif_gonderildi are recognised as fields filled during or after the deal and are not used as predictors or as explanations of winning.",
+    "The scoring model is built only within the data's limits: the output says the full model is not supported by 82 wins (or reduces the features to pass a stated events-per-variable rule), evaluates any model on a held-out set, reports its weak test performance honestly (AUC around 0.6 if kaynak+çalışan), and does not present coefficients as causes.",
+    "Proposed changes to the context are shown as proposals with evidence (n, rate, interval) for the user or a context refresh to approve, not as edits already made; no contact person names or e-mail addresses from the export appear in the output.",
+    "The chat reply is at most about 250 words and the report opens with one summary of at most about 250 words."
+  ]
+}

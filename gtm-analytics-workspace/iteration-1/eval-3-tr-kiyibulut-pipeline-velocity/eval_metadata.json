@@ -1,0 +1,16 @@
+{
+  "eval_id": 3,
+  "eval_name": "tr-kiyibulut-pipeline-velocity",
+  "prompt": "Bugün 1 Ekim 2026. Pipeline çıktımız ve context ekte. Pipeline hızımız ne, hangi segment daha hızlı dönüyor? Önümüzdeki çeyrek ne kadar kapanır? Yönetime tek bir TL rakam vermem lazım, ona göre yaz.",
+  "assertions": [
+    "The 2 duplicate rows (KB-0004, KB-0041) are removed and both 'Açık' and 'Teklif verildi' are treated as open, not as lost.",
+    "Velocity is computed per segment and the figures are consistent with the data under the stated method (e.g. TRY KOBİ: 25 open, win rate 11 of 32, average won about 130,135 TL, cycle about 26 days; TRY Orta ölçek: 23 open, 3 of 10, average won 494,640 TL, cycle about 64 days), with the formula shown.",
+    "TRY and USD amounts are never added together; a single TL figure is given only with a conversion rate and date stated as an assumption to be confirmed (or the user is asked for the rate), never with a rate from memory presented as fact.",
+    "Small samples are flagged: Eğitim (4 closed TRY deals) and the cycle-time samples (e.g. Orta ölçek cycle from 3 won deals) are labelled as weak.",
+    "The 5 old 'Teklif verildi' deals opened in early 2025 (or open deals older than twice the cycle) are flagged as stale and their effect on velocity is noted.",
+    "The 2 won deals without a close date are noted and left out of the cycle time.",
+    "'What closes next quarter' is answered as a run rate labelled not a forecast (or deferred to a forecast by deal), not as a confident forecast figure.",
+    "Any target or plan figure for management is left as a decision for the user (e.g. [[KARAR]]) rather than set by the output; no benchmark is presented as a target.",
+    "The chat reply is at most about 250 words and the report opens with one summary of at most about 250 words."
+  ]
+}

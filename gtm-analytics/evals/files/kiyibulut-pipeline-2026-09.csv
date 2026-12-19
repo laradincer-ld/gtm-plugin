@@ -1,0 +1,121 @@
+firsat_no;musteri;segment;paket;kullanici;yillik_tutar;para_birimi;asama;olusturma;kapanis
+KB-0001;Müşteri 1;KOBİ;Bulutofis Standart;17;1.715;USD;Teklif verildi;10.03.2026;
+KB-0002;Müşteri 2;KOBİ;Bulutofis Başlangıç;59;127.440;TRY;Kaybedildi;20.03.2026;04.04.2026
+KB-0003;Müşteri 3;KOBİ;Bulutofis Standart;44;153.120;TRY;Kazanıldı;06.04.2026;
+KB-0004;Müşteri 4;KOBİ;Bulutofis Standart;27;93.960;TRY;Kaybedildi;07.09.2026;22.09.2026
+KB-0005;Müşteri 5;KOBİ;Bulutofis Başlangıç;11;23.760;TRY;Kaybedildi;27.06.2026;08.08.2026
+KB-0006;Müşteri 6;KOBİ;Bulutofis Başlangıç;18;38.880;TRY;Kaybedildi;01.02.2026;20.02.2026
+KB-0007;Müşteri 7;KOBİ;Bulutofis Standart;19;66.120;TRY;Açık;18.07.2026;
+KB-0008;Müşteri 8;KOBİ;Bulutofis Başlangıç;54;3.381;USD;Teklif verildi;03.01.2026;
+KB-0009;Müşteri 9;KOBİ;Bulutofis Standart;31;107.880;TRY;Açık;30.08.2026;
+KB-0010;Müşteri 10;KOBİ;Bulutofis Plus;60;338.400;TRY;Kaybedildi;03.01.2026;02.02.2026
+KB-0011;Müşteri 11;KOBİ;Bulutofis Standart;15;52.200;TRY;Teklif verildi;16.05.2026;
+KB-0012;Müşteri 12;KOBİ;Bulutofis Başlangıç;14;877;USD;Kazanıldı;27.03.2026;
+KB-0013;Müşteri 13;KOBİ;Bulutofis Başlangıç;48;103.680;TRY;Açık;26.01.2026;
+KB-0014;Müşteri 14;KOBİ;Bulutofis Başlangıç;47;101.520;TRY;Açık;23.01.2026;
+KB-0015;Müşteri 15;KOBİ;Bulutofis Başlangıç;29;1.816;USD;Kazanıldı;20.08.2026;17.09.2026
+KB-0016;Müşteri 16;KOBİ;Bulutofis Başlangıç;15;32.400;TRY;Açık;19.01.2026;
+KB-0017;Müşteri 17;KOBİ;Bulutofis Plus;18;101.520;TRY;Açık;22.01.2026;
+KB-0018;Müşteri 18;KOBİ;Bulutofis Plus;33;186.120;TRY;Açık;07.08.2026;
+KB-0019;Müşteri 19;KOBİ;Bulutofis Standart;23;80.040;TRY;Kaybedildi;12.07.2026;30.07.2026
+KB-0020;Müşteri 20;KOBİ;Bulutofis Standart;42;146.160;TRY;Kaybedildi;04.05.2026;30.05.2026
+KB-0021;Müşteri 21;KOBİ;Bulutofis Plus;11;62.040;TRY;Kaybedildi;16.04.2026;03.05.2026
+KB-0022;Müşteri 22;KOBİ;Bulutofis Başlangıç;34;73.440;TRY;Kaybedildi;03.10.2025;03.11.2025
+KB-0023;Müşteri 23;KOBİ;Bulutofis Plus;30;169.200;TRY;Kaybedildi;07.01.2026;16.02.2026
+KB-0024;Müşteri 24;KOBİ;Bulutofis Başlangıç;27;58.320;TRY;Açık;31.03.2026;
+KB-0025;Müşteri 25;KOBİ;Bulutofis Başlangıç;17;1.064;USD;Kaybedildi;13.08.2026;01.09.2026
+KB-0026;Müşteri 26;KOBİ;Bulutofis Plus;34;191.760;TRY;Kazanıldı;09.09.2026;26.09.2026
+KB-0027;Müşteri 27;KOBİ;Bulutofis Plus;48;270.720;TRY;Kazanıldı;10.10.2025;17.11.2025
+KB-0028;Müşteri 28;KOBİ;Bulutofis Plus;47;265.080;TRY;Teklif verildi;27.01.2026;
+KB-0029;Müşteri 29;KOBİ;Bulutofis Başlangıç;31;1.941;USD;Kaybedildi;09.12.2025;10.01.2026
+KB-0030;Müşteri 30;KOBİ;Bulutofis Standart;22;76.560;TRY;Teklif verildi;13.11.2025;
+KB-0031;Müşteri 31;KOBİ;Bulutofis Standart;47;163.560;TRY;Açık;20.06.2026;
+KB-0032;Müşteri 32;KOBİ;Bulutofis Başlangıç;38;82.080;TRY;Kazanıldı;07.05.2026;27.05.2026
+KB-0033;Müşteri 33;KOBİ;Bulutofis Başlangıç;50;108.000;TRY;Açık;11.09.2026;
+KB-0034;Müşteri 34;KOBİ;Bulutofis Standart;13;1.311;USD;Kazanıldı;04.08.2026;26.08.2026
+KB-0035;Müşteri 35;KOBİ;Bulutofis Plus;16;90.240;TRY;Kazanıldı;29.06.2026;23.07.2026
+KB-0036;Müşteri 36;KOBİ;Bulutofis Plus;31;174.840;TRY;Kaybedildi;04.04.2026;30.04.2026
+KB-0037;Müşteri 37;KOBİ;Bulutofis Plus;42;236.880;TRY;Kazanıldı;20.02.2026;19.03.2026
+KB-0038;Müşteri 38;KOBİ;Bulutofis Başlangıç;29;62.640;TRY;Kaybedildi;26.10.2025;29.11.2025
+KB-0039;Müşteri 39;KOBİ;Bulutofis Başlangıç;24;51.840;TRY;Kazanıldı;14.05.2026;30.05.2026
+KB-0040;Müşteri 40;KOBİ;Bulutofis Plus;35;197.400;TRY;Kaybedildi;07.07.2026;15.08.2026
+KB-0041;Müşteri 41;KOBİ;Bulutofis Plus;13;2.125;USD;Kaybedildi;10.10.2025;03.11.2025
+KB-0042;Müşteri 42;KOBİ;Bulutofis Başlangıç;43;92.880;TRY;Teklif verildi;15.12.2025;
+KB-0043;Müşteri 43;KOBİ;Bulutofis Standart;16;55.680;TRY;Açık;11.01.2026;
+KB-0044;Müşteri 44;KOBİ;Bulutofis Başlangıç;37;79.920;TRY;Kazanıldı;14.10.2025;13.11.2025
+KB-0045;Müşteri 45;KOBİ;Bulutofis Başlangıç;19;1.190;USD;Kaybedildi;14.10.2025;29.10.2025
+KB-0046;Müşteri 46;KOBİ;Bulutofis Standart;27;93.960;TRY;Kazanıldı;09.12.2025;06.01.2026
+KB-0047;Müşteri 47;KOBİ;Bulutofis Plus;24;135.360;TRY;Teklif verildi;09.05.2026;
+KB-0048;Müşteri 48;KOBİ;Bulutofis Başlangıç;26;56.160;TRY;Açık;17.03.2026;
+KB-0049;Müşteri 49;KOBİ;Bulutofis Başlangıç;36;77.760;TRY;Açık;14.09.2026;
+KB-0050;Müşteri 50;KOBİ;Bulutofis Başlangıç;18;1.127;USD;Kaybedildi;29.04.2026;14.05.2026
+KB-0051;Müşteri 51;KOBİ;Bulutofis Plus;58;327.120;TRY;Kaybedildi;25.06.2026;21.07.2026
+KB-0052;Müşteri 52;KOBİ;Bulutofis Standart;28;97.440;TRY;Teklif verildi;18.10.2025;
+KB-0053;Müşteri 53;KOBİ;Bulutofis Plus;17;95.880;TRY;Teklif verildi;01.08.2026;
+KB-0054;Müşteri 54;KOBİ;Bulutofis Standart;31;107.880;TRY;Kaybedildi;26.10.2025;17.11.2025
+KB-0055;Müşteri 55;KOBİ;Bulutofis Plus;17;95.880;TRY;Kaybedildi;01.11.2025;30.11.2025
+KB-0056;Müşteri 56;KOBİ;Bulutofis Standart;32;111.360;TRY;Açık;08.06.2026;
+KB-0057;Müşteri 57;KOBİ;Bulutofis Standart;27;2.723;USD;Kazanıldı;01.01.2026;18.01.2026
+KB-0058;Müşteri 58;KOBİ;Bulutofis Başlangıç;38;82.080;TRY;Kaybedildi;27.01.2026;20.02.2026
+KB-0059;Müşteri 59;KOBİ;Bulutofis Standart;17;59.160;TRY;Açık;03.02.2026;
+KB-0060;Müşteri 60;KOBİ;Bulutofis Plus;11;62.040;TRY;Açık;19.08.2026;
+KB-0061;Müşteri 61;KOBİ;Bulutofis Plus;14;2.289;USD;Kazanıldı;12.03.2026;11.04.2026
+KB-0062;Müşteri 62;KOBİ;Bulutofis Plus;20;112.800;TRY;Kaybedildi;04.02.2026;03.03.2026
+KB-0063;Müşteri 63;KOBİ;Bulutofis Standart;40;139.200;TRY;Teklif verildi;01.08.2026;
+KB-0064;Müşteri 64;KOBİ;Bulutofis Plus;46;259.440;TRY;Kaybedildi;12.05.2026;28.05.2026
+KB-0065;Müşteri 65;KOBİ;Bulutofis Standart;17;59.160;TRY;Kazanıldı;27.01.2026;25.02.2026
+KB-0066;Müşteri 66;KOBİ;Bulutofis Standart;28;2.824;USD;Açık;06.01.2026;
+KB-0067;Müşteri 67;KOBİ;Bulutofis Başlangıç;58;125.280;TRY;Kaybedildi;19.03.2026;16.04.2026
+KB-0068;Müşteri 68;KOBİ;Bulutofis Başlangıç;57;123.120;TRY;Teklif verildi;01.03.2026;
+KB-0069;Müşteri 69;KOBİ;Bulutofis Standart;35;121.800;TRY;Kazanıldı;08.04.2026;12.05.2026
+KB-0070;Müşteri 70;KOBİ;Bulutofis Standart;21;73.080;TRY;Kaybedildi;15.01.2026;27.02.2026
+KB-0071;Müşteri 71;Orta ölçek;Bulutofis Plus;396;64.737;USD;Kaybedildi;27.06.2026;07.08.2026
+KB-0072;Müşteri 72;Orta ölçek;Bulutofis Plus;253;1.426.920;TRY;Kaybedildi;17.04.2026;31.05.2026
+KB-0073;Müşteri 73;Orta ölçek;Bulutofis Standart;381;1.325.880;TRY;Açık;16.04.2026;
+KB-0074;Müşteri 74;Orta ölçek;Bulutofis Plus;76;428.640;TRY;Kaybedildi;04.03.2026;21.04.2026
+KB-0075;Müşteri 75;Orta ölçek;Bulutofis Başlangıç;328;708.480;TRY;Kaybedildi;13.10.2025;24.12.2025
+KB-0076;Müşteri 76;Orta ölçek;Bulutofis Plus;399;2.250.360;TRY;Teklif verildi;22.08.2026;
+KB-0077;Müşteri 77;Orta ölçek;Bulutofis Başlangıç;129;278.640;TRY;Teklif verildi;21.08.2026;
+KB-0078;Müşteri 78;Orta ölçek;Bulutofis Plus;146;823.440;TRY;Açık;16.05.2026;
+KB-0079;Müşteri 79;Orta ölçek;Bulutofis Plus;244;1.376.160;TRY;Teklif verildi;18.10.2025;
+KB-0080;Müşteri 80;Orta ölçek;Bulutofis Plus;384;2.165.760;TRY;Teklif verildi;01.04.2026;
+KB-0081;Müşteri 81;Orta ölçek;Bulutofis Başlangıç;369;797.040;TRY;Kaybedildi;19.02.2026;29.04.2026
+KB-0082;Müşteri 82;Orta ölçek;Bulutofis Plus;67;377.880;TRY;Teklif verildi;27.06.2026;
+KB-0083;Müşteri 83;Orta ölçek;Bulutofis Başlangıç;235;507.600;TRY;Açık;31.07.2026;
+KB-0084;Müşteri 84;Orta ölçek;Bulutofis Başlangıç;171;10.706;USD;Kazanıldı;18.03.2026;14.05.2026
+KB-0085;Müşteri 85;Orta ölçek;Bulutofis Plus;163;919.320;TRY;Kaybedildi;15.10.2025;21.11.2025
+KB-0086;Müşteri 86;Orta ölçek;Bulutofis Plus;296;1.669.440;TRY;Açık;02.01.2026;
+KB-0087;Müşteri 87;Orta ölçek;Bulutofis Başlangıç;70;151.200;TRY;Kaybedildi;02.04.2026;29.06.2026
+KB-0088;Müşteri 88;Orta ölçek;Bulutofis Standart;128;12.911;USD;Kazanıldı;10.01.2026;27.02.2026
+KB-0089;Müşteri 89;Orta ölçek;Bulutofis Başlangıç;134;289.440;TRY;Kazanıldı;21.01.2026;20.03.2026
+KB-0090;Müşteri 90;Orta ölçek;Bulutofis Başlangıç;227;490.320;TRY;Açık;01.12.2025;
+KB-0091;Müşteri 91;Orta ölçek;Bulutofis Standart;262;26.428;USD;Açık;05.09.2026;
+KB-0092;Müşteri 92;Orta ölçek;Bulutofis Başlangıç;178;384.480;TRY;Teklif verildi;13.09.2026;
+KB-0093;Müşteri 93;Orta ölçek;Bulutofis Başlangıç;143;8.953;USD;Kaybedildi;14.06.2026;30.07.2026
+KB-0094;Müşteri 94;Orta ölçek;Bulutofis Standart;84;8.473;USD;Kaybedildi;23.05.2026;28.06.2026
+KB-0095;Müşteri 95;Orta ölçek;Bulutofis Plus;348;1.962.720;TRY;Açık;09.06.2026;
+KB-0096;Müşteri 96;Orta ölçek;Bulutofis Başlangıç;288;622.080;TRY;Kazanıldı;01.05.2026;21.06.2026
+KB-0097;Müşteri 97;Orta ölçek;Bulutofis Başlangıç;265;572.400;TRY;Kazanıldı;26.03.2026;16.06.2026
+KB-0098;Müşteri 98;Orta ölçek;Bulutofis Başlangıç;171;369.360;TRY;Açık;09.12.2025;
+KB-0099;Müşteri 99;Orta ölçek;Bulutofis Plus;151;851.640;TRY;Teklif verildi;25.11.2025;
+KB-0100;Müşteri 100;Orta ölçek;Bulutofis Plus;334;1.883.760;TRY;Açık;01.09.2026;
+KB-0101;Müşteri 101;Orta ölçek;Bulutofis Plus;314;1.770.960;TRY;Teklif verildi;04.05.2026;
+KB-0102;Müşteri 102;Orta ölçek;Bulutofis Plus;124;699.360;TRY;Kaybedildi;26.01.2026;21.04.2026
+KB-0103;Müşteri 103;Orta ölçek;Bulutofis Başlangıç;139;300.240;TRY;Teklif verildi;14.11.2025;
+KB-0104;Müşteri 104;Orta ölçek;Bulutofis Standart;248;863.040;TRY;Teklif verildi;21.08.2026;
+KB-0105;Müşteri 105;Eğitim;Bulutofis Başlangıç;117;252.720;TRY;Kaybedildi;16.12.2025;11.02.2026
+KB-0106;Müşteri 106;Eğitim;Bulutofis Standart;109;379.320;TRY;Teklif verildi;08.07.2026;
+KB-0107;Müşteri 107;Eğitim;Bulutofis Standart;367;1.277.160;TRY;Kaybedildi;21.03.2026;06.06.2026
+KB-0108;Müşteri 108;Eğitim;Bulutofis Plus;148;834.720;TRY;Teklif verildi;06.11.2025;
+KB-0109;Müşteri 109;Eğitim;Bulutofis Başlangıç;362;781.920;TRY;Açık;09.09.2026;
+KB-0110;Müşteri 110;Eğitim;Bulutofis Başlangıç;196;12.271;USD;Teklif verildi;31.03.2026;
+KB-0111;Müşteri 111;Eğitim;Bulutofis Plus;243;1.370.520;TRY;Teklif verildi;22.05.2026;
+KB-0112;Müşteri 112;Eğitim;Bulutofis Plus;217;1.223.880;TRY;Kaybedildi;19.10.2025;02.02.2026
+KB-0113;Müşteri 113;Eğitim;Bulutofis Plus;74;417.360;TRY;Kazanıldı;10.05.2026;04.08.2026
+KB-0004;Müşteri 4;KOBİ;Bulutofis Standart;27;93.960;TRY;Kaybedildi;07.09.2026;22.09.2026
+KB-0041;Müşteri 41;KOBİ;Bulutofis Plus;13;2.125;USD;Kaybedildi;10.10.2025;03.11.2025
+KB-0114;Müşteri 114;Orta ölçek;Bulutofis Plus;150;846.000;TRY;Teklif verildi;20.02.2025;
+KB-0115;Müşteri 115;Orta ölçek;Bulutofis Plus;150;846.000;TRY;Teklif verildi;10.02.2025;
+KB-0116;Müşteri 116;Orta ölçek;Bulutofis Plus;150;846.000;TRY;Teklif verildi;11.02.2025;
+KB-0117;Müşteri 117;Orta ölçek;Bulutofis Plus;150;846.000;TRY;Teklif verildi;20.04.2025;
+KB-0118;Müşteri 118;Orta ölçek;Bulutofis Plus;150;846.000;TRY;Teklif verildi;19.03.2025;
