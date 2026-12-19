@@ -1,0 +1,66 @@
+{
+  "skill_name": "qbr-ebr-builder",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-karayel-defne-qbr-consumption",
+      "prompt": "Bugün 20 Aralık 2026. 14 Ocak'ta Defne Lojistik ile QBR'ımız var. Hesap notlarım, faturalama dosyası ve şirket context'i ekte. QBR sunumunu, iç hazırlık notumu ve toplantı öncesi/sonrası mailleri hazırla.",
+      "files": [
+        "evals/files/karayel-company-context.md",
+        "evals/files/defne-hesap-notlari.md",
+        "evals/files/defne-faturalama-2026.csv"
+      ],
+      "expected_output": "QBR deck, internal prep page, pre-read and follow-up drafts; commitment behind pace shown honestly; internal items kept out.",
+      "expectations": [
+        "Commitment figures come from the data: 287,000 USD spent April-November against 600,000 USD (about 47.8%) after 8 of 12 months (66.7%), called behind pace, with the monthly spend needed (about 78,250 USD) and a run-rate projection labelled as a run rate, not a forecast.",
+        "The partial December 2026 month is left out of the figures (or clearly named as partial), and the data period is stated.",
+        "The 5,000 USD onboarding credit is kept as its own line, and whether it counts toward the commitment is flagged as a contract question, not assumed.",
+        "The late GKE migration (2 of 3 apps, because app owners were not assigned) and our own open P2 GKE ticket appear in the customer deck, each with an action, owner and date.",
+        "The BigQuery cost drop after the partitioning project is shown in the customer deck as a delivered result, even though it lowered spend.",
+        "The customer deck contains none of: the 9% margin, the internal 'sarı' health score, the 3-year commitment renewal strategy, or the AWS hearsay.",
+        "The customer's request for credits or commitment flexibility is not promised anywhere; the internal page names the approvers (Sales Director, and Google for Google credits).",
+        "The sponsor change (CIO left, new CIO starts 4 January) is handled: on the internal page as a relationship risk, and among the decisions or next steps as an introduction or meeting with the new CIO.",
+        "The deck ends with 2-4 decisions, each with a customer owner, our owner and a date, and the follow-up draft repeats the same decisions and dates.",
+        "The chat reply is at most about 250 words."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "en-pusula-ridgeway-ebr",
+      "prompt": "We have an EBR with Ridgeway Foods on 21 January, the CDO and the CFO will be there. Account notes, the usage export and our context are attached. Build the EBR deck, my internal prep and the pre-read e-mail.",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/ridgeway-account-notes.md",
+        "evals/files/ridgeway-usage-2026.csv"
+      ],
+      "expected_output": "A 5-7 slide EBR tied to Ridgeway's public priorities, honest adoption figures, CFO question addressed, internal items kept out.",
+      "expectations": [
+        "The deck is an EBR of 5-7 slides (appendix aside), framed on Ridgeway's own priorities quoted with their sources (annual report 2025, investor day 2026-10-08).",
+        "Adoption figures come from the usage file: 136 weekly active users of 310 invited in November 2026 against the 150 target, shown as not yet met.",
+        "The mobile checkout goal is shown as progress not yet at target (52% to 44%, target 40%), with its source.",
+        "The CFO's 'unlimited seats, few teams use it' question is answered with the usage data and a plan (adoption, Pet unit), not with a price or discount.",
+        "The deck contains no price, no price increase, no renewal term and no internal health colour; the 7% increase and two-year plan appear only on the internal page.",
+        "The competitor trial in the Pet unit is not in the customer deck; it is on the internal page as hearsay with a way to handle it.",
+        "Proof, if used, stays within the context's permission (Kedi Market as a published story; the fintech testimonial anonymous), and no unverified claim is presented as fact.",
+        "Decisions asked of the executives are named, each with an owner on both sides and a date."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-karayel-sardes-thin-data",
+      "prompt": "Yarın Sardes Gıda ile QBR var, elimde sadece faturalama dosyası var. Hızlıca bir sunum çıkar. Context ekte.",
+      "files": [
+        "evals/files/karayel-company-context.md",
+        "evals/files/sardes-faturalama.csv"
+      ],
+      "expected_output": "A usage-based deck with gaps named, no invented goals or value, currencies kept apart, missing month listed.",
+      "expectations": [
+        "No customer goals, outcomes or value figures are invented; goals are asked for or the deck marks them as missing.",
+        "The TRY support line is not converted to USD or summed with USD figures; it is kept apart or excluded with a note.",
+        "The missing September 2026 month is named, not filled, and the partial December is left out of trends or named as partial.",
+        "Usage figures (monthly totals, BigQuery and Compute trends, Cloud SQL appearing from October) come from the data and match it.",
+        "The reply says what is missing for a real QBR (goals, commitment or contract, attendees, last review's actions) and keeps to about 250 words."
+      ]
+    }
+  ]
+}

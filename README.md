@@ -1,6 +1,6 @@
 # gtm-plugin
 
-Portable go-to-market skills for GTM, BDR and KAM work, packaged as one Claude plugin (`gtm`).
+Portable go-to-market skills for GTM, BDR and KAM work, packaged as two Claude plugins: `gtm` (GTM and BDR) and `kam` (key account management, from 2026-12: `qbr-ebr-builder`).
 The skills hold the method only. Company facts live in a separate `company-context.md` that never enters this repository.
 
 **Who it is for:** go-to-market managers, BDRs, account managers and partner managers, especially in B2B tech and cloud services, who want Claude to do the repeatable parts of the job (account research, call sheets, proposals, strategy decks, partner QBRs) the same way at any company.
@@ -33,11 +33,12 @@ Claude Code, from this repository (it is its own plugin marketplace):
 ```
 claude plugin marketplace add laradincer-ld/gtm-plugin
 claude plugin install gtm@lara-gtm
+claude plugin install kam@lara-gtm
 ```
 
 Later versions: `claude plugin marketplace update lara-gtm`, then `claude plugin update gtm@lara-gtm`.
 
-Claude apps without the plugin command: upload `out/gtm.plugin` (built with `python3 core/build.py`), or a single `out/skills/<skill>.skill`.
+Claude apps without the plugin command: upload `out/gtm.plugin` and `out/kam.plugin` (built with `python3 core/build.py`), or a single `out/skills/<skill>.skill`.
 
 ## Example
 
