@@ -117,6 +117,12 @@ Special cases:
 - **Out-of-scope sections** stay as they are; if new evidence touches one, say so in the summary instead of proposing text.
 - **Sections the refresh needs but the context lacks** (a change log, a data-policy answer) are created in the change table like any other change. When you edit a section whose date still sits in an HTML comment, move it to the visible line.
 
+**Length** (the same in every gtm skill):
+- The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
+- A delivered document opens with one summary of at most about 250 words, and later sections do not repeat it. A one-page output (a sheet, a note, a card) stays under about 600 words.
+- Count before delivering. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
+- No file the user did not ask for and this skill does not deliver.
+
 ## Before handing anything over
 
 - Run `context_check.py` on the final file and look at the result: no personal data suspects left unexplained, every filled section dated, open questions listed.

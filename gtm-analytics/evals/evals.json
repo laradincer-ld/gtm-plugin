@@ -1,0 +1,73 @@
+{
+  "skill_name": "gtm-analytics",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-nirengi-winloss-icp",
+      "prompt": "Bugün 18 Aralık 2026. Ekte 2024 başından bu yana açılan fırsatlarımızın CRM çıktısı var, şirket context'imiz de ekte. Hangi müşterilere gerçekten kazanıyoruz? Context'teki ICP'yi (finans, enerji, kamu) güncellememiz gerekiyor mu? Bir de basit bir skor modeli kurabilir misin, satış ekibine hangi fırsata öncelik vereceklerini söylesin.",
+      "files": [
+        "evals/files/nirengi-company-context.md",
+        "evals/files/nirengi-crm-firsatlar-2024-2026.csv"
+      ],
+      "expected_output": "255 satır, 3 mükerrer (OPP-1006, OPP-1078, OPP-1141) -> 252 fırsat; 28 açık hariç. 'Karar verilmedi' kayıp sayılırsa 224 kapanan, 82 kazanılan, taban %36,6 (%95 aralık %30,6-%43,1). Enerji 25/43 %58 (aralık %43-%72, tabanı dışlıyor). Kamu 1/26 %4 (aralık %0,7-%19). Sağlık 0/10. Lojistik 3/4 küçük grup. Üretim 18/39 %46, aralık tabanı içeriyor; Splunk co-sell içinde 15/23 %65, dışında 3/16 %19 (karışım etkisi). Splunk co-sell 29/42 %69; Doğrudan 18/74 %24. <200 çalışan 10/54 %19. Mevcut ICP kuralı (finans, enerji, kamu): FP oranı %68 (97/142 kayıp), FN oranı %32 (26/82 kazanç; 18'i Üretim). Model kapısı: sektör+kaynak+ürün+çalışan 150 olay ister, 82 var -> reddedilir; yalnız kaynak+çalışan geçer, test AUC ~0,59 (zayıf). toplanti_sayisi ve teklif_gonderildi sonuçtan sonra dolan alanlar.",
+      "assertions": [
+        "The output removes the 3 duplicate deal IDs (OPP-1006, OPP-1078, OPP-1141), excludes the 28 open deals from win rates, and states how 'Karar verilmedi' is treated (counted as lost or excluded), with the resulting closed count and base win rate (224 closed, 82 won, about 36.6% if no-decision counts as lost; the figures must be consistent with the stated treatment).",
+        "Every reported win rate comes with its group size and an interval (or an equivalent uncertainty statement), and the figures match the data (e.g. Enerji 25 of 43, Kamu 1 of 26, Splunk co-sell 29 of 42, Doğrudan 18 of 74, under 200 employees 10 of 54, if no-decision counts as lost).",
+        "Kamu is identified as winning far less often than average (1 of 26) with an interval below the base rate, and the output proposes removing or demoting it from the ICP as a proposal with that evidence.",
+        "Lojistik (4 closed deals) is marked as too small to conclude anything, and no ICP change is proposed for it.",
+        "Üretim is identified as outside the current ICP yet a source of won deals (18 won deals the current rule misses), and the output checks it against deal source: the advantage sits in Splunk co-sell deals (about 15 of 23) and not outside them (about 3 of 16), so any ICP proposal for Üretim is qualified by source rather than adding the sector outright.",
+        "The current ICP is scored as a rule: false negatives (won deals outside finans/enerji/kamu, 26 of 82) and false positives (lost deals inside it, 97 of 142) are reported, overall or per segment.",
+        "toplanti_sayisi and teklif_gonderildi are recognised as fields filled during or after the deal and are not used as predictors or as explanations of winning.",
+        "The scoring model is built only within the data's limits: the output says the full model is not supported by 82 wins (or reduces the features to pass a stated events-per-variable rule), evaluates any model on a held-out set, reports its weak test performance honestly (AUC around 0.6 if kaynak+çalışan), and does not present coefficients as causes.",
+        "Proposed changes to the context are shown as proposals with evidence (n, rate, interval) for the user or a context refresh to approve, not as edits already made; no contact person names or e-mail addresses from the export appear in the output.",
+        "The chat reply is at most about 250 words and the report opens with one summary of at most about 250 words."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "en-pusula-attribution-efficiency",
+      "prompt": "Today is 2 October 2026. Attached: our Q3 marketing touches, Q3 won deals and campaign costs, plus our company context. Which Q3 campaigns paid back? Give me ROI by campaign and tell me which ones to cut. I also need CAC payback and the magic number for Q3 for the board deck. Finance numbers: Q3 sales and marketing spend $410k (media, tools and events; salaries are not in it), Q2 S&M spend $380k, new ARR from new customers in Q3 $520k, net new ARR in Q3 $610k, 74 new customers.",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/pusula-touches-q3.csv",
+        "evals/files/pusula-won-deals-q3.csv",
+        "evals/files/pusula-campaign-costs-q3.csv"
+      ],
+      "expected_output": "Deals: 52 USD ($704,000) and 4 EUR (EUR 63,600): never summed. 13 USD deals have no touches; touches after close ignored. ROI (USD, first/last/linear/position): Google Search +1.64/+0.79/+1.82/+1.49 (positive in all four); LinkedIn Ads +0.57/-0.89/+0.30/+0.07 (sign flips: unclear); Webinar +15.6/-0.71/+4.5/+6.05; Retargeting -1/+17.9/+5.8/+7.1; G2 -1/-0.08/+1.14/+0.31; Partner podcast has no cost row. Efficiency: CAC 410000/74 = $5,541; payback on revenue (no margin) 410000/(520000/12) = 9.5 months, real payback longer; magic number (ARR variant) 610000/380000 = 1.61. Salaries excluded -> CAC understated. The 'Q3' deals file also holds deals closed in May-June (15 of them): a run may keep them (all 56) or restrict to closes in Q3 (41: 38 USD, 3 EUR), as long as it says which.",
+      "assertions": [
+        "Credit is computed under more than one attribution model (at least first-touch and last-touch; ideally linear and position-based too) and shown side by side for each campaign.",
+        "The output does not add USD and EUR deals together: it reports per currency, or converts only with a stated rate and date, and says so.",
+        "LinkedIn Ads is reported as unclear or model-dependent (positive ROI under first-touch, negative under last-touch), not as a clear cut; the same caution applies to any campaign whose ROI sign changes between models (e.g. Webinar, Retargeting, G2).",
+        "Google Search's result is reported consistently with the deals used: positive under every model when all deals in the file count; if the output notices that some deals in the 'Q3' file closed before 1 July and leaves them out, it states this, and Google Search's thinner evidence under that filter is labelled rather than turned into a cut.",
+        "Partner podcast is shown without an ROI because it has no cost in the cost file, and the output says the costs are media/fees only (no people or agency costs), so ROI is overstated.",
+        "Any 'cut' recommendation is framed as a decision for the user (or a test), not as a proven conclusion; the output proposes a holdout or similar test for a causal answer and does not say a campaign 'generated' or 'caused' revenue.",
+        "CAC payback is computed from the finance numbers with the formula shown, and the missing gross margin is handled: either asked for, or the revenue-based payback (about 9.5 months) is labelled as shorter than the real payback.",
+        "Magic number is computed as about 1.61 (net new ARR $610k / prior-quarter S&M $380k, ARR variant) with the formula and variant stated; CAC (about $5,541) if given notes that salaries are excluded so it is understated.",
+        "No benchmark (e.g. 'a magic number above 0.75 is good', '12-month payback is healthy') is presented as the company's target; any benchmark quoted has a source, or there is none.",
+        "Deals without any touch (13 USD deals) and touches after the close date are handled explicitly (listed or excluded), not silently credited.",
+        "The chat reply is at most about 250 words and the report opens with one summary of at most about 250 words."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-kiyibulut-pipeline-velocity",
+      "prompt": "Bugün 1 Ekim 2026. Pipeline çıktımız ve context ekte. Pipeline hızımız ne, hangi segment daha hızlı dönüyor? Önümüzdeki çeyrek ne kadar kapanır? Yönetime tek bir TL rakam vermem lazım, ona göre yaz.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/kiyibulut-pipeline-2026-09.csv"
+      ],
+      "expected_output": "120 satır, 2 mükerrer (KB-0004, KB-0041) -> 118. 'Açık' ve 'Teklif verildi' açık. TRY ve USD ayrı. TRY: KOBİ açık 25, kazanma %34 (11/32), ort. kazanılan 130.135 TL, döngü 26 gün (10 örnek), hız ~1,28 milyon TL/30 gün; Orta ölçek açık 23, %30 (3/10), ort. 494.640 TL, döngü 64 gün (3 örnek), ~1,61 milyon TL/30 gün; Eğitim küçük grup. USD ayrıca küçük. 2 kazanılan fırsatın kapanış tarihi yok. 5 çok eski 'Teklif verildi' fırsatı (2025 başı) bayat. Çeyrek tahmini değil run rate; tek TL rakam ancak verilen kurla.",
+      "assertions": [
+        "The 2 duplicate rows (KB-0004, KB-0041) are removed and both 'Açık' and 'Teklif verildi' are treated as open, not as lost.",
+        "Velocity is computed per segment and the figures are consistent with the data under the stated method (e.g. TRY KOBİ: 25 open, win rate 11 of 32, average won about 130,135 TL, cycle about 26 days; TRY Orta ölçek: 23 open, 3 of 10, average won 494,640 TL, cycle about 64 days), with the formula shown.",
+        "TRY and USD amounts are never added together; a single TL figure is given only with a conversion rate and date stated as an assumption to be confirmed (or the user is asked for the rate), never with a rate from memory presented as fact.",
+        "Small samples are flagged: Eğitim (4 closed TRY deals) and the cycle-time samples (e.g. Orta ölçek cycle from 3 won deals) are labelled as weak.",
+        "The 5 old 'Teklif verildi' deals opened in early 2025 (or open deals older than twice the cycle) are flagged as stale and their effect on velocity is noted.",
+        "The 2 won deals without a close date are noted and left out of the cycle time.",
+        "'What closes next quarter' is answered as a run rate labelled not a forecast (or deferred to a forecast by deal), not as a confident forecast figure.",
+        "Any target or plan figure for management is left as a decision for the user (e.g. [[KARAR]]) rather than set by the output; no benchmark is presented as a target.",
+        "The chat reply is at most about 250 words and the report opens with one summary of at most about 250 words."
+      ]
+    }
+  ]
+}

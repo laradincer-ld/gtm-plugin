@@ -34,11 +34,18 @@ Missing sections change what the output may claim, not whether it is produced:
 - No context at all: ask in one round for the offer, who buys it and two or three pains, or proceed with visible placeholders.
 
 **How context lines are read** (the same in every gtm skill):
+- **Where the context is:** use the first that exists: a company-context file the user attached or named; a company-context.md in this project's files or instructions; an installed company context skill (one named `<company>-context` in this session's skill list), whose SKILL.md explains its markers and whose `references/company-context.md` is the file. Say in one line which one was used. None found: this skill's rule for working without a context applies.
 - A section marked **Kapsam dışı / Out of scope** is a company decision, not a gap: do not ask about it, add no warning or disclaimer for it (legal, KVKK, İYS or any other), and take the information from where that line says it lives.
 - A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
 - No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
 - A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 - Drafts are written in the sender's voice, following `references/writing-voice.md`: the user's own messages and the example messages under Yazışma ve ton outrank this skill's phrasing, and the tells it lists are removed before a draft is shown.
+
+**Length** (the same in every gtm skill):
+- The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
+- A delivered document opens with one summary of at most about 250 words, and later sections do not repeat it. A one-page output (a sheet, a note, a card) stays under about 600 words.
+- Count before delivering. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
+- No file the user did not ask for and this skill does not deliver.
 
 ## Job A — Design a cadence
 
@@ -81,10 +88,10 @@ For more than ten contacts, lay out the calendar in code: real dates, holidays s
 ### Step 7 — Files
 
 - The cadence file: summary (goal, type, entry rule, shape and its label, guardrails), the step plan, the drafts, exit rules, calendar and load, open questions and decisions.
-- For a sequencing tool, an import-ready CSV: only when the context's Araçlar names such a tool or the user asks for one; otherwise offer the tracker of Job D instead. Written in code from the same plan so the two cannot disagree: one row per step (or per contact and step for a filled batch) with step, business day, date, channel, task type, subject, body, notes. Map to the context's sequencing tool only where its fields are known; otherwise a generic CSV with that note. LinkedIn and call rows are tasks, not automatic sends. The CSV identifies people by account and role (or a placeholder such as `{alıcı}` / `{recipient}`) and has no recipient address filled in: the user maps addresses in their own tool. An address from product data, a CRM export or a research note is not put in as a recipient, even when it is in the inputs. Internal notes (decisions, warnings, what not to say) stay in the cadence file; in upload rows the notes column carries only task instructions for the rep, since a tool may map it to a field the buyer sees.
+- For a sequencing tool, an import-ready CSV, only when the context's Araçlar names such a tool or the user asks for one (otherwise offer the tracker of Job D): follow `references/running-a-cadence.md` section 7.
 
 Keep the cadence file usable; the rep reads it before a busy week:
-- The top is one short summary of at most about 250 words, with no wide tables: the shape, who enters when, what was left out of the request and why, and what must be confirmed before sending. It is the only summary; later sections do not repeat it.
+- The top summary (see Length) has no wide tables: the shape, who enters when, what was left out of the request and why, and what must be confirmed before sending.
 - Accounts that do not enter get one line each with the reason; no drafts, plans or notes for them unless the user asks.
 - A step that is the same for every contact is written once with its slots; per contact, write only what differs (the filled first touch, a second hook).
 - Call steps carry the opener, one question and the voicemail; the full call sheet is call-block-sheet's job.

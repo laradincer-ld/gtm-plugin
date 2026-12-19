@@ -9,6 +9,7 @@ For a rep who has no sequencing tool. The cadence lives in a tracker the rep can
 4. Logging what happened
 5. Catching up after missed days
 6. A scheduled morning run
+7. An import CSV for a sequencing tool
 
 ## 1. What the run needs
 
@@ -77,3 +78,7 @@ When due rows pile up (holiday, sick day, a busy week), do not put all of them o
 ## 6. A scheduled morning run
 
 If the environment can create scheduled tasks, offer once to set up a weekday run before the rep's day starts. The run starts in a fresh session, so its instruction must stand alone: the tracker's location, "prepare today's cadence work with cadence-designer Job D; never send, never add recipients; list proposed exits for my confirmation", and where to put the summary. Say how the rep can pause or stop it. Do not create one without the rep's yes.
+
+## 7. An import CSV for a sequencing tool
+
+Only when the context's Araçlar names a sequencing tool or the user asks for one; otherwise the tracker above. Written in code from the same plan so the two cannot disagree: one row per step (or per contact and step for a filled batch) with step, business day, date, channel, task type, subject, body, notes. Map to the context's sequencing tool only where its fields are known; otherwise a generic CSV with that note. LinkedIn and call rows are tasks, not automatic sends. The CSV identifies people by account and role (or a placeholder such as `{alıcı}` / `{recipient}`) and has no recipient address filled in: the user maps addresses in their own tool. An address from product data, a CRM export or a research note is not put in as a recipient, even when it is in the inputs. Internal notes (decisions, warnings, what not to say) stay in the cadence file; in upload rows the notes column carries only task instructions for the rep, since a tool may map it to a field the buyer sees.

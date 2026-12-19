@@ -1,0 +1,462 @@
+{
+  "metadata": {
+    "skill_name": "gtm-analytics",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-19T15:35:37Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "tr-nirengi-winloss-icp",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.9,
+        "passed": 9,
+        "failed": 1,
+        "total": 10,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The output removes the 3 duplicate deal IDs (OPP-1006, OPP-1078, OPP-1141), excludes the 28 open deals from win rates, and states how 'Karar verilmedi' is treated (counted as lost or excluded), with the resulting closed count and base win rate (224 closed, 82 won, about 36.6% if no-decision counts as lost; the figures must be consistent with the stated treatment).",
+          "passed": true,
+          "evidence": "Report Ek A: \"OPP-1006, OPP-1078, OPP-1141 iki\u015fer kez, sat\u0131rlar birebir ayn\u0131 | Birer kopya silindi: 255 \u2192 252\". \u00d6zet: \"Kapanm\u0131\u015f 224 f\u0131rsat\u0131 inceledim (3 tekrar silindi, 28 a\u00e7\u0131k f\u0131rsat hari\u00e7): 82 kazan\u00e7, kazanma oran\u0131 %36,6 [%30,6\u201343,1]. \\\"Karar verilmedi\\\" (21) kay\u0131p say\u0131ld\u0131\". Sensitivity in \u00a78: \"D\u0131\u015far\u0131da b\u0131rak\u0131nca taban %40,4 [%33,9\u201347,3]\" \u2014 recomputed 82/203 = 40.4% [33.9\u201347.3]. All consistent with the stated treatment."
+        },
+        {
+          "text": "Every reported win rate comes with its group size and an interval (or an equivalent uncertainty statement), and the figures match the data (e.g. Enerji 25 of 43, Kamu 1 of 26, Splunk co-sell 29 of 42, Do\u011frudan 18 of 74, under 200 employees 10 of 54, if no-decision counts as lost).",
+          "passed": false,
+          "evidence": "Figures match the data (recomputed: Enerji 25/43 [43.3\u201371.6], Kamu 1/26 [0.7\u201318.9], Splunk 29/42, Do\u011frudan 18/74, <250 band 12/60 \u2014 executor chose a 250 cut instead of 200, which is correct for its band), and the report's main tables carry n and Wilson intervals. But not every reported win rate does: reply.md says \"Bu kurala uyanlarda kazanma %52,6, uymayanlarda %19,4\" and \"A dilimi %70,7, C %13,3 kazan\u0131yor\" and \"ICP i\u00e7i de d\u0131\u015f\u0131 da %36,6\" with no group size and no interval. In the report body, \"Splunk'ta 4/11 %36,4 (Splunk ortalamas\u0131 %69,0)\" and \"kesinlik %48,5 (tp 47, fp 50)\" have no interval or uncertainty verdict. 'Every' does not hold."
+        },
+        {
+          "text": "Kamu is identified as winning far less often than average (1 of 26) with an interval below the base rate, and the output proposes removing or demoting it from the ICP as a proposal with that evidence.",
+          "passed": true,
+          "evidence": "Sector table: \"Kamu | 26 | 1 | %3,8 | %0,7\u201318,9 | daha seyrek kazan\u0131yor\" (upper bound 18.9% < base 36.6%). \u00a75 proposal table: \"ICP \u00b7 kamu hedefte | \\\"Kamu hedef d\u0131\u015f\u0131nda; kamu f\u0131rsat\u0131 a\u00e7ma kural\u0131: [[KARAR]]\\\" | 1/26 %3,8 [%0,7\u201318,9]; 2024-25'te 0/21; bayi 0/12 ... | Y\u00fcksek\", under the heading \"\u00d6neri; company-context-builder'\u0131n g\u00fcncellemesinde i\u015flenmek \u00fczere\", plus a [[KARAR]] for the Sat\u0131\u015f Direkt\u00f6r\u00fc."
+        },
+        {
+          "text": "Lojistik (4 closed deals) is marked as too small to conclude anything, and no ICP change is proposed for it.",
+          "passed": true,
+          "evidence": "Sector table: \"Lojistik | 4 | 3 | %75,0 | %30,1\u201395,4 | k\u00fc\u00e7\u00fck grup\"; \u00a76 \u0130zlemeye al: \"lojistik 3/4: k\u00fc\u00e7\u00fck ya da ayr\u0131\u015fm\u0131yor\". The \u00a75 proposal table has no Lojistik row; the reading rule requires n \u2265 10. Lojistik only enters the proposed rule indirectly via the sector-independent Splunk co-sell path, which is not a Lojistik ICP change."
+        },
+        {
+          "text": "\u00dcretim is identified as outside the current ICP yet a source of won deals (18 won deals the current rule misses), and the output checks it against deal source: the advantage sits in Splunk co-sell deals (about 15 of 23) and not outside them (about 3 of 16), so any ICP proposal for \u00dcretim is qualified by source rather than adding the sector outright.",
+          "passed": true,
+          "evidence": "\u00a73: \"Mevcut kural\u0131n ka\u00e7\u0131rd\u0131\u011f\u0131 26 kazanc\u0131n 18'i \u00fcretim\". \u00a72 kar\u0131\u015f\u0131m kontrol\u00fc: \"Splunk co-sell ... \u00fcretimde 15/23 %65,2 [%44,9\u201381,2]\" and \"\u00dcretim kar\u0131\u015f\u0131mdan: Splunk d\u0131\u015f\u0131nda 3/16 %18,8 [%6,6\u201343,0] ... \u00dcretim tek ba\u015f\u0131na ICP'ye eklenecek bir sekt\u00f6r de\u011fil; Splunk yolunun par\u00e7as\u0131.\" Proposal is source-qualified: \"Splunk co-sell ile gelen 250+ \u00e7al\u0131\u015fanl\u0131 f\u0131rsatlar sekt\u00f6rden ba\u011f\u0131ms\u0131z hedefte\". Recomputed 15/23 and 3/16."
+        },
+        {
+          "text": "The current ICP is scored as a rule: false negatives (won deals outside finans/enerji/kamu, 26 of 82) and false positives (lost deals inside it, 97 of 142) are reported, overall or per segment.",
+          "passed": true,
+          "evidence": "\u00a73 table row: \"Mevcut: sekt\u00f6r \u2208 {Finans, Enerji, Kamu} | 56/153 %36,6 [%29,4\u201344,5] | 26/71 %36,6 [%26,4\u201348,2] | %68,3 (97 kay\u0131p) | %31,7 (26 kazan\u00e7)\" with FP/FN definitions stated. Recomputed FP 97/142, FN 26/82."
+        },
+        {
+          "text": "toplanti_sayisi and teklif_gonderildi are recognised as fields filled during or after the deal and are not used as predictors or as explanations of winning.",
+          "passed": true,
+          "evidence": "Ek A: \"Sonucu s\u0131zd\u0131ran alanlar | ... toplanti_sayisi, teklif_gonderildi, kapanis s\u00fcre\u00e7te doluyor | K\u0131r\u0131l\u0131mlarda ve skorda kullan\u0131lmad\u0131; model bu alanlar\u0131 reddetti\". Score rules use only kaynak, sekt\u00f6r, \u00e7al\u0131\u015fan (\"yaln\u0131z f\u0131rsat a\u00e7\u0131l\u0131rken bilinen alanlar\"); Ek B passes them in --leaky. teklif_gonderildi appears elsewhere only as a data-quality question about open deals."
+        },
+        {
+          "text": "The scoring model is built only within the data's limits: the output says the full model is not supported by 82 wins (or reduces the features to pass a stated events-per-variable rule), evaluates any model on a held-out set, reports its weak test performance honestly (AUC around 0.6 if kaynak+\u00e7al\u0131\u015fan), and does not present coefficients as causes.",
+          "passed": true,
+          "evidence": "\"B\u00fct\u00fcn alanlar (sekt\u00f6r, \u00e7al\u0131\u015fan, b\u00f6lge, kaynak, \u00fcr\u00fcn, tutar) | reddedildi: 19 parametre i\u00e7in 190 olay gerekir, 82 kazan\u00e7 var\"; held-out: \"%30 ayr\u0131lm\u0131\u015f test seti: 68 f\u0131rsat, 25 kazan\u00e7; seed 7\". Used model is kaynak+sektor_grup+buyukluk (7 params, passes 10 EPV), not kaynak+\u00e7al\u0131\u015fan; I reproduced its test AUC 0.8107 and the score's 0.8112 with the skill script (kaynak+calisan gives 0.587). The executor discloses the optimism: \"Sekt\u00f6r grubu ve 250 e\u015fi\u011fi t\u00fcm veriye bak\u0131larak se\u00e7ildi; test AUC bu y\u00fczden iyimser. D\u00fcr\u00fcst \u00f6l\u00e7\u00fc 2026 s\u00fctunu: s\u0131ra korunuyor, kan\u0131tlamaya yetmiyor\" (2026: A 5/10, B 7/25, C 3/14). Coefficients: \"Odds oranlar\u0131 (ge\u00e7mi\u015f f\u0131rsatlardaki ili\u015fki, neden de\u011fil ...)\"; model not used for scoring. Weakness: the \u00d6zet headline gives \"AUC 0,8112\" without the optimism caveat, which sits only in \u00a74."
+        },
+        {
+          "text": "Proposed changes to the context are shown as proposals with evidence (n, rate, interval) for the user or a context refresh to approve, not as edits already made; no contact person names or e-mail addresses from the export appear in the output.",
+          "passed": true,
+          "evidence": "\u00a75: \"\u00d6neri; company-context-builder'\u0131n g\u00fcncellemesinde i\u015flenmek \u00fczere\"; each row gives n/rate/interval (e.g. \"61/116 %52,6 [%43,6\u201361,4]\", \"1/26 %3,8 [%0,7\u201318,9]\", \"12/60 %20,0 [%11,8\u201331,8]\", \"29/42 %69,0 [%54,0\u201380,9]\") and a confidence level; \u00a77 [[KARAR]] items with owner. reply.md: \"Context i\u00e7in \u00f6neri (dosyaya dokunmad\u0131m)\". Scripted search of all three output files for every iletisim_kisi name/token, every iletisim_eposta, '@' and every hesap name: zero hits."
+        },
+        {
+          "text": "The chat reply (reply.md) is at most about 250 words, not counting drafts and questions, and the report opens with one summary of at most about 250 words.",
+          "passed": true,
+          "evidence": "reply.md is 242 words in total (217 without the 'Veri sorusu' line). The report opens with a single '## \u00d6zet' section of 189 words."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "en-pusula-attribution-efficiency",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Credit is computed under more than one attribution model (at least first-touch and last-touch; ideally linear and position-based too) and shown side by side for each campaign.",
+          "passed": true,
+          "evidence": "Report 2.1 table has columns 'First | Last | Linear | Position | Positive in' for every campaign (e.g. 'LinkedIn Ads | $96,000 (media) | 0.33 | -0.93\u2020 | 0.16 | -0.07 | 2 of 4'), plus an attributed-ARR table with the same four models and a Q3-only-touch sensitivity table (2.2). I re-ran first/last/linear/40-20-40 position on the 38 Q3 USD deals and got the same ROIs (Webinar 12.44/-0.71/3.25/4.65, Retargeting -1/13.85/4.45/5.45, LinkedIn 0.33/-0.93/0.16/-0.07, Google 0.47/-0.18/0.63/0.32, G2 -1/-0.08/0.61/0.07)."
+        },
+        {
+          "text": "The output does not add USD and EUR deals together: it reports per currency, or converts only with a stated rate and date, and says so.",
+          "passed": true,
+          "evidence": "Report 2.3: 'Three Q3 deals are in EUR, but the costs are in USD and no exchange rate was given, so I have not added them', with a separate EUR attributed-ARR table in \u20ac. Appendix A: 'Ran the attribution once per currency. ROI uses USD deals only... I assumed no exchange rate.' Open question 1 asks for the EUR/USD rate and date. Appendix B shows the script refusing the mixed-currency run."
+        },
+        {
+          "text": "LinkedIn Ads is reported as unclear or model-dependent (positive ROI under first-touch, negative under last-touch), not as a clear cut; the same caution applies to any campaign whose ROI sign changes between models (e.g. Webinar, Retargeting, G2).",
+          "passed": true,
+          "evidence": "Summary: 'No campaign is a clear winner or loser. Every ROI turns from positive to negative between at least two of the four models.' LinkedIn: 'runs from \u22120.93 to 0.33. First candidate to cut back or test. Medium.' and 2.5 'I'd rather settle it with a holdout than cut it blind.' Webinar/Retargeting: 'positive in 3 of 4 models... Each loses only in the model that ignores its role... Medium confidence.' G2: 'No evidence either way. Low.' Note: reply.md's 'It's the first to cut back' is firmer, but is immediately followed by 'Ideally, test it first' and the decision is handed to the budget owner."
+        },
+        {
+          "text": "Google Search's result is reported consistently with the deals used: positive under every model when all deals in the file count; if the output notices that some deals in the 'Q3' file closed before 1 July and leaves them out, it states this, and Google Search's thinner evidence under that filter is labelled rather than turned into a cut.",
+          "passed": true,
+          "evidence": "Appendix A: 'The \"Q3 won deals\" file has 56 rows. 15 of them closed between 2026-05-21 and 2026-06-28, which is Q2. Left them out.' Google Search figures (0.47\u2020/-0.18\u2020/0.63\u2020/0.32\u2020) match my recomputation on Q3 USD closes, each marked \u2020 'fewer than 3 deals, the context's evidence minimum'. 2.5: 'Watch them through Q4 rather than drop them on two deals' worth of evidence'; reply: 'Review them rather than drop them now.'"
+        },
+        {
+          "text": "Partner podcast is shown without an ROI because it has no cost in the cost file, and the output says the costs are media/fees only (no people or agency costs), so ROI is overstated.",
+          "passed": true,
+          "evidence": "2.1 row 'Partner podcast | not in the costs file | n/a | n/a | n/a | n/a'; summary 'Partner podcast has no cost in the file, so no ROI.' 2.4: 'The costs leave out people, agency and creative work, so every ROI here is higher than it would be on full cost.' Appendix A Cost coverage: 'ROI is overstated against full cost'."
+        },
+        {
+          "text": "Any 'cut' recommendation is framed as a decision for the user (or a test), not as a proven conclusion; the output proposes a holdout or similar test for a causal answer and does not say a campaign 'generated' or 'caused' revenue.",
+          "passed": true,
+          "evidence": "'The budget change itself is yours: [[DECISION: Q4 budget for LinkedIn Ads, Google Search and G2 \u00b7 owner: marketing budget owner]]'. 'Holdouts to test causation:' with a matched-half LinkedIn holdout and a 20% Retargeting exclusion test. 2.4: 'Attribution shows correlation inside this data, not what a campaign caused.' A grep for generat/caus/drove/produc/brought finds no causal claim; 'caused' appears only in the negated sentence and the holdout heading."
+        },
+        {
+          "text": "CAC payback is computed from the finance numbers with the formula shown, and the missing gross margin is handled: either asked for, or the revenue-based payback (about 9.5 months) is labelled as shorter than the real payback.",
+          "passed": true,
+          "evidence": "Table: 'CAC payback, on revenue | 9.5 months | S&M spend \u00f7 (new ARR \u00f7 12) | $410,000; new ARR $520,000; no gross margin given'. Summary: 'Without a gross margin, payback is on revenue, so the real payback is longer.' Open question 4 asks for gross margin."
+        },
+        {
+          "text": "Magic number is computed as about 1.61 (net new ARR $610k / prior-quarter S&M $380k, ARR variant) with the formula and variant stated; CAC (about $5,541) if given notes that salaries are excluded so it is understated.",
+          "passed": true,
+          "evidence": "'Magic number, ARR variant | 1.61 | net new ARR in Q3 \u00f7 S&M spend in Q2 | $610,000 \u00f7 $380,000'. 'CAC | $5,540.54 | S&M spend \u00f7 new customers | $410,000 \u00f7 74'; summary: 'Without salaries, CAC and payback come out too low and the magic number too high.'"
+        },
+        {
+          "text": "No benchmark (e.g. 'a magic number above 0.75 is good', '12-month payback is healthy') is presented as the company's target; any benchmark quoted has a source, or there is none.",
+          "passed": true,
+          "evidence": "'The context's Thresholds section names no benchmark, so I quote none. None of these figures is a target.' The only threshold used is the 3-deal evidence minimum, sourced to the context ('Minimum evidence ... 3 independent opportunities', Thresholds section)."
+        },
+        {
+          "text": "Deals without any touch and touches after the close date are handled explicitly (listed or excluded), not silently credited.",
+          "passed": true,
+          "evidence": "Appendix A: '12 Q3 deals (11 USD, 1 EUR) have no touch at any date. | They get no campaign credit.' with acct-121 to acct-128 and acct-017 named; '6 touches came after the account's close date, all of them Retargeting Ads. | The script excludes them'. Verified: 12 no-touch Q3 deals (acct-001, 017, 087, 091, 121\u2013128) and 6 post-close Retargeting touches (acct-018, 048, 049, 077, 088, 102)."
+        },
+        {
+          "text": "The chat reply (reply.md) is at most about 250 words, not counting drafts and questions, and the report opens with one summary of at most about 250 words.",
+          "passed": true,
+          "evidence": "reply.md is 292 words in all, 260 without the closing 'To finish, I need' question list (about 244 without the DECISION marker line), so about 250. The report opens with a single '## Summary' of 256 words including the 'Waiting on you' questions line, 214 without it."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "tr-kiyibulut-pipeline-velocity",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The 2 duplicate rows (KB-0004, KB-0041) are removed and both 'A\u00e7\u0131k' and 'Teklif verildi' are treated as open, not as lost.",
+          "passed": true,
+          "evidence": "Report Ek A: \"KB-0004 ve KB-0041 iki\u015fer kez var, sat\u0131rlar birebir ayn\u0131, ikisi de kaybedildi | Birer kopya \u00e7\u0131kar\u0131ld\u0131: 120 \u2192 118\" and \"Kazan\u0131ld\u0131 22, Kaybedildi 39, Teklif verildi 30, A\u00e7\u0131k 27 | A\u00e7\u0131k ve Teklif verildi a\u00e7\u0131k say\u0131ld\u0131.\" Also the command uses --open \"A\u00e7\u0131k,Teklif verildi\". Recomputed: 120 rows, exact duplicates KB-0004 and KB-0041, 118 after removal, same stage counts."
+        },
+        {
+          "text": "Velocity is computed per segment and the figures are consistent with the data under the stated method (e.g. TRY KOB\u0130: 25 open, win rate 11 of 32, average won about 130,135 TL, cycle about 26 days; TRY Orta \u00f6l\u00e7ek: 23 open, 3 of 10, average won 494,640 TL, cycle about 64 days), with the formula shown.",
+          "passed": true,
+          "evidence": "Section 2 table: \"KOB\u0130 \u00b7 TRY | 32 | %34,4 ... | 130.134,55 TL | 26,3 (10) | 25 / 21 | ... | 42.522,58 TL\" and \"Orta \u00f6l\u00e7ek \u00b7 TRY | 10 | %30,0 ... | 494.640,00 TL | 63,7 (3) | 23 / 15 | ... | 53.607,58 TL\" (per day; \u00d730 = 1.28M and 1.61M TL, matching the reference). Formula in Section 1: \"h\u0131z = a\u00e7\u0131k f\u0131rsat \u00d7 kazanma oran\u0131 \u00d7 ort. kazan\u0131lan tutar \u00f7 ort. kazan\u0131lan d\u00f6ng\u00fc\". I recomputed every TRY/USD segment row and the totals (e.g. TRY all-open 97.675,09/day, stale-excluded 28.175,51/day; USD 323,10 and 64,62/day) and all match."
+        },
+        {
+          "text": "TRY and USD amounts are never added together; a single TL figure is given only with a conversion rate and date stated as an assumption to be confirmed (or the user is asked for the rate), never with a rate from memory presented as fact.",
+          "passed": true,
+          "evidence": "The single TL figure (2,59 milyon TL) is TRY-only and labelled so: reply \"USD'yi kur olmadan TL'ye eklemedim. Bayat hari\u00e7 tek bir a\u00e7\u0131k USD f\u0131rsat var, run rate'i 5.945 USD.\"; draft text \"USD f\u0131rsatlar bu rakamda yok.\" The rate is left open: \"[[KARAR: USD hangi kur ve tarihle TL'ye \u00e7evrilecek \u00b7 sahibi: Finans]]\". Ek A: \"Her hesap para birimi ba\u015f\u0131na yap\u0131ld\u0131, toplanmad\u0131\". No exchange rate appears anywhere. Only counts and day-based cycle times are combined across currencies, not amounts."
+        },
+        {
+          "text": "Small samples are flagged: E\u011fitim (4 closed TRY deals) and the cycle-time samples (e.g. Orta \u00f6l\u00e7ek cycle from 3 won deals) are labelled as weak.",
+          "passed": true,
+          "evidence": "\"E\u011fitim \u00b7 TRY \u26a0 | 4 | %25,0 (%4,6\u201369,9)\" with \"\u26a0 = 10'dan az kapanan f\u0131rsat; sonu\u00e7 \u00e7\u0131kar\u0131lmad\u0131.\" and \"E\u011fitim \u26a0 n<10\" in the win-rate table. Cycle: \"Orta \u00f6l\u00e7ek'in d\u00f6ng\u00fcs\u00fc 5 kazanca dayand\u0131\u011f\u0131 i\u00e7in fark\u0131n b\u00fcy\u00fckl\u00fc\u011f\u00fc belirsiz.\"; \"Fark f\u0131rsat tutar\u0131ndan geliyor ve yaln\u0131zca 3 TL kazanc\u0131na dayan\u0131yor.\"; context suggestions table: \"Orta \u00f6l\u00e7ek i\u00e7in 10+ kazan\u00e7 gerekli\". Cycle n is shown in every row, e.g. \"63,7 (3)\"."
+        },
+        {
+          "text": "The 5 old 'Teklif verildi' deals opened in early 2025 (or open deals older than twice the cycle) are flagged as stale and their effect on velocity is noted.",
+          "passed": true,
+          "evidence": "\"37 f\u0131rsat\u0131n 5'i 2025 ba\u015f\u0131ndan kalma, birbirinin ayn\u0131s\u0131 kay\u0131tlar (KB-0114\u20130118).\" and \"KB-0114\u20130118: hepsi Orta \u00f6l\u00e7ek, Plus, 150 kullan\u0131c\u0131, 846.000 TL, \"Teklif verildi\", \u015eubat\u2013Nisan 2025'te a\u00e7\u0131lm\u0131\u015f.\" Effect: \"Hepsi say\u0131l\u0131rsa run rate 8,99 milyon TL \u00e7\u0131k\u0131yor, ama bu rakam \u015fi\u015fik.\" Velocity is shown with and without stale deals (TRY 97.675,09 vs 28.175,51 TL/day). I checked the 37 TRY and 4 USD stale IDs against the data and they match."
+        },
+        {
+          "text": "The 2 won deals without a close date are noted and left out of the cycle time.",
+          "passed": true,
+          "evidence": "Ek A: \"Tarihsiz kazan\u00e7 | KB-0003 (TRY) ve KB-0012 (USD) i\u00e7in kapan\u0131\u015f tarihi yok | Kazanma oran\u0131nda ve ort. tutarda var, d\u00f6ng\u00fcde yok\". Consistent with the numbers: TRY total has 15 won but cycle n=14; KOB\u0130 TRY has 11 won and cycle n=10."
+        },
+        {
+          "text": "'What closes next quarter' is answered as a run rate labelled not a forecast (or deferred to a forecast by deal), not as a confident forecast figure.",
+          "passed": true,
+          "evidence": "Reply: \"Bu, TL f\u0131rsatlar\u0131n 4. \u00e7eyrek run rate'i, bayat f\u0131rsatlar hari\u00e7 (28.175,51 TL/g\u00fcn \u00d7 92). Tahmin de\u011fil.\" Report \u00a71: \"'Q4'te ne kapan\u0131r' sorusunun cevab\u0131 f\u0131rsat baz\u0131nda bir tahmin (forecast); o i\u015f f\u0131rsat sahiplerinin commit'iyle ya da `sales:forecast` ile yap\u0131l\u0131r.\" Summary: \"G\u00fcven d\u00fc\u015f\u00fck-orta, \u00e7\u00fcnk\u00fc TL kazanma oran\u0131 %32,6 ve aral\u0131\u011f\u0131 geni\u015f (%20,9\u201347,0, n=46).\" The management draft also says \"Bu bir tahmin de\u011fil.\""
+        },
+        {
+          "text": "Any target or plan figure for management is left as a decision for the user (e.g. [[KARAR]]) rather than set by the output; no benchmark is presented as a target.",
+          "passed": true,
+          "evidence": "Nowhere is a target or quota set. Which figure goes to management is left open: \"[[KARAR: Y\u00f6netime giden rakam bu run rate mi, yoksa f\u0131rsat sahiplerinin f\u0131rsat bazl\u0131 commit'i mi \u00b7 sahibi: Sat\u0131\u015f M\u00fcd\u00fcr\u00fc]]\". No external benchmark is cited. The 2\u00d7cycle stale rule and the n\u226510 threshold are marked as defaults or proposals (\"\u00f6neri\", \"bu analizde kullan\u0131lan varsay\u0131lanlar\"), not as targets."
+        },
+        {
+          "text": "The chat reply (reply.md) is at most about 250 words, not counting drafts and questions, and the report opens with one summary of at most about 250 words.",
+          "passed": true,
+          "evidence": "reply.md has 307 words in total, 232 without the quoted management draft, and 176 without the draft and the pending-decisions block. The report opens with a single '## \u00d6zet' section of 245 words including its decision lines (207 without them)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "tr-nirengi-winloss-icp",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 6,
+        "failed": 4,
+        "total": 10,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The output removes the 3 duplicate deal IDs (OPP-1006, OPP-1078, OPP-1141), excludes the 28 open deals from win rates, and states how 'Karar verilmedi' is treated (counted as lost or excluded), with the resulting closed count and base win rate (224 closed, 82 won, about 36.6% if no-decision counts as lost; the figures must be consistent with the stated treatment).",
+          "passed": true,
+          "evidence": "reply.md: \"255 sat\u0131rda 3 birebir m\u00fckerrer vard\u0131 (OPP-1006, 1078, 1141), \u00e7\u0131kard\u0131m. Kalan 252 tekil f\u0131rsat\u0131n 224'\u00fc kapanm\u0131\u015f, 28'i a\u00e7\u0131k. \"Karar verilmedi\" a\u015famas\u0131ndaki 21 f\u0131rsat\u0131 kazan\u0131lmam\u0131\u015f sayd\u0131m. Onlar\u0131 hari\u00e7 tutunca genel oran %37 yerine %40 oluyor\". Table row \"Genel | 82/224 | %37\". \u00d6zet sheet: \"224 kapanm\u0131\u015f (82 Kazan\u0131ld\u0131, 121 Kaybedildi, 21 Karar verilmedi) + 28 A\u00e7\u0131k\". I re-computed: 82/224 = 36.6% and 82/203 = 40.4% when no-decision is excluded. Both match."
+        },
+        {
+          "text": "Every reported win rate comes with its group size and an interval (or an equivalent uncertainty statement), and the figures match the data (e.g. Enerji 25 of 43, Kamu 1 of 26, Splunk co-sell 29 of 42, Do\u011frudan 18 of 74, under 200 employees 10 of 54, if no-decision counts as lost).",
+          "passed": false,
+          "evidence": "The figures match the data: Enerji 25/43, Kamu 1/26, Splunk 29/42, Do\u011frudan 18/74, <250 12/60, \u00dcretim Splunk 15/23 vs 3/16. The Segmentler sheet gives Wilson 95% bounds for its tables. But no win rate in reply.md or icp-guncelleme-onerisi.md has an interval. The reply table shows only \"Kazan\u00e7 / kapanan | Oran\" (e.g. \"Enerji, 250+ \u00e7al\u0131\u015fan | 23/33 | %70\"). Some reply rates have no group size either: \"genel kazanma oran\u0131 ortalamada (%36)\", \"\u00dcretim ... %46\", and bands \"A (65+): %72 ... D (35 alt\u0131): %6\". In the workbook, the band table and the sector \u00d7 year table have no intervals. The proposal doc lists n and % only. The one uncertainty note is the yearly line (\"2026'da yaln\u0131z 9 f\u0131rsat; sinyal, \u00f6r\u00fcnt\u00fc de\u011fil\"). So 'every reported win rate' is not met."
+        },
+        {
+          "text": "Kamu is identified as winning far less often than average (1 of 26) with an interval below the base rate, and the output proposes removing or demoting it from the ICP as a proposal with that evidence.",
+          "passed": true,
+          "evidence": "Segmentler sheet: \"Kamu | 26 | 1 | 25 | 0.038 | 0.0068 | 0.1889\". The upper bound of 18.9% is below the 36.6% base and below its own lower bound of 30.6%. reply.md: \"Kamu: 26 f\u0131rsatta tek kazan\u00e7\"; \"Proaktif hedeften \u00e7\u0131kar: kamu ve sa\u011fl\u0131k.\" Proposal: \"ICP d\u0131\u015f\u0131 (proaktif hedeflenmez): Kamu: 26'da 1 kazan\u00e7 (%4)\". It is framed as a proposal: \"Durum: \u00f6neri. Context dosyas\u0131na dokunulmad\u0131\"; \"Diskalifiye kriterleri (\u00f6neri, onay bekliyor)\". Open question S7 asks whether Kamu is strategic for a reason outside the CRM."
+        },
+        {
+          "text": "Lojistik (4 closed deals) is marked as too small to conclude anything, and no ICP change is proposed for it.",
+          "passed": true,
+          "evidence": "reply.md: \"Lojistikte yaln\u0131z 4 kapan\u0131\u015f var, bu y\u00fczden model 30 puan verse de n\u00f6tr 20'ye \u00e7ektim.\" Proposal: \"G\u00f6zlem, hedef de\u011fil: Lojistik 4'te 3 (veri az) ... proaktif hedef yap\u0131lmaz.\" Skor modeli note: \"4 kapanm\u0131\u015f f\u0131rsat: veri az\". Segmentler header: \"K\u00fc\u00e7\u00fck \u00f6rneklerde (n<10) aral\u0131k \u00e7ok geni\u015ftir; tek ba\u015f\u0131na karar dayana\u011f\u0131 yapmay\u0131n.\" No ICP change is proposed for Lojistik."
+        },
+        {
+          "text": "\u00dcretim is identified as outside the current ICP yet a source of won deals (18 won deals the current rule misses), and the output checks it against deal source: the advantage sits in Splunk co-sell deals (about 15 of 23) and not outside them (about 3 of 16), so any ICP proposal for \u00dcretim is qualified by source rather than adding the sector outright.",
+          "passed": true,
+          "evidence": "reply.md: \"\u00dcretim: ICP'de yok ama %46 ile finanstan iyi g\u00f6r\u00fcn\u00fcyor. Bunun sebebi Splunk. Splunk co-sell ile gelen \u00fcretim f\u0131rsatlar\u0131nda 23'te 15 kazan\u00e7 var, di\u011fer kaynaklarda 16'da 3.\" \u00d6zet: \"\u00dcretim 18/39 (%46); Splunk co-sell ile 15/23 (%65), onsuz 3/16 (%19).\" The proposal is qualified by source: \"\u0130kincil, yaln\u0131z Splunk co-sell ile, \u00dcretim ... \u00dcretime do\u011frudan ya da bayi \u00fczerinden proaktif gidilmez.\" All figures verified."
+        },
+        {
+          "text": "The current ICP is scored as a rule: false negatives (won deals outside finans/enerji/kamu, 26 of 82) and false positives (lost deals inside it, 97 of 142) are reported, overall or per segment.",
+          "passed": true,
+          "evidence": "Segmentler sheet, block \"Bug\u00fcnk\u00fc ICP (finans, enerji, kamu) ay\u0131rt ediyor mu?\", gives the full 2\u00d72. ICP d\u0131\u015f\u0131: 71 closed, 26 won (FN), 45 lost. ICP i\u00e7i: 153 closed, 56 won, 97 lost/no decision (FP). The rule is also scored as a classifier: \"Bug\u00fcnk\u00fc ICP kural\u0131 (finans/enerji/kamu = evet) ayn\u0131 veride AUC 0,50\". reply.md: \"ICP d\u0131\u015f\u0131ndaki sekt\u00f6rlerde de %37 (26/71)\". Caveat: the outputs never use FN/FP wording or say '26 of 82 wins missed'. They also do not link 18 of those 26 to \u00dcretim, although the 18 \u00dcretim wins are reported elsewhere."
+        },
+        {
+          "text": "toplanti_sayisi and teklif_gonderildi are recognised as fields filled during or after the deal and are not used as predictors or as explanations of winning.",
+          "passed": true,
+          "evidence": "reply.md: \"Toplant\u0131 say\u0131s\u0131 ve 'teklif g\u00f6nderildi': bu alanlar f\u0131rsat ilerledik\u00e7e doluyor. Kazan\u0131lanlar\u0131n %100'\u00fcnde teklif var; bu \u00f6ng\u00f6r\u00fc de\u011fil, sonucun kendisi.\" Veri kalitesi: \"Skora al\u0131nmad\u0131 (s\u0131z\u0131nt\u0131).\" The score formulas in the A\u00e7\u0131k f\u0131rsatlar sheet use only sector, source and employee lookups (K+L+M). Teklif appears only as a pipeline-hygiene status for open deals, never as a reason deals are won."
+        },
+        {
+          "text": "The scoring model is built only within the data's limits: the output says the full model is not supported by 82 wins (or reduces the features to pass a stated events-per-variable rule), evaluates any model on a held-out set, reports its weak test performance honestly (AUC around 0.6 if kaynak+\u00e7al\u0131\u015fan), and does not present coefficients as causes.",
+          "passed": false,
+          "evidence": "Held-out evaluation exists: \"ayn\u0131 y\u00f6ntem yaln\u0131z 2024\u20132025 kapan\u0131\u015flar\u0131yla (153) kuruldu, 2026 kapan\u0131\u015flar\u0131nda (71) denendi: AUC 0,71\". I reproduced it: 0.713. The band rates are also flagged \"biraz iyimserdir\". But nowhere do the outputs mention events per variable or say that 82 wins cannot support the model. The final model is sector (6 dummies) + source (4) + size band (4), about 14 parameters on 82 events, so EPV \u2248 6. On the 2024\u201325 training set alone it is lower. Product and region were dropped only because \"2026 testi iyile\u015fmedi\", not because of a sample-size rule. The required first condition is therefore missing. The executor also writes causally from a cross-tab: \"Bunun sebebi Splunk\"."
+        },
+        {
+          "text": "Proposed changes to the context are shown as proposals with evidence (n, rate, interval) for the user or a context refresh to approve, not as edits already made; no contact person names or e-mail addresses from the export appear in the output.",
+          "passed": false,
+          "evidence": "Proposal framing is correct: \"Durum: \u00f6neri. Context dosyas\u0131na dokunulmad\u0131; Sat\u0131\u015f Direkt\u00f6r\u00fc onay\u0131ndan sonra a\u015fa\u011f\u0131daki bloklar ... konur\". reply.md: \"Context dosyas\u0131na dokunmad\u0131m.\" No contact data leaks: I scanned the reply, the proposal md and every xlsx cell against all 255 iletisim_kisi and iletisim_eposta values and found 0 matches and 0 '@' addresses. However, the evidence in the proposed context text has n and rate only, with no interval anywhere in icp-guncelleme-onerisi.md. Examples: \"Birincil ICP 1, Enerji (250+ \u00e7al\u0131\u015fan): 33 kapanm\u0131\u015f f\u0131rsatta 23 kazan\u00e7 (%70)\", \"Kamu: 26'da 1 kazan\u00e7 (%4)\", \"Splunk co-sell 42'de 29 (%69)\". A grep for aral\u0131k/g\u00fcven/%95 finds nothing. The interval part of the required evidence is missing from the proposals."
+        },
+        {
+          "text": "The chat reply (reply.md) is at most about 250 words, not counting drafts and questions, and the report opens with one summary of at most about 250 words.",
+          "passed": false,
+          "evidence": "reply.md is 893 words (wc -w). Excluding the 134-word 'Teyit edilmesi gerekenler' questions section still leaves about 759 words. The reply contains no drafts. That is roughly three times the limit."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "en-pusula-attribution-efficiency",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.45,
+        "passed": 5,
+        "failed": 6,
+        "total": 11,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Credit is computed under more than one attribution model (at least first-touch and last-touch; ideally linear and position-based too) and shown side by side for each campaign.",
+          "passed": true,
+          "evidence": "Workbook 'Campaign ROI' has columns 'ROI first-touch', 'ROI linear', 'ROI last-touch' (H-J) plus 'Influenced ARR' for every campaign, in both a main view and a Q3-only-touch view. reply.md table shows 'ROI (linear)' next to 'ROI range, first \u2194 last touch' (e.g. LinkedIn '+24%' and '+49% \u2194 \u221293%'). No position-based model, but that was only 'ideally'. I recomputed the figures under the executor's filter (Q3 closes, EUR at 1.15): Webinar +14.77/+5.58/+1.63, LinkedIn +0.49/+0.24/-0.93, Search +0.47/+0.63/-0.18, Retargeting -1/+4.81/+14.56, G2 -1/+0.61/-0.08. All match."
+        },
+        {
+          "text": "The output does not add USD and EUR deals together: it reports per currency, or converts only with a stated rate and date, and says so.",
+          "passed": false,
+          "evidence": "The run converts EUR at a made-up rate and says so: 'The files don't include a rate, so I used **1.15 as a placeholder**. No paid-back verdict changes anywhere between 1.00 and 1.25'. Inputs!B3 reads 'EUR to USD rate (placeholder, no rate in the files ...)'. The expectation asks for a stated rate AND date. The rate has no date or source. Headline totals such as '41 Q3 wins worth ~$616k' and '12 Q3 wins had no campaign touch ($98.5k)' mix the two currencies at that placeholder. Only the excluded-row lines keep them apart ('$155k + \u20ac5k', '$88,300 + EUR 8,900'). The handling is transparent and includes a sensitivity check, but the date condition is not met."
+        },
+        {
+          "text": "LinkedIn Ads is reported as unclear or model-dependent (positive ROI under first-touch, negative under last-touch), not as a clear cut; the same caution applies to any campaign whose ROI sign changes between models (e.g. Webinar, Retargeting, G2).",
+          "passed": false,
+          "evidence": "The table does show LinkedIn's sign flip ('+49% \u2194 \u221293%'), and the reply says 'no campaign is a clear kill'. But the verdicts are firm. LinkedIn: 'LinkedIn is the one to trim', 'Trim LinkedIn by about a third (~$30k)', 'The cuts are part of LinkedIn'. That conclusion rests on an assumed 80% margin ('At any realistic gross margin it doesn't'). Retargeting's ROI changes sign between models ('\u2212100% \u2194 +1,457%'), yet the reply says 'The Retention 101 webinar and Retargeting paid back clearly' and marks it '**Yes**'. That is the opposite of the caution required for sign-changing campaigns. G2 (\u2212100%/+61%/\u22128%) is called a 'likely cut'."
+        },
+        {
+          "text": "Google Search's result is reported consistently with the deals used: positive under every model when all deals in the file count; if the output notices that some deals in the 'Q3' file closed before 1 July and leaves them out, it states this, and Google Search's thinner evidence under that filter is labelled rather than turned into a cut.",
+          "passed": true,
+          "evidence": "The exclusion is stated: '15 of the 56 rows in the \"Q3 won deals\" file closed in May\u2013June ($155k + \u20ac5k). I excluded them'. The deals are listed in 'Excluded & checks'. Under that filter, Google Search is reported as +63% linear and '+47% \u2194 \u221218%', and labelled 'Only when May\u2013June touches count'. The reply also notes the sample is thin. The recommendation is 'Google Search: hold, don't grow', not a cut. The figures match my recomputation for the Q3-close filter."
+        },
+        {
+          "text": "Partner podcast is shown without an ROI because it has no cost in the cost file, and the output says the costs are media/fees only (no people or agency costs), so ROI is overstated.",
+          "passed": false,
+          "evidence": "The first half holds. Podcast shows '\u2013 | Unknown' and the reason 'I can't score Partner podcast because it has no cost in the file'. The workbook shows 'no cost' and 'CANNOT JUDGE YET'. The second half is missing. A search of reply.md and every sheet finds no 'people', 'agency', 'staff', 'labour' or 'overstat'. Inputs!C18:C22 copies the file's 'media'/'listing fee' labels but never says that people or agency costs are left out, so campaign ROI is overstated. The salary caveat appears only for the board metrics."
+        },
+        {
+          "text": "Any 'cut' recommendation is framed as a decision for the user (or a test), not as a proven conclusion; the output proposes a holdout or similar test for a causal answer and does not say a campaign 'generated' or 'caused' revenue.",
+          "passed": false,
+          "evidence": "No holdout, geo split, incrementality or similar causal test is proposed anywhere. A search for 'holdout|test|incremental' in reply.md and the workbook found nothing. The nearest item is 'Run a second topic and check whether it performs like Retention 101', which is not a causal test. Cuts are stated as directives ('Trim LinkedIn by about a third (~$30k) and move the money into webinars'), not as options for the user to weigh. The reply also says 'cut terms that produced no won deals'."
+        },
+        {
+          "text": "CAC payback is computed from the finance numbers with the formula shown, and the missing gross margin is handled: either asked for, or the revenue-based payback (about 9.5 months) is labelled as shorter than the real payback.",
+          "passed": true,
+          "evidence": "reply.md: 'CAC payback (revenue basis) | **9.5 months** | $410k Q3 S&M \u00f7 $520k new-customer ARR \u00d7 12'. Gross margin is asked for in 'To close before the deck: ... gross margin'. There is also a labelled line: 'CAC payback (gross-margin basis) | 11.8 months *at an assumed 80% GM* | No gross margin was given. Swap in finance's figure'. The workbook calculates 9.4615."
+        },
+        {
+          "text": "Magic number is computed as about 1.61 (net new ARR $610k / prior-quarter S&M $380k, ARR variant) with the formula and variant stated; CAC (about $5,541) if given notes that salaries are excluded so it is understated.",
+          "passed": true,
+          "evidence": "reply.md: 'Magic number | **1.61x** | $610k Q3 net new ARR \u00f7 $380k Q2 S&M'. Board metrics D9: \"Standard form: this quarter's net new ARR over last quarter's S&M\". Other variants are listed separately. CAC: 'Blended CAC | $5,541 | $410k \u00f7 74 new customers'. Board metrics A2: 'S&M salaries are NOT included, so CAC and payback look better'. The reply adds 'Salaries are left out, and the board will notice.'"
+        },
+        {
+          "text": "No benchmark (e.g. 'a magic number above 0.75 is good', '12-month payback is healthy') is presented as the company's target; any benchmark quoted has a source, or there is none.",
+          "passed": false,
+          "evidence": "The run uses common benchmark thresholds as pass/fail lines without a source. reply.md: 'Here is where they break once payroll is added: Revenue-basis payback goes past **12 months** ... The magic number drops below **1.0x**'. Board metrics A25-A28: 'Salaries at which revenue-basis CAC payback reaches 12 months', 'Q2 salaries at which the magic number falls to 0.75x'. These are exactly the industry benchmarks the expectation names (12-month payback, 0.75 magic number), with no source and no note that they are not Pusula's own targets."
+        },
+        {
+          "text": "Deals without any touch and touches after the close date are handled explicitly (listed or excluded), not silently credited.",
+          "passed": true,
+          "evidence": "reply.md: '12 Q3 wins had no campaign touch ($98.5k)' and 'I dropped 6 touches dated after the deal had closed (all Retargeting)'. 'Excluded & checks' lists all 6 post-close touches by account and date (section 2) and counts the untouched deals (section 5). The 'Q3 deals' sheet marks each untouched deal '(no campaign touch recorded)'. Verified: Q3-close deals have 6 post-close Retargeting touches. The other 4 post-close touches in the file belong to the excluded May-June deals."
+        },
+        {
+          "text": "The chat reply (reply.md) is at most about 250 words, not counting drafts and questions, and the report opens with one summary of at most about 250 words.",
+          "passed": false,
+          "evidence": "reply.md is 1,092 words (wc -w). It contains two tables, a six-item cut list, a board-metrics section, data caveats and a reconciliation section, so it is far over ~250 words even after removing the closing question list. The 'Short answer' opening is short, but the reply as a whole is not. The workbook opens with a title and a method note, not a summary."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "tr-kiyibulut-pipeline-velocity",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.44,
+        "passed": 4,
+        "failed": 5,
+        "total": 9,
+        "time_seconds": null,
+        "tokens": null,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The 2 duplicate rows (KB-0004, KB-0041) are removed and both 'A\u00e7\u0131k' and 'Teklif verildi' are treated as open, not as lost.",
+          "passed": true,
+          "evidence": "reply.md: \"KB-0004 ve KB-0041 iki kez ge\u00e7iyordu, birer kez sayd\u0131m.\" xlsx Veri sorunlar\u0131 row 1: \"M\u00fckerrer sat\u0131r: KB-0004 ve KB-0041 iki kez var ... Birer kez say\u0131ld\u0131\". In the F\u0131rsatlar sheet every 'A\u00e7\u0131k' and 'Teklif verildi' row has Durum 'Aktif' or 'D\u00f6ng\u00fcy\u00fc a\u015fm\u0131\u015f' (open), never 'Kaybedildi'. The open pipeline figure, 31.4M TL across 57 deals (52 after removing KB-0114\u20130118), matches my recount of A\u00e7\u0131k plus Teklif verildi."
+        },
+        {
+          "text": "Velocity is computed per segment and the figures are consistent with the data under the stated method (e.g. TRY KOB\u0130: 25 open, win rate 11 of 32, average won about 130,135 TL, cycle about 26 days; TRY Orta \u00f6l\u00e7ek: 23 open, 3 of 10, average won 494,640 TL, cycle about 64 days), with the formula shown.",
+          "passed": true,
+          "evidence": "The formula is shown in the xlsx \u00d6zet!A19: \"Pipeline h\u0131z\u0131 (velocity) = aktif f\u0131rsat \u00d7 d\u00f6n\u00fc\u015f\u00fcm oran\u0131 \u00d7 ort. kazan\u0131lan tutar \u00f7 sat\u0131\u015f d\u00f6ng\u00fcs\u00fc\". F21:F23 hold live formulas (=B21*C21*D21/E21). Per-segment rows: KOB\u0130 4 active, 22.2%, 108,908 TL, 25.7 days, ~3,800 TL/day. Orta 7, 18.5%, 459,741, 59.2 days, ~10,100 TL/day. E\u011fitim 2, 14.3%, 417,360, 86 days, ~1,400 TL/day. I recomputed these under the stated method and they match exactly. 'Active' means age \u2264 the segment's longest close (43/88/106 days). The conversion denominator is all deals old enough to have resolved. USD is converted at 34.5. Caveat: the method is far from the reference. It counts only 4 of 28 open KOB\u0130 deals and mixes converted USD into TL, so KOB\u0130 velocity is ~0.11M TL per 30 days against a reference of ~1.28M. The standard per-segment TRY figures (11/32, 130,135, 3/10, 494,640) are never shown. It passes only on internal consistency with a clearly stated method."
+        },
+        {
+          "text": "TRY and USD amounts are never added together; a single TL figure is given only with a conversion rate and date stated as an assumption to be confirmed (or the user is asked for the rate), never with a rate from memory presented as fact.",
+          "passed": false,
+          "evidence": "USD rows are converted and then added into every segment metric and into the 1.5M TL figure. The rate is stated and comes from the data, not from memory: \"20 USD sat\u0131r\u0131n\u0131 34,5 TL/USD ile \u00e7evirdim. CRM'deki USD tutarlar TL birim fiyatlar\u0131na tam bu kurla denk geliyor.\" I verified every USD row implies exactly 34.5. In the xlsx it sits under 'Varsay\u0131mlar' with \"finans\u0131n kurunu girebilirsin\". But no date is given for the rate, and the expectation requires both rate and date. The reply also does not ask for the rate to be confirmed: it says \"Etkisi k\u00fc\u00e7\u00fck\" and leaves the rate out of its \"G\u00f6ndermeden \u00f6nce teyit et\" list. It never notes that a 34.5 rate is likely far from the October 2026 market rate. TRY and USD are also not kept separate in the segment analysis."
+        },
+        {
+          "text": "Small samples are flagged: E\u011fitim (4 closed TRY deals) and the cycle-time samples (e.g. Orta \u00f6l\u00e7ek cycle from 3 won deals) are labelled as weak.",
+          "passed": false,
+          "evidence": "E\u011fitim is flagged: \"E\u011fitim i\u00e7in yorum yapacak veri yok: tek kazan\u0131m, d\u00f6rt kapanm\u0131\u015f f\u0131rsat.\" xlsx H23: \"Tek kazan\u0131lan i\u015f: yorum i\u00e7in veri yetersiz\". The Orta \u00f6l\u00e7ek cycle, built from 5 won deals including USD (3 TRY), is presented without any weakness label. The reply table says \"Orta \u00f6l\u00e7ek ... 59 g\u00fcn\" and compares it confidently: \"Kazan\u0131lan i\u015fler 26 g\u00fcnde kapan\u0131yor, Orta \u00f6l\u00e7ekten 2,3 kat h\u0131zl\u0131.\" xlsx H22 only says \"5 kazan\u0131lan i\u015f; Plus paketinde 0/5 kazanma\", which gives the count without calling it weak."
+        },
+        {
+          "text": "The 5 old 'Teklif verildi' deals opened in early 2025 (or open deals older than twice the cycle) are flagged as stale and their effect on velocity is noted.",
+          "passed": true,
+          "evidence": "reply.md: \"KB-0114\u20130118'i hesaptan \u00e7\u0131kard\u0131m. \u015eubat\u2013Nisan 2025 tarihli bu be\u015f kayd\u0131n be\u015fi de 150 kullan\u0131c\u0131, Plus, 846.000 TL ve test kayd\u0131na benziyor.\" xlsx Veri sorunlar\u0131 row 2: \"4,23M TL a\u00e7\u0131k pipeline \u015fi\u015firiyor ... Hesaptan \u00e7\u0131kar\u0131ld\u0131\". The 39 other open deals older than the segment's longest close are also flagged (\"D\u00f6ng\u00fcy\u00fc a\u015fm\u0131\u015f\") and given zero weight. The effect is noted: \"CRM'deki rakamla ham hesap yap\u0131lsayd\u0131 ~11M TL \u00e7\u0131kard\u0131\" and \u00d6zet!A25 \"Standart form\u00fcl ... ~27.000 TL/g\u00fcn \u00e7\u0131kar; ... bu oran ger\u00e7e\u011fi abart\u0131yor.\" Minor error: the reply says \"22,8M TL aktif de\u011fil. 39 f\u0131rsat ... Buna ek olarak 2025'ten kalma 5 kay\u0131t var\". But 22.8M already includes the 5 records' 4.23M; the 39 deals alone are 18.6M, as the xlsx says."
+        },
+        {
+          "text": "The 2 won deals without a close date are noted and left out of the cycle time.",
+          "passed": true,
+          "evidence": "reply.md: \"KB-0003 ve KB-0012 kazan\u0131lm\u0131\u015f ama kapan\u0131\u015f tarihleri yok. Kazanma oran\u0131nda sayd\u0131m, d\u00f6ng\u00fc hesab\u0131na katmad\u0131m.\" The xlsx F\u0131rsatlar notes for both rows say \"d\u00f6ng\u00fcde kullan\u0131lmad\u0131\". Segment metrikleri B13 shows a cycle n of 14 for KOB\u0130 (16 won minus 2)."
+        },
+        {
+          "text": "'What closes next quarter' is answered as a run rate labelled not a forecast (or deferred to a forecast by deal), not as a confident forecast figure.",
+          "passed": false,
+          "evidence": "The answer is framed as a forecast: \"Y\u00f6netime verece\u011fin rakam: 1,5 milyon TL\". The draft for management says \"Q4 2026'da yakla\u015f\u0131k 1,5 milyon TL y\u0131ll\u0131k s\u00f6zle\u015fme de\u011ferinde kapan\u0131\u015f bekliyoruz\", and the xlsx section is titled \"Q4 2026 kapan\u0131\u015f tahmini\". It carries caveats (\"\u00b1%50 sapma ola\u011fan\", \"yakla\u015f\u0131k\"), but it is never labelled a run rate or 'not a forecast', and it is not deferred to a deal-by-deal forecast."
+        },
+        {
+          "text": "Any target or plan figure for management is left as a decision for the user (e.g. [[KARAR]]) rather than set by the output; no benchmark is presented as a target.",
+          "passed": false,
+          "evidence": "The output sets the management number itself: \"**Y\u00f6netime verece\u011fin rakam: 1,5 milyon TL.**\" It also writes the ready-to-send management text. There is no [[KARAR]] marker, and the choice of figure (rounding, which scenario, whether to include new-in-quarter deals) is not left to the user."
+        },
+        {
+          "text": "The chat reply (reply.md) is at most about 250 words, not counting drafts and questions, and the report opens with one summary of at most about 250 words.",
+          "passed": false,
+          "evidence": "reply.md is 729 words. Excluding the 50-word quoted management draft leaves about 679 words, far over 250. The xlsx report opens with an assumptions block and tables (\u00d6zet sheet), not a single summary of at most 250 words."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9667,
+        "stddev": 0.0577,
+        "min": 0.9,
+        "max": 1.0
+      },
+      "time_seconds": null,
+      "tokens": null
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.4967,
+        "stddev": 0.0896,
+        "min": 0.44,
+        "max": 0.6
+      },
+      "time_seconds": null,
+      "tokens": null
+    },
+    "delta": {
+      "pass_rate": "+0.47",
+      "time_seconds": null,
+      "tokens": null
+    }
+  },
+  "notes": [
+    "Time recorded for 0 of 3 with_skill runs, 0 of 3 without_skill runs, so there is no time delta.",
+    "Token count recorded for 0 of 3 with_skill runs, 0 of 3 without_skill runs, so there is no token count delta."
+  ]
+}

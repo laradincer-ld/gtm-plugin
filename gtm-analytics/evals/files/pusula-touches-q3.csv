@@ -1,0 +1,283 @@
+account,campaign,date
+acct-002,Google Search,2026-07-06
+acct-002,G2 listing,2026-07-12
+acct-002,Retargeting Ads,2026-07-25
+acct-003,Webinar: Retention 101,2026-07-03
+acct-003,LinkedIn Ads,2026-07-10
+acct-003,Retargeting Ads,2026-07-22
+acct-004,Webinar: Retention 101,2026-05-24
+acct-004,Retargeting Ads,2026-05-31
+acct-005,LinkedIn Ads,2026-05-18
+acct-005,G2 listing,2026-05-24
+acct-005,Retargeting Ads,2026-06-04
+acct-006,LinkedIn Ads,2026-05-18
+acct-006,Google Search,2026-05-30
+acct-006,G2 listing,2026-06-06
+acct-008,Google Search,2026-05-22
+acct-009,Webinar: Retention 101,2026-05-11
+acct-009,LinkedIn Ads,2026-05-26
+acct-009,Google Search,2026-06-01
+acct-009,G2 listing,2026-06-11
+acct-010,LinkedIn Ads,2026-07-15
+acct-011,Google Search,2026-05-06
+acct-011,Retargeting Ads,2026-05-15
+acct-012,Google Search,2026-06-15
+acct-012,G2 listing,2026-06-20
+acct-012,Retargeting Ads,2026-06-28
+acct-013,Webinar: Retention 101,2026-05-02
+acct-013,LinkedIn Ads,2026-05-14
+acct-013,Retargeting Ads,2026-05-25
+acct-014,Webinar: Retention 101,2026-05-09
+acct-014,Google Search,2026-05-21
+acct-014,Retargeting Ads,2026-05-30
+acct-015,Webinar: Retention 101,2026-06-15
+acct-015,Retargeting Ads,2026-06-23
+acct-016,LinkedIn Ads,2026-07-14
+acct-016,Google Search,2026-07-19
+acct-016,Retargeting Ads,2026-08-03
+acct-018,LinkedIn Ads,2026-06-25
+acct-018,Retargeting Ads,2026-07-01
+acct-018,Retargeting Ads,2026-07-25
+acct-019,Retargeting Ads,2026-05-26
+acct-020,LinkedIn Ads,2026-07-02
+acct-020,Retargeting Ads,2026-07-12
+acct-021,Google Search,2026-07-30
+acct-021,Partner podcast,2026-08-07
+acct-021,Retargeting Ads,2026-08-15
+acct-022,Google Search,2026-07-24
+acct-023,Webinar: Retention 101,2026-07-08
+acct-026,Webinar: Retention 101,2026-06-08
+acct-026,LinkedIn Ads,2026-06-11
+acct-026,Google Search,2026-06-18
+acct-026,Partner podcast,2026-07-02
+acct-027,Webinar: Retention 101,2026-07-30
+acct-027,LinkedIn Ads,2026-08-04
+acct-027,Retargeting Ads,2026-08-14
+acct-028,Partner podcast,2026-07-27
+acct-028,Retargeting Ads,2026-08-04
+acct-029,LinkedIn Ads,2026-07-09
+acct-030,LinkedIn Ads,2026-07-24
+acct-030,Retargeting Ads,2026-07-28
+acct-031,Webinar: Retention 101,2026-06-15
+acct-031,G2 listing,2026-06-25
+acct-031,Retargeting Ads,2026-07-05
+acct-032,Webinar: Retention 101,2026-07-14
+acct-032,LinkedIn Ads,2026-07-19
+acct-032,Retargeting Ads,2026-07-24
+acct-033,LinkedIn Ads,2026-06-25
+acct-035,Webinar: Retention 101,2026-06-10
+acct-035,LinkedIn Ads,2026-06-23
+acct-035,Retargeting Ads,2026-07-08
+acct-036,Partner podcast,2026-07-17
+acct-036,G2 listing,2026-07-31
+acct-037,Webinar: Retention 101,2026-07-15
+acct-037,Google Search,2026-07-25
+acct-037,Retargeting Ads,2026-07-29
+acct-038,Google Search,2026-06-17
+acct-038,Partner podcast,2026-07-01
+acct-038,Retargeting Ads,2026-07-07
+acct-039,Webinar: Retention 101,2026-06-10
+acct-039,G2 listing,2026-06-15
+acct-039,Retargeting Ads,2026-06-21
+acct-040,LinkedIn Ads,2026-06-27
+acct-040,Google Search,2026-07-08
+acct-040,Retargeting Ads,2026-07-13
+acct-041,Webinar: Retention 101,2026-06-27
+acct-041,Google Search,2026-06-30
+acct-041,Partner podcast,2026-07-04
+acct-041,G2 listing,2026-07-10
+acct-041,Retargeting Ads,2026-07-17
+acct-042,LinkedIn Ads,2026-07-05
+acct-042,Retargeting Ads,2026-07-13
+acct-043,Webinar: Retention 101,2026-05-26
+acct-044,LinkedIn Ads,2026-05-15
+acct-044,Partner podcast,2026-05-20
+acct-044,Retargeting Ads,2026-05-24
+acct-045,Webinar: Retention 101,2026-06-07
+acct-045,LinkedIn Ads,2026-06-20
+acct-045,Retargeting Ads,2026-07-01
+acct-046,Webinar: Retention 101,2026-07-10
+acct-046,LinkedIn Ads,2026-07-16
+acct-046,Google Search,2026-07-28
+acct-046,Partner podcast,2026-08-12
+acct-047,Webinar: Retention 101,2026-07-02
+acct-047,Google Search,2026-07-12
+acct-047,Retargeting Ads,2026-07-26
+acct-048,Webinar: Retention 101,2026-06-10
+acct-048,LinkedIn Ads,2026-06-15
+acct-048,Google Search,2026-06-20
+acct-048,G2 listing,2026-07-05
+acct-048,Retargeting Ads,2026-07-14
+acct-048,Retargeting Ads,2026-08-03
+acct-049,Webinar: Retention 101,2026-07-25
+acct-049,LinkedIn Ads,2026-07-28
+acct-049,Google Search,2026-08-08
+acct-049,Retargeting Ads,2026-08-19
+acct-050,LinkedIn Ads,2026-05-06
+acct-050,Google Search,2026-05-09
+acct-050,Retargeting Ads,2026-05-20
+acct-051,G2 listing,2026-06-21
+acct-052,Webinar: Retention 101,2026-05-08
+acct-052,Google Search,2026-05-11
+acct-052,Partner podcast,2026-05-20
+acct-052,Retargeting Ads,2026-05-24
+acct-053,LinkedIn Ads,2026-06-29
+acct-053,G2 listing,2026-07-12
+acct-053,Retargeting Ads,2026-07-21
+acct-054,LinkedIn Ads,2026-05-12
+acct-054,Retargeting Ads,2026-05-16
+acct-055,LinkedIn Ads,2026-08-01
+acct-056,Webinar: Retention 101,2026-05-17
+acct-056,Retargeting Ads,2026-05-22
+acct-057,Webinar: Retention 101,2026-05-20
+acct-057,LinkedIn Ads,2026-06-02
+acct-057,Google Search,2026-06-06
+acct-057,Retargeting Ads,2026-06-10
+acct-058,Webinar: Retention 101,2026-05-01
+acct-058,LinkedIn Ads,2026-05-04
+acct-058,Retargeting Ads,2026-05-15
+acct-059,Webinar: Retention 101,2026-07-10
+acct-059,Retargeting Ads,2026-07-20
+acct-060,LinkedIn Ads,2026-06-05
+acct-060,Google Search,2026-06-17
+acct-060,Partner podcast,2026-06-27
+acct-061,Google Search,2026-08-15
+acct-061,Partner podcast,2026-08-30
+acct-062,LinkedIn Ads,2026-07-17
+acct-062,Retargeting Ads,2026-07-20
+acct-063,Webinar: Retention 101,2026-07-28
+acct-063,Partner podcast,2026-08-06
+acct-064,Webinar: Retention 101,2026-07-04
+acct-065,LinkedIn Ads,2026-05-27
+acct-065,Google Search,2026-05-31
+acct-065,Retargeting Ads,2026-06-03
+acct-067,Webinar: Retention 101,2026-08-03
+acct-067,LinkedIn Ads,2026-08-15
+acct-068,Webinar: Retention 101,2026-07-06
+acct-070,Webinar: Retention 101,2026-05-27
+acct-070,LinkedIn Ads,2026-05-30
+acct-070,Retargeting Ads,2026-06-13
+acct-071,Webinar: Retention 101,2026-07-14
+acct-071,Partner podcast,2026-07-23
+acct-071,Retargeting Ads,2026-07-26
+acct-072,Google Search,2026-06-03
+acct-072,Retargeting Ads,2026-06-26
+acct-073,LinkedIn Ads,2026-07-29
+acct-073,Google Search,2026-08-04
+acct-073,Retargeting Ads,2026-08-07
+acct-074,Google Search,2026-05-25
+acct-074,Retargeting Ads,2026-06-07
+acct-075,LinkedIn Ads,2026-06-27
+acct-075,Retargeting Ads,2026-07-02
+acct-076,Webinar: Retention 101,2026-05-20
+acct-076,LinkedIn Ads,2026-05-27
+acct-076,Retargeting Ads,2026-06-03
+acct-077,Webinar: Retention 101,2026-07-12
+acct-077,LinkedIn Ads,2026-07-23
+acct-077,Retargeting Ads,2026-08-04
+acct-077,Retargeting Ads,2026-09-04
+acct-078,Webinar: Retention 101,2026-08-09
+acct-078,LinkedIn Ads,2026-08-13
+acct-078,Partner podcast,2026-08-17
+acct-078,G2 listing,2026-08-22
+acct-078,Retargeting Ads,2026-08-25
+acct-079,LinkedIn Ads,2026-05-31
+acct-079,Partner podcast,2026-06-13
+acct-079,Retargeting Ads,2026-06-27
+acct-080,LinkedIn Ads,2026-07-22
+acct-080,Google Search,2026-08-05
+acct-080,Retargeting Ads,2026-08-09
+acct-081,Webinar: Retention 101,2026-07-01
+acct-081,LinkedIn Ads,2026-07-10
+acct-081,G2 listing,2026-07-25
+acct-081,Retargeting Ads,2026-07-30
+acct-082,Webinar: Retention 101,2026-05-21
+acct-082,Google Search,2026-05-25
+acct-082,Retargeting Ads,2026-06-24
+acct-083,LinkedIn Ads,2026-06-06
+acct-083,Retargeting Ads,2026-06-20
+acct-084,Webinar: Retention 101,2026-07-23
+acct-084,Partner podcast,2026-07-31
+acct-084,G2 listing,2026-08-11
+acct-085,Google Search,2026-07-05
+acct-086,G2 listing,2026-08-01
+acct-086,Retargeting Ads,2026-08-14
+acct-088,Webinar: Retention 101,2026-07-23
+acct-088,LinkedIn Ads,2026-08-04
+acct-088,Retargeting Ads,2026-08-09
+acct-088,Retargeting Ads,2026-09-07
+acct-089,G2 listing,2026-06-02
+acct-089,Retargeting Ads,2026-06-14
+acct-090,LinkedIn Ads,2026-07-14
+acct-090,Google Search,2026-07-23
+acct-090,Retargeting Ads,2026-07-27
+acct-092,Webinar: Retention 101,2026-08-05
+acct-092,Google Search,2026-08-13
+acct-092,Partner podcast,2026-08-16
+acct-092,Retargeting Ads,2026-08-20
+acct-093,Google Search,2026-06-14
+acct-093,Partner podcast,2026-06-19
+acct-093,Retargeting Ads,2026-06-27
+acct-094,Webinar: Retention 101,2026-06-10
+acct-094,G2 listing,2026-06-17
+acct-094,Retargeting Ads,2026-06-27
+acct-095,LinkedIn Ads,2026-08-06
+acct-095,Google Search,2026-08-14
+acct-096,Webinar: Retention 101,2026-05-05
+acct-096,LinkedIn Ads,2026-05-10
+acct-096,Retargeting Ads,2026-05-27
+acct-097,Webinar: Retention 101,2026-07-16
+acct-098,Partner podcast,2026-06-14
+acct-098,Retargeting Ads,2026-06-17
+acct-099,Webinar: Retention 101,2026-06-19
+acct-099,LinkedIn Ads,2026-06-26
+acct-099,Google Search,2026-07-09
+acct-099,Partner podcast,2026-07-16
+acct-099,Retargeting Ads,2026-07-20
+acct-100,Webinar: Retention 101,2026-06-02
+acct-100,LinkedIn Ads,2026-06-17
+acct-100,Retargeting Ads,2026-06-22
+acct-101,Google Search,2026-07-19
+acct-101,G2 listing,2026-07-26
+acct-101,Retargeting Ads,2026-08-10
+acct-102,LinkedIn Ads,2026-07-12
+acct-102,Retargeting Ads,2026-07-22
+acct-102,Retargeting Ads,2026-08-14
+acct-103,Webinar: Retention 101,2026-08-09
+acct-103,Retargeting Ads,2026-08-14
+acct-104,Google Search,2026-05-15
+acct-104,Partner podcast,2026-05-19
+acct-104,G2 listing,2026-05-31
+acct-104,Retargeting Ads,2026-06-10
+acct-105,LinkedIn Ads,2026-05-22
+acct-105,Google Search,2026-05-26
+acct-105,Retargeting Ads,2026-06-06
+acct-106,Google Search,2026-05-13
+acct-106,Retargeting Ads,2026-05-23
+acct-107,LinkedIn Ads,2026-07-14
+acct-107,Google Search,2026-07-18
+acct-107,Partner podcast,2026-07-29
+acct-107,Retargeting Ads,2026-08-11
+acct-108,Webinar: Retention 101,2026-07-25
+acct-108,Retargeting Ads,2026-08-03
+acct-109,Google Search,2026-07-08
+acct-109,Retargeting Ads,2026-07-11
+acct-110,LinkedIn Ads,2026-06-19
+acct-110,G2 listing,2026-06-23
+acct-111,Webinar: Retention 101,2026-05-13
+acct-112,Webinar: Retention 101,2026-05-02
+acct-112,Retargeting Ads,2026-05-05
+acct-114,Webinar: Retention 101,2026-05-07
+acct-114,Google Search,2026-05-15
+acct-114,Retargeting Ads,2026-05-27
+acct-115,Webinar: Retention 101,2026-07-29
+acct-115,LinkedIn Ads,2026-08-06
+acct-115,Google Search,2026-08-18
+acct-115,Partner podcast,2026-08-28
+acct-116,Google Search,2026-05-08
+acct-116,Retargeting Ads,2026-05-14
+acct-117,LinkedIn Ads,2026-08-06
+acct-117,Retargeting Ads,2026-08-15
+acct-120,Google Search,2026-07-03
+acct-120,Partner podcast,2026-07-17
+acct-120,Retargeting Ads,2026-07-22

@@ -1,0 +1,256 @@
+firsat_id;hesap;sektor;calisan;bolge;kaynak;urun;tutar_usd;acilis;kapanis;asama;kayip_nedeni;rakip;toplanti_sayisi;teklif_gonderildi;iletisim_kisi;iletisim_eposta
+OPP-1183;Finans Hesap 183;Finans;343;İstanbul;Doğrudan;SOC Standart;23700;2024-04-26;2024-08-14;Kaybedildi;Fiyat;Kalkan Güvenlik;4;Hayır;Mehmet Kaya;mehmet.kaya@ornek-183.example
+OPP-1220;Finans Hesap 220;Finans;104;İstanbul;Etkinlik;SOC Gelişmiş;89000;2026-07-16;2026-08-14;Kaybedildi;Bütçe yok;Kalkan Güvenlik;1;Hayır;Can Aydın;can.aydin@ornek-220.example
+OPP-1173;Finans Hesap 173;Finans;969;Bursa;Doğrudan;SOC Standart;20900;2024-01-24;2024-04-01;Kazanıldı;;;6;Evet;Mehmet Çelik;mehmet.celik@ornek-173.example
+OPP-1012;Lojistik Hesap 12;Lojistik;73;Ankara;Splunk co-sell;Sızma testi;14800;2025-05-09;2025-07-24;Kazanıldı;;;4;Evet;Selin Aydın;selin.aydin@ornek-12.example
+OPP-1017;Üretim Hesap 17;Üretim;775;İzmir;Splunk co-sell;SOC Standart;32300;2026-01-10;2026-03-21;Kazanıldı;;;5;Evet;Deniz Çelik;deniz.celik@ornek-17.example
+OPP-1077;Perakende Hesap 77;Perakende;146;Bursa;Bayi;SOC Standart;28000;2025-02-26;2025-06-08;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;1;Hayır;Deniz Arslan;deniz.arslan@ornek-77.example
+OPP-1140;Finans Hesap 140;Finans;404;İstanbul;Doğrudan;SOC Gelişmiş;71500;2024-07-30;2024-09-20;Kazanıldı;;;7;Evet;Mehmet Demir;mehmet.demir@ornek-140.example
+OPP-1209;Kamu Hesap 209;Kamu;815;İstanbul;Etkinlik;SOC Standart;26900;2024-04-07;2024-04-28;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;3;Evet;Ahmet Aydın;ahmet.aydin@ornek-209.example
+OPP-1013;Enerji Hesap 13;Enerji;644;İstanbul;Splunk co-sell;Sızma testi;15900;2024-09-02;2025-01-01;Kazanıldı;;;4;Evet;Zeynep Demir;zeynep.demir@ornek-13.example
+OPP-1251;Finans Hesap 251;Finans;1221;İstanbul;Splunk co-sell;SOC Gelişmiş;30000;2026-03-28;;Açık;;;3;Hayır;Ali Veli;ali.veli@acik-251.example
+OPP-1160;Sağlık Hesap 160;Sağlık;3891;İzmir;Doğrudan;Sızma testi;12600;2025-01-29;2025-02-23;Kaybedildi;Karar ertelendi;;4;Evet;Ayşe Arslan;ayse.arslan@ornek-160.example
+OPP-1088;Kamu Hesap 88;Kamu;198;İzmir;Bayi;Farkındalık eğitimi;6500;2025-11-30;2026-03-03;Kaybedildi;Bütçe yok;;4;Evet;Zeynep Çelik;zeynep.celik@ornek-88.example
+OPP-1156;Perakende Hesap 156;Perakende;764;İzmir;Doğrudan;SOC Gelişmiş;51200;2024-02-23;2024-04-20;Kaybedildi;Rakip seçildi;SecuMax;1;Evet;Elif Kaya;elif.kaya@ornek-156.example
+OPP-1036;Üretim Hesap 36;Üretim;222;Bursa;Splunk co-sell;Sızma testi;20100;2024-12-17;2025-02-02;Kazanıldı;;;9;Evet;Emre Şahin;emre.sahin@ornek-36.example
+OPP-1141;Finans Hesap 141;Finans;548;İstanbul;Doğrudan;SOC Standart;41900;2025-05-08;2025-09-09;Kaybedildi;Bütçe yok;Kalkan Güvenlik;3;Hayır;Deniz Kaya;deniz.kaya@ornek-141.example
+OPP-1071;Finans Hesap 71;Finans;142;İstanbul;Microsoft co-sell;SOC Standart;34000;2025-11-12;2025-12-21;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;2;Hayır;Elif Demir;elif.demir@ornek-71.example
+OPP-1038;Üretim Hesap 38;Üretim;546;İzmir;Splunk co-sell;Farkındalık eğitimi;5800;2025-11-14;2026-04-07;Kazanıldı;;;5;Evet;Selin Çelik;selin.celik@ornek-38.example
+OPP-1203;Finans Hesap 203;Finans;2863;Ankara;Doğrudan;SOC Standart;23200;2026-06-14;2026-07-22;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;3;Hayır;Zeynep Çelik;zeynep.celik@ornek-203.example
+OPP-1027;Üretim Hesap 27;Üretim;3609;Ankara;Splunk co-sell;Sızma testi;16300;2025-05-07;2025-10-03;Kazanıldı;;;5;Evet;Mehmet Koç;mehmet.koc@ornek-27.example
+OPP-1058;Perakende Hesap 58;Perakende;917;İstanbul;Microsoft co-sell;SOC Standart;20800;2025-06-20;2025-09-22;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;3;Evet;Ayşe Şahin;ayse.sahin@ornek-58.example
+OPP-1029;Üretim Hesap 29;Üretim;589;İzmir;Splunk co-sell;SOC Standart;31900;2024-04-24;2024-05-24;Kaybedildi;Kapsam uymadı;SecuMax;3;Evet;Mehmet Çelik;mehmet.celik@ornek-29.example
+OPP-1178;Sağlık Hesap 178;Sağlık;210;İzmir;Doğrudan;SOC Gelişmiş;50900;2025-08-08;2025-11-17;Kaybedildi;Fiyat;Kalkan Güvenlik;2;Evet;Ahmet Kaya;ahmet.kaya@ornek-178.example
+OPP-1070;Finans Hesap 70;Finans;725;İstanbul;Microsoft co-sell;SOC Gelişmiş;54200;2024-04-03;2024-09-10;Kazanıldı;;;4;Evet;Selin Arslan;selin.arslan@ornek-70.example
+OPP-1006;Üretim Hesap 6;Üretim;2871;Bursa;Splunk co-sell;SOC Standart;34600;2025-07-19;2025-09-24;Kazanıldı;;;6;Evet;Emre Aydın;emre.aydin@ornek-6.example
+OPP-1042;Finans Hesap 42;Finans;162;İzmir;Splunk co-sell;Sızma testi;15500;2026-06-09;2026-07-07;Kaybedildi;Bütçe yok;Kalkan Güvenlik;5;Hayır;Deniz Kaya;deniz.kaya@ornek-42.example
+OPP-1239;Kamu Hesap 239;Kamu;2355;İstanbul;Bayi;SOC Standart;30000;2026-04-24;;Açık;;;2;Hayır;Ali Veli;ali.veli@acik-239.example
+OPP-1204;Kamu Hesap 204;Kamu;784;İzmir;Doğrudan;Farkındalık eğitimi;4400;2026-03-08;2026-06-18;Kaybedildi;Kapsam uymadı;;3;Hayır;Emre Koç;emre.koc@ornek-204.example
+OPP-1201;Finans Hesap 201;Finans;140;Ankara;Doğrudan;SOC Standart;25600;2024-06-28;2024-08-19;Kaybedildi;Rakip seçildi;SecuMax;5;Evet;Emre Arslan;emre.arslan@ornek-201.example
+OPP-1243;Üretim Hesap 243;Üretim;1361;İstanbul;Bayi;Olay müdahale;30000;2026-03-13;;Açık;;;4;Hayır;Ali Veli;ali.veli@acik-243.example
+OPP-1030;Üretim Hesap 30;Üretim;151;Ankara;Splunk co-sell;SOC Standart;36900;2025-11-01;2026-01-21;Karar verilmedi;Kapsam uymadı;Kalkan Güvenlik;5;Evet;Mehmet Arslan;mehmet.arslan@ornek-30.example
+OPP-1134;Enerji Hesap 134;Enerji;80;İzmir;Bayi;SOC Gelişmiş;87500;2025-04-23;2025-07-09;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;5;Hayır;Emre Yılmaz;emre.yilmaz@ornek-134.example
+OPP-1105;Finans Hesap 105;Finans;3408;Ankara;Bayi;SOC Gelişmiş;88500;2024-05-12;2024-07-26;Kazanıldı;;;4;Evet;Ayşe Şahin;ayse.sahin@ornek-105.example
+OPP-1082;Enerji Hesap 82;Enerji;689;Ankara;Bayi;Sızma testi;14600;2024-10-28;2025-02-24;Kaybedildi;Karar ertelendi;SecuMax;3;Hayır;Zeynep Arslan;zeynep.arslan@ornek-82.example
+OPP-1087;Finans Hesap 87;Finans;72;Bursa;Bayi;SOC Gelişmiş;92200;2025-11-07;2025-12-22;Karar verilmedi;Bütçe yok;Kalkan Güvenlik;2;Evet;Can Aydın;can.aydin@ornek-87.example
+OPP-1122;Enerji Hesap 122;Enerji;3862;Bursa;Bayi;SOC Gelişmiş;78100;2025-04-10;2025-07-15;Kaybedildi;Bütçe yok;;2;Hayır;Selin Koç;selin.koc@ornek-122.example
+OPP-1176;Perakende Hesap 176;Perakende;711;İstanbul;Doğrudan;Farkındalık eğitimi;7600;2025-03-21;2025-04-30;Karar verilmedi;Bütçe yok;;2;Evet;Zeynep Şahin;zeynep.sahin@ornek-176.example
+OPP-1023;Enerji Hesap 23;Enerji;562;Ankara;Splunk co-sell;SOC Standart;28200;2025-08-22;2025-10-12;Kazanıldı;;;5;Evet;Burak Şahin;burak.sahin@ornek-23.example
+OPP-1037;Finans Hesap 37;Finans;261;Bursa;Splunk co-sell;SOC Gelişmiş;60000;2025-08-02;2025-12-04;Kazanıldı;;;9;Evet;Deniz Koç;deniz.koc@ornek-37.example
+OPP-1228;Enerji Hesap 228;Enerji;1384;İstanbul;Microsoft co-sell;SOC Gelişmiş;30000;2026-03-30;;Açık;;;1;Hayır;Ali Veli;ali.veli@acik-228.example
+OPP-1059;Enerji Hesap 59;Enerji;769;Bursa;Microsoft co-sell;SOC Gelişmiş;80900;2024-06-24;2024-10-08;Kazanıldı;;;7;Evet;Can Demir;can.demir@ornek-59.example
+OPP-1035;Finans Hesap 35;Finans;472;İzmir;Splunk co-sell;SOC Gelişmiş;91600;2025-10-10;2025-12-18;Kazanıldı;;;8;Evet;Ayşe Çelik;ayse.celik@ornek-35.example
+OPP-1246;Enerji Hesap 246;Enerji;721;İstanbul;Doğrudan;Sızma testi;30000;2026-05-11;;Açık;;;4;Hayır;Ali Veli;ali.veli@acik-246.example
+OPP-1033;Üretim Hesap 33;Üretim;971;İzmir;Splunk co-sell;SOC Standart;39900;2025-06-09;2025-09-23;Kazanıldı;;;9;Evet;Selin Koç;selin.koc@ornek-33.example
+OPP-1233;Enerji Hesap 233;Enerji;2206;İstanbul;Splunk co-sell;SOC Standart;30000;2026-04-15;;Açık;;;2;Hayır;Ali Veli;ali.veli@acik-233.example
+OPP-1129;Finans Hesap 129;Finans;563;İstanbul;Bayi;SOC Gelişmiş;46800;2024-09-17;2024-12-25;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;2;Evet;Deniz Demir;deniz.demir@ornek-129.example
+OPP-1244;Perakende Hesap 244;Perakende;1231;İstanbul;Splunk co-sell;Olay müdahale;30000;2026-07-20;;Açık;;;1;Hayır;Ali Veli;ali.veli@acik-244.example
+OPP-1224;Finans Hesap 224;Finans;178;Ankara;Etkinlik;Farkındalık eğitimi;8500;2026-05-16;2026-06-17;Karar verilmedi;Karar ertelendi;Kalkan Güvenlik;3;Evet;Emre Yılmaz;emre.yilmaz@ornek-224.example
+OPP-1158;Finans Hesap 158;Finans;1119;Bursa;Doğrudan;SOC Gelişmiş;60400;2025-09-16;2025-10-18;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;1;Hayır;Ayşe Koç;ayse.koc@ornek-158.example
+OPP-1100;Finans Hesap 100;Finans;723;Ankara;Bayi;SOC Gelişmiş;60200;2026-06-08;2026-10-09;Kaybedildi;Rakip seçildi;SecuMax;4;Hayır;Zeynep Kaya;zeynep.kaya@ornek-100.example
+OPP-1091;Enerji Hesap 91;Enerji;2786;İzmir;Bayi;Olay müdahale;12600;2025-02-17;2025-05-11;Kazanıldı;;;8;Evet;Emre Aydın;emre.aydin@ornek-91.example
+OPP-1079;Finans Hesap 79;Finans;926;İstanbul;Bayi;SOC Gelişmiş;78600;2024-03-27;2024-05-30;Kazanıldı;;;8;Evet;Emre Aydın;emre.aydin@ornek-79.example
+OPP-1189;Perakende Hesap 189;Perakende;766;Ankara;Doğrudan;Sızma testi;9900;2024-01-20;2024-05-30;Kazanıldı;;;9;Evet;Ayşe Arslan;ayse.arslan@ornek-189.example
+OPP-1048;Kamu Hesap 48;Kamu;1649;Ankara;Microsoft co-sell;SOC Gelişmiş;58700;2025-04-22;2025-08-29;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;4;Hayır;Ayşe Şahin;ayse.sahin@ornek-48.example
+OPP-1231;Finans Hesap 231;Finans;995;İstanbul;Microsoft co-sell;Farkındalık eğitimi;30000;2026-04-06;;Açık;;;2;Hayır;Ali Veli;ali.veli@acik-231.example
+OPP-1250;Sağlık Hesap 250;Sağlık;501;İstanbul;Doğrudan;SOC Gelişmiş;30000;2026-04-13;;Açık;;;2;Hayır;Ali Veli;ali.veli@acik-250.example
+OPP-1135;Kamu Hesap 135;Kamu;129;İzmir;Doğrudan;SOC Gelişmiş;92000;2024-08-31;2024-12-12;Karar verilmedi;Bütçe yok;Kalkan Güvenlik;4;Hayır;Zeynep Kaya;zeynep.kaya@ornek-135.example
+OPP-1181;Finans Hesap 181;Finans;824;İzmir;Doğrudan;SOC Gelişmiş;54800;2024-05-12;2024-09-21;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;4;Hayır;Ahmet Şahin;ahmet.sahin@ornek-181.example
+OPP-1092;Üretim Hesap 92;Üretim;121;İstanbul;Bayi;SOC Standart;24500;2026-02-03;2026-03-29;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;2;Hayır;Selin Aydın;selin.aydin@ornek-92.example
+OPP-1074;Perakende Hesap 74;Perakende;816;İstanbul;Bayi;Sızma testi;17600;2026-04-07;2026-07-06;Kazanıldı;;;6;Evet;Ayşe Koç;ayse.koc@ornek-74.example
+OPP-1126;Perakende Hesap 126;Perakende;499;İzmir;Bayi;Farkındalık eğitimi;8200;2026-05-04;2026-09-16;Kaybedildi;Fiyat;Kalkan Güvenlik;5;Evet;Selin Çelik;selin.celik@ornek-126.example
+OPP-1047;Finans Hesap 47;Finans;536;Ankara;Microsoft co-sell;SOC Gelişmiş;76300;2026-06-15;2026-11-01;Kazanıldı;;;5;Evet;Mehmet Şahin;mehmet.sahin@ornek-47.example
+OPP-1031;Enerji Hesap 31;Enerji;89;Bursa;Splunk co-sell;SOC Standart;33000;2024-03-13;2024-05-19;Kaybedildi;Bütçe yok;Kalkan Güvenlik;2;Evet;Ayşe Kaya;ayse.kaya@ornek-31.example
+OPP-1116;Finans Hesap 116;Finans;2983;İzmir;Bayi;Farkındalık eğitimi;6100;2025-10-07;2026-02-15;Kazanıldı;;;6;Evet;Can Koç;can.koc@ornek-116.example
+OPP-1111;Üretim Hesap 111;Üretim;60;Ankara;Bayi;SOC Gelişmiş;49200;2026-07-14;2026-08-20;Kaybedildi;Bütçe yok;Kalkan Güvenlik;5;Hayır;Deniz Yılmaz;deniz.yilmaz@ornek-111.example
+OPP-1137;Enerji Hesap 137;Enerji;389;Bursa;Doğrudan;Olay müdahale;6500;2024-05-18;2024-08-31;Karar verilmedi;Karar ertelendi;Kalkan Güvenlik;2;Hayır;Emre Kaya;emre.kaya@ornek-137.example
+OPP-1167;Finans Hesap 167;Finans;151;Bursa;Doğrudan;Farkındalık eğitimi;6800;2025-04-08;2025-05-27;Kazanıldı;;;9;Evet;Emre Yılmaz;emre.yilmaz@ornek-167.example
+OPP-1014;Üretim Hesap 14;Üretim;662;Ankara;Splunk co-sell;SOC Gelişmiş;75400;2025-12-02;2026-04-28;Kazanıldı;;;5;Evet;Emre Demir;emre.demir@ornek-14.example
+OPP-1161;Finans Hesap 161;Finans;1769;İstanbul;Doğrudan;Farkındalık eğitimi;6100;2025-11-21;2026-03-17;Kaybedildi;Bütçe yok;;2;Evet;Burak Kaya;burak.kaya@ornek-161.example
+OPP-1132;Kamu Hesap 132;Kamu;2449;İstanbul;Bayi;SOC Gelişmiş;56900;2026-03-10;2026-04-16;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;4;Evet;Zeynep Çelik;zeynep.celik@ornek-132.example
+OPP-1069;Kamu Hesap 69;Kamu;3394;Bursa;Microsoft co-sell;Olay müdahale;7100;2026-02-06;2026-07-01;Kazanıldı;;;5;Evet;Mehmet Aydın;mehmet.aydin@ornek-69.example
+OPP-1234;Finans Hesap 234;Finans;2556;İstanbul;Microsoft co-sell;Farkındalık eğitimi;30000;2026-05-13;;Açık;;;1;Hayır;Ali Veli;ali.veli@acik-234.example
+OPP-1095;Kamu Hesap 95;Kamu;480;Bursa;Bayi;Sızma testi;18400;2025-06-21;2025-10-15;Kaybedildi;Bütçe yok;Kalkan Güvenlik;2;Evet;Ahmet Demir;ahmet.demir@ornek-95.example
+OPP-1039;Enerji Hesap 39;Enerji;108;Bursa;Splunk co-sell;SOC Standart;33200;2024-08-19;2025-01-21;Kazanıldı;;;5;Evet;Can Kaya;can.kaya@ornek-39.example
+OPP-1056;Finans Hesap 56;Finans;969;İstanbul;Microsoft co-sell;Farkındalık eğitimi;5200;2024-04-03;2024-05-25;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;5;Evet;Elif Aydın;elif.aydin@ornek-56.example
+OPP-1024;Enerji Hesap 24;Enerji;3217;İzmir;Splunk co-sell;SOC Gelişmiş;44200;2026-03-23;2026-05-15;Kazanıldı;;;8;Evet;Selin Koç;selin.koc@ornek-24.example
+OPP-1124;Finans Hesap 124;Finans;321;İstanbul;Bayi;SOC Gelişmiş;91100;2025-05-22;2025-06-22;Kaybedildi;Kapsam uymadı;;2;Hayır;Mehmet Demir;mehmet.demir@ornek-124.example
+OPP-1136;Finans Hesap 136;Finans;152;İzmir;Doğrudan;SOC Standart;29400;2026-01-23;2026-04-10;Karar verilmedi;Rakip seçildi;;1;Hayır;Burak Koç;burak.koc@ornek-136.example
+OPP-1172;Kamu Hesap 172;Kamu;1345;İzmir;Doğrudan;SOC Gelişmiş;47800;2024-02-21;2024-04-15;Kaybedildi;Fiyat;Kalkan Güvenlik;4;Evet;Emre Şahin;emre.sahin@ornek-172.example
+OPP-1081;Perakende Hesap 81;Perakende;2175;İstanbul;Bayi;SOC Standart;40400;2025-07-31;2025-11-14;Karar verilmedi;Bütçe yok;SecuMax;4;Evet;Deniz Koç;deniz.koc@ornek-81.example
+OPP-1147;Enerji Hesap 147;Enerji;94;Ankara;Doğrudan;SOC Standart;39500;2026-01-03;2026-03-02;Kaybedildi;Karar ertelendi;SecuMax;1;Hayır;Burak Arslan;burak.arslan@ornek-147.example
+OPP-1245;Perakende Hesap 245;Perakende;1310;İstanbul;Bayi;SOC Gelişmiş;30000;2026-08-05;;Açık;;;4;Hayır;Ali Veli;ali.veli@acik-245.example
+OPP-1236;Finans Hesap 236;Finans;930;İstanbul;Microsoft co-sell;Farkındalık eğitimi;30000;2026-03-11;;Açık;;;3;Hayır;Ali Veli;ali.veli@acik-236.example
+OPP-1177;Finans Hesap 177;Finans;297;Bursa;Doğrudan;Olay müdahale;6500;2024-07-19;2024-10-03;Kaybedildi;Fiyat;SecuMax;1;Hayır;Ahmet Koç;ahmet.koc@ornek-177.example
+OPP-1011;Üretim Hesap 11;Üretim;497;Bursa;Splunk co-sell;SOC Standart;28800;2026-03-20;2026-07-18;Karar verilmedi;Rakip seçildi;Kalkan Güvenlik;2;Hayır;Ahmet Kaya;ahmet.kaya@ornek-11.example
+OPP-1093;Perakende Hesap 93;Perakende;134;İstanbul;Bayi;Sızma testi;10600;2026-07-06;2026-11-02;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;4;Hayır;Elif Koç;elif.koc@ornek-93.example
+OPP-1078;Finans Hesap 78;Finans;953;Bursa;Bayi;SOC Gelişmiş;44500;2024-01-18;2024-03-24;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;3;Hayır;Ayşe Arslan;ayse.arslan@ornek-78.example
+OPP-1054;Finans Hesap 54;Finans;742;İzmir;Microsoft co-sell;SOC Standart;22700;2024-02-11;2024-05-23;Kazanıldı;;;5;Evet;Emre Arslan;emre.arslan@ornek-54.example
+OPP-1055;Üretim Hesap 55;Üretim;561;İstanbul;Microsoft co-sell;SOC Gelişmiş;47200;2024-05-12;2024-08-12;Kaybedildi;Fiyat;Kalkan Güvenlik;2;Evet;Burak Koç;burak.koc@ornek-55.example
+OPP-1153;Enerji Hesap 153;Enerji;928;İstanbul;Doğrudan;SOC Gelişmiş;61500;2025-04-05;2025-05-22;Kaybedildi;Bütçe yok;Kalkan Güvenlik;4;Hayır;Emre Koç;emre.koc@ornek-153.example
+OPP-1094;Enerji Hesap 94;Enerji;322;İstanbul;Bayi;SOC Standart;26700;2024-12-06;2025-04-23;Kazanıldı;;;5;Evet;Can Çelik;can.celik@ornek-94.example
+OPP-1010;Üretim Hesap 10;Üretim;110;Bursa;Splunk co-sell;SOC Standart;19700;2024-10-08;2025-01-21;Kaybedildi;Karar ertelendi;SecuMax;5;Hayır;Emre Şahin;emre.sahin@ornek-10.example
+OPP-1049;Enerji Hesap 49;Enerji;562;İzmir;Microsoft co-sell;SOC Standart;39700;2024-08-03;2024-11-28;Kazanıldı;;;7;Evet;Ahmet Demir;ahmet.demir@ornek-49.example
+OPP-1192;Kamu Hesap 192;Kamu;160;İstanbul;Doğrudan;Farkındalık eğitimi;6000;2026-05-06;2026-06-29;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;3;Hayır;Deniz Arslan;deniz.arslan@ornek-192.example
+OPP-1151;Lojistik Hesap 151;Lojistik;910;İzmir;Doğrudan;SOC Standart;39200;2025-04-03;2025-06-24;Kazanıldı;;;6;Evet;Emre Şahin;emre.sahin@ornek-151.example
+OPP-1005;Sağlık Hesap 5;Sağlık;126;Ankara;Splunk co-sell;Farkındalık eğitimi;6700;2026-03-02;2026-04-07;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;1;Hayır;Mehmet Aydın;mehmet.aydin@ornek-5.example
+OPP-1223;Enerji Hesap 223;Enerji;3010;İstanbul;Etkinlik;SOC Standart;27900;2026-04-24;2026-08-18;Kaybedildi;Kapsam uymadı;SecuMax;2;Hayır;Elif Aydın;elif.aydin@ornek-223.example
+OPP-1219;Enerji Hesap 219;Enerji;3964;İstanbul;Etkinlik;SOC Standart;25800;2025-05-23;2025-10-14;Kazanıldı;;;8;Evet;Ayşe Arslan;ayse.arslan@ornek-219.example
+OPP-1159;Sağlık Hesap 159;Sağlık;2839;İzmir;Doğrudan;SOC Standart;36900;2024-09-10;2024-12-02;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;1;Evet;Ahmet Şahin;ahmet.sahin@ornek-159.example
+OPP-1022;Üretim Hesap 22;Üretim;986;İstanbul;Splunk co-sell;Farkındalık eğitimi;5100;2024-01-28;2024-05-11;Kazanıldı;;;4;Evet;Ayşe Demir;ayse.demir@ornek-22.example
+OPP-1193;Finans Hesap 193;Finans;633;İzmir;Doğrudan;Olay müdahale;13300;2024-02-18;2024-05-26;Kazanıldı;;;5;Evet;Elif Aydın;elif.aydin@ornek-193.example
+OPP-1213;Enerji Hesap 213;Enerji;2956;İzmir;Etkinlik;SOC Standart;36400;2026-06-07;2026-09-08;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;1;Evet;Ayşe Koç;ayse.koc@ornek-213.example
+OPP-1120;Enerji Hesap 120;Enerji;1051;İzmir;Bayi;Farkındalık eğitimi;6200;2024-04-06;2024-07-30;Kazanıldı;;;8;Evet;Mehmet Çelik;mehmet.celik@ornek-120.example
+OPP-1009;Sağlık Hesap 9;Sağlık;106;İstanbul;Splunk co-sell;SOC Gelişmiş;85900;2026-07-20;2026-10-11;Kaybedildi;Fiyat;Kalkan Güvenlik;2;Evet;Ahmet Aydın;ahmet.aydin@ornek-9.example
+OPP-1004;Üretim Hesap 4;Üretim;154;Bursa;Splunk co-sell;SOC Standart;22200;2025-08-29;2025-12-12;Kazanıldı;;;8;Evet;Deniz Aydın;deniz.aydin@ornek-4.example
+OPP-1119;Finans Hesap 119;Finans;3525;İstanbul;Bayi;Sızma testi;15600;2024-01-14;2024-02-21;Kazanıldı;;;7;Evet;Burak Yılmaz;burak.yilmaz@ornek-119.example
+OPP-1200;Finans Hesap 200;Finans;600;İstanbul;Doğrudan;Olay müdahale;6600;2024-09-23;2024-12-27;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;2;Evet;Ayşe Şahin;ayse.sahin@ornek-200.example
+OPP-1227;Finans Hesap 227;Finans;1476;İstanbul;Bayi;Sızma testi;30000;2026-04-08;;Açık;;;2;Hayır;Ali Veli;ali.veli@acik-227.example
+OPP-1021;Üretim Hesap 21;Üretim;322;İzmir;Splunk co-sell;SOC Gelişmiş;83900;2025-12-05;2026-04-22;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;1;Hayır;Can Arslan;can.arslan@ornek-21.example
+OPP-1226;Kamu Hesap 226;Kamu;1438;İstanbul;Doğrudan;Sızma testi;30000;2026-03-01;;Açık;;;3;Hayır;Ali Veli;ali.veli@acik-226.example
+OPP-1084;Finans Hesap 84;Finans;462;İzmir;Bayi;Sızma testi;15000;2024-04-30;2024-09-02;Kaybedildi;Rakip seçildi;SecuMax;3;Hayır;Mehmet Şahin;mehmet.sahin@ornek-84.example
+OPP-1106;Üretim Hesap 106;Üretim;382;İstanbul;Bayi;Farkındalık eğitimi;6500;2025-03-30;2025-07-21;Karar verilmedi;Karar ertelendi;Kalkan Güvenlik;2;Hayır;Emre Demir;emre.demir@ornek-106.example
+OPP-1063;Enerji Hesap 63;Enerji;351;İstanbul;Microsoft co-sell;Farkındalık eğitimi;6000;2025-09-22;2025-12-03;Kazanıldı;;;9;Evet;Ahmet Aydın;ahmet.aydin@ornek-63.example
+OPP-1046;Sağlık Hesap 46;Sağlık;426;İstanbul;Microsoft co-sell;SOC Standart;39800;2024-04-11;2024-06-29;Kaybedildi;Fiyat;Kalkan Güvenlik;2;Hayır;Ahmet Yılmaz;ahmet.yilmaz@ornek-46.example
+OPP-1118;Finans Hesap 118;Finans;164;Bursa;Bayi;Farkındalık eğitimi;5400;2025-06-27;2025-08-08;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;4;Evet;Deniz Aydın;deniz.aydin@ornek-118.example
+OPP-1127;Enerji Hesap 127;Enerji;132;Ankara;Bayi;Sızma testi;14000;2024-09-07;2024-10-20;Kazanıldı;;;4;Evet;Can Yılmaz;can.yilmaz@ornek-127.example
+OPP-1179;Finans Hesap 179;Finans;1524;Ankara;Doğrudan;SOC Gelişmiş;75700;2024-05-24;2024-07-15;Kaybedildi;Karar ertelendi;SecuMax;1;Evet;Ahmet Şahin;ahmet.sahin@ornek-179.example
+OPP-1197;Sağlık Hesap 197;Sağlık;2190;Bursa;Doğrudan;Farkındalık eğitimi;7700;2025-11-25;2026-02-05;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;4;Evet;Elif Kaya;elif.kaya@ornek-197.example
+OPP-1107;Kamu Hesap 107;Kamu;163;Ankara;Bayi;SOC Gelişmiş;51700;2024-12-26;2025-03-07;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;2;Hayır;Deniz Arslan;deniz.arslan@ornek-107.example
+OPP-1016;Enerji Hesap 16;Enerji;480;İzmir;Splunk co-sell;SOC Standart;27000;2024-04-12;2024-09-06;Kazanıldı;;;8;Evet;Mehmet Yılmaz;mehmet.yilmaz@ornek-16.example
+OPP-1110;Finans Hesap 110;Finans;115;İzmir;Bayi;SOC Gelişmiş;52200;2025-10-11;2026-03-14;Kazanıldı;;;4;Evet;Mehmet Kaya;mehmet.kaya@ornek-110.example
+OPP-1198;Üretim Hesap 198;Üretim;671;Ankara;Doğrudan;SOC Standart;40200;2026-01-01;2026-02-23;Kazanıldı;;;9;Evet;Selin Yılmaz;selin.yilmaz@ornek-198.example
+OPP-1114;Enerji Hesap 114;Enerji;640;Ankara;Bayi;SOC Standart;25300;2026-07-15;2026-11-20;Kaybedildi;Fiyat;;4;Evet;Selin Kaya;selin.kaya@ornek-114.example
+OPP-1188;Finans Hesap 188;Finans;664;İstanbul;Doğrudan;SOC Gelişmiş;77100;2024-12-10;2025-03-03;Kazanıldı;;;9;Evet;Ahmet Yılmaz;ahmet.yilmaz@ornek-188.example
+OPP-1238;Üretim Hesap 238;Üretim;2385;İstanbul;Etkinlik;SOC Gelişmiş;30000;2026-09-16;;Açık;;;3;Hayır;Ali Veli;ali.veli@acik-238.example
+OPP-1196;Finans Hesap 196;Finans;392;Ankara;Doğrudan;SOC Gelişmiş;87000;2024-02-13;2024-05-03;Kaybedildi;Kapsam uymadı;;5;Hayır;Burak Yılmaz;burak.yilmaz@ornek-196.example
+OPP-1149;Enerji Hesap 149;Enerji;2278;İzmir;Doğrudan;SOC Standart;36800;2025-01-15;2025-06-22;Kazanıldı;;;9;Evet;Mehmet Şahin;mehmet.sahin@ornek-149.example
+OPP-1150;Finans Hesap 150;Finans;436;İzmir;Doğrudan;SOC Gelişmiş;72600;2024-12-24;2025-02-14;Kaybedildi;Kapsam uymadı;;2;Evet;Zeynep Yılmaz;zeynep.yilmaz@ornek-150.example
+OPP-1008;Üretim Hesap 8;Üretim;3036;Bursa;Splunk co-sell;Olay müdahale;8600;2026-07-25;2026-09-02;Kazanıldı;;;4;Evet;Selin Çelik;selin.celik@ornek-8.example
+OPP-1216;Finans Hesap 216;Finans;404;İstanbul;Etkinlik;SOC Standart;33500;2026-07-22;2026-09-10;Kaybedildi;Fiyat;Kalkan Güvenlik;4;Evet;Can Koç;can.koc@ornek-216.example
+OPP-1235;Üretim Hesap 235;Üretim;1932;İstanbul;Microsoft co-sell;SOC Gelişmiş;30000;2026-05-05;;Açık;;;3;Hayır;Ali Veli;ali.veli@acik-235.example
+OPP-1045;Enerji Hesap 45;Enerji;235;Bursa;Microsoft co-sell;SOC Standart;27600;2024-07-09;2024-08-15;Kaybedildi;Fiyat;SecuMax;4;Evet;Mehmet Koç;mehmet.koc@ornek-45.example
+OPP-1052;Enerji Hesap 52;Enerji;1430;İzmir;Microsoft co-sell;SOC Gelişmiş;91600;2025-07-08;2025-11-30;Kazanıldı;;;9;Evet;Ayşe Kaya;ayse.kaya@ornek-52.example
+OPP-1051;Üretim Hesap 51;Üretim;80;İstanbul;Microsoft co-sell;SOC Gelişmiş;69600;2024-11-06;2024-11-30;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;4;Hayır;Deniz Aydın;deniz.aydin@ornek-51.example
+OPP-1154;Finans Hesap 154;Finans;898;Ankara;Doğrudan;SOC Gelişmiş;60300;2026-06-07;2026-09-19;Kaybedildi;Rakip seçildi;;5;Hayır;Selin Arslan;selin.arslan@ornek-154.example
+OPP-1066;Üretim Hesap 66;Üretim;331;İzmir;Microsoft co-sell;SOC Standart;31800;2025-02-15;2025-04-02;Kaybedildi;Bütçe yok;Kalkan Güvenlik;4;Hayır;Zeynep Demir;zeynep.demir@ornek-66.example
+OPP-1109;Kamu Hesap 109;Kamu;274;İstanbul;Bayi;Sızma testi;10600;2026-06-06;2026-07-30;Kaybedildi;Fiyat;Kalkan Güvenlik;3;Hayır;Emre Yılmaz;emre.yilmaz@ornek-109.example
+OPP-1073;Finans Hesap 73;Finans;1192;İzmir;Bayi;SOC Gelişmiş;70400;2025-10-24;2025-12-06;Kazanıldı;;;5;Evet;Burak Kaya;burak.kaya@ornek-73.example
+OPP-1078;Finans Hesap 78;Finans;953;Bursa;Bayi;SOC Gelişmiş;44500;2024-01-18;2024-03-24;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;3;Hayır;Ayşe Arslan;ayse.arslan@ornek-78.example
+OPP-1096;Perakende Hesap 96;Perakende;154;İstanbul;Bayi;SOC Gelişmiş;78900;2024-01-08;2024-02-05;Kaybedildi;Fiyat;Kalkan Güvenlik;3;Hayır;Selin Yılmaz;selin.yilmaz@ornek-96.example
+OPP-1155;Finans Hesap 155;Finans;180;İzmir;Doğrudan;SOC Standart;24700;2025-07-11;2025-09-18;Karar verilmedi;Bütçe yok;;4;Evet;Mehmet Aydın;mehmet.aydin@ornek-155.example
+OPP-1108;Finans Hesap 108;Finans;502;İstanbul;Bayi;Farkındalık eğitimi;5900;2024-02-11;2024-03-10;Kaybedildi;Fiyat;Kalkan Güvenlik;1;Hayır;Zeynep Aydın;zeynep.aydin@ornek-108.example
+OPP-1184;Sağlık Hesap 184;Sağlık;471;Ankara;Doğrudan;SOC Gelişmiş;46800;2025-10-09;2026-02-26;Kaybedildi;Kapsam uymadı;SecuMax;3;Evet;Can Yılmaz;can.yilmaz@ornek-184.example
+OPP-1237;Lojistik Hesap 237;Lojistik;1491;İstanbul;Splunk co-sell;Farkındalık eğitimi;30000;2026-05-27;;Açık;;;3;Hayır;Ali Veli;ali.veli@acik-237.example
+OPP-1195;Enerji Hesap 195;Enerji;400;Bursa;Doğrudan;SOC Gelişmiş;79900;2024-01-25;2024-04-15;Kazanıldı;;;8;Evet;Ayşe Arslan;ayse.arslan@ornek-195.example
+OPP-1248;Enerji Hesap 248;Enerji;1955;İstanbul;Doğrudan;SOC Gelişmiş;30000;2026-09-09;;Açık;;;3;Hayır;Ali Veli;ali.veli@acik-248.example
+OPP-1146;Sağlık Hesap 146;Sağlık;191;Bursa;Doğrudan;Sızma testi;13000;2025-12-20;2026-03-28;Karar verilmedi;Bütçe yok;Kalkan Güvenlik;3;Evet;Burak Demir;burak.demir@ornek-146.example
+OPP-1217;Perakende Hesap 217;Perakende;980;Ankara;Etkinlik;SOC Standart;40900;2025-04-28;2025-06-21;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;5;Evet;Ahmet Koç;ahmet.koc@ornek-217.example
+OPP-1044;Finans Hesap 44;Finans;726;Ankara;Microsoft co-sell;Sızma testi;19400;2026-01-10;2026-04-02;Kaybedildi;Karar ertelendi;SecuMax;3;Hayır;Mehmet Demir;mehmet.demir@ornek-44.example
+OPP-1007;Üretim Hesap 7;Üretim;475;İzmir;Splunk co-sell;SOC Standart;31300;2025-09-10;2026-02-14;Kazanıldı;;;7;Evet;Elif Şahin;elif.sahin@ornek-7.example
+OPP-1170;Lojistik Hesap 170;Lojistik;545;Ankara;Doğrudan;Sızma testi;16400;2025-09-11;2025-12-25;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;4;Evet;Mehmet Çelik;mehmet.celik@ornek-170.example
+OPP-1144;Perakende Hesap 144;Perakende;341;Ankara;Doğrudan;Farkındalık eğitimi;7900;2024-10-10;2024-12-16;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;5;Hayır;Ayşe Şahin;ayse.sahin@ornek-144.example
+OPP-1207;Finans Hesap 207;Finans;640;İstanbul;Doğrudan;SOC Standart;34800;2026-05-19;2026-09-21;Kazanıldı;;;8;Evet;Ayşe Demir;ayse.demir@ornek-207.example
+OPP-1171;Finans Hesap 171;Finans;2851;İstanbul;Doğrudan;Olay müdahale;10200;2026-02-04;2026-03-29;Kaybedildi;Rakip seçildi;SecuMax;3;Hayır;Mehmet Arslan;mehmet.arslan@ornek-171.example
+OPP-1230;Perakende Hesap 230;Perakende;1771;İstanbul;Bayi;Sızma testi;30000;2026-05-21;;Açık;;;3;Hayır;Ali Veli;ali.veli@acik-230.example
+OPP-1060;Enerji Hesap 60;Enerji;276;Bursa;Microsoft co-sell;Sızma testi;13400;2025-05-07;2025-09-15;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;4;Hayır;Burak Kaya;burak.kaya@ornek-60.example
+OPP-1222;Finans Hesap 222;Finans;662;Bursa;Etkinlik;SOC Gelişmiş;53800;2024-06-28;2024-09-24;Karar verilmedi;Rakip seçildi;Kalkan Güvenlik;2;Evet;Selin Demir;selin.demir@ornek-222.example
+OPP-1174;Finans Hesap 174;Finans;238;Bursa;Doğrudan;Sızma testi;19000;2026-06-14;2026-10-16;Kazanıldı;;;9;Evet;Selin Arslan;selin.arslan@ornek-174.example
+OPP-1166;Finans Hesap 166;Finans;724;Ankara;Doğrudan;SOC Gelişmiş;80400;2024-02-08;2024-05-17;Karar verilmedi;Karar ertelendi;;4;Hayır;Deniz Koç;deniz.koc@ornek-166.example
+OPP-1252;Kamu Hesap 252;Kamu;1481;İstanbul;Etkinlik;Sızma testi;30000;2026-09-09;;Açık;;;4;Hayır;Ali Veli;ali.veli@acik-252.example
+OPP-1186;Enerji Hesap 186;Enerji;134;İstanbul;Doğrudan;SOC Gelişmiş;87300;2024-01-31;2024-04-04;Kaybedildi;Fiyat;Kalkan Güvenlik;1;Evet;Elif Demir;elif.demir@ornek-186.example
+OPP-1123;Enerji Hesap 123;Enerji;149;İstanbul;Bayi;Sızma testi;17700;2024-08-16;2024-09-26;Kaybedildi;Kapsam uymadı;SecuMax;5;Evet;Mehmet Aydın;mehmet.aydin@ornek-123.example
+OPP-1072;Enerji Hesap 72;Enerji;120;İstanbul;Microsoft co-sell;Sızma testi;11300;2025-07-24;2025-11-22;Karar verilmedi;Karar ertelendi;Kalkan Güvenlik;1;Hayır;Selin Aydın;selin.aydin@ornek-72.example
+OPP-1199;Finans Hesap 199;Finans;3458;Bursa;Doğrudan;SOC Gelişmiş;66900;2025-06-22;2025-08-31;Kaybedildi;Kapsam uymadı;SecuMax;4;Hayır;Can Demir;can.demir@ornek-199.example
+OPP-1130;Finans Hesap 130;Finans;955;İzmir;Bayi;Sızma testi;11800;2024-12-12;2025-02-01;Karar verilmedi;Rakip seçildi;Kalkan Güvenlik;4;Hayır;Deniz Aydın;deniz.aydin@ornek-130.example
+OPP-1210;Perakende Hesap 210;Perakende;476;İzmir;Etkinlik;SOC Standart;36100;2026-06-26;2026-09-04;Kazanıldı;;;9;Evet;Ayşe Çelik;ayse.celik@ornek-210.example
+OPP-1175;Finans Hesap 175;Finans;196;İzmir;Doğrudan;SOC Gelişmiş;53300;2024-01-21;2024-04-14;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;1;Hayır;Burak Arslan;burak.arslan@ornek-175.example
+OPP-1083;Üretim Hesap 83;Üretim;1791;İzmir;Bayi;Farkındalık eğitimi;8300;2025-01-10;2025-04-05;Kazanıldı;;;4;Evet;Elif Kaya;elif.kaya@ornek-83.example
+OPP-1090;Finans Hesap 90;Finans;113;İzmir;Bayi;SOC Standart;27500;2026-02-03;2026-07-12;Kazanıldı;;;7;Evet;Mehmet Şahin;mehmet.sahin@ornek-90.example
+OPP-1097;Finans Hesap 97;Finans;654;Bursa;Bayi;Farkındalık eğitimi;4400;2025-09-07;2025-10-16;Kaybedildi;Fiyat;;4;Evet;Emre Aydın;emre.aydin@ornek-97.example
+OPP-1032;Finans Hesap 32;Finans;2424;Bursa;Splunk co-sell;Olay müdahale;11200;2024-05-10;2024-08-09;Kaybedildi;Bütçe yok;Kalkan Güvenlik;4;Hayır;Ayşe Kaya;ayse.kaya@ornek-32.example
+OPP-1068;Üretim Hesap 68;Üretim;844;Bursa;Microsoft co-sell;Olay müdahale;8800;2026-05-08;2026-08-14;Kaybedildi;Fiyat;Kalkan Güvenlik;4;Hayır;Emre Koç;emre.koc@ornek-68.example
+OPP-1148;Finans Hesap 148;Finans;75;Ankara;Doğrudan;Sızma testi;13800;2025-01-11;2025-02-18;Kaybedildi;Fiyat;;5;Evet;Elif Kaya;elif.kaya@ornek-148.example
+OPP-1169;Enerji Hesap 169;Enerji;747;Bursa;Doğrudan;SOC Standart;20600;2024-04-30;2024-08-31;Kazanıldı;;;7;Evet;Ahmet Aydın;ahmet.aydin@ornek-169.example
+OPP-1113;Finans Hesap 113;Finans;930;İzmir;Bayi;Olay müdahale;10000;2024-07-01;2024-09-10;Kazanıldı;;;6;Evet;Can Demir;can.demir@ornek-113.example
+OPP-1128;Sağlık Hesap 128;Sağlık;273;İzmir;Bayi;SOC Standart;40200;2026-03-15;2026-07-02;Karar verilmedi;Fiyat;;1;Evet;Can Çelik;can.celik@ornek-128.example
+OPP-1006;Üretim Hesap 6;Üretim;2871;Bursa;Splunk co-sell;SOC Standart;34600;2025-07-19;2025-09-24;Kazanıldı;;;6;Evet;Emre Aydın;emre.aydin@ornek-6.example
+OPP-1041;Finans Hesap 41;Finans;700;İzmir;Splunk co-sell;SOC Gelişmiş;83500;2025-05-23;2025-07-14;Kazanıldı;;;6;Evet;Selin Şahin;selin.sahin@ornek-41.example
+OPP-1215;Enerji Hesap 215;Enerji;2335;Bursa;Etkinlik;Sızma testi;10700;2025-07-20;2025-09-17;Karar verilmedi;Bütçe yok;Kalkan Güvenlik;3;Evet;Zeynep Demir;zeynep.demir@ornek-215.example
+OPP-1194;Üretim Hesap 194;Üretim;813;İzmir;Doğrudan;SOC Standart;32500;2024-08-14;2024-10-25;Kazanıldı;;;6;Evet;Mehmet Aydın;mehmet.aydin@ornek-194.example
+OPP-1020;Enerji Hesap 20;Enerji;325;Ankara;Splunk co-sell;Sızma testi;17800;2025-04-18;2025-08-08;Kazanıldı;;;4;Evet;Burak Arslan;burak.arslan@ornek-20.example
+OPP-1103;Enerji Hesap 103;Enerji;666;İstanbul;Bayi;Farkındalık eğitimi;9000;2024-08-24;2025-01-10;Kazanıldı;;;7;Evet;Mehmet Demir;mehmet.demir@ornek-103.example
+OPP-1202;Finans Hesap 202;Finans;832;İstanbul;Doğrudan;Sızma testi;11000;2025-01-28;2025-05-22;Kazanıldı;;;8;Evet;Elif Kaya;elif.kaya@ornek-202.example
+OPP-1205;Kamu Hesap 205;Kamu;3282;İstanbul;Doğrudan;SOC Standart;28100;2025-11-27;2026-03-30;Kaybedildi;Kapsam uymadı;;4;Hayır;Ahmet Aydın;ahmet.aydin@ornek-205.example
+OPP-1139;Finans Hesap 139;Finans;1782;İstanbul;Doğrudan;SOC Standart;23800;2025-07-14;2025-10-11;Kaybedildi;Bütçe yok;;4;Hayır;Emre Aydın;emre.aydin@ornek-139.example
+OPP-1212;Finans Hesap 212;Finans;359;İstanbul;Etkinlik;SOC Standart;30500;2024-02-17;2024-04-26;Kazanıldı;;;8;Evet;Ahmet Kaya;ahmet.kaya@ornek-212.example
+OPP-1101;Enerji Hesap 101;Enerji;75;Bursa;Bayi;SOC Gelişmiş;83700;2024-05-12;2024-07-18;Kaybedildi;Bütçe yok;Kalkan Güvenlik;5;Hayır;Ahmet Koç;ahmet.koc@ornek-101.example
+OPP-1163;Kamu Hesap 163;Kamu;678;Bursa;Doğrudan;Sızma testi;10700;2025-11-16;2025-12-31;Karar verilmedi;Karar ertelendi;;2;Evet;Ayşe Demir;ayse.demir@ornek-163.example
+OPP-1117;Üretim Hesap 117;Üretim;71;Bursa;Bayi;Farkındalık eğitimi;8200;2025-07-13;2025-09-02;Kaybedildi;Fiyat;Kalkan Güvenlik;4;Hayır;Elif Koç;elif.koc@ornek-117.example
+OPP-1143;Finans Hesap 143;Finans;3106;İzmir;Doğrudan;Sızma testi;18600;2025-02-25;2025-06-01;Kazanıldı;;;6;Evet;Selin Kaya;selin.kaya@ornek-143.example
+OPP-1104;Perakende Hesap 104;Perakende;215;İstanbul;Bayi;SOC Gelişmiş;58000;2024-11-20;2024-12-29;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;4;Evet;Ahmet Arslan;ahmet.arslan@ornek-104.example
+OPP-1185;Kamu Hesap 185;Kamu;853;Ankara;Doğrudan;SOC Gelişmiş;43600;2024-03-13;2024-07-20;Kaybedildi;Bütçe yok;Kalkan Güvenlik;1;Evet;Emre Çelik;emre.celik@ornek-185.example
+OPP-1182;Finans Hesap 182;Finans;826;İstanbul;Doğrudan;SOC Standart;22800;2025-09-11;2026-02-02;Kazanıldı;;;4;Evet;Ayşe Kaya;ayse.kaya@ornek-182.example
+OPP-1050;Finans Hesap 50;Finans;2952;İzmir;Microsoft co-sell;SOC Gelişmiş;82700;2026-05-17;2026-07-21;Kaybedildi;Bütçe yok;Kalkan Güvenlik;5;Evet;Burak Yılmaz;burak.yilmaz@ornek-50.example
+OPP-1064;Enerji Hesap 64;Enerji;269;Bursa;Microsoft co-sell;Farkındalık eğitimi;5600;2025-04-06;2025-08-12;Kazanıldı;;;7;Evet;Deniz Koç;deniz.koc@ornek-64.example
+OPP-1187;Enerji Hesap 187;Enerji;609;Ankara;Doğrudan;SOC Gelişmiş;66200;2024-08-01;2024-10-14;Kazanıldı;;;6;Evet;Ayşe Arslan;ayse.arslan@ornek-187.example
+OPP-1165;Finans Hesap 165;Finans;653;İzmir;Doğrudan;SOC Standart;30400;2025-11-10;2026-01-23;Kaybedildi;Karar ertelendi;SecuMax;4;Hayır;Ayşe Koç;ayse.koc@ornek-165.example
+OPP-1099;Kamu Hesap 99;Kamu;1682;Ankara;Bayi;SOC Standart;27200;2025-04-05;2025-05-06;Karar verilmedi;Kapsam uymadı;SecuMax;3;Evet;Ahmet Kaya;ahmet.kaya@ornek-99.example
+OPP-1208;Perakende Hesap 208;Perakende;128;İzmir;Doğrudan;Sızma testi;19900;2024-04-24;2024-05-17;Kaybedildi;Fiyat;Kalkan Güvenlik;3;Hayır;Elif Kaya;elif.kaya@ornek-208.example
+OPP-1168;Üretim Hesap 168;Üretim;819;Bursa;Doğrudan;Olay müdahale;13400;2024-11-13;2024-12-30;Kaybedildi;Rakip seçildi;;3;Evet;Mehmet Kaya;mehmet.kaya@ornek-168.example
+OPP-1229;Finans Hesap 229;Finans;806;İstanbul;Etkinlik;Sızma testi;30000;2026-04-24;;Açık;;;1;Hayır;Ali Veli;ali.veli@acik-229.example
+OPP-1133;Kamu Hesap 133;Kamu;2520;Ankara;Bayi;SOC Gelişmiş;64000;2024-01-31;2024-04-12;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;4;Hayır;Can Şahin;can.sahin@ornek-133.example
+OPP-1121;Enerji Hesap 121;Enerji;1209;Ankara;Bayi;SOC Gelişmiş;46500;2026-04-17;2026-05-26;Kaybedildi;Bütçe yok;Kalkan Güvenlik;4;Hayır;Burak Çelik;burak.celik@ornek-121.example
+OPP-1190;Finans Hesap 190;Finans;213;Ankara;Doğrudan;SOC Gelişmiş;79900;2024-05-13;2024-09-06;Kaybedildi;Bütçe yok;Kalkan Güvenlik;5;Hayır;Can Arslan;can.arslan@ornek-190.example
+OPP-1019;Üretim Hesap 19;Üretim;522;İstanbul;Splunk co-sell;Olay müdahale;12800;2024-01-22;2024-04-18;Kazanıldı;;;6;Evet;Burak Yılmaz;burak.yilmaz@ornek-19.example
+OPP-1015;Üretim Hesap 15;Üretim;2742;Bursa;Splunk co-sell;SOC Gelişmiş;66400;2025-02-03;2025-04-03;Kaybedildi;Rakip seçildi;;4;Evet;Emre Aydın;emre.aydin@ornek-15.example
+OPP-1089;Üretim Hesap 89;Üretim;197;Ankara;Bayi;SOC Gelişmiş;50600;2025-12-06;2026-01-01;Kaybedildi;Bütçe yok;Kalkan Güvenlik;4;Evet;Can Kaya;can.kaya@ornek-89.example
+OPP-1164;Kamu Hesap 164;Kamu;2321;Bursa;Doğrudan;SOC Gelişmiş;64000;2025-04-02;2025-05-31;Kaybedildi;Fiyat;SecuMax;1;Evet;Ahmet Demir;ahmet.demir@ornek-164.example
+OPP-1221;Finans Hesap 221;Finans;403;İzmir;Etkinlik;Sızma testi;19200;2025-12-27;2026-03-27;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;3;Hayır;Can Yılmaz;can.yilmaz@ornek-221.example
+OPP-1062;Finans Hesap 62;Finans;104;İstanbul;Microsoft co-sell;Farkındalık eğitimi;7100;2025-05-04;2025-09-12;Kazanıldı;;;8;Evet;Selin Kaya;selin.kaya@ornek-62.example
+OPP-1034;Enerji Hesap 34;Enerji;905;Bursa;Splunk co-sell;SOC Standart;23100;2026-04-09;2026-07-28;Kazanıldı;;;9;Evet;Deniz Demir;deniz.demir@ornek-34.example
+OPP-1141;Finans Hesap 141;Finans;548;İstanbul;Doğrudan;SOC Standart;41900;2025-05-08;2025-09-09;Kaybedildi;Bütçe yok;Kalkan Güvenlik;3;Hayır;Deniz Kaya;deniz.kaya@ornek-141.example
+OPP-1080;Kamu Hesap 80;Kamu;197;Bursa;Bayi;SOC Gelişmiş;92900;2024-04-27;2024-09-05;Kaybedildi;Fiyat;Kalkan Güvenlik;1;Hayır;Ahmet Demir;ahmet.demir@ornek-80.example
+OPP-1028;Üretim Hesap 28;Üretim;3876;İzmir;Splunk co-sell;SOC Standart;36000;2025-10-23;2025-12-04;Kaybedildi;Fiyat;Kalkan Güvenlik;2;Hayır;Emre Şahin;emre.sahin@ornek-28.example
+OPP-1214;Perakende Hesap 214;Perakende;3482;İstanbul;Etkinlik;Farkındalık eğitimi;5500;2026-01-04;2026-01-27;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;5;Hayır;Deniz Arslan;deniz.arslan@ornek-214.example
+OPP-1191;Finans Hesap 191;Finans;122;İzmir;Doğrudan;Sızma testi;14600;2024-02-08;2024-02-28;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;3;Evet;Emre Koç;emre.koc@ornek-191.example
+OPP-1145;Kamu Hesap 145;Kamu;457;İstanbul;Doğrudan;SOC Gelişmiş;51300;2025-08-15;2025-12-12;Kaybedildi;Bütçe yok;SecuMax;2;Hayır;Zeynep Arslan;zeynep.arslan@ornek-145.example
+OPP-1240;Lojistik Hesap 240;Lojistik;1420;İstanbul;Etkinlik;SOC Gelişmiş;30000;2026-07-09;;Açık;;;1;Hayır;Ali Veli;ali.veli@acik-240.example
+OPP-1025;Perakende Hesap 25;Perakende;841;İstanbul;Splunk co-sell;Farkındalık eğitimi;6700;2025-11-03;2026-03-28;Kazanıldı;;;6;Evet;Elif Arslan;elif.arslan@ornek-25.example
+OPP-1001;Enerji Hesap 1;Enerji;724;Ankara;Splunk co-sell;SOC Standart;32400;2025-10-05;2026-01-19;Kazanıldı;;;9;Evet;Selin Aydın;selin.aydin@ornek-1.example
+OPP-1218;Finans Hesap 218;Finans;831;Bursa;Etkinlik;SOC Gelişmiş;85300;2024-04-02;2024-07-05;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;2;Hayır;Emre Koç;emre.koc@ornek-218.example
+OPP-1040;Üretim Hesap 40;Üretim;2109;İzmir;Splunk co-sell;SOC Standart;24800;2025-07-24;2025-11-29;Kazanıldı;;;7;Evet;Elif Arslan;elif.arslan@ornek-40.example
+OPP-1232;Lojistik Hesap 232;Lojistik;1379;İstanbul;Microsoft co-sell;Olay müdahale;30000;2026-06-30;;Açık;;;3;Hayır;Ali Veli;ali.veli@acik-232.example
+OPP-1211;Finans Hesap 211;Finans;548;İzmir;Etkinlik;Sızma testi;15100;2024-07-17;2024-08-31;Kazanıldı;;;6;Evet;Ahmet Arslan;ahmet.arslan@ornek-211.example
+OPP-1242;Enerji Hesap 242;Enerji;2772;İstanbul;Doğrudan;Olay müdahale;30000;2026-06-04;;Açık;;;2;Hayır;Ali Veli;ali.veli@acik-242.example
+OPP-1247;Lojistik Hesap 247;Lojistik;1574;İstanbul;Splunk co-sell;Olay müdahale;30000;2026-04-19;;Açık;;;2;Hayır;Ali Veli;ali.veli@acik-247.example
+OPP-1085;Kamu Hesap 85;Kamu;3648;Ankara;Bayi;SOC Standart;21000;2024-07-18;2024-11-12;Kaybedildi;Bütçe yok;Kalkan Güvenlik;5;Evet;Emre Arslan;emre.arslan@ornek-85.example
+OPP-1002;Enerji Hesap 2;Enerji;1401;İzmir;Splunk co-sell;SOC Standart;26600;2026-07-08;2026-11-07;Kazanıldı;;;7;Evet;Can Arslan;can.arslan@ornek-2.example
+OPP-1125;Finans Hesap 125;Finans;2315;İstanbul;Bayi;Sızma testi;12200;2024-07-19;2024-10-07;Kaybedildi;Fiyat;Kalkan Güvenlik;3;Evet;Can Arslan;can.arslan@ornek-125.example
+OPP-1061;Kamu Hesap 61;Kamu;146;İstanbul;Microsoft co-sell;SOC Gelişmiş;58500;2024-09-07;2024-10-11;Kaybedildi;Kapsam uymadı;SecuMax;5;Hayır;Can Yılmaz;can.yilmaz@ornek-61.example
+OPP-1162;Finans Hesap 162;Finans;1403;Bursa;Doğrudan;SOC Gelişmiş;80300;2026-07-20;2026-08-15;Kaybedildi;Bütçe yok;SecuMax;3;Hayır;Mehmet Kaya;mehmet.kaya@ornek-162.example
+OPP-1086;Kamu Hesap 86;Kamu;850;İzmir;Bayi;Farkındalık eğitimi;4700;2025-02-13;2025-06-26;Kaybedildi;Karar ertelendi;Kalkan Güvenlik;3;Evet;Selin Arslan;selin.arslan@ornek-86.example
+OPP-1098;Kamu Hesap 98;Kamu;84;İstanbul;Bayi;SOC Gelişmiş;43600;2024-11-15;2025-01-25;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;1;Evet;Ahmet Çelik;ahmet.celik@ornek-98.example
+OPP-1241;Üretim Hesap 241;Üretim;1024;İstanbul;Bayi;Sızma testi;30000;2026-03-19;;Açık;;;2;Hayır;Ali Veli;ali.veli@acik-241.example
+OPP-1067;Enerji Hesap 67;Enerji;507;İzmir;Microsoft co-sell;SOC Standart;20900;2025-01-26;2025-05-22;Kazanıldı;;;6;Evet;Ahmet Arslan;ahmet.arslan@ornek-67.example
+OPP-1076;Finans Hesap 76;Finans;3981;İstanbul;Bayi;SOC Standart;25500;2026-04-21;2026-07-31;Kazanıldı;;;4;Evet;Deniz Şahin;deniz.sahin@ornek-76.example
+OPP-1131;Lojistik Hesap 131;Lojistik;737;İstanbul;Bayi;SOC Gelişmiş;79100;2025-04-24;2025-07-06;Kazanıldı;;;4;Evet;Elif Çelik;elif.celik@ornek-131.example
+OPP-1180;Üretim Hesap 180;Üretim;986;İstanbul;Doğrudan;Sızma testi;19000;2025-05-08;2025-06-09;Kaybedildi;Rakip seçildi;;2;Hayır;Ayşe Yılmaz;ayse.yilmaz@ornek-180.example
+OPP-1152;Finans Hesap 152;Finans;128;Bursa;Doğrudan;Farkındalık eğitimi;7700;2026-07-18;2026-10-18;Kaybedildi;Rakip seçildi;SecuMax;3;Hayır;Deniz Kaya;deniz.kaya@ornek-152.example
+OPP-1043;Finans Hesap 43;Finans;568;Bursa;Microsoft co-sell;SOC Standart;22000;2026-06-18;2026-09-13;Kaybedildi;Fiyat;Kalkan Güvenlik;5;Hayır;Zeynep Şahin;zeynep.sahin@ornek-43.example
+OPP-1249;Lojistik Hesap 249;Lojistik;1533;İstanbul;Splunk co-sell;SOC Gelişmiş;30000;2026-09-10;;Açık;;;1;Hayır;Ali Veli;ali.veli@acik-249.example
+OPP-1065;Finans Hesap 65;Finans;140;Ankara;Microsoft co-sell;Sızma testi;18300;2025-12-23;2026-03-05;Kazanıldı;;;7;Evet;Zeynep Arslan;zeynep.arslan@ornek-65.example
+OPP-1225;Sağlık Hesap 225;Sağlık;917;İstanbul;Microsoft co-sell;SOC Standart;30000;2026-04-20;;Açık;;;3;Hayır;Ali Veli;ali.veli@acik-225.example
+OPP-1157;Finans Hesap 157;Finans;2386;Ankara;Doğrudan;Farkındalık eğitimi;4900;2026-02-04;2026-06-05;Kaybedildi;Kapsam uymadı;Kalkan Güvenlik;4;Evet;Emre Arslan;emre.arslan@ornek-157.example
+OPP-1102;Üretim Hesap 102;Üretim;140;İstanbul;Bayi;SOC Standart;28900;2024-08-30;2025-01-01;Kaybedildi;Bütçe yok;Kalkan Güvenlik;5;Evet;Zeynep Çelik;zeynep.celik@ornek-102.example
+OPP-1142;Finans Hesap 142;Finans;796;İstanbul;Doğrudan;SOC Gelişmiş;67300;2025-07-04;2025-08-17;Kaybedildi;Fiyat;;3;Evet;Zeynep Arslan;zeynep.arslan@ornek-142.example
+OPP-1206;Finans Hesap 206;Finans;946;Bursa;Doğrudan;Sızma testi;14900;2025-07-20;2025-09-29;Kaybedildi;Fiyat;Kalkan Güvenlik;5;Hayır;Can Kaya;can.kaya@ornek-206.example
+OPP-1003;Üretim Hesap 3;Üretim;278;İstanbul;Splunk co-sell;SOC Gelişmiş;50400;2025-07-11;2025-09-21;Kazanıldı;;;9;Evet;Deniz Çelik;deniz.celik@ornek-3.example
+OPP-1057;Perakende Hesap 57;Perakende;108;Bursa;Microsoft co-sell;SOC Gelişmiş;53500;2024-06-28;2024-10-24;Kazanıldı;;;6;Evet;Deniz Yılmaz;deniz.yilmaz@ornek-57.example
+OPP-1053;Kamu Hesap 53;Kamu;2319;Bursa;Microsoft co-sell;Olay müdahale;9300;2025-02-20;2025-04-11;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;4;Evet;Zeynep Kaya;zeynep.kaya@ornek-53.example
+OPP-1115;Kamu Hesap 115;Kamu;252;Ankara;Bayi;Farkındalık eğitimi;4300;2024-10-25;2025-01-26;Kaybedildi;Karar ertelendi;;4;Evet;Zeynep Şahin;zeynep.sahin@ornek-115.example
+OPP-1075;Finans Hesap 75;Finans;637;Bursa;Bayi;SOC Standart;31400;2026-05-01;2026-08-21;Kazanıldı;;;6;Evet;Ahmet Çelik;ahmet.celik@ornek-75.example
+OPP-1112;Üretim Hesap 112;Üretim;190;Bursa;Bayi;SOC Gelişmiş;79100;2025-01-25;2025-05-27;Kaybedildi;Rakip seçildi;Kalkan Güvenlik;2;Evet;Zeynep Aydın;zeynep.aydin@ornek-112.example
+OPP-1018;Üretim Hesap 18;Üretim;1394;İzmir;Splunk co-sell;Sızma testi;17900;2025-12-08;2026-01-19;Kazanıldı;;;5;Evet;Ayşe Arslan;ayse.arslan@ornek-18.example
+OPP-1138;Finans Hesap 138;Finans;2038;İzmir;Doğrudan;SOC Standart;39800;2024-05-09;2024-07-30;Kaybedildi;Bütçe yok;Kalkan Güvenlik;3;Evet;Burak Yılmaz;burak.yilmaz@ornek-138.example
+OPP-1026;Üretim Hesap 26;Üretim;62;İzmir;Splunk co-sell;Farkındalık eğitimi;8500;2025-12-03;2026-02-26;Karar verilmedi;Bütçe yok;SecuMax;4;Hayır;Emre Çelik;emre.celik@ornek-26.example

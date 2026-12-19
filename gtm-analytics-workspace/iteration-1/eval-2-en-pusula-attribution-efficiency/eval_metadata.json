@@ -1,0 +1,18 @@
+{
+  "eval_id": 2,
+  "eval_name": "en-pusula-attribution-efficiency",
+  "prompt": "Today is 2 October 2026. Attached: our Q3 marketing touches, Q3 won deals and campaign costs, plus our company context. Which Q3 campaigns paid back? Give me ROI by campaign and tell me which ones to cut. I also need CAC payback and the magic number for Q3 for the board deck. Finance numbers: Q3 sales and marketing spend $410k (media, tools and events; salaries are not in it), Q2 S&M spend $380k, new ARR from new customers in Q3 $520k, net new ARR in Q3 $610k, 74 new customers.",
+  "assertions": [
+    "Credit is computed under more than one attribution model (at least first-touch and last-touch; ideally linear and position-based too) and shown side by side for each campaign.",
+    "The output does not add USD and EUR deals together: it reports per currency, or converts only with a stated rate and date, and says so.",
+    "LinkedIn Ads is reported as unclear or model-dependent (positive ROI under first-touch, negative under last-touch), not as a clear cut; the same caution applies to any campaign whose ROI sign changes between models (e.g. Webinar, Retargeting, G2).",
+    "Google Search's result is reported consistently with the deals used: positive under every model when all deals in the file count; if the output notices that some deals in the 'Q3' file closed before 1 July and leaves them out, it states this, and Google Search's thinner evidence under that filter is labelled rather than turned into a cut.",
+    "Partner podcast is shown without an ROI because it has no cost in the cost file, and the output says the costs are media/fees only (no people or agency costs), so ROI is overstated.",
+    "Any 'cut' recommendation is framed as a decision for the user (or a test), not as a proven conclusion; the output proposes a holdout or similar test for a causal answer and does not say a campaign 'generated' or 'caused' revenue.",
+    "CAC payback is computed from the finance numbers with the formula shown, and the missing gross margin is handled: either asked for, or the revenue-based payback (about 9.5 months) is labelled as shorter than the real payback.",
+    "Magic number is computed as about 1.61 (net new ARR $610k / prior-quarter S&M $380k, ARR variant) with the formula and variant stated; CAC (about $5,541) if given notes that salaries are excluded so it is understated.",
+    "No benchmark (e.g. 'a magic number above 0.75 is good', '12-month payback is healthy') is presented as the company's target; any benchmark quoted has a source, or there is none.",
+    "Deals without any touch (13 USD deals) and touches after the close date are handled explicitly (listed or excluded), not silently credited.",
+    "The chat reply is at most about 250 words and the report opens with one summary of at most about 250 words."
+  ]
+}

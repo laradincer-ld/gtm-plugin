@@ -35,9 +35,12 @@ SHARED_HEAD = "**How context lines are read** (the same in every gtm skill):"
 SHARED_EXEMPT = {"company-context-builder"}  # it writes the context rather than reading it for buyer-facing work
 
 
-def shared_block(text):
-    """The shared context-reading rules: the heading line and the bullets that follow it."""
-    i = text.find(SHARED_HEAD)
+LENGTH_HEAD = "**Length** (the same in every gtm skill):"  # in every skill, no exemption
+
+
+def shared_block(text, head=SHARED_HEAD):
+    """A shared rule block: the heading line and the bullets that follow it."""
+    i = text.find(head)
     if i < 0:
         return None
     out = []
@@ -194,6 +197,12 @@ def build(check_only):
                 ref = shared_block(open(os.path.join(ROOT, first, "SKILL.md"), encoding="utf8").read())
                 if blk != ref:
                     fail(f"{skill}: the shared block differs from {first}'s; keep one wording in every skill")
+            lblk = shared_block(open(os.path.join(src, "SKILL.md"), encoding="utf8").read(), LENGTH_HEAD)
+            lref = shared_block(open(os.path.join(ROOT, spec["skills"][0], "SKILL.md"), encoding="utf8").read(), LENGTH_HEAD)
+            if lblk is None:
+                fail(f"{skill}: the shared block \"Length\" is missing")
+            if lblk != lref:
+                fail(f"{skill}: the Length block differs from {spec['skills'][0]}'s; keep one wording in every skill")
             copy = os.path.join(src, "references", "company-context.template.md")
             if os.path.exists(copy) and open(copy, encoding="utf8").read() != template:
                 if check_only:
