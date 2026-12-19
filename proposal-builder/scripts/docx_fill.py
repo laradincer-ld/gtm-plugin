@@ -19,7 +19,7 @@ fill.json:
                      "rows": [[...], ...], "total": [...], "total_label_span": 1}]}
   total_label_span k: the first total cell ("Toplam") spans the first k columns, so "total" has one value
   for the label plus one per remaining column
-  "compact": {"font": 15, "margin": 50}: smaller text (half-points) and cell padding for wide tables, row heights
+  "compact": {"font": 16, "margin": 50}: smaller text (half-points, 16 = 8 pt; do not go below 16) and cell padding for wide tables, row heights
   released and cell indents cleared, so 8-9 columns fit without numbers breaking over two lines
 Prints JSON with leftover markers; a non-empty list means the file is not ready to send.
 """
@@ -127,7 +127,7 @@ def keep_together(tbl):
             if ppr.find(W("keepNext")) is None:
                 ppr.insert(0, ppr.makeelement(W("keepNext"), {}))
 
-def compact(tbl, font=15, margin=50):
+def compact(tbl, font=16, margin=50):
     for tr in tbl.findall(W("tr")):
         trpr = tr.find(W("trPr"))
         if trpr is not None and trpr.find(W("trHeight")) is not None:
@@ -166,6 +166,11 @@ def price_tables(d, tables):
     rows = sample.findall(W("tr"))
     h_row, d_row, t_row = rows[0], rows[1], rows[-1]
     grid_w = sum(int(float(g.get(W("w")))) for g in sample.find(W("tblGrid")).findall(W("gridCol")))  # Google Docs exports add tblGridChange
+    sp = body.find(W("sectPr"))
+    if sp is not None and sp.find(W("pgSz")) is not None and sp.find(W("pgMar")) is not None:
+        sz, mar = sp.find(W("pgSz")), sp.find(W("pgMar"))
+        text_w = int(float(sz.get(W("w"))) - float(mar.get(W("left"))) - float(mar.get(W("right"))))
+        grid_w = min(grid_w, text_w)  # a table never runs past the text width, compact or not
     pos = anchor
     for spec in tables:
         cols = spec["columns"]; wts = spec.get("widths") or [1] * len(cols)
@@ -200,9 +205,16 @@ def price_tables(d, tables):
             add_row(d_row, row)
         if spec.get("total"):
             add_row(t_row, spec["total"])
+        tblpr = tbl.find(W("tblPr"))
+        if tblpr is not None:
+            tw = tblpr.find(W("tblW"))
+            if tw is None:
+                tw = tblpr.makeelement(W("tblW"), {}); tblpr.append(tw)
+            tw.set(W("w"), str(int(sum(ws)))); tw.set(W("type"), "dxa")
         keep_together(tbl)
-        if spec.get("compact"):
-            compact(tbl, **spec["compact"])
+        c = spec.get("compact")
+        if c is not None and c is not False:  # "compact": {} or true uses the defaults
+            compact(tbl, **(c if isinstance(c, dict) else {}))
         label = copy.deepcopy(anchor); set_text(label, spec.get("label", ""))
         lpr = label.find(W("pPr"))
         if lpr is None:

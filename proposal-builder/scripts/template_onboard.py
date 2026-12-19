@@ -15,6 +15,10 @@ map.json (every key optional, applied in this order):
                                             runs before replace_text, so specific patterns win over a plain name replacement
   "replace_text": [{"find": "Müşteri Adı", "replace": "{{MUSTERI}}"}]           literal text anywhere, incl. headers/footers and tables
   "wrap_block": [{"name": "HIZMET", "start_startswith": "Hizmetler"}]   {{#NAME}} before that paragraph, {{/NAME}} after the next table or content control
+  "optional_paragraph": [{"name": "GEMINI", "startswith": "Gemini ile", "count": 1}]
+                                            {{#NAME}} ... {{/NAME}} around that body paragraph (and the next count-1 paragraphs),
+                                            no table needed; fill.json "blocks": {"GEMINI": false} drops it. A single sentence
+                                            inside a paragraph is a replace_text to a marker instead, filled with the sentence or ""
   "toc_page_markers": true                   page numbers in a Word TOC become {{PAGE}} (docx_fill.py --fix-toc fills them later)
   "toc_normalize": true                      each TOC line rebuilt as "<number> <title>" TAB {{PAGE}} in its first run's formatting
                                             (repairs "4.4Title", spaces used instead of a tab, titles split over hyperlinks)
@@ -188,6 +192,21 @@ def wrap_block(d, name, start):
     end.addnext(marker_para(sp, "{{/" + name + "}}"))
     return True
 
+def optional_paragraph(d, name, start, count=1):
+    body = d.element.body
+    sp = next((p for p in body if p.tag == W("p") and ptext(p).strip().startswith(start)), None)
+    if sp is None:
+        return False
+    end = sp
+    for _ in range(int(count) - 1):
+        nxt = end.getnext()
+        if nxt is None or nxt.tag != W("p"):
+            return False  # the run of paragraphs is shorter than count: mark it by hand
+        end = nxt
+    sp.addprevious(marker_para(sp, "{{#" + name + "}}"))
+    end.addnext(marker_para(sp, "{{/" + name + "}}"))
+    return True
+
 def toc_markers(d):
     n = 0
     for sdt in d.element.body.iter(W("sdt")):
@@ -303,6 +322,13 @@ def inspect(d):
             tx = " / ".join(ptext(p).strip() for p in part._element.iter(W("p")) if ptext(p).strip())
             if tx:
                 print(f"   section {s_i} {nm}: {tx[:120]}")
+        if s.different_first_page_header_footer:
+            print(f"   section {s_i}: the first page has its own header and footer; check them for dates, names and language too")
+    hf = " ".join(ptext(p) for el in hf_parts(d) for p in el.iter(W("p")))
+    months = re.findall(r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{4}\b|"
+                        r"\b(?:Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\s+\d{4}\b", hf)
+    if months:
+        print("   dates in headers/footers (make them markers or check the language): " + ", ".join(sorted(set(months))))
 
 if __name__ == "__main__":
     if sys.argv[1] == "--inspect":
@@ -323,6 +349,8 @@ if __name__ == "__main__":
         rep[f"text:{r['find'][:30]}"] = replace_text(d, r["find"], r["replace"])
     for b in m.get("wrap_block", []):
         rep[f"block:{b['name']}"] = wrap_block(d, b["name"], b["start_startswith"])
+    for b in m.get("optional_paragraph", []):
+        rep[f"paragraph_block:{b['name']}"] = optional_paragraph(d, b["name"], b["startswith"], b.get("count", 1))
     if m.get("toc_page_markers"): rep["toc_page_markers"] = toc_markers(d)
     if m.get("toc_normalize"): rep["toc_normalize"] = toc_normalize(d)
     if m.get("toc_tab_stop"): rep["toc_tab_stop"] = toc_tab_stop(d, m["toc_tab_stop"])

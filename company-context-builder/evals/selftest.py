@@ -16,4 +16,15 @@ assert st["Gönderim altyapısı"]["optional"] and "Veri sağlayıcılar" not in
 assert d["personal_data_explained"] == ["ayse.demir@deneme.example"]
 assert "0500 000 00 19" in d["personal_data_suspects"]
 assert d["summary"]["kapsam dışı"] == 2 and d["unknown_sections"] == []
+# English context: English table, phones of any kind, role addresses apart, no false hits on prices or dates
+r = subprocess.run([sys.executable, SCRIPT, os.path.join(HERE, "files", "test-en-phones.md"), "--today", "2026-09-27", "--json"],
+                   capture_output=True, text=True, check=True)
+e = json.loads(r.stdout)
+assert e["lang"] == "en", e["lang"]
+assert set(e["personal_data_suspects"]) == {"jane.doe@example.com", "+44 20 7946 0958", "+44 7700 900123", "0212 555 01 23"}, e["personal_data_suspects"]
+assert e["role_addresses"] == ["bid@example.com", "sales-uk@example.com"], e["role_addresses"]
+assert any(x["section"] == "Discounts and approvals" and x["status"] == "yok" for x in e["sections"])
+t = subprocess.run([sys.executable, SCRIPT, os.path.join(HERE, "files", "test-en-phones.md"), "--today", "2026-09-27"],
+                   capture_output=True, text=True, check=True).stdout
+assert t.startswith("| Section | Status") and "| missing |" in t and "Role addresses" in t and "Bölüm" not in t
 print("context_check self-test OK")

@@ -13,6 +13,9 @@ Optional sections (sales process, sending infrastructure, data providers, automa
 only when present and never count as missing. A section whose body says "Kapsam dışı (...)" / "Out of scope (...)" is a
 decision, not a gap: status "kapsam dışı", no staleness. If "Veri politikası" records that employee names are kept on
 purpose, work e-mails in "Kişiler ve iç linkler" are listed as kept by decision rather than as personal-data suspects.
+Role mailboxes (bid@, legal@, sales-tr@) are listed apart; phone numbers of any country, mobile or landline, are suspects
+(company service lines 444 / 0850 / 0800 are not). The table is written in the context's language (Turkish or English
+headings decide); JSON status codes stay the same in both.
 """
 import datetime, json, os, re, sys
 
@@ -49,7 +52,19 @@ OUT_OF_SCOPE = re.compile(r"^[-*_\s]*(?:Kapsam dışı|Out of scope)\b", re.I)
 NAMES_KEPT = re.compile(r"(?:Çalışan adları bilerek tutuluyor|Employee names (?:are )?kept (?:on purpose|deliberately|by decision))", re.I)
 ROLE_MAILBOXES = {"info", "sales", "satis", "destek", "support", "hello", "contact", "iletisim", "satis-destek",
                   "muhasebe", "finance", "legal", "hukuk", "partners", "partner", "billing", "fatura", "security", "guvenlik",
-                  "privacy", "dpo", "kvkk", "gdpr", "careers", "kariyer", "ik", "hr", "press", "basin", "marketing", "pazarlama"}
+                  "privacy", "dpo", "kvkk", "gdpr", "careers", "kariyer", "ik", "hr", "press", "basin", "marketing", "pazarlama",
+                  "bid", "bids", "teklif", "quote", "quotes", "rfp", "tender", "ihale", "order", "orders", "siparis",
+                  "procurement", "satinalma", "purchasing", "accounts", "ap", "ar", "ops", "operations", "admin", "office",
+                  "ofis", "team", "noreply", "no-reply", "help", "yardim", "service", "servis", "it", "bt", "success", "cs",
+                  "onboarding", "renewals", "yenileme", "alliances", "channel", "kanal", "revops", "salesops", "events",
+                  "etkinlik", "pr", "media", "ir", "investor", "compliance", "uyum", "webmaster", "postmaster", "abuse"}
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+PHONES = [  # (kind, pattern); digits are counted afterwards so prices, dates and IDs are not caught
+    ("mobil (TR)", re.compile(r"(?<![\d+])(?:\+90[\s.-]?|0)?\(?5\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)")),
+    ("sabit hat (TR)", re.compile(r"(?<![\d+])(?:\+90[\s.-]?\(?|\(?0)[2-4]\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)")),
+    ("uluslararası", re.compile(r"(?<![\w+])\+(?!90)\d{1,3}(?:[\s.-]?\(?\d{1,4}\)?){2,5}(?!\d)")),
+]
+SERVICE_LINE = re.compile(r"^(?:\+90|0)?\s*(?:444|850|800)")  # company call centres and toll-free lines, not people
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 def low(s):
@@ -105,38 +120,59 @@ def thresholds(sections_by_key):
     other = re.search(r"(?:diğer bölümler|other sections)\D{0,30}?(\d+)\s*[- ]?(?:gün|days?)", body, re.I)
     return int(price.group(1)) if price else 90, int(other.group(1)) if other else 180
 
+def is_role(local):
+    local = local.lower()
+    return local in ROLE_MAILBOXES or re.split(r"[._+-]", local)[0] in ROLE_MAILBOXES
+
+def phones(text):
+    """Phone numbers with their kind; company service lines (444, 0850, 0800) are left out."""
+    found, spans = [], []
+    for kind, rx in PHONES:
+        for m in rx.finditer(text):
+            if any(m.start() < e and s < m.end() for s, e in spans):
+                continue
+            num = m.group(0).strip()
+            digits = re.sub(r"\D", "", num)
+            if not 7 <= len(digits) <= 15 or SERVICE_LINE.match(num):
+                continue
+            spans.append((m.start(), m.end())); found.append((num, kind))
+    return found
+
 def personal_data(text, kept_text=""):
-    """(suspects, kept): e-mails and mobile numbers that look personal. E-mails inside kept_text (the people section,
-    when the data policy keeps employee names on purpose) are returned as kept; phone numbers are always suspects."""
-    hits, kept = [], []
-    kept_mails = set(re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", kept_text))
-    for m in re.finditer(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", text):
-        local = m.group(0).split("@")[0].lower()
-        if local in ROLE_MAILBOXES:
-            continue
+    """(suspects, kept, roles): e-mails and phone numbers that look personal. E-mails inside kept_text (the people
+    section, when the data policy keeps employee names on purpose) are returned as kept; role mailboxes (bid@, legal@,
+    sales-tr@) are listed apart; phone numbers of any country, mobile or landline, are always suspects."""
+    hits, kept, roles = [], [], []
+    kept_mails = set(EMAIL.findall(kept_text))
+    for m in EMAIL.finditer(text):
+        if is_role(m.group(0).split("@")[0]):
+            roles.append(m.group(0)); continue
         (kept if m.group(0) in kept_mails else hits).append(m.group(0))
-    for m in re.finditer(r"(?:\+90[\s-]?|\b0)?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b", text):
-        hits.append(m.group(0).strip())
-    return sorted(set(hits)), sorted(set(kept) - set(hits))
+    for num, _kind in phones(text):
+        hits.append(num)
+    return sorted(set(hits)), sorted(set(kept) - set(hits)), sorted(set(roles))
 
 def check(path, today, template_path):
     text = open(path, encoding="utf8").read()
     raw = split_sections(text)
     placeholders = placeholder_lines(template_path)
-    found, by_key = {}, {}
+    found, by_key, en_hits, tr_hits = {}, {}, 0, 0
     for key, tr, en in SECTIONS + OPTIONAL:
         for head, body in raw.items():
             h = low(head)
             if h.startswith(low(tr)) or h.startswith(low(en)):
                 found[key], by_key[key] = head, body
+                if low(tr) != low(en):
+                    en_hits += h.startswith(low(en)); tr_hits += h.startswith(low(tr))
                 break
+    lang = "en" if en_hits > tr_hits else "tr"
     price_days, other_days = thresholds(by_key)
     rows = []
     optional_keys = {k for k, _, _ in OPTIONAL}
     order = SECTIONS[:-1] + [o for o in OPTIONAL if o[0] in found] + SECTIONS[-1:]  # optional ones before the change log
     for key, tr, en in order:
         if key not in found:
-            rows.append({"section": tr, "status": "yok", "updated": None, "age_days": None, "stale": False,
+            rows.append({"section": en if lang == "en" else tr, "status": "yok", "updated": None, "age_days": None, "stale": False,
                          "questions": 0, "question_ids": [], "sources": 0, "hypotheses": 0})
             continue
         body = by_key[key]
@@ -173,8 +209,9 @@ def check(path, today, template_path):
                      "questions": q, "question_ids": sorted(q_ids), "sources": src, "hypotheses": hyp})
     extra = [h for h in raw if not any(h == v for v in found.values())]
     names_kept = bool(NAMES_KEPT.search(strip_comments(by_key.get("data", ""))))
-    suspects, kept = personal_data(text, by_key.get("people", "") if names_kept else "")
-    return {"file": path, "today": today.isoformat(), "limits_days": {"price_list": price_days, "other": other_days},
+    suspects, kept, roles = personal_data(text, by_key.get("people", "") if names_kept else "")
+    return {"file": path, "today": today.isoformat(), "lang": lang, "limits_days": {"price_list": price_days, "other": other_days},
+            "role_addresses": roles,
             "sections": rows, "unknown_sections": extra, "personal_data_suspects": suspects,
             "names_kept_by_decision": names_kept, "personal_data_explained": kept,
             "out_of_scope": [r["section"] for r in rows if r["status"] == "kapsam dışı"],
@@ -183,23 +220,41 @@ def check(path, today, template_path):
             "listed_questions": len({i for r in rows for i in r["question_ids"]}),
             "stale": [r["section"] for r in rows if r["stale"] and r["section"]]}
 
+LABELS = {
+    "tr": {"head": "| Bölüm | Durum | Son güncelleme | Yaş (gün) | Eski | Soru | Kaynak | Hipotez |", "optional": " (isteğe bağlı)",
+           "yes": "EVET", "status": {}, "sum": "Dolu {dolu} · kısmi {kısmi} · boş {boş} · yok {yok} · kapsam dışı {kd} · açık soru {q}{listed} · eski: {stale}",
+           "listed": " (soru listesine bağlı: {n})", "none": "yok", "unknown": "Şablonda olmayan bölümler: ",
+           "kept": "Şirket kararıyla tutulan çalışan adresleri (Veri politikası): ", "roles": "Rol adresleri (kişisel veri sayılmaz): ",
+           "suspects": "Kişisel veri olabilir (bilerek yazılmadıysa kaldırın ya da rol adresiyle değiştirin): "},
+    "en": {"head": "| Section | Status | Last updated | Age (days) | Stale | Questions | Sources | Hypotheses |", "optional": " (optional)",
+           "yes": "YES", "status": {"dolu": "filled", "kısmi": "partial", "boş": "empty", "yok": "missing", "kapsam dışı": "out of scope"},
+           "sum": "Filled {dolu} · partial {kısmi} · empty {boş} · missing {yok} · out of scope {kd} · open questions {q}{listed} · stale: {stale}",
+           "listed": " (linked to the question list: {n})", "none": "none", "unknown": "Sections not in the template: ",
+           "kept": "Employee addresses kept by company decision (Data policy): ", "roles": "Role addresses (not personal data): ",
+           "suspects": "Possible personal data (remove or replace with a role address unless kept on purpose): "},
+}
+
 def table(res):
-    out = ["| Bölüm | Durum | Son güncelleme | Yaş (gün) | Eski | Soru | Kaynak | Hipotez |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    L = LABELS[res.get("lang", "tr")]
+    st = lambda v: L["status"].get(v, v)
+    out = [L["head"], "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in res["sections"]:
-        label = r["section"] + (" (isteğe bağlı)" if r.get("optional") else "")
-        out.append(f"| {label} | {r['status']} | {r['updated'] or '-'} | {r['age_days'] if r['age_days'] is not None else '-'} | "
-                   f"{'EVET' if r['stale'] else ''} | {r['questions'] or ''} | {r['sources'] or ''} | {r['hypotheses'] or ''} |")
+        label = r["section"] + (L["optional"] if r.get("optional") else "")
+        out.append(f"| {label} | {st(r['status'])} | {r['updated'] or '-'} | {r['age_days'] if r['age_days'] is not None else '-'} | "
+                   f"{L['yes'] if r['stale'] else ''} | {r['questions'] or ''} | {r['sources'] or ''} | {r['hypotheses'] or ''} |")
     s = res["summary"]
     out.append("")
-    listed = f" (soru listesine bağlı: {res['listed_questions']})" if res["listed_questions"] else ""
-    out.append(f"Dolu {s['dolu']} · kısmi {s['kısmi']} · boş {s['boş']} · yok {s['yok']} · kapsam dışı {s['kapsam dışı']} · açık soru {res['open_questions']}{listed}"
-               f" · eski: {', '.join(res['stale']) or 'yok'}")
+    listed = L["listed"].format(n=res["listed_questions"]) if res["listed_questions"] else ""
+    out.append(L["sum"].format(dolu=s["dolu"], kısmi=s["kısmi"], boş=s["boş"], yok=s["yok"], kd=s["kapsam dışı"],
+                               q=res["open_questions"], listed=listed, stale=", ".join(res["stale"]) or L["none"]))
     if res["unknown_sections"]:
-        out.append("Şablonda olmayan bölümler: " + ", ".join(res["unknown_sections"]))
+        out.append(L["unknown"] + ", ".join(res["unknown_sections"]))
     if res["personal_data_explained"]:
-        out.append("Şirket kararıyla tutulan çalışan adresleri (Veri politikası): " + ", ".join(res["personal_data_explained"]))
+        out.append(L["kept"] + ", ".join(res["personal_data_explained"]))
+    if res.get("role_addresses"):
+        out.append(L["roles"] + ", ".join(res["role_addresses"]))
     if res["personal_data_suspects"]:
-        out.append("Kişisel veri olabilir (bilerek yazılmadıysa kaldırın ya da rol adresiyle değiştirin): " + ", ".join(res["personal_data_suspects"]))
+        out.append(L["suspects"] + ", ".join(res["personal_data_suspects"]))
     return "\n".join(out)
 
 if __name__ == "__main__":
