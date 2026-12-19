@@ -21,6 +21,40 @@ S = strong, M = medium, - = rarely relevant.
 | Technology end-of-support or migration named in a job post or announcement | S | S | S | S | M |
 | Acquiring another company (integration work) | M | M | M | M | S |
 
+## Technology stack (offers that replace a tool the buyer already runs)
+
+For an office or collaboration suite, mail, or a security tool, news rarely carries the reason to talk now; the buyer's current stack does. Split it in two.
+
+**Stack state** is what the company runs today. It has no date, so it is never a signal on its own: it sets fit and the angle.
+
+| What | How it is seen | What it tells |
+| --- | --- | --- |
+| Mail provider | The domain's MX record (and the SPF include) | Which suite runs mail: the incumbent, the offered product already, or a server of their own |
+| Tool people work in | Job posts that name it (admin or migration roles), meeting links on the company's own event pages | Which suite is used beyond mail |
+| Admin roles | Job posts for administrators of a named suite | The size of the estate and who looks after it |
+| Domain verification records | TXT records that name a vendor | A tenant or a trial exists; not proof of use |
+
+How to read it:
+- **Already on the offered product:** not a new-logo account. A customer goes to its owner. One served by another partner is a partner-switch account, handled only if the context has that motion; otherwise it is out, with the reason.
+- **On the incumbent:** a displacement account. The reason to talk comes from a dated stack event below, never from the record alone.
+- **On its own mail server or a small host:** net new; an end-of-support date for that server, once the use is confirmed, is the event.
+- **Split (mail on one suite, meetings on another):** a real angle (two bills, two admin consoles), and it still needs a dated event for tier A.
+
+**Stack events** are dated and score like any other signal.
+
+| Signal | Strength | Where it is seen |
+| --- | --- | --- |
+| Renewal or contract end date for the incumbent | S | CRM, an earlier conversation, a job post, a public tender for licences |
+| End-of-support date for a product they are seen to run (their own mail server, an old suite version) | S once the use is confirmed (a job post, their own page); M otherwise | The vendor's page for the date, a company source for the use |
+| Job post naming a migration or tenant consolidation | S | The company's careers page, job boards |
+| Merger or acquisition that leaves two mail systems or two tenants | M (S for a services offer) | News, the company's announcement |
+| The incumbent's price or licence change with an effective date | Segment-wide: an angle for every account on that stack, not a signal for one of them; it never lifts an account's tier | The vendor's own announcement |
+| Seat or storage limit reached, known from internal data | S, labelled internal | Product or CRM data |
+
+Lookups the session may not be able to do:
+- MX and TXT records need a DNS lookup. When the session cannot make one (the web tools refuse it, the shell has no network), the provider is not guessed from the website, a logo or a footer. The domains go under "Kontrol edilecek / To check" with how to check them (`dig MX domain`, an online MX lookup), and the stack column stays empty.
+- A record seen today carries no date: "the MX shows the incumbent" is state, not an event.
+
 ## Hold or out
 
 | Signal | Treatment |

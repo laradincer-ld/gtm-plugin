@@ -50,7 +50,7 @@ Count what is left. If the list is longer than one run can scan within the budge
 
 ## Step 2 — Signal map
 
-From the offer, the ICP and `signal-types.md`, choose four to six signal types that would make this offer relevant now, each marked strong or medium, plus the hold signals. Write the map at the top of the output so the user can correct it before the next run. The map changes with the offer: player or user milestones matter for infrastructure, headcount and new sites for per-seat tools, a new leader or a tender for security services.
+From the offer, the ICP and `signal-types.md`, choose four to six signal types that would make this offer relevant now, each marked strong or medium, plus the hold signals. Write the map at the top of the output so the user can correct it before the next run. The map changes with the offer: player or user milestones matter for infrastructure, headcount and new sites for per-seat tools, a new leader or a tender for security services. When the offer replaces a tool the buyer already runs (an office or collaboration suite, mail, a security tool), add the stack part from `signal-types.md` (Technology stack): stack state sets fit and the angle, stack events score as signals.
 
 ## Step 3 — Filter before scanning
 
@@ -65,7 +65,7 @@ If the CRM cannot be checked, say that the ownership, opt-out and touch checks w
 
 ## Step 4 — Scan, with a fixed budget
 
-For each account, connected providers first (news, funding, job endpoints), otherwise one news search on the name and domain, and the company's own news or careers page when it turns up. Stop at the budget. A provider that spends credits is used only within the context's credit rule: where the context asks for approval, show the estimated cost for the list before the first lookup and wait. For each signal record:
+For each account, connected providers first (news, funding, job endpoints), otherwise one news search on the name and domain, and the company's own news or careers page when it turns up. Where the map has a stack part, also record each account's stack state and how it was seen (MX record, job post, the company's own page). An account already on the offered product leaves the new-logo tiers, routed as `signal-types.md` says. A lookup the session cannot make (DNS) is listed as a check for the user, never guessed. Stop at the budget. A provider that spends credits is used only within the context's credit rule: where the context asks for approval, show the estimated cost for the list before the first lookup and wait. For each signal record:
 - what happened, in one factual sentence;
 - the date of the event and its age from today;
 - the source and its type: the company's own page, news, or a data aggregator.
@@ -81,6 +81,8 @@ Only dated events count. An undated page, a copyright year in a footer or a gene
 | C | High fit, nothing inside the window: watch list, with what to look for |
 | Hold | A hold signal: competitor contract just signed, acquisition that moves the decision, layoffs, an incident still unfolding. Give the revisit trigger or date |
 | Out | Filtered in Step 3, low fit, or the company no longer exists as an independent buyer |
+
+Stack state alone (the MX record shows the incumbent) is fit, not a signal: with nothing dated the account is C, with the renewal date as the thing to find out. An incumbent's price change is an angle for every account on that stack and lifts none of them by itself.
 
 Within a tier, put the newer and better-sourced signals first. No numeric scores that suggest more precision than a two-lookup scan has.
 
@@ -107,8 +109,8 @@ Answer the user's question directly: which account to start with, and why.
 Deliver as a file (markdown, or a sheet if the environment has one):
 1. **Coverage:** list size, duplicates, filtered, scanned, not found, where the run stopped, which sources were used.
 2. **Signal map** used.
-3. **Ranked table:** tier · account · signal · date · age · source · fit note.
+3. **Ranked table:** tier · account · signal · date · age · source · fit note (with the stack, when the map has a stack part).
 4. **Hand-off list** for hook-research.
-5. **Held and out** with reasons; **watch list** with what to look for and when to scan again.
+5. **Held and out** with reasons; **watch list** with what to look for and when to scan again; **to check** (lookups the session could not make, such as MX records), with how to check them.
 
 In the reply, two or three lines: how many reached A and B, the strongest one, what is held and why. Offer the next step: hook-research on the hand-off list, or a call block (call-block-sheet) once the research is done.
