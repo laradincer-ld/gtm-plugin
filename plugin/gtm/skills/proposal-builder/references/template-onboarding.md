@@ -17,9 +17,10 @@ python3 scripts/template_onboard.py --inspect template.docx
 prints a numbered outline: paragraphs with their style, tables with their first row, content controls (including a Word table of contents) and header/footer text. From it, list with the user:
 
 - every place the customer name appears, and where it needs the Turkish possessive ("... ihtiyaçlarını" after the name)
-- dates: proposal date, validity date, month and year in the header or footer
+- dates: proposal date, validity date, month and year in the header or footer, including a separate first-page header or footer (`--inspect` says when the first page has its own; a forgotten "Sep 2022" there is the usual miss)
 - the price table: which paragraph precedes the sample table, how many rows it has
-- optional parts, such as a services or migration table that only some proposals carry
+- optional parts, such as a services or migration table that only some proposals carry (`wrap_block`), a single paragraph that only some proposals carry (`optional_paragraph`), or one sentence inside a paragraph (`replace_text` to a marker, filled with the sentence or an empty string)
+- fixed company text ("About us", founding year, number of countries or employees): compare it with the approved intro in the context and show the user every difference; the company decides whether the template text becomes a marker filled from the context or stays, and that decision goes into the context
 - clause paragraphs (validity, payment, VAT) that should come from the clause library
 - text sections that change per customer (summary, scope, solution)
 - the table of contents: a Word TOC field, or typed lines
@@ -62,7 +63,7 @@ Under "Teklif şablonu ve teslim": where the marked template lives, its markers 
 
 - **Pictures anchored in text.** Decorative shapes often hang on a title paragraph. Rewriting that paragraph drops them, so markers are replaced inside their own text run wherever possible, which keeps the shape, tabs and mixed formatting. Compare the cover of the test fill with the original.
 - **TOC numbers that do not show.** Google Docs exports put the TOC's right tab stop beyond the margin; LibreOffice then hides the numbers. `"toc_tab_stop": "auto"` moves it inside the text width with dot leaders, and `"toc_normalize": true` repairs lines like "4.4Title" or spaces used instead of a tab.
-- **Wide price tables.** With eight or more columns, or long totals, numbers break over two lines. Give that table `"compact"` in fill.json and let the total label span the text columns (`"total_label_span"`); record the rule in the context so every proposal applies it the same way.
+- **Wide price tables.** With eight or more columns, or long totals, numbers break over two lines. Give that table `"compact"` in fill.json and let the total label span the text columns (`"total_label_span"`); record the rule in the context so every proposal applies it the same way. Price tables are kept within the text width automatically; compact text does not go below 8 pt (`"font": 16`).
 - **Text split across runs.** Word often stores "Müşteri Adı" as several runs. The script replaces within a run where it can and otherwise rewrites the paragraph with the first run's formatting, so mixed formatting inside that one paragraph can flatten. Check those paragraphs in the test fill.
 - **Word TOC fields.** LibreOffice does not refresh them, which is why their page numbers become `{{PAGE}}`. A user who opens the file in Word and updates the field gets the same numbers.
 - **Blank lines as page breaks.** They shift as soon as a section grows. `page_break_before` removes them and sets a real page break on the heading.

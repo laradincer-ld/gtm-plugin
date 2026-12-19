@@ -1,6 +1,6 @@
 ---
 name: proposal-builder
-description: Builds a priced B2B commercial proposal (teklif, fiyat teklifi, ticari teklif, proposal, quote) as a PDF and Word file - either a quick quote from a one-line brief ("Ege Tekstil, Standart 120 kişi, 1 yıl taahhüt, %10 indirim, 3 gün taşıma") or a full solution proposal from discovery notes, a call transcript, an email or an RFP. Uses the company's price list, discount rules, clause library and Word template from company-context; shows a price summary for approval before writing; compares commitment options; handles person-day services, Turkish or English, revisions with a change summary, SOW drafts and follow-up or email drafts (never sends). Use it whenever someone asks to prepare, price, compare, revise or follow up a teklif/proposal/quote for a customer, even if they only paste notes or a single sentence. Not for pitch decks or one-pagers, discount approval memos, or RFP questionnaires.
+description: Builds a priced B2B commercial proposal (teklif, fiyat teklifi, ticari teklif, proposal, quote) as a PDF and Word file - a quick quote from a one-line brief ("Ege Tekstil, Standart 120 kişi, 1 yıl, %10 indirim, 3 gün taşıma") or a full solution proposal from discovery notes, a call transcript, an email or an RFP. Uses the company's price list, discount rules, clause library and Word template from company-context; shows a price summary for approval before writing; compares commitment options; handles person-day services, Turkish or English, revisions with a change summary, SOW drafts and follow-up or email drafts (never sends). Use it whenever someone asks to prepare, price, compare, revise or follow up a teklif/proposal/quote, even from a pasted note or one sentence. Not for pitch decks or one-pagers, discount approval memos, or RFP questionnaires. If a company-specific skill for the same job is installed, use that one instead.
 ---
 
 # Proposal Builder
@@ -46,6 +46,12 @@ A section marked **Kapsam dışı / Out of scope** is a company decision: take t
 If something is missing, ask once for exactly what is missing. If the user wants to go ahead, use visible placeholders like `[[FİYAT: ...]]`, list them in the approval summary and put "TASLAK / DRAFT" in the document header. Never fill a gap with a plausible number. If the price list is older than the context says it should be, or has no date, say so before pricing.
 
 If there is no company context at all, offer to start one from `references/company-context.template.md` and fill only the sections this proposal needs; the rest can wait. Company facts go into that file, never into this skill.
+
+**How context lines are read** (the same in every gtm skill):
+- A section marked **Kapsam dışı / Out of scope** is a company decision, not a gap: do not ask about it, add no warning or disclaimer for it (legal, KVKK, İYS or any other), and take the information from where that line says it lives.
+- A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
+- No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
+- A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 
 ## Step 1 - Intake
 

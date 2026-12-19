@@ -24,11 +24,19 @@ The method is plain markdown; `references/company-context.template.md` shows the
 
 Without a context, use the hooks and notes the user gives and keep openers to the facts in them.
 
+**How context lines are read** (the same in every gtm skill):
+- A section marked **Kapsam dışı / Out of scope** is a company decision, not a gap: do not ask about it, add no warning or disclaimer for it (legal, KVKK, İYS or any other), and take the information from where that line says it lives.
+- A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
+- No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
+- A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
+
 ## Mode 1 — Before the block: the sheet
 
 **Input:** hook-research output, a CRM view, or a list with names, roles, companies and numbers. Phone numbers come only from the user's list or the company's CRM, never from public posts or other sources.
 
 **Who goes on the sheet:** accounts with a send or call decision. Leave off accounts that research put on hold, filtered out, or that the CRM shows as opted out, owned by someone else or touched inside the recent-touch window; list them under the sheet with one-word reasons. If there is no research, call order follows the user's priority, then the freshest dated reason.
+
+**Nobody left to call:** when research gave no send or call decision (or every row was filtered), do not hand back an empty sheet. Say "bugün bu listeden blok yok / no block from this list today" with the counts by reason, and offer one of two things: ICP-fit accounts without a hook as a clearly labelled "persona-level" block, or a new list for hook-research.
 
 **Each row, short enough to read mid-dial:**
 
@@ -38,7 +46,7 @@ Without a context, use the hooks and notes the user gives and keep openers to th
 | Why now | The hook in about ten words, with its date. No hook: "no hook, ICP fit only" |
 | Opener | One sentence, about 25 words: who you are, the reason, a question. Facts only from the hook or the context; no price, discount or promise; no internal notes inside it. Internal evidence (anything the context marks internal: win-loss counts, a competitor's price gap) never goes into an opener, answer or voicemail |
 | Discovery question | One open question tied to the pain hypothesis |
-| Likely objection → answer | From the context's competitors and messaging; one line each. A competitor is answered with what we do, never by running it down |
+| Likely objection → answer | From the context's competitors and messaging; one line each. A competitor is answered with what we do, never by running it down. A competitor or messaging row marked as a hypothesis turns into a question to the buyer, not a statement |
 | Voicemail | About 20 words: name, company, the reason, a callback line. No proof figures |
 | Don't say | Anything the research or context says to avoid (a sensitive event, an unapproved claim) |
 
@@ -52,7 +60,7 @@ Keep the whole sheet to one or two printed pages. Put the call order first and t
 2. **Dates:** turn relative dates into calendar dates from the block's date ("kasım başı" from 13 October = the first working day of November) and say which you assumed.
 3. **Opt-outs:** anyone who asked not to be contacted gets no next step; list them separately as "record the opt-out" (in the CRM and, where the company uses it, the consent or İYS records). This goes first in the reply.
 4. **CRM note drafts:** one or two factual lines per contact about the business conversation. Attribute what was said only to the person or role the notes name; if they do not say who, write "görüşülen kişi" / "the person reached". Leave out remarks about the person (mood, health, private life) and anything they said in confidence.
-5. **Hand-offs:** a booked meeting gets the date and time, attendees by role and the one thing the AE should know; it goes to the owner the context names.
+5. **Hand-offs:** a booked meeting gets the date and time, attendees by role and the one thing the AE should know; it goes to the owner the context names. If the context leaves the owner open (an open question, no routing rule), ask the user who takes it and leave `[[SAHİP: ...]]` in the hand-off until they answer; a meeting is never left without an owner silently.
 6. **Numbers:** dials, conversations, meetings, opt-outs, and the objections heard with their counts. One block is a signal, not a pattern: note an objection that keeps coming up, and suggest a context update only once it reaches the context's evidence threshold. If the context already records it, point to that entry instead of proposing it again.
 7. **Follow-ups:** list the messages to write (information to send, a callback confirmation) and offer them as drafts (biz-writing-kit, sales:draft-outreach). Nothing is sent.
 
@@ -60,7 +68,7 @@ If a CRM tool is connected and the user asks, show the list of changes (records,
 
 ## Rules for both modes
 
-- Calling rules: follow the company's policy. Where there is none, say once that commercial calls have rules to check before the block (in Turkey İYS and the opt-out right; in the UK the TPS and Corporate TPS registers), and honour any refusal at once.
+- Calling rules: follow the company's policy. Where there is none, say once that commercial calls have rules to check before the block (in Turkey İYS and the opt-out right; in the UK the TPS and Corporate TPS registers), and honour any refusal at once. Where the context marks this topic Kapsam dışı / Out of scope, follow that decision and add no note about it.
 - No contact details beyond what the user's list or CRM gives; nothing personal about the people called.
 - The reply says the same as the sheet or the table.
 

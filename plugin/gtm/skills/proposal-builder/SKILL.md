@@ -1,6 +1,6 @@
 ---
 name: proposal-builder
-description: Builds a priced B2B commercial proposal (teklif, fiyat teklifi, ticari teklif, proposal, quote) as a PDF and Word file - either a quick quote from a one-line brief ("Ege Tekstil, Standart 120 kişi, 1 yıl taahhüt, %10 indirim, 3 gün taşıma") or a full solution proposal from discovery notes, a call transcript, an email or an RFP. Uses the company's price list, discount rules, clause library and Word template from company-context; shows a price summary for approval before writing; compares commitment options; handles person-day services, Turkish or English, revisions with a change summary, SOW drafts and follow-up or email drafts (never sends). Use it whenever someone asks to prepare, price, compare, revise or follow up a teklif/proposal/quote for a customer, even if they only paste notes or a single sentence. Not for pitch decks or one-pagers, discount approval memos, or RFP questionnaires.
+description: Builds a priced B2B commercial proposal (teklif, fiyat teklifi, ticari teklif, proposal, quote) as a PDF and Word file - a quick quote from a one-line brief ("Ege Tekstil, Standart 120 kişi, 1 yıl, %10 indirim, 3 gün taşıma") or a full solution proposal from discovery notes, a call transcript, an email or an RFP. Uses the company's price list, discount rules, clause library and Word template from company-context; shows a price summary for approval before writing; compares commitment options; handles person-day services, Turkish or English, revisions with a change summary, SOW drafts and follow-up or email drafts (never sends). Use it whenever someone asks to prepare, price, compare, revise or follow up a teklif/proposal/quote, even from a pasted note or one sentence. Not for pitch decks or one-pagers, discount approval memos, or RFP questionnaires. If a company-specific skill for the same job is installed, use that one instead.
 ---
 
 # Proposal Builder
@@ -47,6 +47,12 @@ If something is missing, ask once for exactly what is missing. If the user wants
 
 If there is no company context at all, offer to start one from `references/company-context.template.md` and fill only the sections this proposal needs; the rest can wait. Company facts go into that file, never into this skill.
 
+**How context lines are read** (the same in every gtm skill):
+- A section marked **Kapsam dışı / Out of scope** is a company decision, not a gap: do not ask about it, add no warning or disclaimer for it (legal, KVKK, İYS or any other), and take the information from where that line says it lives.
+- A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
+- No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
+- A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
+
 ## Step 1 - Intake
 
 **Quick quote.** Parse whatever the user wrote, then ask only for what is missing from the required fields in the context (default: customer name as it should appear, items and quantities, term or commitment, list or discounted price per line - as a percentage or a target unit price, add-ons, services and effort). Ask in one round, at most four questions, with choices where the answers are a known set. Always ask about add-ons if the context lists any; people forget them.
@@ -69,7 +75,9 @@ Write a config and run `scripts/price_engine.py` on it. Use its output for every
 Decide first which figures you will mention, then run them all in one config, then write. That includes optional items shown with a price (as their own option), every scenario (24- vs 36-month, fewer users, discount only on one option), the budget gap (`"budget"` in the config gives `vs_budget`), and the difference between versions (put the previous version as the first option; `delta_vs_first_option` gives the change). Writing a figure first and checking it afterwards is how the wrong ones slip through.
 
 - Line frequency: `once` (setup, services), `monthly`, `annual` (yearly licences, retainers, annual tests). Multi-year terms produce a column per contract year.
-- Discount per line as `discount_pct` or `unit_price`; the engine derives the other and, given `approval_rules` from the context, names the approver needed.
+- Discount per line as `discount_pct` or `unit_price`, never both; the engine derives the other and, given `approval_rules` from the context (a rule with `"max_pct": null` has no upper limit), names the approver needed.
+- The engine refuses a config with impossible input (both a discount and a unit price, a unit price above list without `"above_list": true`, an unknown frequency, a quantity that is not a number) and lists every problem. Fix the config from the user's request or ask; never work around it by hand.
+- Options of different lengths (1 year against 3 years) are compared on the contract total as well as the first year: `contract_delta_vs_first_option`, and `"budget_basis": "contract"` when the customer's budget covers the whole term.
 - Without a code tool, write out each multiplication so a person can check it.
 
 ## Step 4 - Approval gate (before any document)
@@ -77,6 +85,7 @@ Decide first which figures you will mention, then run them all in one config, th
 Show a short summary and wait for the user's OK before producing files. Fixing a quantity here takes seconds; fixing it in a finished PDF means redoing it.
 
 - Per option: item, quantity, list price, discount, net unit price, monthly and yearly totals (a column per year for multi-year terms), plus services.
+- **Above every limit** (first line, when the engine's `warnings` has one): the discount, the highest limit in the context and that the context names no approver for it. Nothing is written until the user lowers the discount or names who approves it.
 - **Needs approval:** each discount or term beyond the user's authority, with the approver from the context.
 - **Placeholders**, **assumptions** (with sources), **open questions** worth asking the customer before sending.
 - **Budget:** if the customer shared one and the total exceeds it, give two or three honest options, computed by the engine. This stays internal.
@@ -99,7 +108,7 @@ For a quick quote this is one table and one line; for a solution proposal it is 
 | - | **Kapak / Cover** | Title, customer, date, version, validity date; at the bottom the legal entity block (name, tax office and number, address, sales contact) |
 | - | **İçindekiler / Table of Contents** | Sections 1-6 with page numbers |
 | 1 | **Özet / Executive Summary** | One or two paragraphs: the customer's goal in their words, what is proposed, the headline figures from the engine (first-year total, or per option), validity. For a revision, add a short table of what changed |
-| 2 | **Firmamızın Tanıtımı / About Us** | Only the context's approved intro text, partnerships, certifications and permitted references. If the context has no introduction, ask for one or leave a placeholder; do not write one |
+| 2 | **Firmamızın Tanıtımı / About Us** | Only the context's approved intro text, partnerships, certifications and permitted references. If the context has no introduction, ask for one or leave a placeholder; do not write one. Fixed company text in the template does not overrule the approved intro: where the two differ and the context has not recorded which one the company keeps, show the differences in the approval summary and ask |
 | 3 | **Kapsam / Scope** | Our understanding of the need; in scope (each item tied to a need); out of scope; assumptions and customer responsibilities |
 | 4 | **Çözüm / Solution** | How each scope item is delivered, from the context's approved product and service descriptions; why a tier or package was chosen; timeline or milestones when there is delivery work |
 | 5 | **Fiyatlandırma / Pricing** | The engine tables (one per option), services, optional items, then VAT and currency wording |

@@ -1,6 +1,6 @@
 ---
 name: partner-co-sell
-description: Plans and reviews work done with a partner - a vendor, hyperscaler, reseller or integrator. Three jobs - a joint campaign plan (target accounts, joint value, roles, timeline, lead and registration rules, budget or MDF request, KPIs) and a partner QBR (results against plan from the user's data, issues, asks both ways, next quarter), each in an internal and a partner-facing version without internal data; and a deal registration check (which opportunities are ready to register, what is missing, conflicts, registrations about to lapse, drafts for the portal). Reads partners, programme rules, proof and thresholds from company-context; never commits budget, submits a registration or sends anything. Use it for "ortak kampanya planı", "partner QBR", "co-sell planı", "MDF talebi", "deal registration", "fırsat kaydı", or work with a Google, Microsoft or AWS team. Not for a company-wide GTM strategy (gtm-strategy-report), an existing customer's QBR (sales or KAM skills) or a single proposal (proposal-builder).
+description: Plans and reviews work done with a partner - a vendor, hyperscaler, reseller or integrator. Three jobs - a joint campaign plan (target accounts, joint value, roles, timeline, lead and registration rules, MDF request, KPIs) and a partner QBR (results against plan, issues, asks both ways, next quarter), each in an internal and a partner-facing version without internal data; and a deal registration check (which opportunities are ready to register, what is missing, conflicts, registrations about to lapse, portal drafts). Reads partners, programme rules, proof and thresholds from company-context; never commits budget, submits a registration or sends anything. Use it for "ortak kampanya planı", "partner QBR", "co-sell planı", "MDF talebi", "deal registration", "fırsat kaydı", or work with a Google, Microsoft or AWS team. Not for a company-wide GTM strategy (gtm-strategy-report), an existing customer's QBR or a single proposal (proposal-builder).
 ---
 
 # Partner Co-sell
@@ -29,6 +29,12 @@ Margins, partner discounts and incentive amounts belong in a restricted side fil
 
 Without a context, ask which partner, what each side sells and what the user may share, at most three questions.
 
+**How context lines are read** (the same in every gtm skill):
+- A section marked **Kapsam dışı / Out of scope** is a company decision, not a gap: do not ask about it, add no warning or disclaimer for it (legal, KVKK, İYS or any other), and take the information from where that line says it lives.
+- A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
+- No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
+- A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
+
 ## Joint campaign plan
 
 ### Step 1 — Brief
@@ -50,7 +56,7 @@ Read `campaign-and-qbr.md`. The plan has, in order:
 4. **Who does what**: a RACI table across both companies by role.
 5. **Activities and timeline**: each activity with owner, date and the output it should produce.
 6. **Leads and registration**: who receives leads, how fast each side responds, when a deal is registered (before outreach to a named account, if the programme requires it) and how conflicts are settled. Programme rules the context does not state are marked `(doğrulanacak: partner yöneticisiyle)`.
-7. **Data sharing**: what personal data moves between the companies (event registrations, contact lists) and on what basis; registration forms must say both companies receive the data. In Turkey KVKK, in the EU and UK GDPR; if the context has no policy, say it must be checked before launch.
+7. **Data sharing**: what personal data moves between the companies (event registrations, contact lists) and on what basis; registration forms must say both companies receive the data. In Turkey KVKK, in the EU and UK GDPR; if the context has no policy, say it must be checked before launch. Where the context marks this topic Kapsam dışı / Out of scope, follow that decision and add no note about it.
 8. **Budget and MDF**: line items as a request with an owner; eligibility, amounts and claim rules only as the context records them, otherwise to verify.
 9. **KPIs**: leading and outcome measures, each with a baseline from the user's data (or "ölçülmüyor"), a target from the context or the user (or `[[HEDEF]]`), and who reports it.
 10. **Risks and decisions**: what could break the plan and the decisions needed, with owners.

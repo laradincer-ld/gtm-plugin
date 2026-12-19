@@ -6,7 +6,7 @@ Source for the rules below: the regulation and its guides (for example the guide
 
 ## Parts, top to bottom
 
-1. **Antet (letterhead):** the company's full legal name and address, from the context's "Firma bilgileri".
+1. **Antet (letterhead):** the company's full legal name and address, from the context's "Firma bilgileri". If that section is marked Kapsam dışı (the letterhead lives in a Word template or with the legal team), leave a neutral `{{ANTET}}` slot that says where it comes from, not a "missing" warning.
 2. **Sayı:** the company's own reference number if it keeps one (the four-part E-... number is the institution's system, not the company's). If the company has no numbering, leave a `[[SAYI]]` placeholder or omit it, as the context says.
 3. **Tarih:** numeric with dots, `01.10.2026`, or with the month in words, `1 Ekim 2026`. On the same line as Sayı, at the right.
 4. **Konu:** a few words, each starting with a capital letter, no full stop at the end. `Konu : SOC Hizmetleri Bilgi Talebi`
@@ -14,7 +14,7 @@ Source for the rules below: the regulation and its guides (for example the guide
 6. **İlgi:** earlier correspondence this letter answers, with the sender institution, date and number exactly as on their letter. Several items are lettered: `İlgi : a) Örnek Büyükşehir Belediye Başkanlığının 01.09.2026 tarihli ve E-00000000-000.00-00000 sayılı yazısı.` `b) ...` In the body, refer to them as "İlgi (a)'da kayıtlı yazınız".
 7. **Metin:** the first paragraph refers to the İlgi and states the matter; then the substance in short paragraphs, numbered if there are several points; the last paragraph states what is asked or offered.
 8. **Closing sentence:** the regulation uses "arz ederim" towards higher or equal authorities and "rica ederim" towards lower ones. A company writing to a public institution conventionally closes with "Bilgilerinize arz ederiz." or "Gereğini bilgilerinize arz ederiz." (common practice); a company writing to another company, "Bilgilerinize sunarız." or "Saygılarımızla." Use the plural "ederiz" when writing for the company.
-9. **İmza bloğu:** at the right below the text: name, title, and the company name if not clear from the letterhead. Signed by someone authorised (the context's signatory). Nothing but Ek and Dağıtım after the signature.
+9. **İmza bloğu:** at the right below the text: name, title, and the company name if not clear from the letterhead. Signed by someone authorised (the context's signatory; if the context marks it out of scope, the slot names where the signatory is decided, with no warning). Nothing but Ek and Dağıtım after the signature.
 10. **Ek:** listed under the signature, numbered: `Ek: 1- Hizmet Tanımı (3 sayfa)` `2- ISO/IEC 27001 Sertifikası`. In the body, "Ek-1'de sunulan...".
 11. **Dağıtım:** only if the letter goes to several recipients.
 

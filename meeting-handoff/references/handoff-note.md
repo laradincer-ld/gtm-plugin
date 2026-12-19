@@ -30,6 +30,8 @@ Keep it to what the AE needs in two minutes. Leave out the BDR's full call story
 | MEDDICC | Metrics, economic buyer, decision criteria, decision process, identify pain, champion, competition |
 | CHAMP | Challenges, authority, money, prioritisation |
 | SPICED | Situation, pain, impact, critical event, decision |
+| SPIN | Situation, problem, implication, need-payoff (the questions behind each, more than fields) |
+| MEDDPICC | MEDDICC plus paper process: how the contract gets signed (legal, procurement, security review, signatories) |
 
 Use the one the context names. If none, use the **default minimum** and label it as an assumption:
 - fit: inside the context's ICP (sector, size, region);

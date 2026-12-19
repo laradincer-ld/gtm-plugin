@@ -1,6 +1,6 @@
 ---
 name: meeting-handoff
-description: Turns a booked first meeting into a clean hand-off and gets the buyer to it. Three jobs - a one-page hand-off note for the AE from call notes, a CRM record or a product signal (why the buyer said yes in their words, known versus assumed, every promise made with those to correct, gaps as questions, risks); an acceptance check against the context's meeting criteria (accept, clarify or return); and the messages that cut no-shows - confirmation, reminder, reschedule reply, one no-show follow-up - as drafts in the buyer's language and time zone. Branches for sales-led, PLG and partner-sourced meetings. Reads ICP, sales process, authority limits and proof from company-context; never sends, invites or writes a CRM without approval. Use it for "toplantıyı AE'ye devret", "devir notu", "handoff note", "toplantı teyidi", "no-show", "gelmedi", "kabul edeyim mi". Not for call summaries (sales:call-summary), meeting prep (sales:call-prep), scheduling (sales:schedule-meeting) or AE-to-CS hand-offs (zoominfo:ae-cs-handoff).
+description: Turns a booked first meeting into a clean hand-off and gets the buyer to it. Three jobs - a one-page hand-off note for the AE from call notes, a CRM record or a product signal (why the buyer said yes, known versus assumed, every promise made with those to correct, gaps, risks); an acceptance check against the context's meeting criteria (accept, clarify or return); and the messages that cut no-shows - confirmation, reminder, reschedule reply, one no-show follow-up - as drafts in the buyer's language and time zone. Branches for sales-led, PLG and partner-sourced meetings. Reads ICP, sales process, authority limits and proof from company-context; never sends, invites or writes a CRM without approval. Use it for "toplantıyı AE'ye devret", "devir notu", "handoff note", "toplantı teyidi", "no-show", "gelmedi", "kabul edeyim mi". Not for call summaries (sales:call-summary), meeting prep (sales:call-prep), scheduling or AE-to-CS hand-offs.
 ---
 
 # Meeting Handoff
@@ -27,6 +27,12 @@ The method is plain markdown. Read `references/handoff-note.md` before writing t
 | Araçlar | The CRM, calendar and e-mail tools to draft in |
 
 If the context has no acceptance criteria or framework, use the default minimum in `references/handoff-note.md` and label it as an assumption, with a question to settle it. If a section is stale (an expired price list), keep its figures out of the note and the messages and say it needs a refresh. Without a context, ask once for the meeting criteria and who owns the meeting, or work from the user's notes and leave visible placeholders.
+
+**How context lines are read** (the same in every gtm skill):
+- A section marked **Kapsam dışı / Out of scope** is a company decision, not a gap: do not ask about it, add no warning or disclaimer for it (legal, KVKK, İYS or any other), and take the information from where that line says it lives.
+- A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
+- No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
+- A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 
 ## Step 1 — Gather the facts of the meeting
 

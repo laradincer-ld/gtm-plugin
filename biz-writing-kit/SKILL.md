@@ -1,6 +1,6 @@
 ---
 name: biz-writing-kit
-description: Drafts the Turkish and English business messages a salesperson, account manager or GTM lead sends in their own name - meeting requests, follow-ups when there is no reply, price-increase notices, renewal and contract reminders, reference and introduction requests, formal Turkish letters (resmî yazı) to companies and public institutions - and localises e-mails and sales material between Turkish and English. Takes facts, terms and tone from company-context; drafts only, never sends. Use it whenever someone asks to write, answer, soften, formalise or translate a business e-mail, letter or message ("müşteriye yaz", "fiyat artışını bildir", "resmî yazı hazırla", "takip maili", "bunu İngilizceye çevir"), even for a few lines. Not for cold sequences at scale (sales:draft-outreach), recaps of recorded calls (sales:call-summary, zoominfo:draft-follow-up) or campaign copy (marketing skills).
+description: Drafts the Turkish and English business messages a salesperson, account manager or GTM lead sends in their own name - meeting requests, follow-ups when there is no reply, price-increase notices, renewal and contract reminders, reference and introduction requests, formal Turkish letters (resmî yazı) to companies and public institutions - and localises e-mails and sales material between Turkish and English. Takes facts, terms and tone from company-context; drafts only, never sends. Use it whenever someone asks to write, answer, soften, formalise or translate a business e-mail, letter or message ("müşteriye yaz", "fiyat artışını bildir", "resmî yazı hazırla", "takip maili", "bunu İngilizceye çevir"), even for a few lines. Not for cold sequences at scale (sales:draft-outreach), recaps of recorded calls (sales:call-summary) or campaign copy (marketing skills).
 ---
 
 # Business Writing Kit
@@ -23,6 +23,12 @@ The method is plain markdown. `references/message-types.md` holds the patterns f
 Restricted side files the context names (margins, costs, commission) are never opened, and colleagues' names from "Kişiler ve iç linkler" go into a message only when the user asks for them.
 
 Without a context, ask for the facts the message needs (at most two questions) or leave visible `[[...]]` placeholders. Never fill a fact with something plausible.
+
+**How context lines are read** (the same in every gtm skill):
+- A section marked **Kapsam dışı / Out of scope** is a company decision, not a gap: do not ask about it, add no warning or disclaimer for it (legal, KVKK, İYS or any other), and take the information from where that line says it lives.
+- A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
+- No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
+- A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 
 ## Step 1 — The reader and the one ask
 
@@ -67,7 +73,7 @@ Match the language of the thread unless the user asks otherwise. If they ask for
 - Whoever is not affected is told so in a sentence of its own (existing commitments, other products), not only implied by an offer.
 - Time references ("in 3 days", "next week", "tomorrow") match the dates and the day the message will be sent.
 - Register fits the reader; greeting and sign-off follow the context.
-- Promotional content by e-mail or SMS (an offer, a campaign, an event invitation) may be a commercial electronic message: follow the company's policy in the context, include the opt-out line it requires, and if there is no policy, say in one line that the rules for commercial messages (in Turkey the law on e-commerce and the İYS system; in the EU, GDPR and ePrivacy) should be checked. Service messages to existing customers (a price change, a renewal date, an invoice) are not promotions.
+- Promotional content by e-mail or SMS (an offer, a campaign, an event invitation) may be a commercial electronic message: follow the company's policy in the context, include the opt-out line it requires, and if there is no policy, say in one line that the rules for commercial messages (in Turkey the law on e-commerce and the İYS system; in the EU, GDPR and ePrivacy) should be checked. Service messages to existing customers (a price change, a renewal date, an invoice) are not promotions. Where the context marks this topic Kapsam dışı / Out of scope, follow that decision and add no note about it.
 - No placeholder left unexplained; no personal data of third parties that the reader should not see.
 
 ## Step 6 — Deliver

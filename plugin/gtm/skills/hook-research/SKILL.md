@@ -1,6 +1,6 @@
 ---
 name: hook-research
-description: Researches a BDR's target accounts before first contact. For each account it finds a dated person hook, a dated company trigger and a pain hypothesis tied to the company's own messaging, each with its source, then decides - send, verify first, or don't send. Skips accounts outside the ICP, already customers, in an open deal or touched recently; never invents a hook and keeps people's private lives out. Reads ICP, messaging, proof and thresholds from company-context; uses web search and any connected CRM or data provider. Use it when someone asks to research accounts or prospects before outreach, find hooks or a reason to reach out now ("bu hesaplara yazmadan önce araştır", "kanca bul", "neden şimdi"), or prepares a call block. Not for building lists (apollo:prospect, zoominfo:build-list), contact details (apollo:enrich-lead, zoominfo:enrich-contact), writing the message (sales:draft-outreach) or pre-meeting research (sales:account-research).
+description: Researches a BDR's target accounts before first contact. For each account it finds a dated person hook, a dated company trigger and a pain hypothesis tied to the company's own messaging, each with its source, then decides - send, verify first, or don't send. Skips accounts outside the ICP, already customers, in an open deal or touched recently; never invents a hook and keeps people's private lives out. Reads ICP, messaging, proof and thresholds from company-context; uses web search and any connected CRM or data provider. Use it when someone asks to research accounts before outreach, find hooks or a reason to reach out now ("bu hesaplara yazmadan önce araştır", "kanca bul", "neden şimdi"), or prepares a call block. Not for building lists (apollo:prospect), contact details, writing the message (sales:draft-outreach) or pre-meeting research (sales:account-research). If a company-specific skill for the same job is installed, use that one instead.
 ---
 
 # Hook Research
@@ -25,6 +25,12 @@ The method is plain markdown. `references/hook-types.md` lists the hook types, w
 
 Without a context, ask in one round for what the offer solves, who buys it and two or three pains it addresses, or run with the pain slot left empty and say so.
 
+**How context lines are read** (the same in every gtm skill):
+- A section marked **Kapsam dışı / Out of scope** is a company decision, not a gap: do not ask about it, add no warning or disclaimer for it (legal, KVKK, İYS or any other), and take the information from where that line says it lives.
+- A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
+- No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
+- A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
+
 ## Step 1 — The list and what is known about it
 
 Take the accounts the user gives (a list, a CRM view, a file), with the person or role to contact if known. More than the batch size: ask which come first, or take them in the order given and say where you stopped.
@@ -38,8 +44,11 @@ Cheap checks first, so no research is spent on accounts that should not be conta
 - **Touched recently:** a touch inside the recent-touch window.
 - **Asked not to be contacted:** an opt-out or a refusal recorded anywhere.
 - **Outside the ICP:** size, sector or region outside what the context describes, or a listed disqualifier.
+- **Your own open opportunity:** not cold outreach and not a "recent touch" either; it is meeting preparation. Leave it out of the batch and point to pre-meeting research.
+- **Part of a group we already serve:** the parent, a sister or a subsidiary is a customer or a named reference. Ask the account owner before any contact; the account is "Önce doğrula / Verify first" until they answer.
+- **Disqualified or parked before:** a lead or account marked Unqualified, Nurture or similar. Show the earlier reason and its date; the account is "Önce doğrula / Verify first" unless a new trigger answers that reason.
 
-List each filtered account with its reason in one line. If the CRM cannot be checked, say that the ownership and touch checks were not done.
+Check every place the context names for this: the CRM, and any tracking files listed under Araçlar (a partner sheet, an exclusion list). List each filtered account with its reason in one line. If a source could not be checked, say which checks were not done.
 
 ## Step 3 — Research each account, three slots
 

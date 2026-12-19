@@ -1,6 +1,6 @@
 ---
 name: signal-radar
-description: Scans a long account list for dated buying signals and ranks it, so research and outreach start where there is a reason to talk now. Each account gets a short, fixed scan of public sources and any connected data provider; only dated, sourced company events count (funding, launches, usage milestones, hiring tied to the offer, a new leader in the buying role, expansion, tenders, platform moves). Accounts go into tiers by fit and signal and the top batch goes to hook-research; competitor contracts, layoffs and live incidents are held; customers, open deals, opt-outs and non-ICP accounts are filtered. Reads ICP, offer, competitors and thresholds from company-context; company-level only, never contacts anyone or writes to a CRM. Use it for "bu listeden kimle başlayalım", "listeyi tara", "sinyal tara", "kimde hareket var", or to prioritise a target list. Not for building a list (apollo:prospect), deep research on chosen accounts (hook-research) or news monitoring (zoominfo:company-news-monitor).
+description: Scans a long account list for dated buying signals and ranks it, so research and outreach start where there is a reason to talk now. Each account gets a short, fixed scan of public sources and any connected data provider; only dated, sourced company events count (funding, launches, hiring tied to the offer, a new leader in the buying role, expansion, tenders, platform moves). Accounts are tiered by fit and signal and the top batch goes to hook-research; competitor contracts, layoffs and live incidents are held; customers, open deals, opt-outs and non-ICP accounts are filtered. Reads ICP, offer, competitors and thresholds from company-context; company-level only, never contacts anyone or writes to a CRM. Use it for "bu listeden kimle başlayalım", "listeyi tara", "sinyal tara", "kimde hareket var", or to prioritise a target list. Not for building a list (apollo:prospect), deep research on chosen accounts (hook-research) or news monitoring.
 ---
 
 # Signal Radar
@@ -24,6 +24,12 @@ The method is plain markdown. `references/signal-types.md` lists the signal type
 | Veri politikası | What may be recorded; the radar records no personal data in any case |
 
 Without a context, ask in one round what is offered and to whom, or build the signal map from the user's words and say so. Internal data the user adds (product usage, CRM history) can raise an account's priority; it is labelled internal and never becomes something to say to the prospect.
+
+**How context lines are read** (the same in every gtm skill):
+- A section marked **Kapsam dışı / Out of scope** is a company decision, not a gap: do not ask about it, add no warning or disclaimer for it (legal, KVKK, İYS or any other), and take the information from where that line says it lives.
+- A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
+- No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
+- A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 
 ## Step 1 — Intake
 
@@ -51,12 +57,12 @@ If the CRM cannot be checked, say that the ownership, opt-out and touch checks w
 
 ## Step 4 — Scan, with a fixed budget
 
-For each account, connected providers first (news, funding, job endpoints), otherwise one news search on the name and domain, and the company's own news or careers page when it turns up. Stop at the budget. For each signal record:
+For each account, connected providers first (news, funding, job endpoints), otherwise one news search on the name and domain, and the company's own news or careers page when it turns up. Stop at the budget. A provider that spends credits is used only within the context's credit rule: where the context asks for approval, show the estimated cost for the list before the first lookup and wait. For each signal record:
 - what happened, in one factual sentence;
 - the date of the event and its age from today;
 - the source and its type: the company's own page, news, or a data aggregator.
 
-Only dated events count. An undated page, a copyright year in a footer or a general blog post is not an event. State nothing beyond the source's date. A republished story keeps the date of the original event. An aggregator profile alone is a single source. Events older than the freshness window go to background and are not scored. "Nothing found within the budget" is not the same as "nothing happening"; say which it is.
+Only dated events count. An undated page, a copyright year in a footer or a general blog post is not an event. An event dated only by month ("August 2026") is aged from the first day of that month and marked "yaklaşık / approximate". State nothing beyond the source's date. A republished story keeps the date of the original event. An aggregator profile alone is a single source. Events older than the freshness window go to background and are not scored. "Nothing found within the budget" is not the same as "nothing happening"; say which it is.
 
 ## Step 5 — Tiers
 
@@ -69,6 +75,8 @@ Only dated events count. An undated page, a copyright year in a footer or a gene
 | Out | Filtered in Step 3, low fit, or the company no longer exists as an independent buyer |
 
 Within a tier, put the newer and better-sourced signals first. No numeric scores that suggest more precision than a two-lookup scan has.
+
+Signals seen during the scan for companies that are not on the list stay out of the tiers. If any fit the ICP and fall inside the window, list them in a short optional section, "Listede yok ama görüldü / Seen, not on the list", with date and source, so the user can decide whether to add them.
 
 ## Step 6 — Hand-off
 

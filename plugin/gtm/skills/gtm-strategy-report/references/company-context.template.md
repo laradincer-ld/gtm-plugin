@@ -3,7 +3,7 @@
 <!--
 Bu dosya şirkete özeldir ve taşınabilir plugin'e hiç girmez. Şirketin kendi klasöründe ve Claude projesinin talimatlarında durur.
 Her bölüm başlığının hemen altındaki satıra son güncelleme tarihi ve kaynak yazılır; okuyan herkes görsün diye yorum satırında değil, metinde durur.
-Her bilgi satırı kaynağını taşır: (kaynak: dosya, sayfa/URL, tarih). Çıkarım "(hipotez: ...)" diye, bilinmeyen "[[SORU: ...]]" diye işaretlenir.
+Her bilgi satırı kaynağını taşır: (kaynak: dosya, sayfa/URL, tarih). Çıkarım "(hipotez: ...)" diye, bilinmeyen "[[SORU: ...]]" diye işaretlenir. Hipotez satırı soruyu ve açıyı yönlendirir; müşteriye iddia olarak söylenmez.
 İngilizce bir context'te başlıklar sağdaki adlarla yazılır; context_check.py iki dili de tanır.
 Şirketin bilerek tutmadığı bir bölümün başlığının altına tek satır yazılır: **Kapsam dışı (<rol ya da ad>, <tarih>):** <ne, ve bilgi nerede duruyor>. Bu bir karardır, boşluk değildir; soru açılmaz, eskime uyarısı verilmez.
 Yalnızca bazı kişilerin görebileceği bilgi (marj, maliyet oranı, prim kuralı, bayi marjı) bu dosyaya girmez; yanındaki ayrı bir dosyada durur, bu dosyadaki ilgili bölüm yalnızca o dosyanın adını verir.
@@ -144,9 +144,9 @@ _Son güncelleme: YYYY-AA-GG · Kaynak: _
 
 ## Kanıt noktaları
 _Son güncelleme: YYYY-AA-GG · Kaynak: _
-| Kanıt | Tür | Ölçülen sonuç | Kullanım izni | Kaynak |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
+| Kanıt | Tür | Ölçülen sonuç | Kullanım izni | İzin kapsamı (pazar, dil, kanal) | Kaynak |
+| --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |
 
 ## Araçlar
 _Son güncelleme: YYYY-AA-GG · Kaynak: _

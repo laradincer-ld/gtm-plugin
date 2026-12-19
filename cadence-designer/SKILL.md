@@ -1,6 +1,6 @@
 ---
 name: cadence-designer
-description: Designs multi-touch outreach cadences for BDRs and reviews how they perform. Three jobs - a cadence for a segment, signal or motion (who enters, channels and order, touches and spacing in business days, a distinct reason per step, drafts, exit rules for replies, referrals, opt-outs, bounces and out-of-office, holidays, time zones, daily load) with an import-ready CSV; filling it from hook-research output so only send-ready accounts enter, each with its hook; and a review of step-level results that computes each step's rates on the right base, finds steps that cost replies and plans one-variable tests. Reads ICP, messaging, proof, authority limits and sending rules from company-context; drafts only, never sends or loads a sequence. Use it for "kadans kur", "sekans tasarla", "takip adımları", "outreach cadence", "kadans sonuçlarını incele". Not for one e-mail (sales:draft-outreach), marketing nurture (marketing:email-sequence), loading contacts (apollo:sequence-load) or research (hook-research).
+description: Designs multi-touch outreach cadences for BDRs and reviews how they perform. Three jobs - a cadence for a segment, signal or motion (who enters, channels and order, touches and spacing in business days, a reason for every step, drafts, exit rules for replies, opt-outs, bounces and out-of-office, holidays, time zones, daily load) with an import-ready CSV; filling it from hook-research output so only send-ready accounts enter; and a review of step-level results that computes each step's rates on the right base, finds steps that cost replies and plans one-variable tests. Reads ICP, messaging, proof, authority limits and sending rules from company-context; drafts only, never sends or loads a sequence. Use it for "kadans kur", "sekans tasarla", "takip adımları", "outreach cadence", "kadans sonuçlarını incele". Not for one e-mail (sales:draft-outreach), marketing nurture, loading contacts (apollo:sequence-load) or research (hook-research).
 ---
 
 # Cadence Designer
@@ -28,10 +28,16 @@ The method is plain markdown. Read `references/cadence-patterns.md` before Step 
 | Araçlar | The sequencing tool (CSV columns), the CRM, the calendar |
 
 Missing sections change what the output may claim, not whether it is produced:
-- No sending setup or refusal process: the cadence is marked **"gönderime hazır değil"** until they are confirmed; the e-mails carry the context's opt-out line or a visible placeholder `[[SORU: ret satırı ve ret kaydı]]`, and the questions are listed.
+- No sending setup or refusal process, and the context does not mark them out of scope: the cadence is marked **"gönderime hazır değil"** until they are confirmed; the e-mails carry the context's opt-out line or a visible placeholder `[[SORU: ret satırı ve ret kaydı]]`, and the questions are listed.
 - No capacity: ask once for the rep's daily limits; if nobody answers, use a stated assumption and show the daily load so it can be checked.
 - Stale section (older than the context's staleness threshold): keep its figures out of messages and say it needs a refresh.
 - No context at all: ask in one round for the offer, who buys it and two or three pains, or proceed with visible placeholders.
+
+**How context lines are read** (the same in every gtm skill):
+- A section marked **Kapsam dışı / Out of scope** is a company decision, not a gap: do not ask about it, add no warning or disclaimer for it (legal, KVKK, İYS or any other), and take the information from where that line says it lives.
+- A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
+- No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
+- A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 
 ## Job A — Design a cadence
 

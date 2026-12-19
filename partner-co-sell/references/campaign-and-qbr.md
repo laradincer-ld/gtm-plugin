@@ -26,7 +26,7 @@ Rows are activities, columns are roles on both sides (for example "Partner accou
 - List the personal data that moves (event registrations, contact lists, call notes) and in which direction.
 - Registration forms and invitations name both companies as recipients of the data.
 - Contact lists are shared only as the data policy allows; customer names follow the reference rules.
-- Commercial e-mail and calls to the shared contacts follow the consent rules of the country (İYS and 6563 in Turkey; GDPR and PECR in the EU and UK).
+- Commercial e-mail and calls to the shared contacts follow the consent rules of the country (İYS and 6563 in Turkey; GDPR and PECR in the EU and UK). Where the context marks this topic Kapsam dışı / Out of scope, follow that decision and add no note about it.
 
 ## Budget and MDF request
 

@@ -1,6 +1,6 @@
 ---
 name: gtm-strategy-report
-description: Writes a go-to-market strategy report and an 8-10 slide executive deck for a target - a market segment, a named new-logo account, or a product or plan to push - taking the motion, ICP, offer, prices, proof points, partners, competitors and tools from company-context and keeping evidence apart from hypothesis. Use it when someone asks for a GTM strategy or plan, market-entry plan, segment play, account pursuit plan, co-sell or partner play, or a launch plan, or says "X'e nasıl gideriz / X'i nasıl kazanırız", even when they only name the target and the goal. Not for plans for existing accounts (sales:account-plan), research on one company without a plan (sales:account-research, zoominfo:why-now), battlecards (sales:competitive-intelligence), campaign briefs (marketing:campaign-plan), market sizing (zoominfo:tam-sizer), a priced proposal (proposal-builder), or building the context (company-context-builder).
+description: Writes a go-to-market strategy report and an 8-10 slide executive deck for a target - a market segment, a named new-logo account, or a product or plan to push - taking the motion, ICP, offer, prices, proof points, partners, competitors and tools from company-context and keeping evidence apart from hypothesis. Use it when someone asks for a GTM strategy or plan, market-entry plan, segment play, account pursuit plan, co-sell or partner play, or a launch plan, or says "X'e nasıl gideriz / X'i nasıl kazanırız", even when they only name the target and the goal. Not for plans for existing accounts (sales:account-plan), research on one company without a plan (sales:account-research), battlecards (sales:competitive-intelligence), campaign briefs (marketing:campaign-plan), market sizing, a priced proposal (proposal-builder), or building the context (company-context-builder).
 ---
 
 # GTM Strategy Report
@@ -46,6 +46,12 @@ A section marked **Kapsam dışı / Out of scope** is a company decision: do not
 **Without a context**, say the report will rest on the user's answers and ask for what the strategy cannot do without (the offering and how it is sold, the motion, who buys, which proof may be used, the price model), five questions at most; or suggest building the context first with company-context-builder. Never fill a company fact from memory or from what similar companies usually do.
 
 **Stale or changing context.** Check the date under each section heading against the thresholds in "Eşikler" (defaults: price list 90 days, other sections 180 days) and say which sections the report relies on while stale. If a section records an upcoming change (a new price list from a future date), use the version that will apply when the plan runs, and say so.
+
+**How context lines are read** (the same in every gtm skill):
+- A section marked **Kapsam dışı / Out of scope** is a company decision, not a gap: do not ask about it, add no warning or disclaimer for it (legal, KVKK, İYS or any other), and take the information from where that line says it lives.
+- A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
+- No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
+- A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 
 ## Step 1 — Intake
 
@@ -101,7 +107,7 @@ Rules that hold in every section:
 - **Commercial recommendations** (a package, a price test, a response to a competitor's price) are proposals with the decision owner named; never write a discount, price or term as decided.
 - **Partners and programmes** only as the context lists them. Programme mechanics the context does not describe (deal registration rules, marketplace private offers, whether marketplace spend counts toward a customer's cloud commitment) are written as `(doğrulanacak: partner yöneticisiyle)`, because they differ by programme and change often.
 - **Tools** only from "Araçlar". Where the plan needs a capability the stack lacks, describe the step tool-agnostically ("signal source", "sequencing tool") and add a question.
-- **Outbound and data.** Commercial e-mail and SMS follow the company's policy and the law that applies (in Turkey the e-commerce law 6563 and İYS, KVKK for personal data; in the EU and UK, GDPR and ePrivacy/PECR); if the context has no policy, the report says it must be checked before launch. People are named by role; no contact details; customer companies named only with permission.
+- **Outbound and data.** Commercial e-mail and SMS follow the company's policy and the law that applies (in Turkey the e-commerce law 6563 and İYS, KVKK for personal data; in the EU and UK, GDPR and ePrivacy/PECR); if the context has no policy, the report says it must be checked before launch. People are named by role; no contact details; customer companies named only with permission. Where the context marks this topic Kapsam dışı / Out of scope, follow that decision and add no note about it.
 
 **Format.** The report is a document the user keeps and shares. Produce it in whatever document form the environment offers and the user wants: a document artifact type if one is available, a Word file (via the docx skill) if they ask for Word, otherwise markdown. Use real tables for the ICP and committee, channel scoring, pricing, roadmap and KPI dashboard.
 

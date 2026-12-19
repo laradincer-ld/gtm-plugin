@@ -7,8 +7,9 @@
 For each plugin in core/plugins.json it:
   1. copies each listed skill's SKILL.md, references/ and scripts/ from its source folder (never evals/),
   2. puts the canonical core/company-context.template.md into every skill's references/,
-  3. checks the plugin description (at most 500 characters) and every skill description (at most 1,024, no angle
-     brackets), and that each skill's name matches its folder,
+  3. checks the plugin description (at most 500 characters) and every skill description (at most 980, below the
+     1,024 limit on purpose, no angle brackets), that each skill's name matches its folder, and that the shared block
+     "How context lines are read" is present and worded the same in every skill that reads the context,
   4. searches the plugin for words listed in core/forbidden.txt (employer names, internal file names; that file is
      never packaged and can stay outside the repository) and for e-mail addresses and mobile numbers that are not
      fictional (.example domains and role mailboxes are allowed),
@@ -27,6 +28,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(ROOT, "core")
 TEMPLATE = os.path.join(CORE, "company-context.template.md")
 MARKETPLACE = "lara-gtm"
+DESC_LIMIT = 980
+SHARED_HEAD = "**How context lines are read** (the same in every gtm skill):"
+SHARED_EXEMPT = {"company-context-builder"}  # it writes the context rather than reading it for buyer-facing work
+
+
+def shared_block(text):
+    """The shared context-reading rules: the heading line and the bullets that follow it."""
+    i = text.find(SHARED_HEAD)
+    if i < 0:
+        return None
+    out = []
+    for line in text[i:].split("\n")[1:]:
+        if not line.startswith("- "):
+            break
+        out.append(line)
+    return "\n".join(out)
 
 
 def fail(msg):
@@ -60,8 +77,8 @@ def check_skill(skill_dir, name):
     d = fm.get("description", "")
     if not d:
         fail(f"{name}: empty description")
-    if len(d) > 1024:
-        fail(f"{name}: description is {len(d)} characters (limit 1024)")
+    if len(d) > DESC_LIMIT:
+        fail(f"{name}: description is {len(d)} characters (limit {DESC_LIMIT}, kept below 1,024 so one added word cannot break loading)")
     if "<" in d or ">" in d:
         fail(f"{name}: description contains an angle bracket")
     words = len(open(os.path.join(skill_dir, "SKILL.md"), encoding="utf8").read().split())
@@ -166,6 +183,14 @@ def build(check_only):
             if not os.path.exists(os.path.join(src, "SKILL.md")):
                 fail(f"{skill}: no source folder with SKILL.md")
             check_skill(src, skill)
+            if skill not in SHARED_EXEMPT:
+                blk = shared_block(open(os.path.join(src, "SKILL.md"), encoding="utf8").read())
+                if blk is None:
+                    fail(f"{skill}: the shared block \"How context lines are read\" is missing")
+                first = next((x for x in spec["skills"] if x not in SHARED_EXEMPT), None)
+                ref = shared_block(open(os.path.join(ROOT, first, "SKILL.md"), encoding="utf8").read())
+                if blk != ref:
+                    fail(f"{skill}: the shared block differs from {first}'s; keep one wording in every skill")
             copy = os.path.join(src, "references", "company-context.template.md")
             if os.path.exists(copy) and open(copy, encoding="utf8").read() != template:
                 if check_only:

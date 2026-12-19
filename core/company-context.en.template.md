@@ -10,7 +10,7 @@ the Claude project's instructions.
 The line immediately under each section heading carries the last-updated date and the source; it sits in the text, not
 in a comment, so that everyone reading it can see it.
 Every information line carries its source: (source: file, page/URL, date). An inference is marked "(hypothesis: ...)"
-and an unknown "[[QUESTION: ...]]".
+and an unknown "[[QUESTION: ...]]". A hypothesis line steers questions and angles; it is never told to a buyer as a claim.
 For a section the company deliberately does not keep, write a single line under its heading:
 **Out of scope (<role or name>, <date>):** <what, and where the information lives>. That is a decision, not a gap; no
 question is opened and no staleness warning is given.
@@ -154,9 +154,9 @@ _Last updated: YYYY-MM-DD · Source: _
 
 ## Proof points
 _Last updated: YYYY-MM-DD · Source: _
-| Proof | Type | Measured result | Permission to use | Source |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
+| Proof | Type | Measured result | Permission to use | Permission scope (market, language, channel) | Source |
+| --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |
 
 ## Tools
 _Last updated: YYYY-MM-DD · Source: _

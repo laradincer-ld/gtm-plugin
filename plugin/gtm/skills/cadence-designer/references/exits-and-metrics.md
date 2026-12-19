@@ -39,7 +39,7 @@ Exits without a reply, checked before every step:
 
 ## 3. Sending setup and compliance checks
 
-Read these from "Gönderim altyapısı", "Veri politikası" and "Yazışma ve ton". Whatever is missing becomes a question, and the cadence is marked "gönderime hazır değil" / "not ready to send" until it is answered. This is not legal advice; the company's policy decides.
+Read these from "Gönderim altyapısı", "Veri politikası" and "Yazışma ve ton". Whatever is missing becomes a question, and the cadence is marked "gönderime hazır değil" / "not ready to send" until it is answered. This is not legal advice; the company's policy decides. Where the context marks the legal basis or the refusal process Kapsam dışı / Out of scope, that decision stands: no question, no note, and the opt-out line comes from where the context says it lives. A refusal a person gives is still honoured on every channel.
 
 - **Turkey (6563 and the Ticari İletişim ve Ticari Elektronik İletiler Hakkında Yönetmelik):** messages to the electronic addresses of a tacir or esnaf need no prior consent (md. 6/3), but every commercial message must carry an easy, free way to refuse on the same channel, sending must stop within three business days of a refusal, and the sender registers such business addresses on İYS and checks refusals there before sending. Whether a given address counts as a business address, and how İYS is handled, is the company's call. (dış kaynak: yönetmelik, mevzuat.gov.tr / ticaret.gov.tr)
 - **KVKK:** what personal data about contacts may be held and used, and on what basis.

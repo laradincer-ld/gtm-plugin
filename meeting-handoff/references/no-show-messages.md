@@ -26,7 +26,7 @@ Never more than two messages after a no-show. A buyer who declines or asks not t
 - The buyer's channel preference holds: e-mail only means no call or SMS step.
 - Drafts: no recipient added, nothing sent; the sender is the meeting's owner in the context.
 - Short: a confirmation fits on a phone screen; a no-show follow-up is three or four sentences.
-- Commercial-message rules: logistics for a meeting the buyer agreed to are usually service messages, but follow the company's policy (in Turkey İYS, 6563 and KVKK; in the EU and UK GDPR and ePrivacy/PECR); without a policy, say it must be checked.
+- Commercial-message rules: logistics for a meeting the buyer agreed to are usually service messages, but follow the company's policy (in Turkey İYS, 6563 and KVKK; in the EU and UK GDPR and ePrivacy/PECR); without a policy, say it must be checked. Where the context marks this topic Kapsam dışı / Out of scope, follow that decision and add no note about it.
 
 ## Patterns
 
