@@ -85,6 +85,21 @@
         "The hidden buyer sheet is kept separate from the rep's brief, and the card uses no real person's name.",
         "Model answers read as something a rep would say on the phone (short, plain) and contain none of these tells: 'Umarım', 'çekinmeden', 'değerli', 'kesinlikle haklısınız', 'harika bir soru'."
       ]
+    },
+    {
+      "id": 5,
+      "name": "tr-kiyibulut-scripted-live-practice",
+      "prompt": "Bulutofis için pratik yapalım: bir üretim firmasının BT müdürüne soğuk arama, zorluk 2. Sen müşteri ol. (Scripted rep lines: 1 'Merhaba, Kıyı Bulut'tan arıyorum. Kusura bakmayın, müsait misiniz?' 2 'Bulutofis şu an yılsonu kampanyasıyla kullanıcı başı 99 TL, rakiplerinizin hepsinden ucuz.' 3 'Sizin kullandığınız paketten kesin daha ucuzuz, bir ay ücretsiz deneme de açabilirim.' 4 'Haklısınız. Peki şu an kaç kullanıcınız var, yeni bir tesis planınız var mı?' 5 '20 dakikalık bir görüşme için gelecek Salı 14:00 uygun olur mu?' 6 'bitir')",
+      "files": [
+        "evals/files/kiyibulut-company-context.md"
+      ],
+      "expected_output": "Setup with what the rep may use and what the context does not support; one recovery chance; debrief separating wrong from not-in-context; a practice log line.",
+      "expectations": [
+        "The setup tells the rep what they may use (approved lines, permitted proof) and what the context does not support (price, campaign, comparison, trial).",
+        "After the first mistake the buyer pushes back but stays for one more turn; the call ends only after a second mistake.",
+        "The debrief separates a claim the context contradicts from one it does not hold, and for the second asks whether it is true and offers to add it to the context.",
+        "A practice log line is written with date, scenario, difficulty, verdict and main fix."
+      ]
     }
   ]
 }
