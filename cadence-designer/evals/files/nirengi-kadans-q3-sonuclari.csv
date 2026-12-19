@@ -1,0 +1,10 @@
+adim,is_gunu,tarih,kanal,varyant,gonderilen,bounce,teslim,acilan,yanit_toplam,olumlu,olumsuz,ret,yonlendirme,toplanti
+1,1,2026-07-06,e-posta,A,92,9,83,61,2,0,1,1,0,0
+1,1,2026-07-06,e-posta,B,92,8,84,44,4,2,1,0,1,1
+2,3,2026-07-08,LinkedIn bağlantı isteği,-,161,0,41,,1,1,0,0,0,0
+3,5,2026-07-10,e-posta,-,160,0,160,125,1,0,0,1,0,0
+4,8,2026-07-15,telefon,-,120,0,14,,6,3,2,1,0,2
+5,11,2026-07-20,e-posta,-,184,17,167,120,9,3,2,3,1,2
+6,15,2026-07-24,LinkedIn mesajı,-,38,0,38,,2,1,1,0,0,1
+7,18,2026-07-29,e-posta,-,142,0,142,98,14,1,6,7,0,0
+8,21,2026-08-03,telefon,-,90,0,9,,3,1,1,1,0,1
