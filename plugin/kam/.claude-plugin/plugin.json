@@ -1,8 +1,0 @@
-{
-  "name": "kam",
-  "version": "0.2.0",
-  "description": "Portable key account management skills: customer strategy maps from public sources, a value ledger and success plans, QBR and EBR reviews, champion change and relationship rebuild, and renewal negotiation prep. Company-specific facts live in a separate company-context file, never in the plugin.",
-  "author": {
-    "name": "Lara"
-  }
-}
