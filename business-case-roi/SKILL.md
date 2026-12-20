@@ -45,8 +45,9 @@ A business case is believed when the buyer's finance team can check every number
 Collect, each with its source and date:
 - **Investment:** the proposal's lines (proposal-builder output) or the price list's prices for the quantities the buyer gave; one-off services; the buyer's own effort if they will spend people's time on the project (as a cost, from the buyer).
 - **Current costs:** what the buyer pays today for what the offer replaces (licences, hardware, maintenance, a partner, staff time), and from which month each would stop. A contract that cannot end early keeps running in the model until it can.
-- **Benefits:** from discovery (discovery-kit's figures) or the buyer: people, hours, volumes, incident costs, and the improvement the buyer believes. Each gets a status: *verified* (from the buyer's data or invoice), *customer-stated* (the buyer said it), *estimated* (our or the buyer's estimate, with its method).
-- **Period and currency:** the term of the proposal (or three years), one currency. A second currency needs a rate the user gives.
+- **Benefits:** from discovery (discovery-kit's figures) or the buyer: people, hours, volumes, incident costs, and the improvement the buyer believes. Each gets a status: *verified* (from the buyer's data or invoice), *customer-stated* (the buyer said it), *estimated* (our or the buyer's estimate, with its method). The status says who backs the amount. Whether a cost really stops is a separate assumption: it sits in `replaced_from_month` and the source, and becomes a buyer question; it does not lower a stated amount to an estimate. A revenue benefit is turned into profit with the buyer's gross margin (`margin`); without one, the case shows revenue payback, labelled as such, and the margin is a question.
+- **Feasibility:** an option the case relies on that may not be possible (an application that may not run in the cloud, a contract that cannot end early, a licence that cannot move) gets a buyer question, and the summary names it as a condition.
+- **Period and currency:** the term of the proposal (or three years), one currency per model. When options are in different currencies (cloud in USD, hardware in TRY), model each part in its own currency and run `roi_model.py compare`: it ranks the options per currency and gives the break-even exchange rate, so the buyer's budget rate decides; never a rate from memory. A conclusion that depends on the rate is written as a condition ("if your budget rate is above 13.90 TL per dollar, renewal costs less"), with the rate quoted the way the buyer's finance team quotes it, and the budget rate is a question. A benefit in one currency against a cost in another is two models or a rate the user gives; never compared bare.
 
 Missing inputs become questions for the buyer, listed in the summary. Another customer's result (Kanıt noktaları) may support an improvement percentage only as a labelled reference, never as this buyer's figure.
 
@@ -55,18 +56,19 @@ Missing inputs become questions for the buyer, listed in the summary. Another cu
 Write the JSON input and run the script. Then read the output before writing anything:
 - **Conservative first.** By default the conservative case counts verified benefits and half of customer-stated ones, no estimates. If the conservative case does not pay back within the period, the summary says so; the case is then about risk or strategy, or it needs better inputs.
 - **Sensitivity.** The benefit whose removal moves payback most is the one to verify before the case is shared.
-- **Break-even factor.** Below 1 means the case survives that share of the benefits; above 1 means it does not pay back even if every benefit holds.
+- **Break-even.** The factor below 1 means the case survives that share of the benefits; above 1 means it does not pay back even if every benefit holds. The extra benefit needed to break even comes from the script (`extra_monthly_benefit_to_break_even`), never from a formula worked by hand.
+- **Several options** (renew, colocate, move to cloud): one model per option and currency, compared with `compare` over the same months; the summary shows cash cost by year and the break-even rate, not a winner the rate could reverse.
 - **TCO.** Status quo against the proposal over the same months. Time and productivity benefits are not cash and stay out of TCO; the summary keeps the two apart.
 
 ## Step 3 — Outputs
 
-1. **Executive summary**, one page in the buyer's language, written to be forwarded to a CFO: the problem in the buyer's words; the cost of doing nothing; the investment; the return in three cases, conservative first, with payback month; the two or three assumptions that carry the case and how to confirm them; the decision asked for. Figures name their source ("your invoice, November 2026", "estimate from the 12.12 call"). Shareable as it is: no margin, internal target, discount strategy or competitor view.
+1. **Executive summary**, one page in the buyer's language, written to be forwarded to a CFO: the problem in the buyer's words; the cost of doing nothing; the investment; the return in three cases, conservative first, with payback month; the two or three assumptions that carry the case and how to confirm them; the decision asked for, with the questions the case waits on (at most five; the rest in the questions file, named). Estimates are rounded in the summary ("about £1.9m") and exact in the sheet. A price older than the context's staleness threshold is marked "to be confirmed" in the summary. Before the stage at which the context allows proposals, our own cost lines say "sizing, not a quote" and when a quote follows. The reply and the summary agree on whether it is ready to forward. Figures name their source ("your invoice, November 2026", "estimate from the 12.12 call"). Shareable as it is: no margin, internal target, discount strategy or competitor view.
 2. **Model sheet**: the inputs table (item, amount, status, source), the year-by-year table, TCO, the scenario table and the sensitivity table, as a sheet if the environment offers one, otherwise markdown tables. The JSON input goes in an appendix file so anyone can re-run it.
 3. **Questions for the buyer** to turn estimates into verified figures.
 
 ## Check, then deliver
 
-- Every figure is in the script output; no rounding that differs between the summary and the sheet.
+- Every figure is in the script output; verified figures are the same in the summary and the sheet, estimates only rounded.
 - Every input has a source and a status; no benchmark from memory; another customer's result is labelled as such and used only within its permission.
 - The conservative case is shown first and never includes an estimate; an all-estimate case says so wherever the ROI appears.
 - Prices match the proposal or the dated price list; no discount, credit or term beyond what is authorised.

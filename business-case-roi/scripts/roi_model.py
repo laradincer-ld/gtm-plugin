@@ -8,6 +8,9 @@ sensitivity check, each with its formula. One currency per model; amounts are pe
 Usage
   roi_model.py model.json            print the results
   roi_model.py --example             print an example input
+  roi_model.py compare options.json  compare the cash cost of several options over the same months, per currency,
+                                     with the break-even exchange rate between a one-currency option and one that
+                                     is partly in another currency (no rate is ever assumed)
 Rules the script enforces
   - every item has a source; every benefit has a status: verified, customer-stated or estimated
   - one currency; no item without an amount
@@ -58,6 +61,8 @@ def validate(m):
                 errs.append(f"{tag}: status must be one of {STATUSES}")
             if it.get("currency") and it["currency"] != m.get("currency"):
                 errs.append(f"{tag}: currency {it['currency']} differs from the model's {m.get('currency')}; convert only with a rate the user gives")
+            if sec == "benefits" and "margin" in it and not 0 < it["margin"] <= 1:
+                errs.append(f"{tag}: margin is the buyer's gross margin, between 0 and 1")
             if sec == "benefits":
                 if "monthly" not in it and not all(k in it for k in ("people", "hours_per_person_month", "value_per_hour", "improvement")):
                     errs.append(f"{tag}: give monthly, or people, hours_per_person_month, value_per_hour and improvement")
@@ -82,8 +87,10 @@ def series_investment(m):
 
 def benefit_monthly(it):
     if "monthly" in it:
-        return it["monthly"]
-    return it["people"] * it["hours_per_person_month"] * it["value_per_hour"] * it["improvement"]
+        v = it["monthly"]
+    else:
+        v = it["people"] * it["hours_per_person_month"] * it["value_per_hour"] * it["improvement"]
+    return v * it.get("margin", 1)
 
 
 def series_benefits(m, weights, skip=None):
@@ -123,7 +130,10 @@ def summarise(m, inv, ben):
     for y in range(0, n, 12):
         i, b = sum(inv[y:y + 12]), sum(ben[y:y + 12])
         years.append({"year": y // 12 + 1, "months": f"{y + 1}-{min(n, y + 12)}", "investment": r2(i), "benefit": r2(b), "net": r2(b - i)})
+    extra = max(0.0, ti - tb)
     return {"total_investment": r2(ti), "total_benefit": r2(tb), "net": r2(tb - ti),
+            "extra_benefit_to_break_even": r2(extra),
+            "extra_monthly_benefit_to_break_even": r2(extra / n),
             "roi_pct": r2(100 * (tb - ti) / ti) if ti else None, "payback_month": payback,
             "npv": r2(npv), "by_year": years,
             "break_even_benefit_factor": r2(ti / tb) if tb else None}
@@ -150,6 +160,7 @@ def run(m):
            "formulas": {"roi_pct": "(total benefit - total investment) / total investment x 100 over the period",
                         "payback_month": "first month in which cumulative benefit minus cumulative investment is zero or more",
                         "npv": "monthly net discounted at the annual rate converted to monthly",
+                        "extra_monthly_benefit_to_break_even": "benefit a month, every month of the period, to add for net 0 (0 when the scenario already breaks even)",
                         "break_even_benefit_factor": "share of the scenario's benefits needed to cover the investment over the period (below 1 means room to spare)",
                         "time_benefit": "people x hours per person per month x value per hour x improvement, ramped linearly over ramp_months"},
            "items": {"investment": [{"name": it["name"], "source": it["source"]} for it in m.get("investment", [])],
@@ -170,13 +181,86 @@ def run(m):
     statuses = [it["status"] for sec in ("current_costs", "benefits") for it in m.get(sec, []) if not (sec == "current_costs" and it.get("replaced_from_month") is None)]
     if statuses and all(s == "estimated" for s in statuses):
         out["warning"] = "every benefit is an estimate: the conservative case counts none of them; say so wherever the ROI is quoted"
+    rev = [it["name"] for it in m.get("benefits", []) if it.get("kind") == "revenue" and "margin" not in it]
+    if rev:
+        out["revenue_warning"] = f"revenue counted without the buyer's gross margin ({', '.join(rev)}): payback and ROI are on revenue, not profit; label them so and ask for the margin"
     return out
+
+
+def cash_cost(m):
+    """Cash out over the period: investment plus current costs until they are replaced. By year and in total."""
+    n = m["months"]
+    inv = series_investment(m)
+    kept = [0.0] * n
+    for it in m.get("current_costs", []):
+        r = it.get("replaced_from_month")
+        for k in range(1, n + 1):
+            if r is None or k < r:
+                kept[k - 1] += it["monthly"]
+    tot = [a + b for a, b in zip(inv, kept)]
+    years = [r2(sum(tot[y:y + 12])) for y in range(0, n, 12)]
+    return r2(sum(tot)), years
+
+
+def compare(spec, base_dir="."):
+    """spec: {"months": 36, "options": [{"name": "Renewal", "parts": ["renewal.json"]},
+    {"name": "Cloud", "parts": ["cloud-usd.json", "cloud-try.json"]}]}. Each part is a model in one currency."""
+    import os
+    months = spec.get("months")
+    opts, errs = [], []
+    for o in spec.get("options", []):
+        by_cur, by_year = {}, {}
+        for part in o["parts"]:
+            m = json.load(open(os.path.join(base_dir, part), encoding="utf-8"))
+            if months:
+                m["months"] = months
+            e = validate(m)
+            if e:
+                errs += [f"{o['name']} / {part}: {x}" for x in e]
+                continue
+            total, years = cash_cost(m)
+            by_cur[m["currency"]] = r2(by_cur.get(m["currency"], 0.0) + total)
+            ys = by_year.setdefault(m["currency"], [0.0] * len(years))
+            by_year[m["currency"]] = [r2(a + b) for a, b in zip(ys, years)]
+        opts.append({"name": o["name"], "cash_cost": by_cur, "cash_cost_by_year": by_year})
+    if errs:
+        return {"errors": errs}
+    pairs = []
+    for a in opts:
+        if len(a["cash_cost"]) != 1:
+            continue
+        (cur_a, tot_a), = a["cash_cost"].items()
+        for b in opts:
+            if b is a or len(b["cash_cost"]) != 2 or cur_a not in b["cash_cost"]:
+                continue
+            other = [c for c in b["cash_cost"] if c != cur_a][0]
+            if b["cash_cost"][other] <= 0:
+                continue
+            rate = (tot_a - b["cash_cost"][cur_a]) / b["cash_cost"][other]
+            pairs.append({"cheaper_option_below_rate": b["name"], "against": a["name"],
+                          "break_even_rate": f"{r2(rate)} {cur_a}/{other}",
+                          "reading": f"{b['name']} costs less than {a['name']} over the period only if the average rate stays below {r2(rate)} {cur_a} per {other}"})
+    single = [o for o in opts if len(o["cash_cost"]) == 1]
+    ranking = {}
+    for o in single:
+        (c, v), = o["cash_cost"].items()
+        ranking.setdefault(c, []).append((v, o["name"]))
+    return {"months": months, "options": opts,
+            "ranking_by_currency": {c: [n for _, n in sorted(v)] for c, v in ranking.items()},
+            "break_even_rates": pairs,
+            "formula": "cash cost = investment + current costs until replaced; break-even rate = (one-currency option's total - the other option's part in that currency) / the other option's part in the second currency",
+            "note": "no exchange rate is assumed; the buyer's budget rate decides"}
 
 
 def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0 if argv else 2
+    if argv[0] == "compare":
+        import os
+        res = compare(json.load(open(argv[1], encoding="utf-8")), os.path.dirname(os.path.abspath(argv[1])))
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        return 1 if res.get("errors") else 0
     if argv[0] == "--example":
         print(json.dumps(EXAMPLE, ensure_ascii=False, indent=1))
         return 0

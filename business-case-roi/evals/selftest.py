@@ -40,4 +40,30 @@ assert "warning" in rm.run({"currency": "TRY", "months": 6, "investment": [{"nam
                             "benefits": [{"name": "y", "monthly": 5, "status": "estimated", "source": "s"}]})
 # 5. the example runs
 assert "errors" not in rm.run(rm.EXAMPLE)
+
+# 6. compare: renewal 1,000,000 TRY one-off vs cloud 3,000 USD/month + 2,000 TRY/month over 12 months
+import tempfile
+d = tempfile.mkdtemp()
+def w(name, obj):
+    json.dump(obj, open(os.path.join(d, name), "w"))
+w("ren.json", {"currency": "TRY", "months": 12, "investment": [{"name": "servers", "one_off": 1000000, "source": "quote"}]})
+w("cu.json", {"currency": "USD", "months": 12, "investment": [{"name": "consumption", "monthly": 3000, "source": "sizing"}]})
+w("ct.json", {"currency": "TRY", "months": 12, "investment": [{"name": "support", "monthly": 2000, "source": "s"}]})
+w("spec.json", {"months": 12, "options": [{"name": "Renewal", "parts": ["ren.json"]}, {"name": "Cloud", "parts": ["cu.json", "ct.json"]}]})
+c = rm.compare(json.load(open(os.path.join(d, "spec.json"))), d)
+assert c["options"][1]["cash_cost"] == {"USD": 36000, "TRY": 24000}, c
+assert c["break_even_rates"][0]["break_even_rate"] == f"{rm.r2((1000000 - 24000) / 36000)} TRY/USD", c["break_even_rates"]
+
+# 7. margin, revenue warning, extra benefit to break even
+mm = {"currency": "GBP", "months": 12, "investment": [{"name": "licence", "monthly": 1000, "source": "list"}],
+      "benefits": [{"name": "orders", "kind": "revenue", "monthly": 500, "status": "verified", "source": "GA"}]}
+o = rm.run(mm)
+assert "revenue_warning" in o, o.keys()
+c = o["scenarios"]["conservative"]
+assert c["extra_benefit_to_break_even"] == 6000 and c["extra_monthly_benefit_to_break_even"] == 500, c
+mm["benefits"][0]["margin"] = 0.4
+o = rm.run(mm)
+assert "revenue_warning" not in o and o["scenarios"]["conservative"]["total_benefit"] == 2400, o["scenarios"]["conservative"]
+mm["benefits"][0]["margin"] = 40
+assert rm.validate(mm), "margin above 1 must be refused"
 print("roi_model self-test OK")

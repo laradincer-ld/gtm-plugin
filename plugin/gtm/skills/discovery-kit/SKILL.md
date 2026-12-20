@@ -93,15 +93,15 @@ From notes or a transcript, extract only what the buyer said or showed, each wit
 
 ### Step 2 — Scorecard
 
-Each element of the framework on the 0-2 scale in `references/scorecard.md`: 0 unknown, 1 partial or indirect, 2 confirmed by the buyer. Every score of 1 or 2 carries its evidence; a score without the buyer's words is 0. Then the total against the context's gate, if it has one, and the stage that the context's exit criteria allow. When the gate is not met, say which elements block it.
+Each element of the framework on the 0-2 scale in `references/scorecard.md`: 0 unknown, 1 partial or indirect, 2 confirmed by the buyer. Every score of 1 or 2 carries its evidence; a score without the buyer's words is 0. The critical event (the date and why it matters) is always a scored row, even when the framework has no letter for it (MEDDPICC, SPIN); it is reported next to the framework total, not added to a gate the context defines. Then the total against the context's gate, if it has one, and the stage that the context's exit criteria allow. When the gate is not met, say which elements block it.
 
 ### Step 3 — Red flags and figures
 
-Red flags from `references/scorecard.md` (no access to the decision maker, no critical event, "send us a proposal" before the pain is clear, a competitor already in procurement, a champion who cannot explain the decision process). The figures collected for a business case (people, volumes, hours, current costs, incident costs), each with who said it and whether it was measured or estimated by the buyer; missing ones become questions for the next call.
+Red flags from `references/scorecard.md` (no access to the decision maker, no critical event, "send us a proposal" before the pain is clear, a competitor already in procurement, a champion who cannot explain the decision process). The figures collected for a business case (people, volumes, hours, current costs, incident costs), each with who said it and whether it was measured or estimated by the buyer. Every figure the case will need and the buyer has not given (the cost of the people whose time is saved, what current tools cost, what a trial or a rival costs) becomes a question in the next-step plan, not only a line under "missing".
 
 ### Step 4 — Next steps and CRM note
 
-The next-step plan: the agreed next meeting (if any), what we owe the buyer by when, what to learn next and from whom. A CRM note draft in the context's field names (stage suggested, not set; next step with a date; the scorecard total). Promises the rep made on the call that exceed authority are listed for correction.
+The next-step plan: the agreed next meeting (if any), what we owe the buyer by when, what to learn next and from whom. A CRM note draft in the context's field names (stage suggested, not set; next step with a date; the scorecard total). Promises the rep made on the call that exceed authority are listed for correction; a follow-up draft does not mention them at all (not even to say they are being checked), since the correction is the rep's to make in person. Amounts in two currencies are not compared without a rate the user gave. Ask for counts, not lists of people ("how many mailboxes", not the mailbox list).
 
 ### Output
 
