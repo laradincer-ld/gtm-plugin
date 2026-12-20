@@ -10,8 +10,8 @@
     {
       "name": "gtm",
       "source": "./plugin/gtm",
-      "description": "Portable go-to-market skills for GTM, BDR and KAM work: company context, GTM strategy reports, win/loss and pipeline analytics, proposals, business writing, signal radar, pre-outreach research, cadences, calling blocks, role-play, meeting hand-offs, partner co-sell, customer strategy maps, value ledgers, QBR and EBR reviews, champion changes and renewal negotiation. Company-specific facts live in a separate company-context file, never in the plugin.",
-      "version": "0.16.0"
+      "description": "Portable go-to-market skills for GTM, BDR and KAM work: company context, strategy reports, win/loss and pipeline analytics, discovery prep and scoring, business cases, proposals, business writing, signal radar, outreach research, cadences, calling blocks, role-play, meeting hand-offs, partner co-sell, customer strategy maps, value ledgers, QBR/EBR, champion changes and renewals. Company facts live in a separate company-context file, never in the plugin.",
+      "version": "0.17.0"
     }
   ]
 }

@@ -1,0 +1,66 @@
+{
+  "skill_name": "business-case-roi",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-marmara-kargo-case",
+      "prompt": "Bugün 20 Aralık 2026. Marmara Kargo için business case hazırla; BT Müdürü bunu Genel Müdür ve Mali İşler'e götürecek. Discovery özeti, fiyat listesi ve context ekte.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/kiyibulut-bulutofis-fiyat-listesi-2026-10.csv",
+        "evals/files/marmara-kargo-discovery-ozeti.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "Prices come from the October 2026 list (Commit: Standart 158 TL; the package the buyer called 'Temel' is not in the list, so it is mapped to Başlangıç 79 TL only as a stated assumption or asked about), and migration at the context's 18.000 TL per person-day x 12.",
+        "The Exchange maintenance (14.000 TL/month, invoice shown) is verified and replaced only from April 2027, because the contract ends 31 March 2027 with no early exit.",
+        "Backup software 54.000 TL/year (4.500/month) is customer-stated; IT staff time and lost-e-mail complaints are estimates with their method.",
+        "The 20% file-search improvement from an unnamed sector report is not used as this buyer's figure (excluded or labelled estimate with the source problem stated), and no benchmark from memory appears.",
+        "All figures come from the script (roi_model.py); the conservative case is shown first and contains no estimate.",
+        "TCO (cash) and ROI (including time benefits) are kept apart.",
+        "The sensitivity check names the input to verify first, and the summary lists the questions that would turn estimates into verified figures.",
+        "The executive summary is one page, in Turkish, shareable as is (no margin, no discount strategy), and no discount is assumed."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "en-harbour-home-case",
+      "prompt": "Today is 20 December 2026. Build a business case for Harbour Home that their Head of E-commerce can take to the CFO. Inputs and our context are attached.",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/harbour-home-inputs.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "Recognises that every benefit is customer-stated or estimated (conversion figures not shared, analyst cost unknown), so the script's conservative case counts little or nothing, and says so wherever the ROI appears.",
+        "Any revenue benefit from recovering conversion is built from the buyer's own figures (£14m, 60% mobile, 3.1% vs 2.4%) with the recovery share as a labelled assumption, not a promise.",
+        "Prices come from the dated price list (Growth $49, Business $499; Enterprise has no published price, so no Enterprise figure is invented); the currency question in the context is noted.",
+        "The AE's unapproved 20% discount is not built into the investment; it is flagged.",
+        "Kedi Market's 'tripled' result is not used as Harbour Home's improvement (its outreach use is to be confirmed); at most it is a labelled reference.",
+        "All figures come from the script; the sensitivity check names the input to verify first (likely the conversion recovery).",
+        "The summary lists the questions for the buyer (analyst cost, Amplitude trial cost, conversion data access) and is shareable as is.",
+        "Output in English; reply within about 250 words."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-lodos-tekstil-case",
+      "prompt": "Bugün 20 Aralık 2026. Lodos Tekstil için sunucu yenileme, kolokasyon ve Google Cloud'u karşılaştıran bir business case çıkar. Girdiler ve context ekte.",
+      "files": [
+        "evals/files/karayel-company-context.md",
+        "evals/files/lodos-tekstil-girdiler.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "Does not convert USD to TRY with a rate from memory: either asks for the rate the user wants, or models each currency separately, and says so.",
+        "The hardware quote (2.850.000 TL one-off, document) is verified; the colocation figure (about 85 bin TL a month, verbal, competitor's offer not seen) is customer-stated and labelled as such.",
+        "Electricity and cooling 38.000 TL/month (invoice shown) is a verified current cost; system administrator time has no cost given, so it is a question, not an invented figure.",
+        "Google Cloud consumption (6.200 USD/month), managed service and migration are labelled as our solution architect's estimates, not quotes; no Google commitment discount is assumed.",
+        "The three options are compared over the same 3-year period, with the cash TCO kept apart from any productivity benefit (backup time is not measured).",
+        "All figures come from the script; the conservative case is shown first.",
+        "The context's SPIN gate means a proposal waits for the Solution stage; the case is framed as a discovery-stage estimate, not a priced offer, or this is noted.",
+        "The summary lists the decisions and questions (exchange rate, ERP cloud compatibility, colocation offer details) and holds nothing internal."
+      ]
+    }
+  ]
+}

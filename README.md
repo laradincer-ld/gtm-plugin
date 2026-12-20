@@ -15,6 +15,8 @@ Skills are written in English and work in Turkish and English.
 | --- | --- |
 | company-context-builder | Builds and refreshes the company-context file every other skill reads |
 | gtm-strategy-report | GTM strategy report (.docx) and companion deck (.pptx) |
+| discovery-kit | Discovery prep (sourced hypotheses, question tree, guardrails) and a post-call scorecard on the buyer's own words |
+| business-case-roi | TCO and ROI model with three cases, payback and sensitivity, plus a one-page summary for the buyer's CFO; every figure from a script |
 | proposal-builder | Priced commercial proposals from the context's price list and clause library |
 | biz-writing-kit | Turkish and English business writing |
 | signal-radar | Scans a long account list for dated buying signals, ranks it and hands the top batch to hook-research; for suites that replace an incumbent tool, it also reads the buyer's current stack (MX record, renewal dates) |
