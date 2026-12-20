@@ -101,7 +101,7 @@ Red flags from `references/scorecard.md` (no access to the decision maker, no cr
 
 ### Step 4 — Next steps and CRM note
 
-The next-step plan: the agreed next meeting (if any), what we owe the buyer by when, what to learn next and from whom. A CRM note draft in the context's field names (stage suggested, not set; next step with a date; the scorecard total). Promises the rep made on the call that exceed authority are listed for correction; a follow-up draft does not mention them at all (not even to say they are being checked), since the correction is the rep's to make in person. Amounts in two currencies are not compared without a rate the user gave. Ask for counts, not lists of people ("how many mailboxes", not the mailbox list).
+The next-step plan: the agreed next meeting (if any), what we owe the buyer by when, what to learn next and from whom. A CRM note draft in the context's field names (stage suggested, not set; next step with a date; the scorecard total). Promises the rep made on the call that exceed authority are listed for correction; a follow-up draft does not mention them at all (not even to say they are being checked), since the correction is the rep's to make in person. The plan, the CRM note and the draft agree: a proposal promised before the stage allows it is moved to after the step that closes the gap, or offered as a draft scope, and all three say the same date. Amounts in two currencies are not compared without a rate the user gave. Ask for counts, not lists of people ("how many mailboxes", not the mailbox list).
 
 ### Output
 
