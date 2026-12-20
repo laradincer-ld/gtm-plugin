@@ -38,7 +38,7 @@ Renewals are lost in three ways: started too late, so the customer's alternative
 **Length** (the same in every gtm skill):
 - The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
 - A delivered document opens with one summary of at most about 250 words, and later sections do not repeat it. A one-page output (a sheet, a note, a card) stays under about 600 words.
-- Count before delivering. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
+- Count before delivering, the chat reply included: run a word count on it (drafts excluded), not an estimate. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
 - No file the user did not ask for and this skill does not deliver.
 
 ## Step 1 — Facts
@@ -68,7 +68,9 @@ Theirs: switch vendor, renew smaller, go direct to the vendor, do nothing (with 
 ## Check, then deliver
 
 - No price, discount, credit or term in the customer note beyond the context's authority; every rung names its approver.
-- Every value claim is a verified ledger entry or labelled; nothing internal (walk-away, BATNA, margins) in the customer note.
+- Every value claim is a verified ledger entry or labelled with the ledger's own status; nothing internal (walk-away, BATNA, margins) in the customer note.
+- Every figure not from the script shows its formula in the plan; working-day counts and periods are checked against the calendar.
+- A price lock or any other term appears in the customer note only where the context authorises it or after the approval it needs.
 - Calendar dates come from the contract's dates.
 - Competitor alternatives are evidence or labelled hypotheses.
 - Drafts state as done only what has happened; planned steps read as plans.

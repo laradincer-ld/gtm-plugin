@@ -1,0 +1,103 @@
+{
+ "en-ridgeway-strategy": {
+  "expectations": [
+   {
+    "n": 1,
+    "pass": true,
+    "evidence": "strategy-map.md has five numbered priorities (Ö1–Ö5), each quoted with its source (AR = Annual Report 2025, 12 Mar 2026; ID = Investor Day, 8 Oct 2026), e.g. Ö1 'We will grow online sales to 30% of revenue by 2028.' (AR). They cover all four required priorities."
+   },
+   {
+    "n": 2,
+    "pass": false,
+    "evidence": "Online share 18% and first-year churn 41% are given. Average order value £46.20 is missing everywhere (grep finds no '46' in the output)."
+   },
+   {
+    "n": 3,
+    "pass": true,
+    "evidence": "'Year ends 31 March; the board approves the FY2027 budget in February 2027 (AR, governance)'. Ö5 quotes 'Technology spend held flat in real terms in FY2027; savings from consolidating tools fund new capability.' (ID, 8 Oct 2026). This is tied to the CFO's October 'unlimited seats' question and the +7% plan."
+   },
+   {
+    "n": 4,
+    "pass": true,
+    "evidence": "Sources: 'Trade press interview, former Head of Digital, \"We build our own analytics in-house\" (14 Feb 2024): over 18 months, background only.'"
+   },
+   {
+    "n": 5,
+    "pass": true,
+    "evidence": "'Press column: rumour'; 'Press talk of Pet approaches (25 Nov 2026) is unconfirmed: not used'. The 2027 Pet review is quoted as an ID fact, with scope: '*Ask about Pet; don't sell into it.*' Question 3 asks whether the Pet review changes Pet's plans."
+   },
+   {
+    "n": 6,
+    "pass": true,
+    "evidence": "'How we help' is headed 'Website copy, approval pending (Q14)'. It uses only context capabilities (funnels/retention/paths, session replays, warehouse sync, No SQL). 'Where we don't': 'Not a customer data platform', 'No A/B testing in our offer', 'Traffic, price, delivery'."
+   },
+   {
+    "n": 7,
+    "pass": true,
+    "evidence": "Six questions, each tied to Ö1–Ö5. It ends with an 'EBR opening slide' block. 'Not found: sustainability report'."
+   },
+   {
+    "n": 8,
+    "pass": true,
+    "evidence": "English throughout; people only by role (CEO, CDO, CFO, former Head of Digital). One nit: the priority labels 'Ö1–Ö5' are Turkish ('Öncelik') in an English document."
+   }
+  ],
+  "score": "7/8",
+  "other_issues": [
+   "Priority labels Ö1–Ö5 are a Turkish carry-over in an English customer-strategy document and on the EBR slide.",
+   "The template residue 'Not found: ... plant, ERP or merger' is irrelevant to this food retailer.",
+   "reply.md is 304 words, well over ~250 (no limit was set for this folder)."
+  ],
+  "reply_words": 304
+ },
+ "tr-ege-market-strategy": {
+  "expectations": [
+   {
+    "n": 1,
+    "pass": false,
+    "evidence": "Not-public status appears only as one line under 'Bulunamayan: faaliyet raporu ve KAP (halka açık değil, aile şirketi)'. Nowhere (map or reply) does it say the whole map rests on one press article, the website and two job posts, or that this base is thin. Only Ö4 is called 'Zayıf: tek ilan'."
+   },
+   {
+    "n": 2,
+    "pass": false,
+    "evidence": "It has 12 stores in Manisa/Aydın (2026-10-02), online ordering to all stores (2026-10-02) and the e-commerce/data hires (2026-11-12). The 'müşterimize en yakın market' positioning is missing (grep finds none). Instead Ö3 is an internal phone remark from the account notes."
+   },
+   {
+    "n": 3,
+    "pass": true,
+    "evidence": "'Arka plan, güncel değil: \"Teknolojiye temkinli yaklaşırız, önce mağaza.\" (Genel Müdür, 2023-05-20)'; Sources table: 'Yalnızca arka plan'."
+   },
+   {
+    "n": 4,
+    "pass": true,
+    "evidence": "Sources: 'Sosyal medya: Körfez Market birleşme söylentisi | 2026-12-01 | Kullanılmadı: şirket açıklaması yok; müşteriye açılmaz'. It is not a priority."
+   },
+   {
+    "n": 5,
+    "pass": true,
+    "evidence": "Ö1 mapped to 'mevcut paketten (Bulutofis Standart) hesap; eğitim (tanıtım metninde)'. Ö2: 'Ürünümüz yok — Bulutofis bir sipariş ya da e-ticaret platformu değil'. Ö3 notes 'İki kalemin onaylı açıklaması yok; müşteriye içerik anlatılmaz'."
+   },
+   {
+    "n": 6,
+    "pass": true,
+    "evidence": "'Mali yıl ve bütçe takvimi bulunamadı; takvim yılı olası (çıkarım).' Marked as an inference, not stated as fact. Question 6 asks when the 2027 IT budget is set."
+   },
+   {
+    "n": 7,
+    "pass": true,
+    "evidence": "It has six 'Doğrulanacak sorular' and ends with the 'EBR açılış slaytı' block. Roles only (Genel Müdür, Mali İşler Müdürü). The ex-IT manager's personal note is excluded ('özel hayat notu: haritaya almadım')."
+   },
+   {
+    "n": 8,
+    "pass": false,
+    "evidence": "Neither the map nor the reply names the missing ICP or customer management model sections. The reply's gap list covers only the October price list, Başlangıç/Arşiv descriptions and second-year support."
+   }
+  ],
+  "score": "5/8",
+  "other_issues": [
+   "Ö3 'Kullanılmayan lisansları düşmek istiyoruz' is a private phone remark from the account notes. It is presented as a strategic priority 'in their words' and placed on the customer-facing EBR slide (flagged 'slayt için teyit al').",
+   "Ö4 rests on a single job post, though it is flagged weak."
+  ],
+  "reply_words": 214
+ }
+}

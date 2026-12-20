@@ -33,25 +33,25 @@ Without a context, build the map without the "how we help" column and say so.
 **Length** (the same in every gtm skill):
 - The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
 - A delivered document opens with one summary of at most about 250 words, and later sections do not repeat it. A one-page output (a sheet, a note, a card) stays under about 600 words.
-- Count before delivering. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
+- Count before delivering, the chat reply included: run a word count on it (drafts excluded), not an estimate. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
 - No file the user did not ask for and this skill does not deliver.
 
 ## Step 1 — Sources
 
 Look for, newest first, and record each with its date and link: annual report (faaliyet raporu) and its CEO or chair letter; investor presentation or earnings call; KAP disclosures for a company listed on Borsa İstanbul (material events, investments, capacity, mergers); sustainability report; press releases; interviews with executives; job posts that show what is being built; the user's own notes and meeting minutes. For a group company, read the parent's material too and say which entity each line is about.
 
-A source older than the threshold (default 18 months) is background only. A missing report is a finding ("faaliyet raporu bulunamadı; halka açık değil").
+A source older than the threshold (default 18 months) is background only. With no annual report or disclosures (a private company), say the map rests on a thin public base and which kinds of source it has. A context section the table above lists but the file lacks is named in the reply. A missing report is a finding ("faaliyet raporu bulunamadı; halka açık değil").
 
 ## Step 2 — Priorities
 
-Three to five, numbered Ö1… so later skills can point to them, each with:
+Three to five, numbered P1… (the same letters in any language) so later skills can point to them, each with:
 - **In their words:** the quote, with source and date.
 - **What it means operationally:** one line, marked as our reading.
 - **KPI they report or name** (with the last value they published), or "not stated".
 - **Owner by role** (CFO, CDO, plant operations), never a private detail about a person.
 - **Time frame** and money attached, if they gave one.
 
-A priority needs at least one direct statement from the company; a theme seen only in press coverage is a hypothesis.
+A priority needs at least one direct statement from the company; a theme seen only in press coverage is a hypothesis. Something a customer contact said privately (a call, our account notes) is not a company priority: it goes into the questions to validate or the context, never onto the priority table or the EBR slide.
 
 ## Step 3 — Budget and decision cycle
 
@@ -72,6 +72,7 @@ A one-page map (under about 600 words): summary line, priority table, budget and
 ## Check, then deliver
 
 - Every priority quotes the company itself, with source and date; inferences are marked.
+- Every KPI, target and stated positioning in the sources is on the map, or named as left out and why.
 - Nothing older than the threshold is presented as current.
 - The mapping uses only approved descriptions and permitted proof; unservable priorities are kept.
 - No personal details about anyone; roles only.
