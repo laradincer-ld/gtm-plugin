@@ -25,14 +25,14 @@ GTM motion                              GTM motion                             A
 Customer management model               Müşteri yönetim modeli                 KAM
 Product and offer                       Ürün ve teklif                         GTM, KAM (proposal-builder)
 Price list                              Fiyat listesi                          GTM, KAM (proposal-builder)
-Discounts and approvals                 İndirim ve onay                        GTM (proposal-builder)
+Discounts and approvals                 İndirim ve onay                        GTM, KAM (proposal-builder, renewal-negotiation)
 Commercial terms and clause library     Ticari şartlar ve madde kütüphanesi    GTM, KAM (proposal-builder)
 Legal entity                            Firma bilgileri                        GTM, KAM (proposal-builder)
 Company introduction                    Firma tanıtımı                         All
 Correspondence and tone                 Yazışma ve ton                         All (biz-writing-kit)
-ICP and personas                        ICP ve personalar                      GTM, BDR
+ICP and personas                        ICP ve personalar                      GTM, BDR, KAM
 Messaging                               Messaging                              BDR, GTM
-Competitors                             Rakipler                               GTM, BDR
+Competitors                             Rakipler                               GTM, BDR, KAM
 Partner ecosystem                       Partner ekosistemi                     GTM, KAM
 Proof points                            Kanıt noktaları                        All
 Tools                                   Araçlar                                All
@@ -65,6 +65,7 @@ _Last updated: YYYY-MM-DD · Source: _
 - KAM / CSM / scaled / mixed by segment / no owner yet
 - Which customer sits in which model (e.g. "top 20 accounts KAM, the rest scaled")
 - Who owns renewal and growth
+- Review rhythm: which accounts get a QBR or EBR, how often, and with whom on the customer side
 
 ## Product and offer
 _Last updated: YYYY-MM-DD · Source: _
@@ -184,6 +185,7 @@ _Last updated: YYYY-MM-DD · Source: adjustable defaults_
 - Minimum evidence to change a competitor entry or the messaging: 3 independent opportunities or calls
 - GTM targets (KPI, target value, period, owner): written if the company has set them; otherwise left empty, and the reports invent no target
 - BDR: hook freshness (company event 90 days, a person's post 60 days), last-contact window 90 days, at most 10 accounts in one run
+- KAM: commitment pace within ±5 points is "on pace"; a success plan not updated for 90 days is stale; no contact with the sponsor for 60 days is a "quiet sponsor"; a value entry older than 12 months is re-verified before it is used as a result; a customer source older than 18 months is background only; renewal preparation starts at T-180; a departed champion is contacted no earlier than 30 days into the new role
 
 ## Proposal template and delivery
 _Last updated: YYYY-MM-DD · Source: _

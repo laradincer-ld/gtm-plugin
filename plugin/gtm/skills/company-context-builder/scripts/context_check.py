@@ -273,6 +273,9 @@ def table(res):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if not args or args[0] in ("-h", "--help") or not os.path.isfile(args[0]):
+        print("usage: context_check.py <company-context.md> [--today YYYY-MM-DD] [--template <file>] [--json]")
+        sys.exit(0 if args and args[0] in ("-h", "--help") else 2)
     path = args[0]
     today = datetime.date.today()
     if "--today" in args:

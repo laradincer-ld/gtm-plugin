@@ -17,7 +17,7 @@ At renewal everyone remembers the value differently. The seller remembers a 40% 
 | Kanıt noktaları | How proof is recorded and what permission levels exist; a ledger entry becomes proof only through this section |
 | Veri politikası | What customer data may be kept and shared |
 | Müşteri yönetim modeli | Who owns the ledger (KAM, CSM) and the review rhythm |
-| Eşikler | When a success plan is stale, when a value entry is too old to use |
+| Eşikler | When a success plan is stale, when a value entry is too old to use. Without a KAM line there: a plan not updated for 90 days is stale, an entry older than 12 months is re-verified before it is used as a result |
 
 **How context lines are read** (the same in every gtm skill):
 - **Where the context is:** use the first that exists: a company-context file the user attached or named; a company-context.md in this project's files or instructions; an installed company context skill (one named `<company>-context` in this session's skill list), whose SKILL.md explains its markers and whose `references/company-context.md` is the file. Say in one line which one was used. None found: this skill's rule for working without a context applies.

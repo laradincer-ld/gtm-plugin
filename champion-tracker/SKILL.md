@@ -18,6 +18,7 @@ Accounts are lost in the quarter after the champion leaves, not because the prod
 | Kanıt noktaları | What value can be shown to the new leader, within permission |
 | Veri politikası | What may be kept about people and what may travel with a lead |
 | Satış süreci ve CRM kuralları | Lead creation and hand-off rules for the warm lead |
+| Eşikler | How long to wait before writing to a departed champion (default 30 days into the new role) |
 
 **How context lines are read** (the same in every gtm skill):
 - **Where the context is:** use the first that exists: a company-context file the user attached or named; a company-context.md in this project's files or instructions; an installed company context skill (one named `<company>-context` in this session's skill list), whose SKILL.md explains its markers and whose `references/company-context.md` is the file. Say in one line which one was used. None found: this skill's rule for working without a context applies.
@@ -48,7 +49,7 @@ Only when the person's new role is public (an announcement, their own profile) a
 - New company, role, start date, source.
 - ICP fit of the new company and a one-line reason to reach out (they used the offer before; the outcome they saw, as a public or permitted fact).
 - What never goes in the lead: the old customer's data, prices, internal notes, anything not public; personal details.
-- The hand-off note for the BDR, and a congratulation-first first message draft that does not pitch in the first line. Wait at least 30 days into the new role unless the person reached out.
+- The hand-off note for the BDR, and a congratulation-first first message draft that does not pitch in the first line. Wait at least the threshold (default 30 days into the new role) unless the person reached out. Before the BDR's first touch, the new company goes through hook-research like any other account (customer, open deal or opt-out checks, a dated company trigger).
 
 ## Job C — Champion strength (optional)
 

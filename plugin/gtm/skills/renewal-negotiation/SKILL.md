@@ -1,6 +1,6 @@
 ---
 name: renewal-negotiation
-description: Prepares a renewal or recommitment negotiation for an existing customer. Builds the T-180/T-90 calendar back from the renewal date, reads both sides' alternatives (BATNA) and walk-away points, writes the case for a price change from value delivered and cost drivers, and sets a concession ladder - each give tied to a get, each step with its approver from company-context. Produces an internal negotiation plan and a customer-facing renewal note or talk track that commits nothing beyond authority. For consumption deals it works from commitment pace and run rate; for seats, from active use. Reads authority, discount rules, terms and proof from company-context; never sends anything or agrees price or terms. Use it for "yenileme pazarlığı", "yenileme hazırlığı", "fiyat artışı nasıl anlatılır", "taahhüt yenileme", "renewal negotiation", "BATNA". Not for spotting renewals (sales:renewal-radar), a new-logo proposal (proposal-builder) or the review deck (qbr-ebr-builder).
+description: Prepares a renewal or recommitment negotiation for an existing customer. Builds the T-180/T-90 calendar back from the renewal date, reads both sides' alternatives (BATNA) and walk-away points, writes the case for a price change from value delivered and cost drivers, and sets a concession ladder - each give tied to a get, each step with its approver from company-context. Produces an internal negotiation plan and a customer-facing renewal note or talk track that commits nothing beyond authority. Reads authority, discount rules, terms and proof from company-context; never sends anything or agrees price or terms. Use it for "yenileme pazarlığı", "yenileme hazırlığı", "fiyat artışı pazarlığı", "taahhüt yenileme", "renewal negotiation", "BATNA". Not for spotting renewals (sales:renewal-radar), a one-off renewal or price-increase notice (biz-writing-kit), a new-logo proposal (proposal-builder) or the review deck (qbr-ebr-builder).
 ---
 
 # Renewal Negotiation
@@ -23,6 +23,7 @@ Renewals are lost in three ways: started too late, so the customer's alternative
 | Partner ekosistemi | Vendor programmes (credits, funding) only as recorded; never promised |
 | Rakipler | The customer's likely alternatives, as evidence or labelled hypothesis |
 | Müşteri yönetim modeli | Who leads the renewal |
+| Eşikler | When preparation starts (default T-180) |
 
 **How context lines are read** (the same in every gtm skill):
 - **Where the context is:** use the first that exists: a company-context file the user attached or named; a company-context.md in this project's files or instructions; an installed company context skill (one named `<company>-context` in this session's skill list), whose SKILL.md explains its markers and whose `references/company-context.md` is the file. Say in one line which one was used. None found: this skill's rule for working without a context applies.

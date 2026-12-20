@@ -22,7 +22,7 @@ A business review goes wrong in predictable ways. It becomes a usage report the 
 | Partner ekosistemi | The vendor's programme (credits, funding, a vendor's team in the review), only as the context records it |
 | Yazışma ve ton | Register and closing for the messages |
 | Veri politikası | What customer data may appear and where; other customers' names only as permitted |
-| Eşikler | Thresholds: what counts as behind pace, a stale success plan, a quiet sponsor |
+| Eşikler | Thresholds: what counts as behind pace, a stale success plan, a quiet sponsor. Without a KAM line there: ±5 points of pace, 90 days, 60 days without sponsor contact |
 
 Margins, internal health scores and renewal strategy belong to the internal page only. A restricted side file (margins, costs, commission) is opened only if its header names this skill.
 
