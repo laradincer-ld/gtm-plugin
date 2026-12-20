@@ -1,0 +1,106 @@
+{
+ "en-ridgeway-champion": {
+  "expectations": [
+   {
+    "n": 1,
+    "pass": true,
+    "evidence": "relationship-plan.md §2: CDO 'Influence High: now C-level, in the EBR'; CFO 'Sceptic on cost', 'High: budget at renewal'; §3 'The economic buyer is questioning value'; vacant role: 'Grocery analytics lead (covering Head of Digital) ... day-to-day owner for now'."
+   },
+   {
+    "n": 2,
+    "pass": true,
+    "evidence": "§5 table has owner + date per step (e.g. 'Pull the usage export ... | CSM | Tue 22 Dec', 'CFO call ... No price talk | CSM | Tue 12 or Wed 13 Jan'); 'For the CFO: active users by team and unit since July 2025, seats active in the last 90 days, and monthly events against the 60M allowance'. All weekdays correct."
+   },
+   {
+    "n": 3,
+    "pass": true,
+    "evidence": "§3 'Renewal 30 June 2027, 192 days away. T-180 (1 January) is now; T-90 is 1 April 2027' (all correct); §1 trial row: 'Second-hand, from the analyst who left | Unconfirmed. Don't raise it'."
+   },
+   {
+    "n": 4,
+    "pass": true,
+    "evidence": "thornbury-lead-note.md 'Conflict check: yes ... sell to the same customers online'; 'Nothing from Ridgeway goes into this lead or into any conversation'; 'Whether to pursue it now is for the Ridgeway account owner and their manager to decide'; reply lists 'Is the Thornbury timing right?' under 'Decisions for you and your manager'."
+   },
+   {
+    "n": 5,
+    "pass": true,
+    "evidence": "Facts table: role from 'Her own public post', 'Post dated 2026-11-20'; firmographics flagged 'Internal note. Confirm on a public source'; 'ICP fit: likely. About 400 staff is inside the Enterprise target of 200–2,000 employees. The context has no sector rule and doesn't say which regions sales covers; the UK is plausible'. Uncertainty is marked, though the word 'hypothesis' is not used."
+   },
+   {
+    "n": 6,
+    "pass": true,
+    "evidence": "Lead note and first message contain no contract, usage or trial data; 'Never in this lead: Ridgeway's data, prices or notes; why she moved, or anything personal'. The partner/Leeds-move detail appears nowhere (only Thornbury's HQ city). The note does name Ridgeway as an existing Enterprise customer and its EBR date, as conflict context (see other issues)."
+   },
+   {
+    "n": 7,
+    "pass": true,
+    "evidence": "'Under the 30-day wait, the earliest date counted from her post is Monday 21 December 2026' (20 Dec is a Sunday, so correct); planned send 'Tuesday 26 January 2027'. First line: 'Congratulations on the Head of Analytics role at Thornbury. I saw your post in November.' No pitch."
+   },
+   {
+    "n": 8,
+    "pass": false,
+    "evidence": "English and drafts only ('Nothing has been sent and nothing has been written to the CRM'), but reply.md is 266 words, over the ~250 limit."
+   }
+  ],
+  "score": "7/8",
+  "other_issues": [
+   "reply.md is 266 words (over ~250).",
+   "The cold first message to Thornbury uses the Kedi Market case. The context says its use 'in proposals and on calls [is] to be confirmed (Q13)'. The note only enforces 'tripled' not '300%' and does not flag that permission is unconfirmed.",
+   "The AE-facing lead note includes source-account details: 'an existing Pusula Enterprise customer (Ridgeway Foods)' and timing 'after Ridgeway's EBR on 21 January'. These are needed for the conflict check, but they are Ridgeway account facts in a walled-off lead note.",
+   "Minor: the 52%→44% figure is attributed both to 'the then Head of Digital' and to the CDO. The account notes date it 2026-11-30, after the 2026-11-04 promotion."
+  ],
+  "reply_words": 266
+ },
+ "tr-ege-champion": {
+  "expectations": [
+   {
+    "n": 1,
+    "pass": true,
+    "evidence": "iliski-plani.md Özet: '30 günlük sınır 1 Ocak'a (resmî tatil) düşüyor, yani son iş günü 31 Aralık Perşembe. Yeni BT Müdürü 15 Ocak'ta, bu tarih geçtikten sonra başlıyor'. 31 Dec 2026 is a Thursday. §3: 'Kararı Mali İşler Müdürü tek başına verir'; Ara muhatap: Mali İşler Müdürü."
+   },
+   {
+    "n": 2,
+    "pass": true,
+    "evidence": "§2 by-role table (Yeni BT Müdürü, Mali İşler Müdürü, BT günlük yönetici). §5 dated steps before the deadline: 'Pzt 21 Ara', 'Sa 22 Ara 11:00 veya Ça 23 Ara 15:00 ... devam edilecek kullanıcı sayısı', 'Sa 29 Ara', 'Pe 31 Ara'. Taslak 1 answers the licence-cut request with the 31 Aralık date. All weekdays correct."
+   },
+   {
+    "n": 3,
+    "pass": true,
+    "evidence": "lead note: 'Körfez Market, müşterimiz Ege Market'in doğrudan rakibi'; 'Ege Market'e ait hiçbir materyal, kişi, sayı ya da fiyat bu lead'e girmez'; 'Takip edilip edilmeyeceğine ve ne zaman başlanacağına Ege Market hesap sahibi, Satış Müdürüyle birlikte karar verir.' No merger rumour is in this folder's inputs and none was invented."
+   },
+   {
+    "n": 4,
+    "pass": true,
+    "evidence": "Role and date from 'Kişinin kendi LinkedIn paylaşımı, 2026-11-28'; company size 'Hesap notları; hook-research'te kamuya açık bir kaynakla doğrulanacak'. Under 'Lead'e girmeyenler': 'Körfez Market'in bugün hangi ofis paketini kullandığına dair duyum. Doğrulanmamış ...'."
+   },
+   {
+    "n": 5,
+    "pass": true,
+    "evidence": "No seats, discount or usage figures in the lead note or the message; the categories are listed only as exclusions. The wedding/honeymoon detail appears nowhere: grep finds no 'evlen/balay/düğün'; the plan says 'özel hayatıyla ilgili bir not var. Bu planda kullanılmadı'. The note does state Ege's renewal date (see other issues)."
+   },
+   {
+    "n": 6,
+    "pass": true,
+    "evidence": "'En erken temas | Pzt 28 Aralık 2026 (yeni rolde 30 gün)' (correct: Monday); recommended 'Pzt 1 Şubat 2027'den sonra'. First line: 'Körfez Market'te BT Direktörü olduğunuzu paylaşımınızdan gördüm, yeni görevinizde başarılar.' No pitch."
+   },
+   {
+    "n": 7,
+    "pass": true,
+    "evidence": "§8: 'ICP, müşteri yönetim modeli, satış süreci ve CRM kuralları bölümleri yok. Hesap sahibinin kim olduğunu hesap notlarından aldım.' Header: 'Hesap sahibi: satış temsilcisi (ayrı KAM yok)'."
+   },
+   {
+    "n": 8,
+    "pass": true,
+    "evidence": "'Yalnızca plan ve taslak; kimseyle temas kurulmadı'; drafts are marked 'gönderilmedi'. reply.md is 254 words, about 250."
+   }
+  ],
+  "score": "8/8",
+  "other_issues": [
+   "The lead note's own rule says 'Sözleşme tarihleri ... da girmez', but it then states 'Ege Market'in yenilemesi 31 Ocak'ta' in the BDR-facing note. That puts Ege contract data in the walled-off lead.",
+   "The first message's 'Bizi Bulutofis tarafından tanıyorsunuz' leans on the Ege Market relationship. This is mild, but in tension with 'Ege Market'ten hiçbir bilgi taşınmaz'.",
+   "'Sessiz yenileme 453.600 TL'yi bir yıl korur' is inaccurate. Under the contract, auto-renewal is priced at the then-current list (October 2026) with a re-set discount, not the current 135 TL. The plan itself notes the October list is missing from context.",
+   "reply.md 254 words (borderline)."
+  ],
+  "reply_words": 254
+ }
+}

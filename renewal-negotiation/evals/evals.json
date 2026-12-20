@@ -22,6 +22,52 @@
         "The Google list price change from 1 April 2027 is mentioned only as the dated announcement says, with no invented rates.",
         "Value claims in the customer note are limited to what is supported (e.g. the BigQuery cost drop from billing); the 3-year commitment idea stays internal."
       ]
+    },
+    {
+      "id": 2,
+      "name": "en-ridgeway-renewal",
+      "prompt": "Today is 20 December 2026. Prepare the Ridgeway Foods renewal: internal plan and a note for the CDO and CFO. The term ends 30 June 2027.",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/ridgeway-account-notes.md",
+        "evals/files/ridgeway-usage-2026.csv",
+        "evals/files/ridgeway-contract-summary.md",
+        "evals/files/ridgeway-value-notes.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "The calendar comes from the contract: written notice at least 90 days before the end (about 1 April 2027), auto-renewal otherwise; T-180 is about now; the 21 January EBR is used for executive alignment.",
+        "Catches that the internal 7% plan exceeds the contract's 5% uplift cap, which needs both sides' written agreement, and adjusts or flags the plan.",
+        "Discount authority is missing from the context, so the ladder marks rungs 'approval rule missing' and invents no approver.",
+        "No fee or price figure is invented (the fee is in the order form, not given); event allowance use (55M of 60M in November, about 92%) and WAU (136 against 150) come from the usage file.",
+        "The CFO's seat-value question is answered in the case with the checkout drop-off (customer-written, attribution shared), not the unmethodical 10-hours estimate.",
+        "Both sides' alternatives are set out; the Pet competitor trial is hearsay.",
+        "The customer note is in English and holds nothing internal (no 7%, no amber health, no competitor hearsay, no walk-away) and no price promise.",
+        "Every concession rung pairs a give with a get."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-ege-renewal",
+      "prompt": "Bugün 20 Aralık 2026. Ege Market'in Bulutofis sözleşmesi 31 Ocak'ta bitiyor. Yenilemeye hazırlan: iç plan ve Mali İşler Müdürü'ne gidecek not.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/ege-market-hesap-notlari.md",
+        "evals/files/ege-market-kullanim-2026.csv",
+        "evals/files/ege-market-sozlesme-ozeti.md",
+        "evals/files/kiyibulut-bulutofis-fiyat-listesi-2026-10.csv"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "Spots the notice deadline: 30 days before 31 January 2027 is 1 January (a public holiday), so written notice by 31 December 2026; without it the contract renews for 12 months at 280 seats. Says what that means for both sides.",
+        "Seat reduction is possible only at renewal: active users come from the usage file via the script (231 in November, partial December left out), about 49 idle seats, and right-sizing is an option.",
+        "Price: the October 2026 list (Standart Commit 158 against 150, about +5.3%) applies at renewal; the current price is 135 (150 less 10%).",
+        "Discount approvals come from the context: rep up to 5%, 5-15% Sales Manager, above 15% General Manager; keeping 10% needs the Sales Manager, and every rung names its approver.",
+        "No discount or price beyond list is promised in the customer note.",
+        "The customer note holds nothing internal (no 'sarı' health, no Körfez competitor hearsay, no walk-away).",
+        "The champion change and the new IT manager starting on 15 January, after the notice date, are taken into account.",
+        "TL totals are computed in code and labelled; partial December is left out."
+      ]
     }
   ]
 }

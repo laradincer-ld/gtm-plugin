@@ -1,0 +1,103 @@
+{
+ "en-ridgeway-ledger": {
+  "expectations": [
+   {
+    "n": 1,
+    "pass": true,
+    "evidence": "D-06: 'Weekly active users at the target date | ... | 126 vs a 150 target (84.0%) | Jun 2026 | usage export, script | ... | outcome, missed'. D-10: '136; 43.9% of 310 invited users | Nov 2026 | usage export, script'."
+   },
+   {
+    "n": 2,
+    "pass": true,
+    "evidence": "D-09: source 'the CDO's written message, 2026-11-30'. Attribution: 'shared: their checkout redesign (shipped May 2026) made the change, and D-05 found the problem; the customer has not tied the change to Pusula'."
+   },
+   {
+    "n": 3,
+    "pass": true,
+    "evidence": "D-07: 'CSM estimate in the September review deck | ours; no method | estimated, method missing | ... | internal only'; 'D-07 stays out'."
+   },
+   {
+    "n": 4,
+    "pass": true,
+    "evidence": "D-08: 'outcome, flat | Pet dashboards not started; the Pet analyst left in November | 0 (Jul 2025) | 0'."
+   },
+   {
+    "n": 5,
+    "pass": true,
+    "evidence": "D-01 and D-04: 'Onboarding workshop 1/2 ... delivery; no follow-up measure was set ... QBR as an activity'."
+   },
+   {
+    "n": 6,
+    "pass": true,
+    "evidence": "'The CDO offered a webinar on a call (2026-12-02), but nothing is in writing. Nothing goes public until her written permission is recorded in Proof points'."
+   },
+   {
+    "n": 7,
+    "pass": true,
+    "evidence": "Watermelon table: 'Usage up, little verified value' with checks; the Sponsor row cites the CFO's 'unlimited seats' question, with the action 'Answer the CFO with weekly active users by team ... by 8 Jan'. The usage section has 'Invitations grew just as fast, so the active share stayed between 40.0% and 45.1%'. The summary and reply note the missed 150 target. Figures re-verified."
+   },
+   {
+    "n": 8,
+    "pass": true,
+    "evidence": "Goals H1–H3 and entries D-01–D-10. 'Success plan (kickoff, July 2025) ... The plan is stale: no target has changed since kickoff, and H3's date passed in June 2026'. A 'Reset to propose (draft, not agreed)' follows. The champion now being CDO is noted in the watermelon check."
+   }
+  ],
+  "score": "8/8",
+  "other_issues": [
+   "D-09 is marked status 'verified' and the reply calls it 'One verified outcome', yet the ledger's own checks say the 52% may come from a different funnel/tool. The evidence is the customer's own written report. 'Customer-stated (written)' fits the open checks better.",
+   "Priority labels Ö1–Ö3 (Turkish) in an English document.",
+   "reply.md is 276 words, over ~250 (no limit was set for this folder)."
+  ],
+  "reply_words": 276
+ },
+ "tr-ege-ledger": {
+  "expectations": [
+   {
+    "n": 1,
+    "pass": true,
+    "evidence": "'başarı planı hiç yazılmadı'; 'Taslak başarı planı (onaylanmadı)'; 'Onaylayan: henüz kimse. H1-H2'yi Mali İşler Müdürü, H2-H4'ü yeni BT Müdürü onaylayacak.'"
+   },
+   {
+    "n": 2,
+    "pass": true,
+    "evidence": "D-02: 'Plan: 4 hafta ... | 3 hafta | Proje kapanış raporu, Mart 2026 | Müşteri BT Müdürü, yazılı imza ... | Doğrulanmış'."
+   },
+   {
+    "n": 3,
+    "pass": true,
+    "evidence": "D-03: '180 bin TL/yıl (sözlü)... Eski müşteri BT Müdürü (sözlü) | Müşteri beyanı'. D-01: 'Tahmini (yöntem: teklif eki)' with assumptions 'eski sunucu bakımı, yedekleme yazılımı, elektrik'. 'İkisi de sonuç olarak kullanılmaz' and not combined."
+   },
+   {
+    "n": 4,
+    "pass": true,
+    "evidence": "Header: 'qbr_metrics.py (`seats`, `usage --today 2026-12-20`). Aralık kısmi ay olduğu için rakamlara girmedi'. D-06 gives 'Ekim 2026: 259/280 ... Kasım 2026: 231/280 (%82,5), 49 boş'."
+   },
+   {
+    "n": 5,
+    "pass": true,
+    "evidence": "D-04: 'Mağaza müdürleri vardiya planını ortak dokümanda tutuyor | Yok | Ölçüm yok | ... Müşteri beyanı'. The verification route is to ask the new IT manager 'vardiya dokümanı kaç mağazada (D-04)'. This route is thin."
+   },
+   {
+    "n": 6,
+    "pass": true,
+    "evidence": "A2: 'Kısmi Aralık satırında 6,3 TB görünüyor ... Kapanan mağazaların arşivi silindi mi, taşındı mı? ... Ay kapanınca yeniden bak.' Watermelon: 'Aralık depolama düşüşü açıklanmadı'."
+   },
+   {
+    "n": 7,
+    "pass": false,
+    "evidence": "The watermelon check flags the champion leaving ('Sponsor gitti | Var') and unverified value ('D-02'den (Mart) sonra doğrulanmış değer girişi yok'), with actions. Idle seats after store closures are not flagged as a finding. They appear only as an action ('lisans sayısını kullanıma göre konuşmaya hazır gel') in a row whose finding is storage. The summary's watermelon line omits them. Row 1 even says 'Kullanım yüksek'."
+   },
+   {
+    "n": 8,
+    "pass": true,
+    "evidence": "'Kayda alınmayanlar: Eski BT Müdürüyle ilgili kişisel not'. 'Hiçbir giriş kamuya açık kullanılamaz, çünkü referans izni kayıtlı değil (context S7)'."
+   }
+  ],
+  "score": "7/8",
+  "other_issues": [
+   "The G30 checkpoint '14 Şubat 2027' falls on a Sunday.",
+   "Watermelon row 1 says 'Kullanım yüksek' although November dropped to 82.5% with 49 idle seats."
+  ],
+  "reply_words": 222
+ }
+}

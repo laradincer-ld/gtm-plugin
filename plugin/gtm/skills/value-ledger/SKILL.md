@@ -32,12 +32,12 @@ At renewal everyone remembers the value differently. The seller remembers a 40% 
 **Length** (the same in every gtm skill):
 - The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
 - A delivered document opens with one summary of at most about 250 words, and later sections do not repeat it. A one-page output (a sheet, a note, a card) stays under about 600 words.
-- Count before delivering. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
+- Count before delivering, the chat reply included: run a word count on it (drafts excluded), not an estimate. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
 - No file the user did not ask for and this skill does not deliver.
 
 ## Job A — Success plan (at onboarding or a reset)
 
-For each target outcome (two to four), numbered H1… and tied to the strategy map's priority (Ö1…) where there is one:
+For each target outcome (two to four), numbered G1… and tied to the strategy map's priority (P1…) where there is one:
 - **Outcome** in the customer's words, tied to their goal (customer-strategy-decoder's map, if there is one).
 - **Baseline:** the value before, with its date and source. No baseline, no claim later: if it cannot be measured now, say so and record how it will be estimated, labelled as an estimate.
 - **Measure:** the metric, the data source, who measures it, how often.
@@ -47,9 +47,9 @@ For each target outcome (two to four), numbered H1… and tied to the strategy m
 
 ## Job B — Ledger entries
 
-Each entry, one row, numbered D-01…: date · goal (H…) · outcome · baseline (value, date) · measured value · period · data source · verified by (role, ours or theirs) · status · attribution · allowed use.
+Each entry, one row, numbered V-01…: date · goal (G…) · outcome · baseline (value, date) · measured value · period · data source · verified by (role, ours or theirs) · status · attribution · allowed use.
 
-- **Status:** *verified* (measured from data both sides can see, or confirmed by the customer in writing), *customer-stated* (the customer said it; not measured), *estimated* (our calculation; method written). Only verified entries become figures in a QBR as results; the other two are labelled as what they are.
+- **Status:** *verified* (measured from data both sides can see, or a figure the customer confirms in writing that was measured the same way as its baseline; a number the customer writes without a known method stays *customer-stated (written)*), *customer-stated* (the customer said it; not measured), *estimated* (our calculation; method written). Only verified entries become figures in a QBR as results; the other two are labelled as what they are.
 - **Attribution:** what caused the change: *shown* (the customer or the data ties it to our work), *our reading*, or *shared* with other causes. A verified change with an unproven cause is written that way: "verified (spend change); attribution: our reading".
 - **Deliveries** with no measured outcome yet (a training, a review, a workshop) are rows of type "delivery", with the outcome to check and when; they are never counted as value.
 - **Allowed use:** internal / QBR with this customer / renewal / public (case study, reference) only with written permission recorded in Kanıt noktaları.
@@ -62,7 +62,7 @@ Each review of the ledger: usage trend against value entries and relationship. F
 
 ## Output
 
-The success plan or the ledger as a table (in a sheet if the user keeps one, otherwise markdown), plus a short note: what changed since last time, what is unverified and how to verify it, the watermelon result, and which entries are ready for the QBR or a case-study request.
+A document, not a one-page output: it opens with a summary of at most about 250 words (what changed since last time, what is unverified and how to verify it, the watermelon result, which entries are ready for the QBR or a case-study request), then the success plan and the ledger as tables (in a sheet if the user keeps one, otherwise markdown). The tables carry the detail; prose outside them does not repeat it.
 
 ## Check, then deliver
 
@@ -70,3 +70,4 @@ The success plan or the ledger as a table (in a sheet if the user keeps one, oth
 - No entry's status is raised without new evidence; no public use without recorded permission.
 - Flat and negative outcomes are kept.
 - Figures come from the customer's data or a script over it, not from memory.
+- Checkpoint dates fall on working days (a weekend or public holiday moves to the next working day); periods are named by their months, not rounded to "a year".

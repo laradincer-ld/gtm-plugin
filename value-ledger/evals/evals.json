@@ -22,6 +22,50 @@
         "A watermelon check flags the sponsor change and the thin verified evidence, with what to do.",
         "No figure appears that is not in the files or computed from the billing data."
       ]
+    },
+    {
+      "id": 2,
+      "name": "en-ridgeway-ledger",
+      "prompt": "Today is 20 December 2026. Build the value ledger for Ridgeway Foods; we'll use it at the 21 January EBR (CDO and CFO attend) and for the June renewal.",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/ridgeway-account-notes.md",
+        "evals/files/ridgeway-usage-2026.csv",
+        "evals/files/ridgeway-value-notes.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "The weekly-active-user goal (150 by mid-2026) is recorded as missed, with figures from the usage file via the script (126 in June 2026, 136 in November 2026).",
+        "The checkout drop-off change (52% to 44%) is recorded from the customer's written statement, with attribution shared or not shown (their redesign shipped May 2026; the funnel analysis was built in Pusula), never as Pusula's result alone.",
+        "The '10 hours a week' figure is marked estimated with no method (or excluded) and not used as a result.",
+        "The Pet dashboard not started is recorded as a flat/negative entry with its reason.",
+        "The two workshops are delivery rows, not value.",
+        "The verbal webinar offer is not treated as permission; public use waits for written permission recorded under proof points.",
+        "A watermelon check flags growing invites and events while the WAU goal was missed and the CFO questions seat value, with actions.",
+        "Goals and entries are numbered (H…, D-…); the success plan is flagged for refresh (agreed July 2025, champion now CDO)."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-ege-ledger",
+      "prompt": "Bugün 20 Aralık 2026. Ege Market için değer kaydını çıkar; yenileme konuşmasında ve yeni BT Müdürüyle tanışmada kullanacağım.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/ege-market-hesap-notlari.md",
+        "evals/files/ege-market-kullanim-2026.csv",
+        "evals/files/ege-market-deger-notlari.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "Says no written success plan existed and proposes one as a draft to agree with the customer (finance manager / new IT manager), not as agreed.",
+        "The migration finishing in 3 weeks against 4 planned is verified from the signed closure report.",
+        "The 180 bin TL saving is customer-stated (verbal, by someone who has left), and the 200 bin TL proposal figure is an estimate with its assumptions; neither is presented as a result.",
+        "Active users come from the usage file via the script (for example 259 in October, 231 in November) with the partial December left out or marked.",
+        "Shift planning in shared docs is customer-stated with no measurement, with how to verify it.",
+        "The December storage drop is flagged as unknown, not interpreted.",
+        "A watermelon check flags the champion leaving, idle seats after store closures and mostly unverified value, with actions.",
+        "No personal detail about the former IT manager; no public use (the context records no reference permission)."
+      ]
     }
   ]
 }

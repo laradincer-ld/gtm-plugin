@@ -31,7 +31,7 @@ Accounts are lost in the quarter after the champion leaves, not because the prod
 **Length** (the same in every gtm skill):
 - The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
 - A delivered document opens with one summary of at most about 250 words, and later sections do not repeat it. A one-page output (a sheet, a note, a card) stays under about 600 words.
-- Count before delivering. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
+- Count before delivering, the chat reply included: run a word count on it (drafts excluded), not an estimate. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
 - No file the user did not ask for and this skill does not deliver.
 
 ## Job A — Relationship rebuild
@@ -39,7 +39,7 @@ Accounts are lost in the quarter after the champion leaves, not because the prod
 1. **What changed:** who (role), when, source (company announcement, the person's own public post, the customer's day-to-day contact). Unconfirmed news is labelled and verified first.
 2. **Who matters now:** the new leader and the roles around them; who still knows the value (users, the day-to-day owner); a stakeholder table by role with access (direct / through someone / none), stance (supporter / neutral / unknown / sceptic) and what each cares about.
 3. **Risk:** renewal or commitment date, open escalations, competitor contact, value not yet documented. Rate it and say why.
-4. **What to bring:** the value ledger's verified entries, open items honestly, the customer's own priorities (customer-strategy-decoder), not a product pitch.
+4. **What to bring:** the value ledger's verified entries, each with the ledger's own status (never relabelled), open items honestly, the customer's own priorities (customer-strategy-decoder), not a product pitch.
 5. **First 30 days:** an introduction through someone who stays (preferred over cold), a first meeting aim (listen to the new leader's priorities), an executive-to-executive touch if the context allows, the next review (qbr-ebr-builder, often an EBR). Each step with an owner and a date.
 6. **Drafts:** the introduction request to the person who stays, and the first note to the new leader, in the context's register. Drafts only. A draft states as done only what has already happened; a step in this plan (an escalation, a fix) is written as what will happen and when.
 
@@ -50,6 +50,7 @@ Only when the person's new role is public (an announcement, their own profile) a
 - ICP fit of the new company and a one-line reason to reach out (they used the offer before; the outcome they saw, as a public or permitted fact).
 - **Conflict check:** if the new company competes with the account the person left (same sector and region, a rival bid), say so. The account's KAM keeps that account's materials and people away from the lead, the BDR works it alone, and the user decides with their manager whether to pursue it now.
 - **Who writes:** the BDR, unless the context's CRM rules give first contact to the relationship owner.
+- The lead note does not name the old account as our customer or give its dates, terms or status (renewal, review dates, plan); only that the person used the offer before, and only where that is public or the context permits naming the customer.
 - What never goes in the lead: the old customer's data, prices, internal notes, anything not public; personal details.
 - The hand-off note for the BDR, and a congratulation-first first message draft that does not pitch in the first line. Wait at least the threshold (default 30 days into the new role, moved to the next working day) unless the person reached out. Before the BDR's first touch, the new company goes through hook-research like any other account (customer, open deal or opt-out checks, a dated company trigger).
 

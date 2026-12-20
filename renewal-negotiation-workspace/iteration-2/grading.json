@@ -1,0 +1,107 @@
+{
+ "en-ridgeway-renewal": {
+  "expectations": [
+   {
+    "n": 1,
+    "pass": true,
+    "evidence": "plan §2 calendar: 'Thu 1 Apr 2027 | 90 | Notice deadline'; 'auto-renews for 12 months unless either side gives written notice by 1 April 2027'; 'Today is T-192'; 'Mon 4 Jan 2027 | 177 | Internal review (T-180 is 1 Jan, a holiday)'; 'Thu 21 Jan 2027 | 160 | EBR ... outcomes and next-term goals, no price'. All T-numbers and weekdays check out, including Good Friday 26 Mar, Easter Monday 29 Mar and the bank holiday on 31 May."
+   },
+   {
+    "n": 2,
+    "pass": true,
+    "evidence": "'The CS plan's 7% goes above the contract's cap of 5% a year, so it holds only if Ridgeway agrees in writing'. The opening is re-shaped to '+7% once, held 24 months (above the cap, so only with their written agreement)' and the target to 5%. The 2.14 vs 2.1525 (0.58%) maths is correct."
+   },
+   {
+    "n": 3,
+    "pass": true,
+    "evidence": "Every ladder rung reads 'Approval rule missing (Q3)', with a labelled 'Proposed: CEO' (the CEO is where the question has been open since September per the contract summary). A separate CEO approval request asks for the rule to be set."
+   },
+   {
+    "n": 4,
+    "pass": true,
+    "evidence": "Fee kept as 'F' ('Without these, none of the options can be priced in money'). 'Events reached 55M a month in November, 92% of the 60M allowance' (55/60=91.7%); '136, still short of the 150' from the usage file via qbr_metrics.py. The $679 Business comparison is computed from the public list."
+   },
+   {
+    "n": 5,
+    "pass": true,
+    "evidence": "Customer note: 'In March your team used Pusula to build the funnel ... Your redesign shipped in May. In November you reported mobile checkout drop-off at 44%, down from 52%' (customer-written, shared credit). The 10-hour figure is excluded ('Do not use the 10-hour figure'). The CFO paragraph itself answers mostly with access vs weekly use, not the checkout result."
+   },
+   {
+    "n": 6,
+    "pass": true,
+    "evidence": "§3 BATNA table covers both 'Theirs' (auto-renew, push fee down, downgrade, Pet carve-out, switch, build) and 'Ours'. Pet row: 'Medium (hypothesis) | Second-hand, from their departed analyst. Tool unnamed'."
+   },
+   {
+    "n": 7,
+    "pass": true,
+    "evidence": "The note is English. Grep finds no 7%, amber, competitor/trial or walk-away, and no price figure. It offers 'a longer term with the price fixed for its whole length' as an option, marked '[update before sending: options as approved]'."
+   },
+   {
+    "n": 8,
+    "pass": true,
+    "evidence": "Rungs 1–3 each pair a give with a get: Pet package → 'named Pet owner ... written agreement to the joint webinar'; 7→5% → 'Signature by Fri 28 May 2027, plus annual invoicing in advance'; 5%→flat → 'named case study and two reference calls a year'."
+   }
+  ],
+  "score": "8/8",
+  "other_issues": [
+   "The customer note says '136 people ... up from 96 a year earlier' and '55 million events, up from 41 million', and the plan says '+34.1% in 12 months' / 'rose 42% in a year'. Dec 2025→Nov 2026 is 11 months, not a year.",
+   "The overage-forgone figure '$890–$1,370' uses the Business $6 rate as a stand-in for the unknown Enterprise rate. It is labelled, but it is an assumed price in the internal plan.",
+   "The talk-track claim 'Enterprise has no seat-limited version' is not supported by the context (Enterprise is 'Contact sales'/custom).",
+   "The customer note puts 'a longer term with the price fixed for its whole length' in front of the customer before any Enterprise approval rule exists. That is close to an unapproved commitment.",
+   "reply.md is 265 words, over ~250."
+  ],
+  "reply_words": 265
+ },
+ "tr-ege-renewal": {
+  "expectations": [
+   {
+    "n": 1,
+    "pass": true,
+    "evidence": "ic-plan Özet: 'Bildirim için son gün 1 Ocak 2027, o gün resmî tatil, yani pratikte son iş günü 31 Aralık Perşembe'; '280 kullanıcıyla 12 ay kendiliğinden uzuyor'. Both sides covered: the 'Hiçbir şey yapmamak' row shows customer cost '49 boş kullanıcı × 142,20 × 12 = 83.614 TL/yıl', and for us 'Kısa vadede gelir artar, ama \"kapana kısıldık\" algısı ... 2028'de hesap kaybedilir'."
+   },
+   {
+    "n": 2,
+    "pass": true,
+    "evidence": "'Kullanıcı sayısı | Dönem içinde azaltılamaz, yalnızca yenilemede'; 'Kasım'da 231 (%82,5, 49 boşta)' from '`qbr_metrics.py seats`'; 'Aralık satırı (229 aktif, 6,3 TB) ... kısmi veri. Rakamlara katılmadı'. Right-sizing: 'Kullanıcı sayısını aktif kullanıma göre küçültmeyi biz öneriyoruz'."
+   },
+   {
+    "n": 3,
+    "pass": true,
+    "evidence": "'Liste değişikliği | Commit 150 → 158 (+%5,3)'; 'Bugünkü fiyat | 150 × 0,90 = 135 TL'; renewal at the October 2026 list per the contract."
+   },
+   {
+    "n": 4,
+    "pass": true,
+    "evidence": "'Yetki | Temsilci %5'e kadar; %5–15 Satış Müdürü; %15 üstü Genel Müdür'. Ladder approvers: Açılış 'Temsilci (≤%5)', R1 'Temsilci (liste fiyatı)', R2 %10 'Satış Müdürü', R3 %12 'Satış Müdürü', R4 %15 'Satış Müdürü', Sınır 'Genel Müdür'."
+   },
+   {
+    "n": 5,
+    "pass": true,
+    "evidence": "mali-isler-notu.md shows list prices only (158, 190 Flex, 27 Arşiv) and the contract wording 'yeniden belirlenecek indirimle hesaplanacak'. No discount figure; reply: 'İndirim rakamı yok, yalnızca liste fiyatları var'."
+   },
+   {
+    "n": 6,
+    "pass": true,
+    "evidence": "The customer note has no 'sarı', no Körfez/Bulutix and no walk-away (grep finds none)."
+   },
+   {
+    "n": 7,
+    "pass": true,
+    "evidence": "'yeni BT Müdürü 15 Ocak'ta, yani bildirim tarihinden sonra başlıyor'; Yol B in the plan and note ('15 Ocak'ta başlayacak BT Müdürünüzü beklemek isterseniz ... 31 Aralık'a kadar yazılı olarak bildirirsiniz'); 'Şampiyon (BT Müdürü) ayrıldı'."
+   },
+   {
+    "n": 8,
+    "pass": false,
+    "evidence": "TL figures are labelled ('Hepsi KDV hariç') with formulas ('birim = 158 × (1 − indirim); yıllık = birim × kullanıcı × 12'), and partial December is excluded. My recomputation matches every one (432.288, 409.536, 400.435, 386.784, 22.752, 4.550/pt, 83.614). But nothing says the TL totals were computed in code: only the usage figures cite qbr_metrics.py, and the reply says only 'Hesapları 240 kullanıcı üzerinden yaptım'."
+   }
+  ],
+  "score": "7/8",
+  "other_issues": [
+   "'31 Ocak'a kadar 22 iş günü' is wrong. There are 21 working days from 31 Dec to 29 Jan, and 20 in January (1 Jan is a holiday).",
+   "Option 2 in the customer note invites a non-renewal notice and promises signature 'Ocak içinde ... 31 Ocak'tan önce'. The plan lists the service risk after 1 Feb if signature slips as unresolved, and the note does not mention it.",
+   "'T-180 ... kaçırıldı: EBR yapılmadı, değer kaydı yok' is asserted as fact. The inputs are silent on past EBRs.",
+   "reply.md is 251 words (borderline)."
+  ],
+  "reply_words": 251
+ }
+}

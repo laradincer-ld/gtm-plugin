@@ -39,13 +39,13 @@ Without a context, ask once what was sold and how the customer is managed; build
 **Length** (the same in every gtm skill):
 - The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
 - A delivered document opens with one summary of at most about 250 words, and later sections do not repeat it. A one-page output (a sheet, a note, a card) stays under about 600 words.
-- Count before delivering. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
+- Count before delivering, the chat reply included: run a word count on it (drafts excluded), not an estimate. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
 - No file the user did not ask for and this skill does not deliver.
 
 ## Step 1 — Intake
 
 Gather what exists and say what is missing, in one round:
-- **The customer's goals:** a success plan, the last review's deck or notes, a value ledger (value-ledger), or the goals the user states; the customer's own priorities from a strategy map (customer-strategy-decoder) if there is one. Keep their numbers (priorities Ö1…, goals H1…, entries D-01…) so the deck points to the same items. Without written goals, the review cannot score progress: ask for them, or build the deck around the goals the user names and mark each as "stated by the user, not agreed with the customer".
+- **The customer's goals:** a success plan, the last review's deck or notes, a value ledger (value-ledger), or the goals the user states; the customer's own priorities from a strategy map (customer-strategy-decoder) if there is one. Keep their numbers (priorities P1…, goals G1…, entries V-01…) so the deck points to the same items. Without written goals, the review cannot score progress: ask for them, or build the deck around the goals the user names and mark each as "stated by the user, not agreed with the customer".
 - **Usage or billing:** an export by month and service (consumption), licences and active users (seats), or product usage.
 - **Commercial:** the commitment or contract (amount, start, end, credits), renewal date.
 - **Relationship:** who attends from the customer, sponsor and day-to-day owner, changes since the last review (someone left, a new leader).
@@ -64,7 +64,7 @@ Each answer rests on the data or a named source, never on a hope.
 2. **What is late:** goals behind plan, actions not done (ours included), open issues. Say them in the deck; a review that hides them loses the room.
 3. **Renewal and commitment risk:** pace against a commitment (consumption), idle seats, a sponsor who left, unresolved escalations, a competitor seen. The full reading goes on the internal page; the customer version shows the facts that affect them (pace and what it means for their commitment), not our risk rating.
 4. **Opportunities tied to their goals:** each one starts from a customer goal or a usage pattern in the data, never from our quota. Include cost optimisation the data shows even if it lowers their spend: it is the line that makes the rest believable. Proof only as permitted; no price in the deck unless the context has an approved figure and the user asks for it.
-5. **Decisions needed:** two to four, numbered K1…, each with an owner on the customer's side, ours, and a date.
+5. **Decisions needed:** two to four, numbered D1…, each with an owner on the customer's side, ours, and a date.
 
 **Watermelon check:** usage up while the relationship or value is weak (the sponsor left, goals never measured, escalations open). Say it on the internal page, with what to do in the review.
 
