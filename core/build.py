@@ -7,6 +7,7 @@
 For each plugin in core/plugins.json it:
   1. copies each listed skill's SKILL.md, references/ and scripts/ from its source folder (never evals/),
   2. puts the canonical core/company-context.template.md into every skill's references/, and core/writing-voice.md
+     (shared scripts in SHARED_SCRIPTS are copied the same way from the skill that owns them)
      into the references/ of every skill that writes for buyers (all but company-context-builder),
   3. checks the plugin description (at most 500 characters) and every skill description (at most 980, below the
      1,024 limit on purpose, no angle brackets), that each skill's name matches its folder, and that the shared block
@@ -32,7 +33,9 @@ VOICE = os.path.join(CORE, "writing-voice.md")
 MARKETPLACE = "lara-gtm"
 DESC_LIMIT = 980
 SHARED_HEAD = "**How context lines are read** (the same in every gtm skill):"
-SHARED_EXEMPT = {"company-context-builder"}  # it writes the context rather than reading it for buyer-facing work
+SHARED_EXEMPT = {"company-context-builder"}
+# one script, several skills: the source lives in the first skill and the build copies it into the others
+SHARED_SCRIPTS = {"qbr-ebr-builder/scripts/qbr_metrics.py": ["value-ledger", "renewal-negotiation"]}  # it writes the context rather than reading it for buyer-facing work
 
 
 LENGTH_HEAD = "**Length** (the same in every gtm skill):"  # in every skill, no exemption
@@ -209,6 +212,16 @@ def build(check_only):
                     fail(f"{skill}: template copy differs from core (run without --check to sync)")
                 shutil.copy(TEMPLATE, copy)
                 print(f"  {skill}: template copy synced")
+            for script, users in SHARED_SCRIPTS.items():
+                if skill in users:
+                    master = os.path.join(ROOT, script)
+                    scopy = os.path.join(src, "scripts", os.path.basename(script))
+                    if not os.path.exists(scopy) or open(scopy, encoding="utf8").read() != open(master, encoding="utf8").read():
+                        if check_only:
+                            fail(f"{skill}: scripts/{os.path.basename(script)} missing or differs from {script} (run without --check to sync)")
+                        os.makedirs(os.path.dirname(scopy), exist_ok=True)
+                        shutil.copy(master, scopy)
+                        print(f"  {skill}: {os.path.basename(script)} synced")
             if skill not in SHARED_EXEMPT:  # skills that write for buyers carry the shared writing-voice guide
                 vcopy = os.path.join(src, "references", "writing-voice.md")
                 if not os.path.exists(vcopy) or open(vcopy, encoding="utf8").read() != voice:

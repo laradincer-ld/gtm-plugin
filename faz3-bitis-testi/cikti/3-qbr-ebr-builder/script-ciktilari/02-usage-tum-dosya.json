@@ -1,0 +1,78 @@
+{"komut": "qbr_metrics.py usage defne-faturalama-2026.csv --month ay --amount tutar_usd  (yalnizca Aralik kismi toplamini gostermek icin; ceyrek karsilastirmasi Aralik kismi oldugu icin KULLANILMAZ)", "cikti": {
+  "rows_used": 45,
+  "rows_skipped": 0,
+  "months": [
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11",
+    "2026-12"
+  ],
+  "monthly": [
+    {
+      "month": "2026-04",
+      "total": 32400.0
+    },
+    {
+      "month": "2026-05",
+      "total": 34400.0,
+      "mom_pct": 6.2
+    },
+    {
+      "month": "2026-06",
+      "total": 35600.0,
+      "mom_pct": 3.5
+    },
+    {
+      "month": "2026-07",
+      "total": 39500.0,
+      "mom_pct": 11.0
+    },
+    {
+      "month": "2026-08",
+      "total": 39900.0,
+      "mom_pct": 1.0
+    },
+    {
+      "month": "2026-09",
+      "total": 36000.0,
+      "mom_pct": -9.8
+    },
+    {
+      "month": "2026-10",
+      "total": 34400.0,
+      "mom_pct": -4.4
+    },
+    {
+      "month": "2026-11",
+      "total": 34800.0,
+      "mom_pct": 1.2
+    },
+    {
+      "month": "2026-12",
+      "total": 15800.0,
+      "mom_pct": -54.6
+    }
+  ],
+  "missing_months": [],
+  "last_quarter": {
+    "months": [
+      "2026-10",
+      "2026-11",
+      "2026-12"
+    ],
+    "total": 85000.0,
+    "previous_months": [
+      "2026-07",
+      "2026-08",
+      "2026-09"
+    ],
+    "previous_total": 115400.0,
+    "change_pct": -26.3
+  }
+}
+}

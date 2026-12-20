@@ -14,6 +14,9 @@
 - **Consumed share against time elapsed:** 40% of the commitment after 50% of the term is behind pace. The script calls it behind, on pace or ahead with a ±5 point band; a context threshold replaces the band.
 - **Monthly spend needed** to reach the commitment from now.
 - **Run rate:** the last three months carried forward to the end date, and the gap. It is a run rate, not a forecast: seasonality, a planned migration or a shutdown change it, and the deck says so.
+- **Shortfall** (`--shortfall-pct`, the share the contract bills on the unused amount) and **next-term sizing** (`--size-months`, run rate × months): both from the projection, both labelled. Never compute them by hand.
+- **Credits:** with `--credits` and no `--credits-reduce` the output carries a `credits_note`; run both ways when the contract is unclear and show which one the deck uses.
+- **Partial month:** `--as-of` is the last complete month; with `--today` the script refuses the current month.
 
 What the customer sees: pace, the monthly spend needed and what is planned that changes it (a migration, a new workload). What stays internal: the shortfall cost to them if the contract has one and our reading of renewal risk, unless the user decides to raise it in the room.
 

@@ -1,0 +1,32 @@
+{"komut": "qbr_metrics.py commit ... --as-of 2026-11 --credits kredi_usd --credits-reduce", "cikti": {
+  "commit": 600000.0,
+  "period": [
+    "2026-04",
+    "2027-03"
+  ],
+  "as_of": "2026-11",
+  "months_total": 12,
+  "months_elapsed": 8,
+  "months_left": 4,
+  "spend_to_date": 287000.0,
+  "credits_to_date": 5000.0,
+  "counted_against_commit": 282000.0,
+  "consumed_pct": 47.0,
+  "time_elapsed_pct": 66.7,
+  "pace": "behind",
+  "monthly_needed_to_reach_commit": 79500.0,
+  "run_rate": {
+    "months_used": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "monthly_average": 35066.67,
+    "projected_at_end": 422266.67,
+    "gap_to_commit": -177733.33,
+    "label": "run rate (last 3 months carried forward), not a forecast"
+  },
+  "rows_skipped": 0,
+  "missing_months": []
+}
+}

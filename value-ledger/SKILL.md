@@ -7,6 +7,8 @@ description: Keeps a running record of the value an existing customer has actual
 
 At renewal everyone remembers the value differently. The seller remembers a 40% saving from a slide; the customer's new CFO has never seen it measured. A value ledger is a plain record, kept as the work happens, of what changed for the customer, measured how, from what data, and confirmed by whom. It fails when an estimate quietly becomes a result, when a baseline is made up after the fact, and when a customer's success is published without their permission. This skill keeps those apart.
 
+**Script:** `scripts/qbr_metrics.py` (the same script qbr-ebr-builder uses): `usage` for monthly spend or usage by service (`--group servis`, or one service with `--filter servis=BigQuery`), with `--today` so a partial month stays out. Every figure in an entry comes from its output or from the customer's own report.
+
 **Authority level: 1-2 (record and recommend).** It writes the ledger and the success plan where the user keeps them; it never sends anything to the customer or publishes a result.
 
 ## What comes from company-context
@@ -35,19 +37,21 @@ At renewal everyone remembers the value differently. The seller remembers a 40% 
 
 ## Job A — Success plan (at onboarding or a reset)
 
-For each target outcome (two to four):
+For each target outcome (two to four), numbered H1… and tied to the strategy map's priority (Ö1…) where there is one:
 - **Outcome** in the customer's words, tied to their goal (customer-strategy-decoder's map, if there is one).
 - **Baseline:** the value before, with its date and source. No baseline, no claim later: if it cannot be measured now, say so and record how it will be estimated, labelled as an estimate.
 - **Measure:** the metric, the data source, who measures it, how often.
 - **Target and date;** first-value date (when the customer should first feel it).
 - **30/60/90 adoption checks:** what usage or behaviour should be visible by each date.
-- **Agreed with:** the customer role that agreed it and when. A plan not agreed with the customer is a draft.
+- **Agreed with:** the customer role that agreed it and when. A plan not agreed with the customer is a draft; so is one agreed by someone who has since left, until whoever owns the goal now agrees it again (champion-tracker).
 
 ## Job B — Ledger entries
 
-Each entry, one row: date · outcome · baseline (value, date) · measured value · period · data source · verified by (role, ours or theirs) · status · allowed use.
+Each entry, one row, numbered D-01…: date · goal (H…) · outcome · baseline (value, date) · measured value · period · data source · verified by (role, ours or theirs) · status · attribution · allowed use.
 
 - **Status:** *verified* (measured from data both sides can see, or confirmed by the customer in writing), *customer-stated* (the customer said it; not measured), *estimated* (our calculation; method written). Only verified entries become figures in a QBR as results; the other two are labelled as what they are.
+- **Attribution:** what caused the change: *shown* (the customer or the data ties it to our work), *our reading*, or *shared* with other causes. A verified change with an unproven cause is written that way: "verified (spend change); attribution: our reading".
+- **Deliveries** with no measured outcome yet (a training, a review, a workshop) are rows of type "delivery", with the outcome to check and when; they are never counted as value.
 - **Allowed use:** internal / QBR with this customer / renewal / public (case study, reference) only with written permission recorded in Kanıt noktaları.
 - Negative or flat outcomes are entries too: a ledger with only wins is not believed.
 - An entry never changes; a correction is a new entry that points to the old one.

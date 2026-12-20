@@ -44,7 +44,7 @@ A source older than the threshold (default 18 months) is background only. A miss
 
 ## Step 2 — Priorities
 
-Three to five, each with:
+Three to five, numbered Ö1… so later skills can point to them, each with:
 - **In their words:** the quote, with source and date.
 - **What it means operationally:** one line, marked as our reading.
 - **KPI they report or name** (with the last value they published), or "not stated".
@@ -67,7 +67,7 @@ Four to six questions for the next meeting that would confirm or correct the map
 
 ## Output
 
-A one-page map (under about 600 words): summary line, priority table, budget and decision cycle, how we help, questions to validate, sources with dates. Then, if asked, the same map as an EBR opening slide for qbr-ebr-builder.
+A one-page map (under about 600 words): summary line, priority table, budget and decision cycle, how we help, questions to validate, sources with dates. End it with a five-line block, "EBR açılış slaytı / EBR opening slide": the priorities in the customer's words with their numbers, which qbr-ebr-builder uses as the customer's-priorities slide.
 
 ## Check, then deliver
 

@@ -9,6 +9,8 @@ Renewals are lost in three ways: started too late, so the customer's alternative
 
 **Authority level: 1-2 (prepare and recommend).** It writes the plan and the drafts. It never sends anything, never states a price, discount, credit or term the context does not authorise, and names the approver for everything beyond the rep's limit.
 
+**Script:** `scripts/qbr_metrics.py commit` (the same script qbr-ebr-builder uses) for pace, run rate, the shortfall under the contract's clause (`--shortfall-pct`) and next-term sizing (`--size-months`), with `--today` so a partial month stays out. Any other figure (a margin on a scenario) is computed in code and its formula shown in the plan, never in the head.
+
 `references/negotiation.md` holds the calendar, BATNA worksheet, concession ladder rules and the talk-track format. Read it before Step 2.
 
 ## What comes from company-context
@@ -59,8 +61,8 @@ Theirs: switch vendor, renew smaller, go direct to the vendor, do nothing (with 
 
 ## Step 5 — Outputs
 
-1. **Internal negotiation plan** (under about 600 words): facts, calendar, alternatives, position, ladder with approvers, risks, who says what.
-2. **Customer-facing renewal note or talk track:** value delivered (verified, permitted), what the next term covers, the options as structure (term, volume, scope) without numbers the context does not authorise, the next step and date. Shareable as it is: nothing internal. It does not reveal our preferred option, target term or the ladder: options the context authorises are shown side by side without saying which we want. Actions not yet taken (an escalation, an approval) are written as plans, never as done.
+1. **Internal negotiation plan**, a document: it opens with a summary of at most about 250 words (the position, the dates that cannot move, the decision waiting on the user), then facts, calendar, alternatives, ladder with approvers, risks and who says what, the calendar and the ladder as tables, each fact stated once.
+2. **Customer-facing renewal note or talk track:** value delivered (verified, permitted), what the next term covers, the options as structure (term, volume, scope) without numbers the context does not authorise, the next step and date. Shareable as it is: nothing internal. When the context names no term lengths or commitment levels, the options are shown as structures without numbers and the choice goes into the approval request. A note that will go out later than it is written marks every sentence that depends on a pending step with "[gönderirken güncelle / update before sending]". It does not reveal our preferred option, target term or the ladder: options the context authorises are shown side by side without saying which we want. Actions not yet taken (an escalation, an approval) are written as plans, never as done.
 3. **Approval request** for anything beyond the rep's authority, addressed to the approver role with the reason.
 
 ## Check, then deliver

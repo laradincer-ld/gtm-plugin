@@ -1,0 +1,361 @@
+{"komut": "her servis icin: (baslik; grep -v ^2026-12 | grep ;<servis>;) | qbr_metrics.py usage /dev/stdin --month ay --amount tutar_usd", "cikti": {
+"BigQuery": {
+  "rows_used": 8,
+  "rows_skipped": 0,
+  "months": [
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "monthly": [
+    {
+      "month": "2026-04",
+      "total": 14000.0
+    },
+    {
+      "month": "2026-05",
+      "total": 15500.0,
+      "mom_pct": 10.7
+    },
+    {
+      "month": "2026-06",
+      "total": 16200.0,
+      "mom_pct": 4.5
+    },
+    {
+      "month": "2026-07",
+      "total": 17100.0,
+      "mom_pct": 5.6
+    },
+    {
+      "month": "2026-08",
+      "total": 16800.0,
+      "mom_pct": -1.8
+    },
+    {
+      "month": "2026-09",
+      "total": 12100.0,
+      "mom_pct": -28.0
+    },
+    {
+      "month": "2026-10",
+      "total": 9800.0,
+      "mom_pct": -19.0
+    },
+    {
+      "month": "2026-11",
+      "total": 9400.0,
+      "mom_pct": -4.1
+    }
+  ],
+  "missing_months": [],
+  "last_quarter": {
+    "months": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "total": 31300.0,
+    "previous_months": [
+      "2026-06",
+      "2026-07",
+      "2026-08"
+    ],
+    "previous_total": 50100.0,
+    "change_pct": -37.5
+  }
+}
+,
+"Compute Engine": {
+  "rows_used": 8,
+  "rows_skipped": 0,
+  "months": [
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "monthly": [
+    {
+      "month": "2026-04",
+      "total": 11000.0
+    },
+    {
+      "month": "2026-05",
+      "total": 11200.0,
+      "mom_pct": 1.8
+    },
+    {
+      "month": "2026-06",
+      "total": 11300.0,
+      "mom_pct": 0.9
+    },
+    {
+      "month": "2026-07",
+      "total": 11500.0,
+      "mom_pct": 1.8
+    },
+    {
+      "month": "2026-08",
+      "total": 11400.0,
+      "mom_pct": -0.9
+    },
+    {
+      "month": "2026-09",
+      "total": 11600.0,
+      "mom_pct": 1.8
+    },
+    {
+      "month": "2026-10",
+      "total": 11500.0,
+      "mom_pct": -0.9
+    },
+    {
+      "month": "2026-11",
+      "total": 11700.0,
+      "mom_pct": 1.7
+    }
+  ],
+  "missing_months": [],
+  "last_quarter": {
+    "months": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "total": 34800.0,
+    "previous_months": [
+      "2026-06",
+      "2026-07",
+      "2026-08"
+    ],
+    "previous_total": 34200.0,
+    "change_pct": 1.8
+  }
+}
+,
+"GKE": {
+  "rows_used": 8,
+  "rows_skipped": 0,
+  "months": [
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "monthly": [
+    {
+      "month": "2026-04",
+      "total": 3000.0
+    },
+    {
+      "month": "2026-05",
+      "total": 3200.0,
+      "mom_pct": 6.7
+    },
+    {
+      "month": "2026-06",
+      "total": 3500.0,
+      "mom_pct": 9.4
+    },
+    {
+      "month": "2026-07",
+      "total": 6200.0,
+      "mom_pct": 77.1
+    },
+    {
+      "month": "2026-08",
+      "total": 6900.0,
+      "mom_pct": 11.3
+    },
+    {
+      "month": "2026-09",
+      "total": 7400.0,
+      "mom_pct": 7.2
+    },
+    {
+      "month": "2026-10",
+      "total": 8100.0,
+      "mom_pct": 9.5
+    },
+    {
+      "month": "2026-11",
+      "total": 8600.0,
+      "mom_pct": 6.2
+    }
+  ],
+  "missing_months": [],
+  "last_quarter": {
+    "months": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "total": 24100.0,
+    "previous_months": [
+      "2026-06",
+      "2026-07",
+      "2026-08"
+    ],
+    "previous_total": 16600.0,
+    "change_pct": 45.2
+  }
+}
+,
+"Cloud Storage": {
+  "rows_used": 8,
+  "rows_skipped": 0,
+  "months": [
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "monthly": [
+    {
+      "month": "2026-04",
+      "total": 2400.0
+    },
+    {
+      "month": "2026-05",
+      "total": 2500.0,
+      "mom_pct": 4.2
+    },
+    {
+      "month": "2026-06",
+      "total": 2600.0,
+      "mom_pct": 4.0
+    },
+    {
+      "month": "2026-07",
+      "total": 2700.0,
+      "mom_pct": 3.8
+    },
+    {
+      "month": "2026-08",
+      "total": 2800.0,
+      "mom_pct": 3.7
+    },
+    {
+      "month": "2026-09",
+      "total": 2900.0,
+      "mom_pct": 3.6
+    },
+    {
+      "month": "2026-10",
+      "total": 3000.0,
+      "mom_pct": 3.4
+    },
+    {
+      "month": "2026-11",
+      "total": 3100.0,
+      "mom_pct": 3.3
+    }
+  ],
+  "missing_months": [],
+  "last_quarter": {
+    "months": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "total": 9000.0,
+    "previous_months": [
+      "2026-06",
+      "2026-07",
+      "2026-08"
+    ],
+    "previous_total": 8100.0,
+    "change_pct": 11.1
+  }
+}
+,
+"Looker": {
+  "rows_used": 8,
+  "rows_skipped": 0,
+  "months": [
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "monthly": [
+    {
+      "month": "2026-04",
+      "total": 2000.0
+    },
+    {
+      "month": "2026-05",
+      "total": 2000.0,
+      "mom_pct": 0.0
+    },
+    {
+      "month": "2026-06",
+      "total": 2000.0,
+      "mom_pct": 0.0
+    },
+    {
+      "month": "2026-07",
+      "total": 2000.0,
+      "mom_pct": 0.0
+    },
+    {
+      "month": "2026-08",
+      "total": 2000.0,
+      "mom_pct": 0.0
+    },
+    {
+      "month": "2026-09",
+      "total": 2000.0,
+      "mom_pct": 0.0
+    },
+    {
+      "month": "2026-10",
+      "total": 2000.0,
+      "mom_pct": 0.0
+    },
+    {
+      "month": "2026-11",
+      "total": 2000.0,
+      "mom_pct": 0.0
+    }
+  ],
+  "missing_months": [],
+  "last_quarter": {
+    "months": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "total": 6000.0,
+    "previous_months": [
+      "2026-06",
+      "2026-07",
+      "2026-08"
+    ],
+    "previous_total": 6000.0,
+    "change_pct": 0.0
+  }
+}
+}}

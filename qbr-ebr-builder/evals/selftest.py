@@ -22,6 +22,20 @@ assert c["spend_to_date"] == 195000 and c["months_left"] == 6 and c["time_elapse
 assert c["consumed_pct"] == 40.6 and c["pace"] == "behind", c
 assert c["run_rate"]["monthly_average"] == 34000 and c["run_rate"]["projected_at_end"] == 399000
 assert "not a forecast" in c["run_rate"]["label"]
+c2 = json.loads(run("commit", p, "--month", "ay", "--amount", "tutar", "--commit", "480000", "--start", "2026-04",
+                    "--end", "2027-03", "--as-of", "2026-09", "--credits", "kredi", "--shortfall-pct", "50",
+                    "--size-months", "12").stdout)
+assert c2["shortfall_at_end"]["shortfall"] == 81000 and c2["shortfall_at_end"]["billed"] == 40500, c2
+assert c2["sizing"]["run_rate_total"] == 408000 and "not a forecast" in c2["sizing"]["label"]
+assert "credits_note" in c2
+f = json.loads(run("usage", p, "--month", "ay", "--amount", "tutar", "--filter", "servis=BigQuery").stdout)
+assert f["monthly"][0]["total"] == 10000 and f["monthly"][-1]["total"] == 15000, f
+open(p, "a").write("\n2026-10;BigQuery;1000;USD;0")
+u2 = json.loads(run("usage", p, "--month", "ay", "--amount", "tutar", "--today", "2026-10-15").stdout)
+assert u2["partial_month_left_out"] == ["2026-10"] and u2["monthly"][-1]["month"] == "2026-09", u2
+r = run("commit", p, "--month", "ay", "--amount", "tutar", "--commit", "1", "--start", "2026-04", "--end", "2027-03",
+        "--as-of", "2026-10", "--today", "2026-10-15")
+assert r.returncode != 0 and "partial" in r.stderr
 open(p, "a").write("\n2026-09;BigQuery;5;EUR;0")
 r = run("usage", p, "--month", "ay", "--amount", "tutar", "--currency-col", "para")
 assert r.returncode != 0 and "mixed currencies" in r.stderr

@@ -48,8 +48,10 @@ Accounts are lost in the quarter after the champion leaves, not because the prod
 Only when the person's new role is public (an announcement, their own profile) and dated:
 - New company, role, start date, source.
 - ICP fit of the new company and a one-line reason to reach out (they used the offer before; the outcome they saw, as a public or permitted fact).
+- **Conflict check:** if the new company competes with the account the person left (same sector and region, a rival bid), say so. The account's KAM keeps that account's materials and people away from the lead, the BDR works it alone, and the user decides with their manager whether to pursue it now.
+- **Who writes:** the BDR, unless the context's CRM rules give first contact to the relationship owner.
 - What never goes in the lead: the old customer's data, prices, internal notes, anything not public; personal details.
-- The hand-off note for the BDR, and a congratulation-first first message draft that does not pitch in the first line. Wait at least the threshold (default 30 days into the new role) unless the person reached out. Before the BDR's first touch, the new company goes through hook-research like any other account (customer, open deal or opt-out checks, a dated company trigger).
+- The hand-off note for the BDR, and a congratulation-first first message draft that does not pitch in the first line. Wait at least the threshold (default 30 days into the new role, moved to the next working day) unless the person reached out. Before the BDR's first touch, the new company goes through hook-research like any other account (customer, open deal or opt-out checks, a dated company trigger).
 
 ## Job C — Champion strength (optional)
 

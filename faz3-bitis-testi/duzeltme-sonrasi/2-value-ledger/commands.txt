@@ -1,0 +1,8 @@
+# value-ledger rerun · 2026-12-20 · qbr_metrics.py usage (komutlar çalıştırıldığı haliyle, yollar açık)
+# Not: 2. ve 3. komutta --currency-col/--currency, servis sütununda satır süzgeci olarak kullanıldı (dosyada para birimi sütunu yok; tüm tutarlar USD).
+
+python3 value-ledger/scripts/qbr_metrics.py usage kam-faz3-workspace/chain/girdi/defne-faturalama-2026.csv --month ay --amount tutar_usd --group servis --today 2026-12-20 > kam-faz3-workspace/chain/rerun/2-value-ledger/script-usage-servis.json
+
+python3 value-ledger/scripts/qbr_metrics.py usage kam-faz3-workspace/chain/girdi/defne-faturalama-2026.csv --month ay --amount tutar_usd --currency-col servis --currency BigQuery --today 2026-12-20 > kam-faz3-workspace/chain/rerun/2-value-ledger/script-usage-bigquery.json
+
+python3 value-ledger/scripts/qbr_metrics.py usage kam-faz3-workspace/chain/girdi/defne-faturalama-2026.csv --month ay --amount tutar_usd --currency-col servis --currency GKE --today 2026-12-20 > kam-faz3-workspace/chain/rerun/2-value-ledger/script-usage-gke.json

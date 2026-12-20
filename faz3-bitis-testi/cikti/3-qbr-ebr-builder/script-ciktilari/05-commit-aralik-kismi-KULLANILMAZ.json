@@ -1,0 +1,32 @@
+{"komut": "qbr_metrics.py commit ... --as-of 2026-12 --credits kredi_usd  (kismi Aralik run rate'i asagi ceker; karsilastirma icin)", "cikti": {
+  "commit": 600000.0,
+  "period": [
+    "2026-04",
+    "2027-03"
+  ],
+  "as_of": "2026-12",
+  "months_total": 12,
+  "months_elapsed": 9,
+  "months_left": 3,
+  "spend_to_date": 302800.0,
+  "credits_to_date": 5000.0,
+  "counted_against_commit": 302800.0,
+  "consumed_pct": 50.5,
+  "time_elapsed_pct": 75.0,
+  "pace": "behind",
+  "monthly_needed_to_reach_commit": 99066.67,
+  "run_rate": {
+    "months_used": [
+      "2026-10",
+      "2026-11",
+      "2026-12"
+    ],
+    "monthly_average": 28333.33,
+    "projected_at_end": 387800.0,
+    "gap_to_commit": -212200.0,
+    "label": "run rate (last 3 months carried forward), not a forecast"
+  },
+  "rows_skipped": 0,
+  "missing_months": []
+}
+}

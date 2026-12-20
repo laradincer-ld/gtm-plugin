@@ -1,0 +1,14 @@
+# K1 · taahhüt temposu, run rate, eksik tüketim (%50) ve 12 aylık boyut; kredi taahhüde sayılır; Aralık kısmi (--today)
+python3 renewal-negotiation/scripts/qbr_metrics.py commit kam-faz3-workspace/chain/girdi/defne-faturalama-2026.csv --month ay --amount tutar_usd --commit 600000 --start 2026-04 --end 2027-03 --as-of 2026-11 --today 2026-12-20 --credits kredi_usd --shortfall-pct 50 --size-months 12
+
+# K2 · aynısı, kredi taahhüde sayılmaz
+python3 renewal-negotiation/scripts/qbr_metrics.py commit kam-faz3-workspace/chain/girdi/defne-faturalama-2026.csv --month ay --amount tutar_usd --commit 600000 --start 2026-04 --end 2027-03 --as-of 2026-11 --today 2026-12-20 --credits kredi_usd --credits-reduce --shortfall-pct 50 --size-months 12
+
+# K3 · aynısı, 36 aylık boyut (çok yıllık seçenek için referans)
+python3 renewal-negotiation/scripts/qbr_metrics.py commit kam-faz3-workspace/chain/girdi/defne-faturalama-2026.csv --month ay --amount tutar_usd --commit 600000 --start 2026-04 --end 2027-03 --as-of 2026-11 --today 2026-12-20 --credits kredi_usd --shortfall-pct 50 --size-months 36
+
+# K4 · ek indirim senaryosu: 1 puanın yıllık maliyeti ve %9 brüt marjla yıllık brüt kâra oranı (boyut K1'den)
+python3 -c "s=420800.0; a=s*0.01; b=s/0.96*0.01; g=s*0.09; print('1 puan, fatura liste ise:', round(a,2)); print('1 puan, fatura %4 indirimli net ise:', round(b,2)); print('yillik brut kar (s x 0,09):', round(g,2)); print('1 puan / brut kar %:', round(100*a/g,1), round(100*b/g,1))"
+
+# K5 · takvim: T-180...T-30 ve 60 günlük bildirim tarihi, 31 Mart 2027'den geriye
+python3 -c "import datetime as d; T=d.date(2027,3,31); t=d.date(2026,12,20); g=['Pzt','Sal','Car','Per','Cum','Cmt','Paz']; [print('T-%d'%n, T-d.timedelta(n), g[(T-d.timedelta(n)).weekday()]) for n in (180,120,90,60,30)]; print('bugun T-%d'%(T-t).days, '| bildirime gun:', (T-d.timedelta(60)-t).days); [print(x, g[d.date.fromisoformat(x).weekday()], 'T-%d'%(T-d.date.fromisoformat(x)).days) for x in ('2026-12-23','2027-01-08','2027-01-15','2027-01-20','2027-01-26','2027-01-29','2027-03-01')]"

@@ -45,16 +45,16 @@ Without a context, ask once what was sold and how the customer is managed; build
 ## Step 1 — Intake
 
 Gather what exists and say what is missing, in one round:
-- **The customer's goals:** a success plan, the last review's deck or notes, a value ledger, or the goals the user states. Without written goals, the review cannot score progress: ask for them, or build the deck around the goals the user names and mark each as "stated by the user, not agreed with the customer".
+- **The customer's goals:** a success plan, the last review's deck or notes, a value ledger (value-ledger), or the goals the user states; the customer's own priorities from a strategy map (customer-strategy-decoder) if there is one. Keep their numbers (priorities Ö1…, goals H1…, entries D-01…) so the deck points to the same items. Without written goals, the review cannot score progress: ask for them, or build the deck around the goals the user names and mark each as "stated by the user, not agreed with the customer".
 - **Usage or billing:** an export by month and service (consumption), licences and active users (seats), or product usage.
 - **Commercial:** the commitment or contract (amount, start, end, credits), renewal date.
 - **Relationship:** who attends from the customer, sponsor and day-to-day owner, changes since the last review (someone left, a new leader).
 - **Support and delivery:** open issues, escalations, projects and their dates.
 - **Last review's actions:** what each side promised and whether it happened.
 
-QBR or EBR: a QBR is operational, with the day-to-day owners, every quarter; an EBR is for the customer's executives, once or twice a year, about business outcomes and the next year. Take it from the user or the context; if unclear, ask.
+QBR or EBR: a QBR is operational, with the day-to-day owners, every quarter; an EBR is for the customer's executives, once or twice a year, about business outcomes and the next year. Take it from the user or the context; if unclear, ask. A QBR that a new executive joins follows the EBR sequence and keeps the commitment and late-items slides.
 
-Run the data checks in `references/consumption.md` before any figure: one currency per table (never convert without a rate the user gives), complete months, credits and refunds kept apart, the review period stated.
+Run the data checks in `references/consumption.md` before any figure: one currency per table (never convert without a rate the user gives), complete months (pass `--today` so the current month stays out), credits and refunds kept apart, the review period stated.
 
 ## Step 2 — Answer the five questions
 
@@ -64,7 +64,7 @@ Each answer rests on the data or a named source, never on a hope.
 2. **What is late:** goals behind plan, actions not done (ours included), open issues. Say them in the deck; a review that hides them loses the room.
 3. **Renewal and commitment risk:** pace against a commitment (consumption), idle seats, a sponsor who left, unresolved escalations, a competitor seen. The full reading goes on the internal page; the customer version shows the facts that affect them (pace and what it means for their commitment), not our risk rating.
 4. **Opportunities tied to their goals:** each one starts from a customer goal or a usage pattern in the data, never from our quota. Include cost optimisation the data shows even if it lowers their spend: it is the line that makes the rest believable. Proof only as permitted; no price in the deck unless the context has an approved figure and the user asks for it.
-5. **Decisions needed:** two to four, each with an owner on the customer's side, ours, and a date.
+5. **Decisions needed:** two to four, numbered K1…, each with an owner on the customer's side, ours, and a date.
 
 **Watermelon check:** usage up while the relationship or value is weak (the sponsor left, goals never measured, escalations open). Say it on the internal page, with what to do in the review.
 
@@ -72,9 +72,9 @@ Each answer rests on the data or a named source, never on a hope.
 
 Read `references/review-structure.md`. Three outputs:
 
-1. **The deck** for the customer: QBR 8-10 slides, EBR 5-7. Headlines state the takeaway; every figure comes from the script output; red and amber are shown with what is being done. Produce it as a slides artifact type if available, a PowerPoint file (pptx skill) if asked, otherwise a slide-by-slide markdown outline with headline, body and speaker note.
+1. **The deck** for the customer: QBR 8-10 slides, EBR 5-7. Headlines state the takeaway; every figure comes from the script output; red and amber are shown with what is being done. Produce it as a slides artifact type if available, a PowerPoint file (pptx skill) if asked, otherwise a slide-by-slide markdown outline with headline, body and speaker note. Speaker notes are part of the customer version: they hold what the presenter says, never internal tactics or pointers to the internal page.
 2. **The internal prep page:** internal health and its reasons, renewal and commitment reading, what to ask for, what not to say, who says what in the room, open questions. Under about 600 words.
-3. **Messages:** a short pre-read note before the meeting (agenda and the decisions asked for), and after it a follow-up with the actions agreed, owners and dates, as drafts in the context's register.
+3. **Messages:** a short pre-read note before the meeting (agenda and the decisions asked for), and after it a follow-up with the actions agreed, owners and dates, as drafts in the context's register. A pre-read goes only to people we already work with; a new executive gets an introduction first (champion-tracker's plan, if there is one), and the internal page says so.
 
 ## Check, then deliver
 
