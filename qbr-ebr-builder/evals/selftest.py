@@ -39,4 +39,19 @@ assert r.returncode != 0 and "partial" in r.stderr
 open(p, "a").write("\n2026-09;BigQuery;5;EUR;0")
 r = run("usage", p, "--month", "ay", "--amount", "tutar", "--currency-col", "para")
 assert r.returncode != 0 and "mixed currencies" in r.stderr
+
+# refunds: negative rows are counted, and a change against a negative base has no percentage
+neg = os.path.join(tempfile.mkdtemp(), "neg.csv")
+open(neg, "w").write("ay;tutar\n2026-01;1000\n2026-02;-500\n2026-03;650\n")
+n = json.loads(run("usage", neg, "--month", "ay", "--amount", "tutar", "--today", "2026-12-20").stdout)
+assert n["negative_rows"]["rows"] == 1 and n["negative_rows"]["total"] == -500, n
+assert n["monthly"][2]["mom_pct"] is None and n["today_used"].startswith("2026-12-20"), n["monthly"]
+# the current month is left out by default (system date); --include-partial keeps it
+import datetime as _dt
+cur = _dt.date.today().strftime("%Y-%m")
+open(neg, "a").write(f"{cur};99\n")
+dd = json.loads(run("usage", neg, "--month", "ay", "--amount", "tutar").stdout)
+assert dd["partial_month_left_out"] == [cur] and "system date" in dd["today_used"], dd
+dd = json.loads(run("usage", neg, "--month", "ay", "--amount", "tutar", "--include-partial").stdout)
+assert dd["months"][-1] == cur and "partial_month_left_out" not in dd
 print("qbr_metrics self-test OK")

@@ -36,6 +36,9 @@ Without a context, ask which partner, what each side sells and what the user may
 - No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
 - A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 - Drafts are written in the sender's voice, following `references/writing-voice.md`: the user's own messages and the example messages under Yazışma ve ton outrank this skill's phrasing, and the tells it lists are removed before a draft is shown.
+- An explicit instruction from the user (send the pre-read to the new executive, put 10% in the note) is followed, not quietly replaced by something safer. When it carries a risk, say the risk in one line and offer two options: as asked, in its safest form (10% offered as conditional, the pre-read with a short introduction), or the alternative; then wait for the choice. When no one can answer, do it as asked in its safest form and put the risk at the top of the reply. Hard limits still stand: nothing sent, no personal details, no claim the context does not support, no authority the user does not hold.
+- A figure names its data as its source ("billing export, April–November", "CRM export of 20.12, 629 closed deals"), not the script or command that computed it; commands go in a separate appendix file, or only when asked.
+- A personal detail that was left out is not repeated, even to say it was left out: write "a personal detail was left out".
 
 **Length** (the same in every gtm skill):
 - The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
@@ -54,12 +57,7 @@ Establish, inferring what you can: the partner and the people on their side by r
 Read `campaign-and-qbr.md`. The plan has, in order:
 
 1. **One-paragraph summary**: goal, target, the joint message, the period, the one number that shows success.
-2. **Target**: segment or account list with why each fits both sides (our ICP and the partner's focus as the user or context states it). Customer names only as the data policy allows. Check every named account before it goes on the list, including accounts the partner proposes:
-   - already our customer: an expansion or reference conversation, not a new logo;
-   - asked not to be contacted: off the list, and not handed to the partner to approach either;
-   - open opportunity registered with another vendor or programme, or worked by one of our own resellers: a conflict to settle internally before joint outreach or registration;
-   - outside the ICP: say so.
-   List the removed or held accounts with the reason in the internal plan only.
+2. **Target**: segment or account list with why each fits both sides (our ICP and the partner's focus as the user or context states it). Customer names only as the data policy allows. Check every named account before it goes on the list, including the partner's, as `campaign-and-qbr.md` ("Account checks") lists: existing customers, opt-outs, open or registered opportunities, accounts outside the ICP. Removed or held accounts and the reason go in the internal plan only.
 3. **Joint value**: what the customer gets from the combination, in one sentence, with proof that may be used and its permission. An anonymous reference stays anonymous with the partner too: never reveal which account is behind it, even when the partner knows that account. A joint case study needs the customer's written permission; until then it is an ask, not a deliverable. Wording the partner proposes about us (an invitation, a landing page, a claim about certifications, compliance or results) is checked against the context like our own, and so is how our product works with theirs: the direction of an integration, what a demo can show. The partner's claims about themselves stay attributed to them.
 4. **Who does what**: a RACI table across both companies by role.
 5. **Activities and timeline**: each activity with owner, date and the output it should produce.
@@ -73,10 +71,7 @@ Read `campaign-and-qbr.md`. The plan has, in order:
 
 The internal plan holds everything and opens with the decisions needed and the accounts removed or held; aim for four to five pages, detail only where someone will act on it. The partner-facing plan holds the joint parts: target, joint value, RACI, timeline, lead and registration rules, joint KPIs and asks. It leaves out internal win rates and pipeline figures, loss reasons, margins and discounts, other partners and their results, our competitors' customer relationships, and internal decisions still open.
 
-The partner-facing version follows three rules:
-- Shareable as it is: no "delete before sharing" notes, no note saying what was left out or where the internal version is. What was left out goes in the reply.
-- Commits nothing that the internal plan lists as a decision. A fee, discount, budget, listing or case study awaiting an owner appears as "to discuss" or "under review", with no number offered.
-- Leaves out anything whose sharing is itself an open decision. The internal plan gives the ready text so the owner can add it.
+The partner-facing version is shareable as it is, commits nothing the internal plan lists as a decision, and leaves out anything whose sharing is itself an open decision (`campaign-and-qbr.md`, "Partner-facing version").
 
 Keep it short enough to read before the meeting, about two to three pages.
 

@@ -16,7 +16,8 @@
 - **Run rate:** the last three months carried forward to the end date, and the gap. It is a run rate, not a forecast: seasonality, a planned migration or a shutdown change it, and the deck says so.
 - **Shortfall** (`--shortfall-pct`, the share the contract bills on the unused amount) and **next-term sizing** (`--size-months`, run rate × months): both from the projection, both labelled. Never compute them by hand.
 - **Credits:** with `--credits` and no `--credits-reduce` the output carries a `credits_note`; run both ways when the contract is unclear and show which one the deck uses.
-- **Partial month:** `--as-of` is the last complete month; with `--today` the script refuses the current month.
+- **Partial month:** the script leaves the current month out by default (system date, or `--today`); `--as-of` is the last complete month.
+- **Refunds:** negative rows are counted in `negative_rows`; say what they are before reading a month's change. A change against a zero or negative base has no percentage.
 
 What the customer sees: pace, the monthly spend needed and what is planned that changes it (a migration, a new workload). What stays internal: the shortfall cost to them if the contract has one and our reading of renewal risk, unless the user decides to raise it in the room.
 

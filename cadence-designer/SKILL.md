@@ -40,6 +40,9 @@ Missing sections change what the output may claim, not whether it is produced:
 - No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
 - A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 - Drafts are written in the sender's voice, following `references/writing-voice.md`: the user's own messages and the example messages under Yazışma ve ton outrank this skill's phrasing, and the tells it lists are removed before a draft is shown.
+- An explicit instruction from the user (send the pre-read to the new executive, put 10% in the note) is followed, not quietly replaced by something safer. When it carries a risk, say the risk in one line and offer two options: as asked, in its safest form (10% offered as conditional, the pre-read with a short introduction), or the alternative; then wait for the choice. When no one can answer, do it as asked in its safest form and put the risk at the top of the reply. Hard limits still stand: nothing sent, no personal details, no claim the context does not support, no authority the user does not hold.
+- A figure names its data as its source ("billing export, April–November", "CRM export of 20.12, 629 closed deals"), not the script or command that computed it; commands go in a separate appendix file, or only when asked.
+- A personal detail that was left out is not repeated, even to say it was left out: write "a personal detail was left out".
 
 **Length** (the same in every gtm skill):
 - The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
@@ -66,16 +69,9 @@ One table: step · business day and date · channel · task type (automatic e-ma
 
 ### Step 4 — Drafts
 
-Per step and channel, following `step-writing.md`, in the sender's voice (`writing-voice.md`): read the user's own messages and the example messages in the context first, and let the steps differ in length and shape the way a person's messages do. The first touch opens with the account's hook (hook-research's angle line); later steps bring new information, proof, a question for another role, a useful resource, a referral question or a respectful close. Every draft:
-- states only what the context, the user or a dated source supports; proof only within its permission; an anonymous reference stays anonymous;
-- carries no internal material: CRM notes, win-loss figures, customer-voice notes, product usage we watched ("you visited our pricing page three times this week");
-- has no invented urgency (a price rise, a deadline, a "last chance" nobody announced), no fake "Re:" or "Fwd:", no pretended earlier conversation;
-- says nothing about a competitor unless the context gives it as a fact allowed outside; never disparages;
-- offers no price, discount or terms unless the context allows that rep to; otherwise the request becomes `[[KARAR: ... · sahibi: <rol>]]` and stays out of the message;
-- leaves out anything hook-research marked "söyleme" and any private-life detail;
-- is in the buyer's language and the context's register, with the opt-out line the policy requires.
+Per step and channel, following `step-writing.md`, in the sender's voice (`writing-voice.md`): read the user's own messages and the example messages in the context first, and let the steps differ in length and shape the way a person's messages do. The first touch opens with the account's hook (hook-research's angle line); later steps bring new information, proof, a question for another role, a useful resource, a referral question or a respectful close. Every draft follows "Rules for every draft" in `step-writing.md`: supported claims only, no internal material, no invented urgency or fake replies, nothing about competitors beyond the context, no price or terms beyond the rep's authority, nothing hook-research marked "söyleme", the buyer's language and the opt-out line.
 
-When the user asks for something these rules exclude, leave it out of the drafts and say why in one line, naming where the rule comes from (the context, or this skill's own rule) and what would make it possible (an approval, a source, a permission).
+When the user asks for something these rules exclude: what breaks a hard limit (an unsupported claim, invented urgency, a fake "Re:", a private detail) stays out, with one line saying why and what would make it possible (an approval, a source, a permission); anything else follows the shared rule on explicit instructions.
 
 ### Step 5 — Exits and routing
 
@@ -109,13 +105,7 @@ Follow the review procedure in `references/exits-and-metrics.md` (section 8): fi
 
 ## Job D — Run a cadence without a sequencing tool
 
-For a rep with no sequencing tool, follow `references/running-a-cadence.md`:
-1. **Tracker, once:** from the cadence (Job A or B), a spreadsheet the rep can open (a connected Google Sheets first, otherwise a file) with one row per contact and step, a contacts sheet and a suppression list; no addresses or numbers filled in by the skill.
-2. **Daily run** ("bugünkü kadans işleri", "kadansı çalıştır", or a scheduled morning run): exits first (replies, refusals, bounces, out-of-office found by a read-only mailbox search, or reported by the rep), held and listed for the rep to confirm (a refusal is written to the tracker at once); then today's e-mails as drafts without recipients, the call list and the LinkedIn checklist; then a short morning summary.
-3. **Logging:** what the rep did updates the rows; a booked meeting goes to meeting-handoff, a refusal stops every channel.
-4. **Catching up:** missed days are re-planned inside the daily capacity, never piled onto today.
-
-Offer once to set up a weekday morning run where the environment allows scheduled tasks; create it only after the rep says yes.
+For a rep with no sequencing tool, follow `references/running-a-cadence.md`: a tracker built once (one row per contact and step, a contacts sheet, a suppression list; no addresses or numbers filled in by the skill); a daily run ("bugünkü kadans işleri", or a scheduled morning run) that handles exits first (a refusal is written at once, the rest held for the rep), then prepares today's e-mails as drafts without recipients, the call list and the LinkedIn checklist; logging of what the rep did; and missed days re-planned within the daily capacity, never piled onto today. Offer once to set up a weekday morning run where scheduled tasks exist; create it only after the rep says yes.
 
 ## Motion branches
 
@@ -125,11 +115,11 @@ Cold or signal-based outbound, PLG product signal, inbound follow-up, partner-so
 
 - Every step has its own reason; no bare follow-up; the number of steps is within the guardrails.
 - Only eligible accounts entered; who waits and who was excluded is listed with reasons.
-- No message holds a claim without support, proof beyond permission, internal data, invented urgency, an unapproved price or discount, a competitor statement not allowed outside, a fake "Re:", a "söyleme" detail or a private-life detail.
+- Every draft passes "Rules for every draft" in `step-writing.md`.
 - Every e-mail has the opt-out line or its placeholder; the readiness label says whether sending setup and refusal handling are confirmed.
 - Exit rules cover positive, referral, not now, negative, refusal, out-of-office, bounce and a booked meeting.
 - Dates skip holidays; times are in each recipient's zone; the daily load fits capacity or the overload is shown.
 - In a review: every rate shows its base and comes from code; small samples are labelled; opens decide nothing.
 - The CSV and the cadence file agree; the CSV has no recipient addresses and no internal notes in upload rows; the reply says the same as the files.
 
-Deliver the cadence file (markdown, or a document if the environment offers one) and the CSV. In the reply, two or three lines: the shape (steps, days, channels), who enters and when, the decisions or confirmations that hold it back. Offer the follow-ups: the call steps as a calling block (call-block-sheet), a practice round for the calls (roleplay-sparring), the hand-off for positive replies (meeting-handoff), research for the accounts waiting on verification (hook-research).
+Deliver the cadence file (markdown, or a document if the environment offers one) and the CSV. In the reply, two or three lines: the shape (steps, days, channels), who enters and when, the decisions or confirmations that hold it back. Offer the follow-ups: a calling block (call-block-sheet), call practice (roleplay-sparring), hand-offs for positive replies (meeting-handoff), research for accounts awaiting verification (hook-research).
