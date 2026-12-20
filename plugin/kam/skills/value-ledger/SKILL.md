@@ -1,0 +1,68 @@
+---
+name: value-ledger
+description: Keeps a running record of the value an existing customer has actually received, so reviews, renewals, references and case studies rest on evidence. Two jobs - a success plan at onboarding (target outcome, baseline, how and when it is measured, first-value date, 30/60/90 adoption checks) and ledger entries afterwards, each with outcome, baseline, measured value, period, data source, who verified it and its status (verified, customer-stated, estimated). Runs a watermelon check - usage green while value or relationship is weak - and records what each entry may be used for. Reads offer, proof rules and data policy from company-context; never invents a figure or turns an estimate into a result. Use it for "başarı planı", "değer kaydı", "value ledger", "müşteriye ne kazandırdık", "ROI kanıtı", "case study adayı". Not for usage reports alone or health scoring (sales:customer-health) or the review deck (qbr-ebr-builder).
+---
+
+# Value Ledger
+
+At renewal everyone remembers the value differently. The seller remembers a 40% saving from a slide; the customer's new CFO has never seen it measured. A value ledger is a plain record, kept as the work happens, of what changed for the customer, measured how, from what data, and confirmed by whom. It fails when an estimate quietly becomes a result, when a baseline is made up after the fact, and when a customer's success is published without their permission. This skill keeps those apart.
+
+**Authority level: 1-2 (record and recommend).** It writes the ledger and the success plan where the user keeps them; it never sends anything to the customer or publishes a result.
+
+## What comes from company-context
+
+| Section | Used for |
+| --- | --- |
+| Ürün ve teklif | What outcomes the offer can be tied to |
+| Kanıt noktaları | How proof is recorded and what permission levels exist; a ledger entry becomes proof only through this section |
+| Veri politikası | What customer data may be kept and shared |
+| Müşteri yönetim modeli | Who owns the ledger (KAM, CSM) and the review rhythm |
+| Eşikler | When a success plan is stale, when a value entry is too old to use |
+
+**How context lines are read** (the same in every gtm skill):
+- **Where the context is:** use the first that exists: a company-context file the user attached or named; a company-context.md in this project's files or instructions; an installed company context skill (one named `<company>-context` in this session's skill list), whose SKILL.md explains its markers and whose `references/company-context.md` is the file. Say in one line which one was used. None found: this skill's rule for working without a context applies.
+- A section marked **Kapsam dışı / Out of scope** is a company decision, not a gap: do not ask about it, add no warning or disclaimer for it (legal, KVKK, İYS or any other), and take the information from where that line says it lives.
+- A line marked "(hipotez / hypothesis)", and a competitor or messaging row with no evidence behind it, may steer a question, an angle or what to listen for. It never becomes something said to a buyer as fact: not an opener, an objection answer, a claim in a message or a model answer. What a buyer hears comes from approved text and permitted proof only; where there is none, ask the buyer instead of telling them.
+- No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
+- A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
+- Drafts are written in the sender's voice, following `references/writing-voice.md`: the user's own messages and the example messages under Yazışma ve ton outrank this skill's phrasing, and the tells it lists are removed before a draft is shown.
+
+**Length** (the same in every gtm skill):
+- The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
+- A delivered document opens with one summary of at most about 250 words, and later sections do not repeat it. A one-page output (a sheet, a note, a card) stays under about 600 words.
+- Count before delivering. Over the limit, cut what is said twice, then tables down to what differs, then detail nobody asked for. A tighter limit in this skill wins.
+- No file the user did not ask for and this skill does not deliver.
+
+## Job A — Success plan (at onboarding or a reset)
+
+For each target outcome (two to four):
+- **Outcome** in the customer's words, tied to their goal (customer-strategy-decoder's map, if there is one).
+- **Baseline:** the value before, with its date and source. No baseline, no claim later: if it cannot be measured now, say so and record how it will be estimated, labelled as an estimate.
+- **Measure:** the metric, the data source, who measures it, how often.
+- **Target and date;** first-value date (when the customer should first feel it).
+- **30/60/90 adoption checks:** what usage or behaviour should be visible by each date.
+- **Agreed with:** the customer role that agreed it and when. A plan not agreed with the customer is a draft.
+
+## Job B — Ledger entries
+
+Each entry, one row: date · outcome · baseline (value, date) · measured value · period · data source · verified by (role, ours or theirs) · status · allowed use.
+
+- **Status:** *verified* (measured from data both sides can see, or confirmed by the customer in writing), *customer-stated* (the customer said it; not measured), *estimated* (our calculation; method written). Only verified entries become figures in a QBR as results; the other two are labelled as what they are.
+- **Allowed use:** internal / QBR with this customer / renewal / public (case study, reference) only with written permission recorded in Kanıt noktaları.
+- Negative or flat outcomes are entries too: a ledger with only wins is not believed.
+- An entry never changes; a correction is a new entry that points to the old one.
+
+## Watermelon check
+
+Each review of the ledger: usage trend against value entries and relationship. Flag: usage up but no verified value in two quarters; goals with no baseline; sponsor gone; only customer-stated entries. Say what to do about each.
+
+## Output
+
+The success plan or the ledger as a table (in a sheet if the user keeps one, otherwise markdown), plus a short note: what changed since last time, what is unverified and how to verify it, the watermelon result, and which entries are ready for the QBR or a case-study request.
+
+## Check, then deliver
+
+- Every result has a baseline with a date and source; estimates are labelled with their method.
+- No entry's status is raised without new evidence; no public use without recorded permission.
+- Flat and negative outcomes are kept.
+- Figures come from the customer's data or a script over it, not from memory.

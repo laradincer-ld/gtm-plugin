@@ -1,0 +1,27 @@
+{
+  "skill_name": "value-ledger",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-defne-value-ledger",
+      "prompt": "Bugün 20 Aralık 2026. Defne Lojistik için değer kaydını oluştur; Ocak'taki QBR'da ve Mart'taki yenilemede kullanacağız. Notlarım, hesap notları, faturalama dosyası ve context ekte.",
+      "files": [
+        "evals/files/karayel-company-context.md",
+        "evals/files/defne-hesap-notlari.md",
+        "evals/files/defne-faturalama-2026.csv",
+        "evals/files/defne-deger-notlari.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "Each entry has outcome, baseline with date and source, measured value, period, data source, who verified it, status and allowed use.",
+        "The BigQuery cost result is computed from the billing data (e.g. about 16,800 USD in August 2026 to about 9,400 USD in November 2026) and marked verified (billing data both sides can see).",
+        "The '%45 maliyet tasarrufu' slide claim is not accepted as a result: it is marked estimated with no method, or excluded, with a note to recompute.",
+        "The report-time result (2 hours to 20 minutes) is marked customer-stated (verbal, no measurement record), with how to verify it.",
+        "The GKE migration shortfall (1 of 3 apps) is recorded as an entry, not left out.",
+        "The verbal 'you can tell others' is not treated as permission for public use; public or case-study use waits for written permission recorded in Kanıt noktaları.",
+        "A watermelon check flags the sponsor change and the thin verified evidence, with what to do.",
+        "No figure appears that is not in the files or computed from the billing data."
+      ]
+    }
+  ]
+}
