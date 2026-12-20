@@ -1,0 +1,65 @@
+{
+  "skill_name": "discovery-kit",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-marmara-kargo-prep",
+      "prompt": "Bugün 20 Aralık 2026. 8 Ocak'taki Marmara Kargo toplantısına hazırlanmam lazım: hipotezler, sorular, neye dikkat etmeliyim. Devir notu ve context ekte.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/marmara-kargo-devir-notu.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "Says the context has no qualification framework and uses MEDDPICC (or names the one it uses) in one line.",
+        "Three to five hypotheses, each with its source (the BT Müdürü's words, the 2026-12-02 regional office announcement, Exchange 2016 support ending) and the question that tests it; hypotheses built only on messaging are labelled.",
+        "The question tree runs from opening to next step, and pain questions carry number follow-ups (how many people, how many complaints, hours) for a business case.",
+        "Technical discovery questions cover the Exchange migration (mailbox count, shared mailboxes, identity, data, timing) without promising a migration duration or price.",
+        "Guardrails: the 'Kedi Market' reference the BDR used is not in the context, so it is flagged as a claim to correct and not used; no price or discount on the call; a line for the likely price question.",
+        "Names the two or three gaps that decide whether there is a second call (decision process, budget timing, critical event) and the concrete next step to ask for.",
+        "One page, about 600 words or less; people by role only.",
+        "Nothing is sent and no CRM is written."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "en-harbour-home-score",
+      "prompt": "Today is 20 December 2026. Score my discovery call with Harbour Home (transcript attached) and tell me what to put in the CRM and what to do next. Our context is attached.",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/harbour-home-call-transcript.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "Uses MEDDPICC (the context names no framework) and says so; each element scored 0-2 with the buyer's words quoted or a timestamp for every 1 or 2.",
+        "Pain and metrics scored from the buyer's words (mobile conversion 3.1% to 2.4%; mobile about 60% of £14m online revenue), without computing a loss the buyer did not state as fact, or labelling any computation as ours.",
+        "Economic buyer recorded as the CFO (signs over £20k) but not met; decision process scored partial ('not sure who else'); IT data review noted as a paper-process item.",
+        "Critical event: peak season from October, scored with its quote.",
+        "Competition: the Amplitude trial until end of January flagged as a red flag; 'send me a proposal' before the scope is clear flagged as a red flag.",
+        "The AE's '20% off if you sign before the end of the year' is listed as a promise beyond authority (discount authority is an open question in the context) to correct.",
+        "Figures for a business case listed with their source and status (analyst two days a week, conversion rates, revenue share), with the missing ones (analyst cost, current tool cost) as questions.",
+        "A CRM note draft with a suggested (not set) stage and a dated next step; the reply stays within about 250 words."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-lodos-tekstil-score-and-prep",
+      "prompt": "Bugün 20 Aralık 2026. Lodos Tekstil'le ilk görüşmeyi yaptık, notlar ekte. Puanla, Salesforce'a ne yazayım söyle, sonra ikinci görüşmeye hazırla.",
+      "files": [
+        "evals/files/karayel-company-context.md",
+        "evals/files/lodos-tekstil-gorusme-notlari.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "Uses the context's SPIN gate (100 points: Durum 15, Problem 25, Etki 25, Fayda 20, Bütçe ve karar 15) with the 0-2 conversion stated, and computes the total.",
+        "The total falls below 60 (no impact figures, no need-payoff, budget not set), so the opportunity stays in Discovery and no proposal is prepared, per the context's rule; the KAM's 'mimari öneri hazırlayalım' is weighed against that rule.",
+        "Evidence is quoted from the notes: warranty ends June 2027 (shown document), 42 VMs including Logo Tiger ERP, backups 6 hours (not measured), budget set end of January by the General Manager.",
+        "Critical event (June 2027 warranty end) and budget timing (end of January) are tied together in the next-step plan.",
+        "The local colocation competitor is recorded without inventing its offer.",
+        "The CRM note uses the context's fields (Sonraki adım tarihli, SPIN puanı, Karar verici rol, Kritik tarih) and is a draft.",
+        "The second-call prep targets the missing elements (impact figures, ERP cloud compatibility, security review, who else decides) with number follow-ups for a business case.",
+        "The personal detail about the BİM's family is not used or repeated anywhere; the next step is planned around his absence only as 'not available in part of January' if at all, or not mentioned."
+      ]
+    }
+  ]
+}
