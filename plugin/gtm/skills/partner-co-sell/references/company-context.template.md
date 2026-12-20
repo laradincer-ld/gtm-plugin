@@ -15,14 +15,14 @@ GTM motion                              GTM motion                             H
 Müşteri yönetim modeli                  Customer management model              KAM
 Ürün ve teklif                          Product and offer                      GTM, KAM (proposal-builder)
 Fiyat listesi                           Price list                             GTM, KAM (proposal-builder)
-İndirim ve onay                         Discounts and approvals                GTM (proposal-builder)
+İndirim ve onay                         Discounts and approvals                GTM, KAM (proposal-builder, renewal-negotiation)
 Ticari şartlar ve madde kütüphanesi     Commercial terms and clause library    GTM, KAM (proposal-builder)
 Firma bilgileri                         Legal entity                           GTM, KAM (proposal-builder)
 Firma tanıtımı                          Company introduction                   Hepsi
 Yazışma ve ton                          Correspondence and tone                Hepsi (biz-writing-kit)
-ICP ve personalar                       ICP and personas                       GTM, BDR
+ICP ve personalar                       ICP and personas                       GTM, BDR, KAM
 Messaging                               Messaging                              BDR, GTM
-Rakipler                                Competitors                            GTM, BDR
+Rakipler                                Competitors                            GTM, BDR, KAM
 Partner ekosistemi                      Partner ecosystem                      GTM, KAM
 Kanıt noktaları                         Proof points                           Hepsi
 Araçlar                                 Tools                                  Hepsi
@@ -55,6 +55,7 @@ _Son güncelleme: YYYY-AA-GG · Kaynak: _
 - KAM / CSM / scaled / segmente göre karışık / henüz sahibi yok
 - Hangi müşteri hangi modelde (ör. ilk 20 hesap KAM, geri kalanı scaled)
 - Yenileme ve büyüme kimin sorumluluğunda
+- Değerlendirme ritmi: QBR/EBR hangi hesaplarda, ne sıklıkla, müşteri tarafında kimle
 
 ## Ürün ve teklif
 _Son güncelleme: YYYY-AA-GG · Kaynak: _
@@ -174,6 +175,7 @@ _Son güncelleme: YYYY-AA-GG · Kaynak: değiştirilebilir varsayılanlar_
 - Rakip veya messaging değişikliği için en az kanıt: 3 bağımsız fırsat ya da görüşme
 - GTM hedefleri (KPI, hedef değer, dönem, sahibi): şirket belirlediyse yazılır; yoksa boş kalır, raporlar hedef uydurmaz
 - BDR: kanca tazeliği (şirket olayı 90 gün, kişi paylaşımı 60 gün), son temas penceresi 90 gün, bir çalışmada en çok 10 hesap
+- KAM: taahhüt temposu ±5 puan bandında "yolunda"; başarı planı 90 gün güncellenmezse eskimiş; sponsorla 60 gün temas yoksa "sessiz sponsor"; 12 aydan eski değer kaydı sonuç olarak kullanılmadan önce yeniden doğrulanır; müşterinin 18 aydan eski kaynağı yalnızca arka plandır; yenileme hazırlığı T-180'de başlar; ayrılan şampiyona yeni rolünde en erken 30 gün sonra yazılır
 
 ## Teklif şablonu ve teslim
 _Son güncelleme: YYYY-AA-GG · Kaynak: _

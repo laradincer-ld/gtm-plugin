@@ -1,6 +1,6 @@
 ---
 name: renewal-negotiation
-description: Prepares a renewal or recommitment negotiation for an existing customer. Builds the T-180/T-90 calendar back from the renewal date, reads both sides' alternatives (BATNA) and walk-away points, writes the case for a price change from value delivered and cost drivers, and sets a concession ladder - each give tied to a get, each step with its approver from company-context. Produces an internal negotiation plan and a customer-facing renewal note or talk track that commits nothing beyond authority. For consumption deals it works from commitment pace and run rate; for seats, from active use. Reads authority, discount rules, terms and proof from company-context; never sends anything or agrees price or terms. Use it for "yenileme pazarlığı", "yenileme hazırlığı", "fiyat artışı nasıl anlatılır", "taahhüt yenileme", "renewal negotiation", "BATNA". Not for spotting renewals (sales:renewal-radar), a new-logo proposal (proposal-builder) or the review deck (qbr-ebr-builder).
+description: Prepares a renewal or recommitment negotiation for an existing customer. Builds the T-180/T-90 calendar back from the renewal date, reads both sides' alternatives (BATNA) and walk-away points, writes the case for a price change from value delivered and cost drivers, and sets a concession ladder - each give tied to a get, each step with its approver from company-context. Produces an internal negotiation plan and a customer-facing renewal note or talk track that commits nothing beyond authority. Reads authority, discount rules, terms and proof from company-context; never sends anything or agrees price or terms. Use it for "yenileme pazarlığı", "yenileme hazırlığı", "fiyat artışı pazarlığı", "taahhüt yenileme", "renewal negotiation", "BATNA". Not for spotting renewals (sales:renewal-radar), a one-off renewal or price-increase notice (biz-writing-kit), a new-logo proposal (proposal-builder) or the review deck (qbr-ebr-builder).
 ---
 
 # Renewal Negotiation
@@ -8,6 +8,8 @@ description: Prepares a renewal or recommitment negotiation for an existing cust
 Renewals are lost in three ways: started too late, so the customer's alternative has time to form and ours does not; argued on price alone, because nobody gathered the value; and given away in small concessions that bought nothing. This skill starts from the calendar, puts the value and both sides' alternatives on the table internally, and turns every concession into a trade with an approver.
 
 **Authority level: 1-2 (prepare and recommend).** It writes the plan and the drafts. It never sends anything, never states a price, discount, credit or term the context does not authorise, and names the approver for everything beyond the rep's limit.
+
+**Script:** `scripts/qbr_metrics.py commit` (the same script qbr-ebr-builder uses) for pace, run rate, the shortfall under the contract's clause (`--shortfall-pct`) and next-term sizing (`--size-months`), with `--today` so a partial month stays out. Any other figure (a margin on a scenario) is computed in code and its formula shown in the plan, never in the head.
 
 `references/negotiation.md` holds the calendar, BATNA worksheet, concession ladder rules and the talk-track format. Read it before Step 2.
 
@@ -23,6 +25,7 @@ Renewals are lost in three ways: started too late, so the customer's alternative
 | Partner ekosistemi | Vendor programmes (credits, funding) only as recorded; never promised |
 | Rakipler | The customer's likely alternatives, as evidence or labelled hypothesis |
 | Müşteri yönetim modeli | Who leads the renewal |
+| Eşikler | When preparation starts (default T-180) |
 
 **How context lines are read** (the same in every gtm skill):
 - **Where the context is:** use the first that exists: a company-context file the user attached or named; a company-context.md in this project's files or instructions; an installed company context skill (one named `<company>-context` in this session's skill list), whose SKILL.md explains its markers and whose `references/company-context.md` is the file. Say in one line which one was used. None found: this skill's rule for working without a context applies.
@@ -58,8 +61,8 @@ Theirs: switch vendor, renew smaller, go direct to the vendor, do nothing (with 
 
 ## Step 5 — Outputs
 
-1. **Internal negotiation plan** (under about 600 words): facts, calendar, alternatives, position, ladder with approvers, risks, who says what.
-2. **Customer-facing renewal note or talk track:** value delivered (verified, permitted), what the next term covers, the options as structure (term, volume, scope) without numbers the context does not authorise, the next step and date. Shareable as it is: nothing internal. It does not reveal our preferred option, target term or the ladder: options the context authorises are shown side by side without saying which we want. Actions not yet taken (an escalation, an approval) are written as plans, never as done.
+1. **Internal negotiation plan**, a document: it opens with a summary of at most about 250 words (the position, the dates that cannot move, the decision waiting on the user), then facts, calendar, alternatives, ladder with approvers, risks and who says what, the calendar and the ladder as tables, each fact stated once.
+2. **Customer-facing renewal note or talk track:** value delivered (verified, permitted), what the next term covers, the options as structure (term, volume, scope) without numbers the context does not authorise, the next step and date. Shareable as it is: nothing internal. When the context names no term lengths or commitment levels, the options are shown as structures without numbers and the choice goes into the approval request. A note that will go out later than it is written marks every sentence that depends on a pending step with "[gönderirken güncelle / update before sending]". It does not reveal our preferred option, target term or the ladder: options the context authorises are shown side by side without saying which we want. Actions not yet taken (an escalation, an approval) are written as plans, never as done.
 3. **Approval request** for anything beyond the rep's authority, addressed to the approver role with the reason.
 
 ## Check, then deliver

@@ -273,6 +273,8 @@ def tr_genitive(name):
     return {"genitive": f"{name.strip()}'{suf}", "check_by_human": check}
 
 if __name__ == "__main__":
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+        print(__doc__); sys.exit(0 if len(sys.argv) > 1 else 2)
     if sys.argv[1] == "--genitive":
         print(json.dumps(tr_genitive(sys.argv[2]), ensure_ascii=False)); sys.exit()
     if sys.argv[1] == "--fix-toc":  # --fix-toc doc.docx doc.pdf  (then convert to PDF again)

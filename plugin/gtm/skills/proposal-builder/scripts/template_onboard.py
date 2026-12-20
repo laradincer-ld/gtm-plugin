@@ -331,6 +331,8 @@ def inspect(d):
         print("   dates in headers/footers (make them markers or check the language): " + ", ".join(sorted(set(months))))
 
 if __name__ == "__main__":
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+        print(__doc__); sys.exit(0 if len(sys.argv) > 1 else 2)
     if sys.argv[1] == "--inspect":
         inspect(docx.Document(sys.argv[2])); sys.exit()
     _, _, tpl, mp, out = sys.argv

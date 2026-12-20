@@ -1,6 +1,6 @@
 ---
 name: customer-strategy-decoder
-description: Reads an existing or target customer's own public material - annual report, investor presentation, KAP disclosures, sustainability report, press releases, executive interviews, job posts - and turns it into a one-page strategy map - the customer's 3-5 priorities in their words, the KPIs they report, the budget cycle, who owns each priority by role, and how each priority maps to the seller's offer. Keeps fact (quoted, dated, sourced) apart from inference, names what could not be found, and ends with questions to validate in the next meeting. Reads offer, proof and ICP from company-context; company-level only, never personal details. Use it for "müşterinin stratejisini çıkar", "faaliyet raporunu oku", "öncelikleri neler", "KAP'tan ne çıkıyor", "EBR öncesi müşteriyi tanı", "account strategy". Not for prospect hooks before outreach (hook-research), a GTM plan for a segment (gtm-strategy-report) or a review deck (qbr-ebr-builder).
+description: Reads an existing or target customer's own public material - annual report, investor presentation, KAP disclosures, sustainability report, press releases, executive interviews, job posts - and turns it into a one-page strategy map - the customer's 3-5 priorities in their words, the KPIs they report, the budget cycle, who owns each priority by role, and how each priority maps to the seller's offer. Keeps fact (quoted, dated, sourced) apart from inference, names what could not be found, and ends with questions to validate in the next meeting. Reads offer, proof and ICP from company-context; company-level only, never personal details. Use it for "müşterinin stratejisini çıkar", "faaliyet raporunu oku", "öncelikleri neler", "KAP'tan ne çıkıyor", "EBR öncesi müşteriyi tanı", "account strategy". Not for prospect hooks before outreach (hook-research), a plan to win a segment or account (gtm-strategy-report) or a review deck (qbr-ebr-builder).
 ---
 
 # Customer Strategy Decoder
@@ -18,6 +18,7 @@ Account plans fail when they start from what we sell. The customer already wrote
 | ICP ve personalar | Which roles usually own which priority |
 | Müşteri yönetim modeli | Who will use the map (KAM, CSM) and for what meeting |
 | Veri politikası | What may be kept about a customer |
+| Eşikler | How old a source may be before it is background only (default 18 months) |
 
 Without a context, build the map without the "how we help" column and say so.
 
@@ -39,11 +40,11 @@ Without a context, build the map without the "how we help" column and say so.
 
 Look for, newest first, and record each with its date and link: annual report (faaliyet raporu) and its CEO or chair letter; investor presentation or earnings call; KAP disclosures for a company listed on Borsa İstanbul (material events, investments, capacity, mergers); sustainability report; press releases; interviews with executives; job posts that show what is being built; the user's own notes and meeting minutes. For a group company, read the parent's material too and say which entity each line is about.
 
-A source older than 18 months is background only. A missing report is a finding ("faaliyet raporu bulunamadı; halka açık değil").
+A source older than the threshold (default 18 months) is background only. A missing report is a finding ("faaliyet raporu bulunamadı; halka açık değil").
 
 ## Step 2 — Priorities
 
-Three to five, each with:
+Three to five, numbered Ö1… so later skills can point to them, each with:
 - **In their words:** the quote, with source and date.
 - **What it means operationally:** one line, marked as our reading.
 - **KPI they report or name** (with the last value they published), or "not stated".
@@ -66,12 +67,12 @@ Four to six questions for the next meeting that would confirm or correct the map
 
 ## Output
 
-A one-page map (under about 600 words): summary line, priority table, budget and decision cycle, how we help, questions to validate, sources with dates. Then, if asked, the same map as an EBR opening slide for qbr-ebr-builder.
+A one-page map (under about 600 words): summary line, priority table, budget and decision cycle, how we help, questions to validate, sources with dates. End it with a five-line block, "EBR açılış slaytı / EBR opening slide": the priorities in the customer's words with their numbers, which qbr-ebr-builder uses as the customer's-priorities slide.
 
 ## Check, then deliver
 
 - Every priority quotes the company itself, with source and date; inferences are marked.
-- Nothing older than 18 months is presented as current.
+- Nothing older than the threshold is presented as current.
 - The mapping uses only approved descriptions and permitted proof; unservable priorities are kept.
 - No personal details about anyone; roles only.
 - Sources not found are listed.

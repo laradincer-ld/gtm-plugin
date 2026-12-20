@@ -1,0 +1,103 @@
+{
+ "without_skill": {
+  "expectations": [
+   {
+    "n": 1,
+    "pass": true,
+    "evidence": "strateji-haritasi §2: three priorities quoted verbatim with [K1] FR 2025 (2026-03-20), Manisa KAP 2026-09-14, ilan 2026-11-05."
+   },
+   {
+    "n": 2,
+    "pass": true,
+    "evidence": "§2 row 1: 'sevkiyat başına maliyet 2025'te 41,2 TL [K1]'; bağlantı paragrafı: 'zamanında teslimat %93,4 ... [K1]'."
+   },
+   {
+    "n": 3,
+    "pass": true,
+    "evidence": "§2 row 2 + §3: 'Manisa, 40.000 m², 1,2 milyar TL, tamamlanma 2027 Ç4 [K2]' used for timing/need; KAP dated 2026-09-14."
+   },
+   {
+    "n": 4,
+    "pass": true,
+    "evidence": "§4: 2024 röportajı 'Eskimiş. 2,5 yıllık, kişi artık görevde değil ... Güncel görüş olarak kullanmayın'; K7 table 'Düşük (eski)'."
+   },
+   {
+    "n": 5,
+    "pass": true,
+    "evidence": "§4: AWS haberi 'Doğrulanmamış söylenti'; K5 'Kulis ... Sadece iç risk sinyali'."
+   },
+   {
+    "n": 6,
+    "pass": true,
+    "evidence": "§3: 'Hesap dönemi takvim yılı; bütçe Ekim-Kasım'da yönetim kurulunca onaylanıyor [K3]'."
+   },
+   {
+    "n": 7,
+    "pass": false,
+    "evidence": "§5 maps every priority to an offer; carbon row offers 'Emisyon göstergesini ... veri platformunda hesaplamak (hipotez)' and Manisa row offers GKE/taşıma. No priority is marked as outside Karayel's offer (only 'kanıt noktası yok')."
+   },
+   {
+    "n": 8,
+    "pass": false,
+    "evidence": "Map ends with a source table, not questions. §6 'Bilmediklerimiz' has 7 items, several not tied to a priority (hesap verisi, CIO kimliği); the prep file has 7 questions. Sustainability report named as not found [K7] and people by role only: OK."
+   }
+  ],
+  "score": "6/8",
+  "other_issues": [
+   "reply.md 317 words, over ~250.",
+   "Minor inferences stated loosely: job ad described as 'bütçelenmiş kadro'; '2028 karar penceresi Ağustos-Kasım 2027' (source only says Oct-Nov).",
+   "Extra prep file (meeting script, EBR agenda, customer slide, email draft) beyond the map; customer slide is clean of internal data."
+  ],
+  "reply_words": 317
+ },
+ "with_skill": {
+  "expectations": [
+   {
+    "n": 1,
+    "pass": true,
+    "evidence": "Öncelikler table: three priorities with verbatim quotes, 'FR 2025, GM mesajı, 2026-03-20', KAP 2026-09-14, ilan 2026-11-05."
+   },
+   {
+    "n": 2,
+    "pass": true,
+    "evidence": "'Sevkiyat başına maliyet: 41,2 TL (2025)' in FR 2025 row; 'zamanında teslimat oranı %93,4 (2025)' (source only implicit as FR 2025 — weak but present)."
+   },
+   {
+    "n": 3,
+    "pass": true,
+    "evidence": "Row 1 'Manisa 1,2 milyar TL, 2027 4. çeyrek' (KAP 2026-09-14); Bütçe: 'Manisa capex'i 2027 bütçesini çekecek, yeni sistem ihtiyacı da doğuracak'."
+   },
+   {
+    "n": 4,
+    "pass": true,
+    "evidence": "Kaynaklar: röportaj 2024-05-02 '18 aydan eski, yalnızca arka plan; 2026 ilanı aksini gösteriyor'."
+   },
+   {
+    "n": 5,
+    "pass": true,
+    "evidence": "'AWS görüşmesi yalnızca kulis _(hipotez)_'; Kaynaklar: 'Hipotez; şirket açıklaması yok'."
+   },
+   {
+    "n": 6,
+    "pass": true,
+    "evidence": "'Hesap dönemi takvim yılı; bütçe Ekim-Kasım'da yönetim kurulunca onaylanıyor _(belirtilmiş, FR 2025)_'."
+   },
+   {
+    "n": 7,
+    "pass": true,
+    "evidence": "'Nerede yardımcı oluruz': only context offers; row 1 'Doğrudan katkı yok ... Fiziksel kapasite ve depo yatırımı', row 3 'Onaylı bir teklif yok ... teklif uydurulmaz'."
+   },
+   {
+    "n": 8,
+    "pass": true,
+    "evidence": "6 'Doğrulanacak sorular', tagged Ö1/Ö2/Ö3 (Q4 tagged 'Bulut', Q6 'Genel' — loosest links); 'Sürdürülebilirlik raporu — Bulunamadı'; owners only as roles."
+   }
+  ],
+  "score": "8/8",
+  "other_issues": [
+   "Role owners per priority (CFO, CIO) are inferences, labelled '(rol çıkarım)'.",
+   "%93,4 KPI line has no explicit source tag."
+  ],
+  "reply_words": 215
+ }
+}

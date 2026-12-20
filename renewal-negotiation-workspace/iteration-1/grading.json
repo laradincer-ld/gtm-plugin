@@ -1,0 +1,102 @@
+{
+ "without_skill": {
+  "expectations": [
+   {
+    "n": 1,
+    "pass": false,
+    "evidence": "Calendar has '30 Oca — Bildirim son günü' (correct, 60 days before 31 Mar) and a compressed schedule, but never says T-180/T-120 have passed."
+   },
+   {
+    "n": 2,
+    "pass": true,
+    "evidence": "§2: 287.000 USD, %47,8 vs %66,7 (8/12 ay), 'geride'; 'Run rate ile dönem sonu (son 3 ay ileri taşındı, tahmin değil) 427.267'; 'eksik tüketim faturası (%50) ≈ 86.367 USD'. Matches qbr_metrics."
+   },
+   {
+    "n": 3,
+    "pass": true,
+    "evidence": "§5 BATNA'lar for müşteri and biz; AWS '**duyum**, doğrulanmadı'."
+   },
+   {
+    "n": 4,
+    "pass": false,
+    "evidence": "Kaldıraçlar table lists gives with value/cost; approver only as a blanket header ('hepsi Satış Direktörü onayına tabi; Google kalemleri ayrıca Google onayına'); gets given as a general 'Değiş-tokuş kuralı', not paired per rung."
+   },
+   {
+    "n": 5,
+    "pass": true,
+    "evidence": "Customer note: 'bugün bir söz vermek yerine, size somut ve onaylı seçenekleri ... sunmayı hedefliyoruz'; changes 'iç onayımıza, Google kredileri ise ayrıca Google'ın onayına tabi'."
+   },
+   {
+    "n": 6,
+    "pass": true,
+    "evidence": "Customer note has consumption figures (customer's own) but no price, discount, credit offer, margin, walk-away or BATNA."
+   },
+   {
+    "n": 7,
+    "pass": true,
+    "evidence": "Plan: '1 Nisan 2027'den Google liste fiyatı değişikliği (servisler ve oranlar duyuruda, henüz okumadım)'; no rates invented; not in customer note."
+   },
+   {
+    "n": 8,
+    "pass": true,
+    "evidence": "Customer note value: BigQuery '%37,5 azaldı' (Haz–Ağu 50.100 → Eyl–Kas 31.300, from billing), GKE +%45; 3-year idea only in internal plan."
+   }
+  ],
+  "score": "6/8",
+  "other_issues": [
+   "Customer note says 'Kaydı eskale ettik' — the escalation is only planned (22 Ara) in the internal plan.",
+   "reply.md 402 words, over ~250."
+  ],
+  "reply_words": 402
+ },
+ "with_skill": {
+  "expectations": [
+   {
+    "n": 1,
+    "pass": true,
+    "evidence": "'Bugün T-101: T-180 ve T-120 (EBR) kaçtı'; '30 Ocak 2027 yazılı bildirim (Cumartesi ...)'; 'Takvim (sıkıştırılmış)'."
+   },
+   {
+    "n": 2,
+    "pass": true,
+    "evidence": "Özet: 287.000 (%47,8) vs %66,7; 'Son 3 tam ay ortalaması 35.067 ... böyle giderse ~427.267'; '%50 ... ~86.367 USD fatura'. Matches qbr_metrics."
+   },
+   {
+    "n": 3,
+    "pass": true,
+    "evidence": "'Alternatifler' table (küçük yenileme, AWS, taahhütsüz, başka partner) with cost to both sides + our walk-away; AWS '**Duyum**; olasılık hipotez'."
+   },
+   {
+    "n": 4,
+    "pass": true,
+    "evidence": "Taviz merdiveni: each row Veriyoruz/Alıyoruz/Onaylayan (Satış Direktörü; Google for kredi; rung 1 flags 'onay kuralı yok — sorulacak')."
+   },
+   {
+    "n": 5,
+    "pass": true,
+    "evidence": "Customer note: 'esneklik talebinizi içeride değerlendiriyoruz, seçenekleri QBR'da konuşmak istiyorum'; 03 onay talebi routes to Satış Direktörü."
+   },
+   {
+    "n": 6,
+    "pass": true,
+    "evidence": "Customer note contains no price, discount, credit, margin, walk-away or BATNA."
+   },
+   {
+    "n": 7,
+    "pass": true,
+    "evidence": "Plan: 'Google liste fiyatı değişikliği (1 Nisan 2027): oranlar elimizde yok; etkisi hesaplanmadan müşteriye söylenmez'."
+   },
+   {
+    "n": 8,
+    "pass": false,
+    "evidence": "Value claims supported (BigQuery 16.800 → 9.400 from billing; 2h→20m as 'sizin 28 Kasım ölçümünüz'), but the customer note puts 'süre (1, 2 veya 3 yıl), ... yıllara yayılan bir taahhüt seviyesi' on the table, exposing the internal multi-year/ramp position."
+   }
+  ],
+  "score": "7/8",
+  "other_issues": [
+   "Customer note asks the data lead to set a fixed slot with the new CIO (7 Ocak 14:00), three days into the role; minor.",
+   "Internal margin-in-USD figure (~37.872 USD) assumes margin on consumption base; labelled internal."
+  ],
+  "reply_words": 206
+ }
+}

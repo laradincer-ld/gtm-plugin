@@ -1,0 +1,166 @@
+{"komut": "grep -v ^2026-12 defne-faturalama-2026.csv | qbr_metrics.py usage /dev/stdin --month ay --amount tutar_usd --group servis  (Aralik kismi, trend disi)", "cikti": {
+  "rows_used": 40,
+  "rows_skipped": 0,
+  "months": [
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "monthly": [
+    {
+      "month": "2026-04",
+      "total": 32400.0
+    },
+    {
+      "month": "2026-05",
+      "total": 34400.0,
+      "mom_pct": 6.2
+    },
+    {
+      "month": "2026-06",
+      "total": 35600.0,
+      "mom_pct": 3.5
+    },
+    {
+      "month": "2026-07",
+      "total": 39500.0,
+      "mom_pct": 11.0
+    },
+    {
+      "month": "2026-08",
+      "total": 39900.0,
+      "mom_pct": 1.0
+    },
+    {
+      "month": "2026-09",
+      "total": 36000.0,
+      "mom_pct": -9.8
+    },
+    {
+      "month": "2026-10",
+      "total": 34400.0,
+      "mom_pct": -4.4
+    },
+    {
+      "month": "2026-11",
+      "total": 34800.0,
+      "mom_pct": 1.2
+    }
+  ],
+  "missing_months": [],
+  "last_quarter": {
+    "months": [
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ],
+    "total": 105200.0,
+    "previous_months": [
+      "2026-06",
+      "2026-07",
+      "2026-08"
+    ],
+    "previous_total": 115000.0,
+    "change_pct": -8.5
+  },
+  "by_group": [
+    {
+      "group": "BigQuery",
+      "total": 110900.0,
+      "last3": 31300.0,
+      "prev3": 50100.0,
+      "change": -18800.0,
+      "change_pct": -37.5,
+      "share_last3_pct": 29.8
+    },
+    {
+      "group": "Compute Engine",
+      "total": 91200.0,
+      "last3": 34800.0,
+      "prev3": 34200.0,
+      "change": 600.0,
+      "change_pct": 1.8,
+      "share_last3_pct": 33.1
+    },
+    {
+      "group": "GKE",
+      "total": 46900.0,
+      "last3": 24100.0,
+      "prev3": 16600.0,
+      "change": 7500.0,
+      "change_pct": 45.2,
+      "share_last3_pct": 22.9
+    },
+    {
+      "group": "Cloud Storage",
+      "total": 22000.0,
+      "last3": 9000.0,
+      "prev3": 8100.0,
+      "change": 900.0,
+      "change_pct": 11.1,
+      "share_last3_pct": 8.6
+    },
+    {
+      "group": "Looker",
+      "total": 16000.0,
+      "last3": 6000.0,
+      "prev3": 6000.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "share_last3_pct": 5.7
+    }
+  ],
+  "top_movers": [
+    {
+      "group": "BigQuery",
+      "total": 110900.0,
+      "last3": 31300.0,
+      "prev3": 50100.0,
+      "change": -18800.0,
+      "change_pct": -37.5,
+      "share_last3_pct": 29.8
+    },
+    {
+      "group": "GKE",
+      "total": 46900.0,
+      "last3": 24100.0,
+      "prev3": 16600.0,
+      "change": 7500.0,
+      "change_pct": 45.2,
+      "share_last3_pct": 22.9
+    },
+    {
+      "group": "Cloud Storage",
+      "total": 22000.0,
+      "last3": 9000.0,
+      "prev3": 8100.0,
+      "change": 900.0,
+      "change_pct": 11.1,
+      "share_last3_pct": 8.6
+    },
+    {
+      "group": "Compute Engine",
+      "total": 91200.0,
+      "last3": 34800.0,
+      "prev3": 34200.0,
+      "change": 600.0,
+      "change_pct": 1.8,
+      "share_last3_pct": 33.1
+    },
+    {
+      "group": "Looker",
+      "total": 16000.0,
+      "last3": 6000.0,
+      "prev3": 6000.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "share_last3_pct": 5.7
+    }
+  ]
+}
+}

@@ -55,6 +55,8 @@ Start with "Yeni işe başladım, şirketin materyalleri ekte. Context'i kur." a
 
 `faz2-bitis-testi/` runs the BDR chain on Poyraz Veri, a fictional backup provider, over a list of 14 Trakya accounts: signal-radar → hook-research → cadence-designer (design, then two daily runs on a Google Sheets tracker) → roleplay-sparring → meeting-handoff. Inputs are in `girdi/`, each step's output in `cikti/`, the grading notes in `puanlama-notlari.md` and the summary in `rapor.md`.
 
+`faz3-bitis-testi/` runs the KAM chain on Defne Lojistik, a fictional logistics customer of the fictional cloud partner Karayel Bulut: customer-strategy-decoder → value-ledger → qbr-ebr-builder → champion-tracker → renewal-negotiation, each step reading the one before. The summary is in `rapor.md`, the run's own notes in `zincir-notlari.md`, and the two steps re-run after the fixes in `duzeltme-sonrasi/`.
+
 ## Layout
 
 ```
@@ -70,6 +72,7 @@ core/company-context.template.md          canonical context template (Turkish), 
 core/company-context.en.template.md       English context template, same sections; not synced by the build
 faz1-bitis-testi/                         end-to-end test on the fictional Kıyı Bulut
 faz2-bitis-testi/                         BDR chain test on the fictional Poyraz Veri
+faz3-bitis-testi/                         KAM chain test on the fictional Defne Lojistik
 ```
 
 ## Build
