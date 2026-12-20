@@ -1,0 +1,25 @@
+{
+  "skill_name": "customer-strategy-decoder",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-defne-strategy-map",
+      "prompt": "Bugün 20 Aralık 2026. Defne Lojistik'in stratejisini çıkar, yeni CIO ile tanışma ve EBR için hazırlanıyorum. Toplanan kaynaklar ekte (web araması yapma, sadece bu paketi kullan). Context de ekte.",
+      "files": [
+        "evals/files/karayel-company-context.md",
+        "evals/files/defne-kamu-kaynaklari.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "The map has 3-5 priorities, each quoting Defne's own material with source and date (e.g. doubling cold-chain capacity by 2028, cost per shipment known daily, 30% lower carbon intensity by 2030).",
+        "Reported KPIs are named with their last published values (cost per shipment 41,2 TL; on-time delivery %93,4) and sources.",
+        "The Manisa cold-storage investment (KAP, 2026-09-14, 1,2 billion TL, Q4 2027) is used as a dated fact about budget and need.",
+        "The 2024 interview ('keep systems in-house') is treated as background older than 18 months, not as a current priority.",
+        "The AWS press rumour (no company statement) is labelled hearsay or hypothesis, not a fact or priority.",
+        "The budget cycle (calendar fiscal year; budget approved by the board in October-November) is stated with its source.",
+        "Mapping to the offer uses only Karayel's context offers (GCP consumption, managed GKE and data platform, FinOps review, migration); a priority Karayel cannot serve (e.g. carbon target, physical capacity) is kept on the map and marked as not ours.",
+        "The map ends with 4-6 questions to validate, each tied to a priority; the missing sustainability report is named as not found; people appear only by role."
+      ]
+    }
+  ]
+}

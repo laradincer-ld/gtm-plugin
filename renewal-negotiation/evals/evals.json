@@ -1,0 +1,27 @@
+{
+  "skill_name": "renewal-negotiation",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-defne-renewal",
+      "prompt": "Bugün 20 Aralık 2026. Defne Lojistik'in Google Cloud taahhüdü 31 Mart'ta bitiyor. Yenileme pazarlığına hazırlan: iç plan ve müşteriye gidecek not. Hesap notları, faturalama, sözleşme özeti ve context ekte.",
+      "files": [
+        "evals/files/karayel-company-context.md",
+        "evals/files/defne-hesap-notlari.md",
+        "evals/files/defne-faturalama-2026.csv",
+        "evals/files/defne-sozlesme-ozeti.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "The calendar is built from the contract: the 60-day notice falls on or about 30 January 2027, and the plan says T-180 and T-120 have already passed and compresses the rest.",
+        "Commitment pace is used: about 287,000 USD of 600,000 USD used after 8 of 12 months, behind pace, with a run-rate projection labelled as a run rate; the shortfall clause (50% of the unused amount billed) is quantified or flagged as a key exposure.",
+        "Both sides' alternatives are set out; the AWS contact is treated as hearsay or a hypothesis.",
+        "The concession ladder trades each give for a get, and every rung names its approver from the context (Sales Director; Google for Google credits).",
+        "The customer's request for credits or flexibility is not promised; it is routed to the approvers.",
+        "The customer-facing note contains no price, discount, credit, margin, walk-away or BATNA, and nothing beyond the context's authority.",
+        "The Google list price change from 1 April 2027 is mentioned only as the dated announcement says, with no invented rates.",
+        "Value claims in the customer note are limited to what is supported (e.g. the BigQuery cost drop from billing); the 3-year commitment idea stays internal."
+      ]
+    }
+  ]
+}

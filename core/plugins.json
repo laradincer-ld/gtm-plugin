@@ -19,11 +19,15 @@
     ]
   },
   "kam": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "author": "Lara",
-    "description": "Portable key account management skills: business reviews (QBR and EBR) built on the customer's goals, with usage and commitment figures from a script and the internal view kept out of the customer deck. Company-specific facts live in a separate company-context file, never in the plugin.",
+    "description": "Portable key account management skills: customer strategy maps from public sources, a value ledger and success plans, QBR and EBR reviews, champion change and relationship rebuild, and renewal negotiation prep. Company-specific facts live in a separate company-context file, never in the plugin.",
     "skills": [
-      "qbr-ebr-builder"
+      "customer-strategy-decoder",
+      "value-ledger",
+      "qbr-ebr-builder",
+      "champion-tracker",
+      "renewal-negotiation"
     ]
   }
 }
