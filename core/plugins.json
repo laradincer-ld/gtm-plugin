@@ -1,8 +1,8 @@
 {
   "gtm": {
-    "version": "0.14.4",
+    "version": "0.15.0",
     "author": "Lara",
-    "description": "Portable go-to-market skills for GTM, BDR and KAM work: company context, GTM strategy reports, win/loss and pipeline analytics, priced proposals, business writing, account signal radar, pre-outreach research, outreach cadences, calling blocks, sales role-play practice, meeting hand-offs, and partner co-sell (campaign plans, QBRs, deal registration checks). Company-specific facts live in a separate company-context file, never in the plugin.",
+    "description": "Portable go-to-market skills for GTM, BDR and KAM work: company context, GTM strategy reports, win/loss and pipeline analytics, proposals, business writing, signal radar, pre-outreach research, cadences, calling blocks, role-play, meeting hand-offs, partner co-sell, customer strategy maps, value ledgers, QBR and EBR reviews, champion changes and renewal negotiation. Company-specific facts live in a separate company-context file, never in the plugin.",
     "skills": [
       "company-context-builder",
       "gtm-strategy-report",
@@ -15,14 +15,7 @@
       "call-block-sheet",
       "roleplay-sparring",
       "meeting-handoff",
-      "partner-co-sell"
-    ]
-  },
-  "kam": {
-    "version": "0.2.0",
-    "author": "Lara",
-    "description": "Portable key account management skills: customer strategy maps from public sources, a value ledger and success plans, QBR and EBR reviews, champion change and relationship rebuild, and renewal negotiation prep. Company-specific facts live in a separate company-context file, never in the plugin.",
-    "skills": [
+      "partner-co-sell",
       "customer-strategy-decoder",
       "value-ledger",
       "qbr-ebr-builder",

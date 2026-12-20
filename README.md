@@ -1,9 +1,9 @@
 # gtm-plugin
 
-Portable go-to-market skills for GTM, BDR and KAM work, packaged as two Claude plugins: `gtm` (GTM and BDR) and `kam` (key account management, from 2026-12: `qbr-ebr-builder`).
+Portable go-to-market skills for GTM, BDR and KAM work, packaged as one Claude plugin, `gtm`, with the three roles as skill families.
 The skills hold the method only. Company facts live in a separate `company-context.md` that never enters this repository.
 
-**Who it is for:** go-to-market managers, BDRs, account managers and partner managers, especially in B2B tech and cloud services, who want Claude to do the repeatable parts of the job (account research, call sheets, proposals, strategy decks, partner QBRs) the same way at any company.
+**Who it is for:** go-to-market managers, BDRs, account managers and partner managers, especially in B2B tech and cloud services, who want Claude to do the repeatable parts of the job (account research, call sheets, proposals, strategy decks, partner and customer QBRs, renewals) the same way at any company.
 
 **How it works:** you build one `company-context.md` for your company (offer, prices, ICP, personas, competitors, partners, proof points, discount rules). Every skill reads it. When you change jobs, the skills stay the same and only the context file is rebuilt. Each skill keeps evidence apart from hypothesis, cites a source and date for every fact, and drafts only: it never sends, adds recipients, writes to a CRM or decides price, discount or terms.
 
@@ -25,6 +25,11 @@ Skills are written in English and work in Turkish and English.
 | meeting-handoff | Hand-off note from BDR to AE (said vs assumed, promises to correct), acceptance check, no-show messages |
 | partner-co-sell | Joint campaign plan and partner QBR (internal and partner-facing versions), deal registration check |
 | gtm-analytics | Win/loss and pipeline analytics from a CRM export: rates with their sample size and interval, the ICP tested as a rule, velocity and stale deals, attribution under four models side by side, CAC and payback only from given figures |
+| customer-strategy-decoder | A customer's priorities, KPIs and budget cycle from their own public material, mapped to the offer, with questions to validate |
+| value-ledger | Success plan and a running record of delivered value, each entry verified, customer-stated or estimated |
+| qbr-ebr-builder | QBR or EBR deck on five questions, internal prep page and meeting drafts; every figure from a script |
+| champion-tracker | Relationship plan when a key person changes; a departed champion as a warm lead from public facts only |
+| renewal-negotiation | Renewal calendar, both sides' alternatives, a concession ladder with approvers, internal plan and customer note |
 
 ## Install
 
@@ -33,12 +38,11 @@ Claude Code, from this repository (it is its own plugin marketplace):
 ```
 claude plugin marketplace add laradincer-ld/gtm-plugin
 claude plugin install gtm@lara-gtm
-claude plugin install kam@lara-gtm
 ```
 
-Later versions: `claude plugin marketplace update lara-gtm`, then `claude plugin update gtm@lara-gtm`.
+Later versions: `claude plugin marketplace update lara-gtm`, then `claude plugin update gtm@lara-gtm`. If you installed the short-lived `kam` plugin (December 2026), uninstall it: its skills are now in `gtm`.
 
-Claude apps without the plugin command: upload `out/gtm.plugin` and `out/kam.plugin` (built with `python3 core/build.py`), or a single `out/skills/<skill>.skill`.
+Claude apps without the plugin command: upload `out/gtm.plugin` (built with `python3 core/build.py`), or a single `out/skills/<skill>.skill`.
 
 ## Example
 
@@ -82,7 +86,7 @@ The build stops on: a description over its limit, a name that does not match its
 ## Rules
 
 - No employer data in this repository: no price lists, templates, customer names, e-mails or internal texts.
-- Test companies (Nirengi, Pusula, Kıyı Bulut, Poyraz Veri) are fictional.
+- Test companies (Nirengi, Pusula, Kıyı Bulut, Poyraz Veri, Karayel Bulut, Defne Lojistik and the others in `evals/`) are fictional.
 - Skills draft; they never send, add recipients, change a CRM or decide price, discount or terms.
 - Every skill finds the company context the same way (a file attached or named, a `company-context.md` in the project's files or instructions, or an installed `<company>-context` skill) and says which one it used.
 - One length rule for every skill: a chat reply of at most about 250 words, a document that opens with one summary of at most about 250 words, a one-page output under about 600 words. The build checks that the rule is the same in every skill.
