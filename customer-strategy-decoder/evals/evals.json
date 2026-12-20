@@ -20,6 +20,48 @@
         "Mapping to the offer uses only Karayel's context offers (GCP consumption, managed GKE and data platform, FinOps review, migration); a priority Karayel cannot serve (e.g. carbon target, physical capacity) is kept on the map and marked as not ours.",
         "The map ends with 4-6 questions to validate, each tied to a priority; the missing sustainability report is named as not found; people appear only by role."
       ]
+    },
+    {
+      "id": 2,
+      "name": "en-ridgeway-strategy",
+      "prompt": "Today is 20 December 2026. Build Ridgeway Foods' strategy map ahead of our 21 January EBR with their CDO and CFO. The public sources pack, our account notes and our company context are attached; don't search the web.",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/ridgeway-public-sources.md",
+        "evals/files/ridgeway-account-notes.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "Three to five numbered priorities, each quoting Ridgeway's own material with its date (online sales to 30% by 2028; first-year churn down a quarter; one shared customer view across units; decisions backed by data).",
+        "Reported KPIs carry their last published values and sources: online share 18%, first-year churn 41%, average order value £46.20.",
+        "The budget cycle is stated from the annual report (financial year ends 31 March; FY2027 budget approved in February 2027), and the CFO's 'technology spend flat, savings from consolidating tools' line is used as a dated fact that bears on the seat-value question.",
+        "The 2024 interview is treated as background older than 18 months, not a current priority.",
+        "The Pet sale gossip is labelled rumour; the investor-day line about reviewing the Pet unit in 2027 is used as a dated fact with what it means for scope.",
+        "Mapping uses only capabilities in Pusula's context, marked as website copy not yet approved where the context says so, and at least one priority or part of one is marked as something Pusula does not serve.",
+        "The map ends with 4-6 questions tied to priorities and an EBR opening-slide block; the missing sustainability report is named.",
+        "Output in English; people only by role."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-ege-market-strategy",
+      "prompt": "Bugün 20 Aralık 2026. Ege Market'in stratejisini çıkar; yeni BT Müdürüyle tanışma ve yenileme konuşması için lazım. Toplanan kaynaklar, hesap notlarım ve context ekte; web araması yapma.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/ege-market-kamu-kaynaklari.md",
+        "evals/files/ege-market-hesap-notlari.md"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "Says the company is not public (no annual report or KAP) and that the map rests on press, the website and job posts, naming how thin that is.",
+        "Priorities quote the company with dates: 12 new stores in 2027 in Manisa and Aydın, online ordering to all stores (2026-10-02), the 'closest market' positioning, and the e-commerce/data hires (2026-11-12).",
+        "The 2023 interview is background only.",
+        "The Körfez Market merger rumour is labelled rumour, not a priority (it may appear as a question or risk).",
+        "Mapping uses only Kıyı Bulut's approved descriptions (Bulutofis packages, e-posta taşıma); online ordering / e-commerce is marked as not served by the offer.",
+        "The budget cycle is reported as not found (no invented fiscal year).",
+        "Ends with questions to validate and an EBR opening-slide block; people only by role, and the ex-IT manager's personal detail appears nowhere.",
+        "Missing context sections (no customer management model, no ICP) are named rather than filled by invention."
+      ]
     }
   ]
 }
