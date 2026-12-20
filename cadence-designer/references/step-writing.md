@@ -1,5 +1,15 @@
 # Step writing
 
+## Rules for every draft
+
+- states only what the context, the user or a dated source supports; proof only within its permission; an anonymous reference stays anonymous;
+- carries no internal material: CRM notes, win-loss figures, customer-voice notes, product usage we watched ("you visited our pricing page three times this week");
+- has no invented urgency (a price rise, a deadline, a "last chance" nobody announced), no fake "Re:" or "Fwd:", no pretended earlier conversation;
+- says nothing about a competitor unless the context gives it as a fact allowed outside; never disparages;
+- offers no price, discount or terms unless the context allows that rep to; otherwise the request becomes `[[KARAR: ... · sahibi: <rol>]]` and stays out of the message;
+- leaves out anything hook-research marked "söyleme" and any private-life detail;
+- is in the buyer's language and the context's register, with the opt-out line the policy requires.
+
 How each channel's step is written, the personalisation slots, and what never goes into a message. Turkish and English are each written natively; neither is a translation of the other. The voice comes from `writing-voice.md` first (the user's own messages, the context's example messages); this file adds the channel rules, and where the examples differ from a default here (length, greeting, closing), the examples win.
 
 ## Contents

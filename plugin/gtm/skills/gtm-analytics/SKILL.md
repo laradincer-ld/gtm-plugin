@@ -33,6 +33,9 @@ Without a context, ask in one round: which stage values mean won, lost and open,
 - No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
 - A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 - Drafts are written in the sender's voice, following `references/writing-voice.md`: the user's own messages and the example messages under Yazışma ve ton outrank this skill's phrasing, and the tells it lists are removed before a draft is shown.
+- An explicit instruction from the user (send the pre-read to the new executive, put 10% in the note) is followed, not quietly replaced by something safer. When it carries a risk, say the risk in one line and offer two options: as asked, in its safest form (10% offered as conditional, the pre-read with a short introduction), or the alternative; then wait for the choice. When no one can answer, do it as asked in its safest form and put the risk at the top of the reply. Hard limits still stand: nothing sent, no personal details, no claim the context does not support, no authority the user does not hold.
+- A figure names its data as its source ("billing export, April–November", "CRM export of 20.12, 629 closed deals"), not the script or command that computed it; commands go in a separate appendix file, or only when asked.
+- A personal detail that was left out is not repeated, even to say it was left out: write "a personal detail was left out".
 
 **Length** (the same in every gtm skill):
 - The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
@@ -42,11 +45,11 @@ Without a context, ask in one round: which stage values mean won, lost and open,
 
 ## Step 1 — Intake and data checks
 
-Run `profile` on every file (`--key` on the deal ID to find duplicates), then go through `references/data-checks.md`:
-- map the columns to what the job needs (outcome, dates, amount, currency, segment fields, source, campaign, account);
+A grouped CRM report goes through `flatten` first (data-checks §0). Run `profile` on every file (`--key` on the deal ID to find duplicates; on the close date it lists bulk-close days), then go through `references/data-checks.md`:
+- map the columns to what the job needs (outcome, dates, amount, currency, segment fields, source, campaign, account); when the ICP's own fields are missing, say which questions cannot be answered and offer the export recipe in data-checks §0 before going on;
 - define won, lost and open from the context's stage list; values that are none of these are listed, not guessed;
 - the period, and whether the sales process, the ICP or the price list changed inside it (if so, compare before and after instead of pooling);
-- duplicates, rows without dates or amounts, more than one currency;
+- duplicates (`--dedupe`), bulk-close days (with and without them), rows without dates or amounts, more than one currency;
 - fields filled in during or after the deal (discount, proposal sent, number of meetings, loss reason, stage duration): they describe the outcome, so they never explain it;
 - personal data (names, e-mail addresses, phone numbers) is dropped; the analysis works on accounts and deals.
 
@@ -60,9 +63,9 @@ Name the job and the question in one sentence ("Do partner-sourced manufacturing
 
 1. **Base rate.** `winloss` gives the overall win rate of closed deals with its interval. Every later rate is read against it.
 2. **Breakdowns.** Run `winloss --by` on the ICP's own dimensions (sector, size band, region, persona or buying role if recorded) and on source, product and partner involvement; size bands come from the context's ICP (`--bands`).
-3. **Reading.** A value wins more or less often than average only when its group has at least the minimum size and its interval does not contain the base rate. Otherwise the finding is "no evidence either way", whatever the rate looks like. For the strongest finding, check one other dimension inside it (source within sector, size within source): when the effect disappears, it was the mix.
+3. **Reading.** A value wins more or less often than average only when its group has at least the minimum size and its interval does not contain the base rate. Otherwise the finding is "no evidence either way", whatever the rate looks like. For the strongest finding, check one other dimension inside it with `--within` (source within sector, size within source): when the effect disappears, it was the mix.
 4. **The current ICP as a rule.** Write the context's ICP as a rule (`sector in [Üretim, Lojistik] and calisan >= 200`) and run `rule` with `--segment`: how many won deals it misses (false negatives), how many lost deals it calls a fit (false positives), overall and per segment.
-5. **A model, only when the gate passes.** `model` refuses below the context's gate and refuses leaking fields. When it runs, report the held-out test AUC, the confusion matrix at the base-rate threshold, false positive and false negative rates per segment, and odds ratios as associations. Groupings and cut-offs used as features (merged sectors, a size cut) are fixed before the split, from the context's ICP or from the training rows only; if they were chosen by looking at all rows, the test figure is optimistic and says so wherever it is quoted, the summary included. A model that does not beat the simple breakdowns on the test set is not used.
+5. **A model, only when the gate passes.** `model` refuses below the context's gate and refuses leaking fields. When it runs, report the held-out test AUC, the confusion matrix at the base-rate threshold, false positive and false negative rates per segment, and odds ratios as associations. Groupings and cut-offs used as features (merged sectors, a size cut) are fixed before the split, from the context's ICP or from the training rows only; if they were chosen by looking at all rows, the test figure is optimistic and says so wherever it is quoted, the summary included. The output gives each feature's own test AUC: a model that does not beat the best single feature (`beats_best_single`) is not used, and the report says so. Columns the script left out as likely leaks are listed.
 6. **Proposed context changes.** One table: current line · proposed line · evidence (n, rate, interval, command) · confidence. A change needs a group above the minimum size whose interval excludes the base rate; anything weaker goes under "izlemeye al" (watch) with what data would settle it. These are proposals for company-context-builder's refresh, not edits.
 
 ## Job B — Pipeline velocity and efficiency
@@ -80,7 +83,7 @@ Name the job and the question in one sentence ("Do partner-sourced manufacturing
 
 ## Step 3 — Write the findings
 
-In the user's language. The report opens with the summary: the three to five findings that would change a decision, each with its confidence, and the decisions waiting on the user. Then the tables (each rate with n and interval; small groups marked), the proposed changes, open questions, and an appendix with the data checks and the commands that produced every table. Numbers are copied from the script output, never retyped from memory or rounded differently in different places.
+In the user's language. The report opens with the summary: the three to five findings that would change a decision, each with its confidence, and the decisions waiting on the user. Then the tables (each rate with n and interval; small groups marked), the proposed changes and open questions. The data checks fit in one short table at the end. Commands, the model's coefficients and the mapping tables go in a separate appendix file (`ek-yontem.md` / `appendix-method.md`), or only when asked: a sales leader reads the findings, an analyst re-runs the appendix. Sources in the report name the data ("CRM export of 20.12, 629 closed deals"), not the script. Numbers are copied from the script output, never retyped from memory or rounded differently in different places.
 
 Language rules: "associated with" or "wins more often", never "causes"; "no evidence either way" for a group too small or too close to the base rate; a pattern only when it rests on at least the context's pattern threshold of independent deals.
 

@@ -13,8 +13,10 @@ Commands
 Input: CSV (comma or semicolon, detected), a header row. Amounts accept 1.234,56 / 1,234.56 / ₺ / $.
 Months are YYYY-MM, or dates from which the month is taken (YYYY-MM-DD, DD.MM.YYYY, DD/MM/YYYY).
 Mixed currencies are refused: one currency per call, or pass --currency to filter.
-Partial months: pass --today YYYY-MM-DD and the month it falls in is left out of every figure and listed
-as partial_month_left_out (or pass --to YYYY-MM). A half month read as a whole one makes a false drop.
+Partial months: the current month (today's date, or --today YYYY-MM-DD) is left out of every figure and listed
+as partial_month_left_out; --include-partial keeps it, --to YYYY-MM cuts earlier. A half month read as a whole
+one makes a false drop. Negative amounts (refunds, corrections) are counted and flagged, and a change against a
+zero or negative base is not given as a percentage.
 
 Examples
   qbr_metrics.py usage billing.csv --month ay --amount tutar --group servis --currency USD
@@ -89,7 +91,7 @@ def r2(x):
 
 
 def pct(a, b):
-    return None if not b else round(100.0 * a / b, 1)
+    return None if not b or b <= 0 else round(100.0 * a / b, 1)
 
 
 def load(args):
@@ -111,20 +113,37 @@ def load(args):
     cut = getattr(args, "to", None)
     today = getattr(args, "today", None)
     args.partial = None
-    if today:
-        d = datetime.date.fromisoformat(today)
+    args.today_used = None
+    if not getattr(args, "include_partial", False):
+        d = datetime.date.fromisoformat(today) if today else datetime.date.today()
         args.partial = f"{d.year}-{d.month:02d}"
-    bad, out, dropped = 0, [], set()
+        args.today_used = d.isoformat() + ("" if today else " (system date; pass --today to set it)")
+    bad, out, dropped, future, neg = 0, [], set(), set(), []
     for r in rows:
         mo, v = month(r.get(args.month)), num(r.get(args.amount))
         if mo is None or v is None:
             bad += 1
             continue
-        if (cut and mo > cut) or (args.partial and mo >= args.partial):
+        if (cut and mo > cut) or (args.partial and mo == args.partial):
             dropped.add(mo)
             continue
+        if args.partial and mo > args.partial:
+            future.add(mo)
+        if v < 0:
+            neg.append((mo, v))
         out.append((mo, v, r))
     args.dropped = sorted(dropped)
+    args.notes = {}
+    if args.today_used:
+        args.notes["today_used"] = args.today_used
+    if args.dropped:
+        args.notes["partial_month_left_out"] = args.dropped
+    if future:
+        args.notes["months_after_today"] = sorted(future)
+        args.notes["months_after_today_note"] = "rows dated after today: check the export or pass --today"
+    if neg:
+        args.notes["negative_rows"] = {"rows": len(neg), "months": sorted({m for m, _ in neg}), "total": r2(sum(v for _, v in neg)),
+                                       "note": "refunds or corrections: say what they are before reading a month's change; a change against a zero or negative base has no percentage"}
     return out, bad
 
 
@@ -143,9 +162,7 @@ def cmd_usage(args):
         p = series[i - 1]["total"]
         series[i]["mom_pct"] = pct(series[i]["total"] - p, p)
     res = {"rows_used": len(data), "rows_skipped": bad, "months": months, "monthly": series,
-           "missing_months": [m for m in months if m not in tot]}
-    if args.dropped:
-        res["partial_month_left_out"] = args.dropped
+           "missing_months": [m for m in months if m not in tot], **args.notes}
     if len(months) >= 6:
         last, prev = months[-3:], months[-6:-3]
         a, b = sum(tot.get(m, 0) for m in last), sum(tot.get(m, 0) for m in prev)
@@ -169,7 +186,7 @@ def cmd_usage(args):
 
 def cmd_commit(args):
     data, bad = load(args)
-    if args.partial and args.as_of >= args.partial:
+    if args.partial and args.as_of == args.partial:
         sys.exit(f"--as-of {args.as_of} is the current, partial month ({args.partial}); use the last complete month")
     months = mrange(args.start, args.end)
     elapsed = [m for m in months if m <= args.as_of]
@@ -204,6 +221,8 @@ def cmd_commit(args):
                      "label": "run rate (last %d months carried forward), not a forecast" % len(recent)},
         "rows_skipped": bad, "missing_months": [m for m in elapsed if m not in spend],
     }
+    res.update(args.notes)
+
     if args.credits and not args.credits_reduce:
         res["credits_note"] = ("credits are counted toward the commitment; check in the contract whether they count, "
                                "and whether the amount column is before or after credits (run again with --credits-reduce to compare)")
@@ -241,7 +260,8 @@ def main():
         p.add_argument("--amount", required=True)
         p.add_argument("--currency-col", dest="currency_col")
         p.add_argument("--currency")
-        p.add_argument("--today", help="YYYY-MM-DD; the month it falls in is partial and left out")
+        p.add_argument("--today", help="YYYY-MM-DD (default: the system date); the month it falls in is partial and left out")
+        p.add_argument("--include-partial", action="store_true", help="keep the current, partial month")
         p.add_argument("--to", help="last month to include, YYYY-MM")
         p.add_argument("--filter", action="append", help="keep only rows where column=value (repeatable), e.g. --filter servis=BigQuery")
     sp.choices["usage"].add_argument("--group")

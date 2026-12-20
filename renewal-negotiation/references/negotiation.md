@@ -22,7 +22,7 @@ Then: our target, our walk-away (below which we let it go or escalate), their li
 
 - Order rungs by cost to us, cheapest first.
 - Each rung is a trade: give → get. Typical gets: longer term, higher commitment, prepayment, a reference or case study (with the customer's agreement), an executive sponsor, expansion to another unit, faster signature.
-- Each rung names its approver from İndirim ve onay. A rung with no approver rule in the context is marked "approval rule missing".
+- Each rung names its approver from İndirim ve onay. With no rule for the product, the gap is stated once above the ladder and the column reads "to be confirmed"; the question goes into the approval request.
 - Never move two rungs at once; never give a rung without its get.
 
 ## Talk track format

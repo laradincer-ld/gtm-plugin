@@ -112,4 +112,65 @@ assert "cac_payback_months_without_margin" in r and "cac_payback_months" not in 
 code, r = run("efficiency")
 assert code == 1 and r["errors"]
 
+# 10. flatten a grouped CRM report: title rows, header on row 4, grouped Stage/Owner, subtotals, footer
+grid = [["Opportunity report"], ["Filtered By: All"], [], ["Stage", "Owner", "Opportunity ID", "Amount", "Close Date"],
+        ["Closed Won", "Ayşe", "D0001", "1000", "2026-03-01"], ["", "", "D0002", "2000", "2026-03-02"],
+        ["", "Burak", "D0003", "500", "2026-03-03"], ["Subtotal", "", "", "3500", ""],
+        ["Closed Lost", "Ayşe", "D0004", "700", "2026-03-04"], ["", "", "D0005", "", "2026-03-05"],
+        ["Count: 2", "", "", "", ""], ["Grand Totals (5 records)", "", "", "4200", ""], [],
+        ["Confidential Information - Do Not Distribute"]]
+fg = os.path.join(tmp, "grouped.csv")
+write(fg, grid[0], grid[1:])
+code, r = run("flatten", fg, "--out", os.path.join(tmp, "flat.csv"))
+assert code == 0 and r["header_row"] == 4 and r["rows_out"] == 5 and r["filled_down"] == ["Stage", "Owner"], r
+assert r["dropped_subtotal_rows"] == 3 and r["dropped_footer_rows"] == 1, r
+flat = list(csv.DictReader(open(r["out"], encoding="utf-8")))
+assert [x["Stage"] for x in flat] == ["Closed Won"] * 3 + ["Closed Lost"] * 2 and flat[1]["Owner"] == "Ayşe" and flat[4]["Owner"] == "Ayşe"
+
+# 11. profile: an ID like D0001 is text, not a number; a bulk-close day is flagged with its outcomes
+code, r = run("profile", r["out"], "--key", "Opportunity ID")
+cols = {c["column"]: c for c in r["columns"]}
+assert cols["Opportunity ID"]["kind"] == "text" and cols["Opportunity ID"].get("looks_like_id"), cols["Opportunity ID"]
+bulk = [[f"O{i}", "Closed Lost", f"2026-0{1 + i % 5}-1{i % 9}"] for i in range(40)] + [[f"B{i}", "Closed Lost", "2026-06-30"] for i in range(25)]
+fbk = os.path.join(tmp, "bulk.csv")
+write(fbk, ["id", "stage", "close"], bulk)
+code, r = run("profile", fbk, "--outcome", "stage", "--lost", "Closed Lost")
+sp = {c["column"]: c for c in r["columns"]}["close"]["spike_days"]
+assert sp[0]["day"] == "2026-06-30" and sp[0]["rows"] == 25 and sp[0]["lost"] == 25, sp
+
+# 12. --dedupe and --exclude on winloss; --within repeats the table inside each group
+dup = [["D1", "A", "P", "Won"], ["D1", "A", "P", "Won"], ["D2", "A", "Q", "Lost"], ["D3", "B", "P", "Won"], ["D4", "B", "Q", "Lost"], ["D5", "B", "Q", "Lost"]]
+fdu = os.path.join(tmp, "dup.csv")
+write(fdu, ["id", "seg", "src", "st"], dup)
+code, r = run("winloss", fdu, "--outcome", "st", "--won", "Won", "--lost", "Lost", "--by", "src", "--dedupe", "id", "--within", "seg", "--min-n", "1")
+assert r["closed"] == 5 and r["duplicates_dropped"]["rows"] == 1, r
+assert r["within"]["groups"]["A"]["closed"] == 2 and r["within"]["groups"]["B"]["base_rate"] == round(1 / 3, 4)
+assert {x["value"]: x["rate"] for x in r["within"]["groups"]["B"]["tables"]["src"]} == {"Q": 0.0, "P": 1.0}
+code, r = run("winloss", fdu, "--outcome", "st", "--won", "Won", "--lost", "Lost", "--by", "src", "--exclude", "seg=B")
+assert r["closed"] == 3 and r["excluded"][0]["rows"] == 3, r
+
+# 13. model: a column filled mostly on won deals is left out as a likely leak; single-feature AUCs are reported
+rnd2 = random.Random(5)
+lk = []
+for i in range(400):
+    s = "A" if i % 2 == 0 else "B"
+    won = rnd2.random() < (0.7 if s == "A" else 0.3)
+    lk.append([s, "Won" if won else "Lost", (str(rnd2.randint(1, 20)) if won or rnd2.random() < 0.1 else ""), rnd2.randint(20, 900)])
+flk = os.path.join(tmp, "leak.csv")
+write(flk, ["seg", "stage", "discount", "emp"], lk)
+code, r = run("model", flk, "--outcome", "stage", "--won", "Won", "--lost", "Lost", "--features", "seg,discount,emp")
+assert not r["refused"] and [g["column"] for g in r["excluded_suspected_leaks"]] == ["discount"], r.get("excluded_suspected_leaks")
+assert {s["feature"] for s in r["single_feature_test_auc"]} == {"seg", "emp"} and "beats_best_single" in r
+code, r = run("winloss", flk, "--outcome", "stage", "--won", "Won", "--lost", "Lost", "--by", "discount")
+assert r["fill_gap_warning"]["columns"][0]["column"] == "discount"
+
+# 14. map: product line from the opportunity name, unmatched counted; winloss --amount adds won amount per value
+fm = os.path.join(tmp, "names.csv")
+write(fm, ["name", "st", "amt"], [["X - GCP taahhüt", "Won", "100"], ["Y - Workspace 120", "Won", "300"], ["Z - Workspace yenileme", "Lost", ""], ["W - genel görüşme", "Lost", ""]])
+code, r = run("map", fm, "--from", "name", "--to", "urun", "--rules", "gcp=GCP,workspace=Workspace")
+assert r["counts"] == {"Workspace": 2, "GCP": 1, "(eşleşmedi)": 1} and r["unmatched"] == 1, r
+code, r = run("winloss", r["out"], "--outcome", "st", "--won", "Won", "--lost", "Lost", "--by", "urun", "--amount", "amt", "--min-n", "1")
+t = {x["value"]: x for x in r["tables"]["urun"]}
+assert t["Workspace"]["won_amount"] == 300 and t["GCP"]["share_of_won_amount"] == 0.25, t
+
 print("gtm_metrics self-test OK")

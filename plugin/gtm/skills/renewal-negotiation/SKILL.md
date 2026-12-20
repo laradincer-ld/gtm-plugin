@@ -9,7 +9,7 @@ Renewals are lost in three ways: started too late, so the customer's alternative
 
 **Authority level: 1-2 (prepare and recommend).** It writes the plan and the drafts. It never sends anything, never states a price, discount, credit or term the context does not authorise, and names the approver for everything beyond the rep's limit.
 
-**Script:** `scripts/qbr_metrics.py commit` (the same script qbr-ebr-builder uses) for pace, run rate, the shortfall under the contract's clause (`--shortfall-pct`) and next-term sizing (`--size-months`), with `--today` so a partial month stays out. Any other figure (a margin on a scenario) is computed in code and its formula shown in the plan, never in the head.
+**Script:** `scripts/qbr_metrics.py commit` (the same script qbr-ebr-builder uses) for pace, run rate, the shortfall under the contract's clause (`--shortfall-pct`) and next-term sizing (`--size-months`), which leaves the current, partial month out by default. Any other figure (a margin on a scenario) is computed in code and its formula shown in the plan, never in the head.
 
 `references/negotiation.md` holds the calendar, BATNA worksheet, concession ladder rules and the talk-track format. Read it before Step 2.
 
@@ -34,6 +34,9 @@ Renewals are lost in three ways: started too late, so the customer's alternative
 - No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
 - A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 - Drafts are written in the sender's voice, following `references/writing-voice.md`: the user's own messages and the example messages under Yazışma ve ton outrank this skill's phrasing, and the tells it lists are removed before a draft is shown.
+- An explicit instruction from the user (send the pre-read to the new executive, put 10% in the note) is followed, not quietly replaced by something safer. When it carries a risk, say the risk in one line and offer two options: as asked, in its safest form (10% offered as conditional, the pre-read with a short introduction), or the alternative; then wait for the choice. When no one can answer, do it as asked in its safest form and put the risk at the top of the reply. Hard limits still stand: nothing sent, no personal details, no claim the context does not support, no authority the user does not hold.
+- A figure names its data as its source ("billing export, April–November", "CRM export of 20.12, 629 closed deals"), not the script or command that computed it; commands go in a separate appendix file, or only when asked.
+- A personal detail that was left out is not repeated, even to say it was left out: write "a personal detail was left out".
 
 **Length** (the same in every gtm skill):
 - The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
@@ -56,7 +59,7 @@ Theirs: switch vendor, renew smaller, go direct to the vendor, do nothing (with 
 ## Step 4 — The case and the ladder
 
 - **Price change rationale:** from the price list's dated change, cost drivers, added scope, value delivered. A rise without a reason the customer can repeat to their CFO will not hold.
-- **Concession ladder:** three to five rungs from least to most costly, each a trade ("two-year term → price lock"; "higher commitment → lower unit price"), each with its approver from the context. Never a concession without a get.
+- **Concession ladder:** three to five rungs from least to most costly, each a trade ("two-year term → price lock"; "higher commitment → lower unit price"), each with its approver from the context. Never a concession without a get. When the context has no approval rule for this product, say so once above the ladder, mark the approver column "to be confirmed", and put the one question (who approves discounts on this product, up to what) in the approval request; if the context says the rep sets their own discounts, the rep is the approver.
 - **Opening position, target, walk-away** for price, term and volume.
 
 ## Step 5 — Outputs
@@ -68,7 +71,7 @@ Theirs: switch vendor, renew smaller, go direct to the vendor, do nothing (with 
 ## Check, then deliver
 
 - No price, discount, credit or term in the customer note beyond the context's authority; every rung names its approver.
-- Every value claim is a verified ledger entry or labelled with the ledger's own status; nothing internal (walk-away, BATNA, margins) in the customer note.
+- Every value claim is a verified ledger entry or labelled with the ledger's own status; an entry the data contradicts is suspended and its figure stays out of the customer note, with no placeholder in brackets; nothing internal (walk-away, BATNA, margins) in the customer note.
 - Every figure not from the script shows its formula in the plan; working-day counts and periods are checked against the calendar.
 - A price lock or any other term appears in the customer note only where the context authorises it or after the approval it needs.
 - Calendar dates come from the contract's dates.

@@ -7,7 +7,7 @@ description: Keeps a running record of the value an existing customer has actual
 
 At renewal everyone remembers the value differently. The seller remembers a 40% saving from a slide; the customer's new CFO has never seen it measured. A value ledger is a plain record, kept as the work happens, of what changed for the customer, measured how, from what data, and confirmed by whom. It fails when an estimate quietly becomes a result, when a baseline is made up after the fact, and when a customer's success is published without their permission. This skill keeps those apart.
 
-**Script:** `scripts/qbr_metrics.py` (the same script qbr-ebr-builder uses): `usage` for monthly spend or usage by service (`--group servis`, or one service with `--filter servis=BigQuery`), with `--today` so a partial month stays out. Every figure in an entry comes from its output or from the customer's own report.
+**Script:** `scripts/qbr_metrics.py` (the same script qbr-ebr-builder uses): `usage` for monthly spend or usage by service (`--group servis`, or one service with `--filter servis=BigQuery`), which leaves the current, partial month out by default. Every figure in an entry comes from its output or from the customer's own report.
 
 **Authority level: 1-2 (record and recommend).** It writes the ledger and the success plan where the user keeps them; it never sends anything to the customer or publishes a result.
 
@@ -28,6 +28,9 @@ At renewal everyone remembers the value differently. The seller remembers a 40% 
 - No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
 - A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 - Drafts are written in the sender's voice, following `references/writing-voice.md`: the user's own messages and the example messages under Yazışma ve ton outrank this skill's phrasing, and the tells it lists are removed before a draft is shown.
+- An explicit instruction from the user (send the pre-read to the new executive, put 10% in the note) is followed, not quietly replaced by something safer. When it carries a risk, say the risk in one line and offer two options: as asked, in its safest form (10% offered as conditional, the pre-read with a short introduction), or the alternative; then wait for the choice. When no one can answer, do it as asked in its safest form and put the risk at the top of the reply. Hard limits still stand: nothing sent, no personal details, no claim the context does not support, no authority the user does not hold.
+- A figure names its data as its source ("billing export, April–November", "CRM export of 20.12, 629 closed deals"), not the script or command that computed it; commands go in a separate appendix file, or only when asked.
+- A personal detail that was left out is not repeated, even to say it was left out: write "a personal detail was left out".
 
 **Length** (the same in every gtm skill):
 - The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
@@ -52,9 +55,10 @@ Each entry, one row, numbered V-01…: date · goal (G…) · outcome · baselin
 - **Status:** *verified* (measured from data both sides can see, or a figure the customer confirms in writing that was measured the same way as its baseline; a number the customer writes without a known method stays *customer-stated (written)*), *customer-stated* (the customer said it; not measured), *estimated* (our calculation; method written). Only verified entries become figures in a QBR as results; the other two are labelled as what they are.
 - **Attribution:** what caused the change: *shown* (the customer or the data ties it to our work), *our reading*, or *shared* with other causes. A verified change with an unproven cause is written that way: "verified (spend change); attribution: our reading".
 - **Deliveries** with no measured outcome yet (a training, a review, a workshop) are rows of type "delivery", with the outcome to check and when; they are never counted as value.
-- **Allowed use:** internal / QBR with this customer / renewal / public (case study, reference) only with written permission recorded in Kanıt noktaları.
+- **Allowed use:** internal / with this customer (QBR, renewal) / anonymous outside use (no name, logo or detail that identifies the customer), as the context's proof rules allow (for example "customers without a logo are told anonymously") / named public use (case study, logo, reference) only with written permission recorded in Kanıt noktaları.
 - Negative or flat outcomes are entries too: a ledger with only wins is not believed.
 - An entry never changes; a correction is a new entry that points to the old one.
+- **Contradicted by the data:** when a verified entry disagrees with the data (the ledger says −18%, the billing export shows something else), its status is suspended ("verified, suspended: contradicts <source>") until it is re-measured, and its figure goes into no customer-facing text.
 
 ## Watermelon check
 
@@ -62,7 +66,7 @@ Each review of the ledger: usage trend against value entries and relationship. F
 
 ## Output
 
-A document, not a one-page output: it opens with a summary of at most about 250 words (what changed since last time, what is unverified and how to verify it, the watermelon result, which entries are ready for the QBR or a case-study request), then the success plan and the ledger as tables (in a sheet if the user keeps one, otherwise markdown). The tables carry the detail; prose outside them does not repeat it.
+A document, not a one-page output: it opens with a summary of at most about 250 words (what changed since last time, what is unverified and how to verify it, the watermelon result, which entries are ready for the QBR or a case-study request), then the success plan and the ledger as tables (in a sheet if the user keeps one, otherwise markdown). The ledger comes in two views: a **QBR view** of five columns (goal · outcome · value · status · allowed use) for the review and the renewal, and the **full record** with every column, kept as the source. The tables carry the detail; prose outside them does not repeat it.
 
 ## Check, then deliver
 

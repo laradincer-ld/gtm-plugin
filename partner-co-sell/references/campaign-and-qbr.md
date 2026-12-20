@@ -51,3 +51,18 @@ Leading: target accounts mapped with the partner, meetings set jointly, registra
 **Next quarter**: activities with owners and dates, and the measures that will be reviewed.
 
 **Internal prep only**: our position (what we need most, what we can give, where we would walk away), sensitive issues, margins and internal loss reasons.
+
+## Account checks
+
+Every named account, including those the partner proposes:
+   - already our customer: an expansion or reference conversation, not a new logo;
+   - asked not to be contacted: off the list, and not handed to the partner to approach either;
+   - open opportunity registered with another vendor or programme, or worked by one of our own resellers: a conflict to settle internally before joint outreach or registration;
+   - outside the ICP: say so.
+   List the removed or held accounts with the reason in the internal plan only.
+
+## Partner-facing version
+
+- Shareable as it is: no "delete before sharing" notes, no note saying what was left out or where the internal version is. What was left out goes in the reply.
+- Commits nothing that the internal plan lists as a decision. A fee, discount, budget, listing or case study awaiting an owner appears as "to discuss" or "under review", with no number offered.
+- Leaves out anything whose sharing is itself an open decision. The internal plan gives the ready text so the owner can add it.

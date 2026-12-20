@@ -35,6 +35,9 @@ Without a context, ask once what was sold and how the customer is managed; build
 - No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
 - A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 - Drafts are written in the sender's voice, following `references/writing-voice.md`: the user's own messages and the example messages under Yazışma ve ton outrank this skill's phrasing, and the tells it lists are removed before a draft is shown.
+- An explicit instruction from the user (send the pre-read to the new executive, put 10% in the note) is followed, not quietly replaced by something safer. When it carries a risk, say the risk in one line and offer two options: as asked, in its safest form (10% offered as conditional, the pre-read with a short introduction), or the alternative; then wait for the choice. When no one can answer, do it as asked in its safest form and put the risk at the top of the reply. Hard limits still stand: nothing sent, no personal details, no claim the context does not support, no authority the user does not hold.
+- A figure names its data as its source ("billing export, April–November", "CRM export of 20.12, 629 closed deals"), not the script or command that computed it; commands go in a separate appendix file, or only when asked.
+- A personal detail that was left out is not repeated, even to say it was left out: write "a personal detail was left out".
 
 **Length** (the same in every gtm skill):
 - The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
@@ -54,7 +57,7 @@ Gather what exists and say what is missing, in one round:
 
 QBR or EBR: a QBR is operational, with the day-to-day owners, every quarter; an EBR is for the customer's executives, once or twice a year, about business outcomes and the next year. Take it from the user or the context; if unclear, ask. A QBR that a new executive joins follows the EBR sequence and keeps the commitment and late-items slides.
 
-Run the data checks in `references/consumption.md` before any figure: one currency per table (never convert without a rate the user gives), complete months (pass `--today` so the current month stays out), credits and refunds kept apart, the review period stated.
+Run the data checks in `references/consumption.md` before any figure: one currency per table (never convert without a rate the user gives), complete months (the script leaves the current month out; pass `--today` when the review is dated differently), credits and refunds kept apart (the script flags negative rows), the review period stated.
 
 ## Step 2 — Answer the five questions
 
@@ -84,5 +87,7 @@ Read `references/review-structure.md`. Three outputs:
 - No price, discount, credit or term is promised anywhere; anything the customer asks for that needs approval names the approver on the internal page.
 - Every decision has owners on both sides and a date; the follow-up draft repeats the same decisions and dates as the deck.
 - Goals not agreed with the customer are labelled as such.
+- No draft calls a planned step done: a report not yet shared, a fix not yet made, is written as what will happen and when. A date for our own action that nobody has agreed is a proposal, marked "önerilen / proposed", or left for the user; it is never presented as committed.
+- A value-ledger entry that the data contradicts (the ledger says one figure, the billing export another) keeps no "verified" status, and its figure stays out of the deck and the messages; the internal page names the conflict.
 
 Deliver the deck, then the internal page and the drafts. In the reply: the review's headline, the one risk to handle in the room, the decisions to ask for, and anything from Step 1's list that was missing (goals, commitment, attendees, last review's actions, support history).

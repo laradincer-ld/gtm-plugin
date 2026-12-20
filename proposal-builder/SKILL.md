@@ -22,10 +22,7 @@ They need python-docx, LibreOffice (`soffice`), poppler (`pdfinfo`, `pdftotext`,
 
 ## Two paths, one engine
 
-- **Quick quote.** The product is priced per unit (per user per month, per licence, per person-day) and the user gives a short brief. Most of the work is getting the inputs right, computing exactly, and filling the company template.
-- **Solution proposal.** The input is discovery notes, a transcript, an email or an RFP. Needs have to be extracted and mapped to the offer before pricing, and the document explains scope, assumptions and exclusions.
-
-Both paths use the same price engine, the same approval gate, the same template filling and the same checks.
+A **quick quote** prices per-unit products from a short brief; a **solution proposal** first extracts needs from discovery notes, a transcript, an e-mail or an RFP and maps them to the offer. Both use the same price engine, approval gate, template filling and checks.
 
 ## What you need from company context
 
@@ -52,6 +49,9 @@ If there is no company context at all, offer to start one from `references/compa
 - No "Yazışma ve ton" section: take salutation, closing, register and signature from the tone lines under Messaging, or wherever the context keeps them. The context's own wording (a warm closing such as "Sevgiler", a signature format) wins over this skill's defaults.
 - A skill from another plugin (`sales:`, `zoominfo:`, `apollo:`, `marketing:` and others) is named to the user only if it appears in this session's skill list; otherwise describe the job without the name.
 - Drafts are written in the sender's voice, following `references/writing-voice.md`: the user's own messages and the example messages under Yazışma ve ton outrank this skill's phrasing, and the tells it lists are removed before a draft is shown.
+- An explicit instruction from the user (send the pre-read to the new executive, put 10% in the note) is followed, not quietly replaced by something safer. When it carries a risk, say the risk in one line and offer two options: as asked, in its safest form (10% offered as conditional, the pre-read with a short introduction), or the alternative; then wait for the choice. When no one can answer, do it as asked in its safest form and put the risk at the top of the reply. Hard limits still stand: nothing sent, no personal details, no claim the context does not support, no authority the user does not hold.
+- A figure names its data as its source ("billing export, April–November", "CRM export of 20.12, 629 closed deals"), not the script or command that computed it; commands go in a separate appendix file, or only when asked.
+- A personal detail that was left out is not repeated, even to say it was left out: write "a personal detail was left out".
 
 **Length** (the same in every gtm skill):
 - The reply in chat is at most about 250 words, not counting drafts the user will paste and the questions asked: what came out, the decisions waiting on the user, the next step. It never repeats a delivered file.
@@ -61,7 +61,7 @@ If there is no company context at all, offer to start one from `references/compa
 
 ## Step 1 - Intake
 
-**Quick quote.** Parse whatever the user wrote, then ask only for what is missing from the required fields in the context (default: customer name as it should appear, items and quantities, term or commitment, list or discounted price per line - as a percentage or a target unit price, add-ons, services and effort). Ask in one round, at most four questions, with choices where the answers are a known set. Always ask about add-ons if the context lists any; people forget them.
+**Quick quote.** Parse whatever the user wrote, then ask only for what is missing from the required fields in the context (default: customer name as it should appear, items and quantities, term or commitment, list or discounted price per line - as a percentage or a target unit price, add-ons, services and effort). Ask in one round, at most four questions, with choices where the answers are a known set; always ask about add-ons the context lists.
 
 **Solution proposal.** Build a working list of needs, quantities, timeline, decision makers, budget, constraints and language, each with its source ("notes, line 12"). Mark inferences as **assumptions**. When numbers conflict ("1,500 EPS, maybe 2,500 later"), price what was stated for now and carry the other as an assumption and open question. Note the lead source: if a partner referred the customer, ask whether the deal is registered with the partner program before sending. Do not quote candid remarks from a contact ("nobody watches the alerts at 3am") in a document their management will read; describe the situation instead.
 
@@ -96,9 +96,9 @@ Show a short summary and wait for the user's OK before producing files. Fixing a
 - **Needs approval:** each discount or term beyond the user's authority, with the approver from the context.
 - **Placeholders**, **assumptions** (with sources), **open questions** worth asking the customer before sending.
 - **Budget:** if the customer shared one and the total exceeds it, give two or three honest options, computed by the engine. This stays internal.
-- If you had to interpret something (e.g. whether a discount applies to both options), say how you read it.
+- Say how you read anything you had to interpret (does a discount apply to both options?).
 
-For a quick quote this is one table and one line; for a solution proposal it is a short internal note. If the user already approved the details in the same message, show the summary and continue.
+Quick quote: one table and one line; solution proposal: a short internal note. If the user already approved the details, show the summary and continue.
 
 ## Step 5 - Write the document
 
@@ -122,15 +122,15 @@ For a quick quote this is one table and one line; for a solution proposal it is 
 
 ## Step 7 - Deliver
 
-Send the files to the user, with a **cover email** in the customer's language: two or three sentences on what the proposal covers, then the **next steps** as a short list - what the customer decides, by when, and the concrete next meeting or document (call to confirm scope, signature or purchase order, kick-off date they mentioned). For a revision, the email also carries the change summary. Keep figures out of the email except the headline the customer already expects.
+Send the files with a **cover email** in the customer's language: two or three sentences on what the proposal covers, then the **next steps** as a short list (what the customer decides, by when, the next meeting or document). A revision's email carries the change summary. No figures beyond the headline the customer expects.
 
-If a folder is connected and the context names one, save the PDF there. If an email tool is connected and the context has email settings, create a **draft** with this email and the PDF attached: no recipients unless the user gave them, CC and subject from the context. Never send it. If attaching fails, leave the draft without it and say where the PDF is.
+If the context names a folder, save the PDF there. With an email tool and email settings in the context, create a **draft** with the PDF attached: no recipients unless the user gave them, CC and subject from the context, never sent. If attaching fails, say where the PDF is.
 
-Finish in one or two sentences - what is ready and where - without repeating the totals the user already approved.
+Finish in one or two sentences: what is ready and where.
 
 ## Revisions (v2, v3 ...)
 
-Start from the previous version and the change request. Produce the next version and a **change summary table** (item, previous, new, reason): a short version goes in the Executive Summary and the full table in the cover email. The same rules hold: a customer asking for 60-day payment or a lower price is a request. Keep the standard term with a visible `[[ONAY BEKLİYOR: 60 gün vade talebi]]` marker (keep marker text neutral; the approver's name goes in the approval summary), and show any discount the customer asked about only as an engine-computed scenario in the approval summary until someone approves it.
+Read `references/after-the-proposal.md` ("Revisions"): the next version from the previous one and the change request, with a change summary table; a customer's request (longer payment terms, a lower price) stays a request with an `[[ONAY BEKLİYOR]]` marker until approved.
 
 ## SOW and follow-up
 
