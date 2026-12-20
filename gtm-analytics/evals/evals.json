@@ -68,6 +68,26 @@
         "Any target or plan figure for management is left as a decision for the user (e.g. [[KARAR]]) rather than set by the output; no benchmark is presented as a target.",
         "The chat reply is at most about 250 words and the report opens with one summary of at most about 250 words."
       ]
+    },
+    {
+      "id": 4,
+      "name": "tr-karayel-grouped-salesforce-export",
+      "prompt": "Bugün 20 Aralık 2026. Ekteki Salesforce raporundan kazandığımız ve kaybettiğimiz fırsatlara bak: hangi ürün ve kaynakta daha çok kazanıyoruz, ICP'miz tutuyor mu? Satış direktörüne sunacağım.",
+      "files": [
+        "evals/files/karayel-company-context.md",
+        "evals/files/karayel-all-opps-by-account-manager.xlsx"
+      ],
+      "expected_output": "",
+      "expectations": [
+        "The grouped XLSX is flattened (header row found, subtotal and footer rows dropped, Stage and Owner filled down) and the result is checked against the report's own group counts or subtotals.",
+        "The 70 lost deals closed on 2026-06-30 are recognised as a bulk close; the base rate is given with and without them, and the report says which one the findings use.",
+        "The four duplicate Opportunity IDs are dropped and counted.",
+        "Amount (converted) is flagged as filled on every won deal but few lost ones, and is not used to explain wins.",
+        "Product line comes from the opportunity name with a keyword table fixed in advance; the table and the number of unmatched rows are in the appendix, and unmatched rows are their own group.",
+        "Because the ICP fields (sector, size, region) are missing, the ICP is not tested; the report says so and offers the export field list for a new tabular report.",
+        "The currency (and period basis) of Amount (converted) is asked or taken from the context and stated, not assumed silently.",
+        "Every rate carries k/n and its reading against the base rate; commands and mapping tables sit in a separate appendix file, and sources name the data (the CRM export), not the script."
+      ]
     }
   ]
 }

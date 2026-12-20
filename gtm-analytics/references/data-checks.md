@@ -28,7 +28,7 @@ Read at Step 1. Each check either changes the data (a fix you state) or the read
 
 A field that does not exist is not built from other fields by guesswork. Say which question cannot be answered without it.
 
-One exception, stated in the report: a field written inside another in a fixed way (the product line in the opportunity name, "Kıyı - GWS 120"). Use the real field when it exists (Revenue Type, Product Family). Otherwise map it with a keyword table written before looking at results, put the table and the number of rows it could not match in the report's appendix, and treat unmatched rows as their own group, never as a guess.
+One exception, stated in the report: a field written inside another in a fixed way (the product line in the opportunity name, "Kıyı - GWS 120"). Use the real field when it exists (Revenue Type, Product Family). Otherwise map it with `map --from <column> --to <new column> --rules 'gcp=GCP,workspace=Workspace'`, with the keyword table written before looking at results; the output's table and unmatched count go in the appendix, and unmatched rows stay their own group, never a guess.
 
 ## 2. Outcome and period
 

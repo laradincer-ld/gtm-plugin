@@ -164,4 +164,13 @@ assert {s["feature"] for s in r["single_feature_test_auc"]} == {"seg", "emp"} an
 code, r = run("winloss", flk, "--outcome", "stage", "--won", "Won", "--lost", "Lost", "--by", "discount")
 assert r["fill_gap_warning"]["columns"][0]["column"] == "discount"
 
+# 14. map: product line from the opportunity name, unmatched counted; winloss --amount adds won amount per value
+fm = os.path.join(tmp, "names.csv")
+write(fm, ["name", "st", "amt"], [["X - GCP taahhüt", "Won", "100"], ["Y - Workspace 120", "Won", "300"], ["Z - Workspace yenileme", "Lost", ""], ["W - genel görüşme", "Lost", ""]])
+code, r = run("map", fm, "--from", "name", "--to", "urun", "--rules", "gcp=GCP,workspace=Workspace")
+assert r["counts"] == {"Workspace": 2, "GCP": 1, "(eşleşmedi)": 1} and r["unmatched"] == 1, r
+code, r = run("winloss", r["out"], "--outcome", "st", "--won", "Won", "--lost", "Lost", "--by", "urun", "--amount", "amt", "--min-n", "1")
+t = {x["value"]: x for x in r["tables"]["urun"]}
+assert t["Workspace"]["won_amount"] == 300 and t["GCP"]["share_of_won_amount"] == 0.25, t
+
 print("gtm_metrics self-test OK")

@@ -7,10 +7,13 @@ so the report can quote numbers that a reader can recompute.
 Commands
   flatten     CSV or XLSX -> a flat CSV from a grouped CRM report (finds the header row, drops subtotal
               and footer rows, fills grouped columns down)
+  map         CSV  -> a new column from a fixed keyword table on another column (first match wins), with the
+              table and the number of unmatched rows in the output
   profile     CSV  -> columns, fill rate, distinct values, numeric/date ranges, ID-like columns, days with
               unusually many rows (bulk closes)
   winloss     CSV  -> win rate per value of each --by column: n, won, rate, Wilson CI, lift, small-sample flag;
-              --within COL repeats every table inside each value of COL against that group's own rate
+              --within COL repeats every table inside each value of COL against that group's own rate;
+              --amount COL adds won amount, average won amount and share of won amount per value
   rule        CSV  -> the current ICP rule scored as a classifier: confusion matrix, FP/FN rates, per segment
   model       CSV  -> logistic regression with a held-out test set, only when the data is large enough; columns
               filled far more often in won than in lost deals (or the reverse) are left out as likely leaks,
@@ -286,6 +289,35 @@ def cmd_flatten(a):
             "check": "open the flat file and compare a few groups with the report before using it; pass --header-row or --fill when the guess is wrong"}
 
 
+def cmd_map(a):
+    rows = read_csv(a.csv)
+    if rows and a.source not in rows[0]:
+        sys.exit(f"--from: no column {a.source!r}")
+    rules = []
+    for part in a.rules.split(","):
+        k, eq, v = part.partition("=")
+        if not eq or not k.strip():
+            sys.exit(f"--rules takes keyword=value pairs separated by commas, got {part!r}")
+        rules.append((k.strip().lower(), v.strip()))
+    counts, unmatched = Counter(), []
+    for r in rows:
+        text = (r.get(a.source, "") or "").lower()
+        hit = next((v for k, v in rules if k in text), a.default)
+        r[a.target] = hit
+        counts[hit] += 1
+        if hit == a.default:
+            unmatched.append(r.get(a.source, ""))
+    out = a.out or re.sub(r"\.csv$", "", a.csv, flags=re.I) + "-mapped.csv"
+    with open(out, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    return {"out": out, "column": a.target, "from": a.source, "rules": [f"{k} -> {v}" for k, v in rules],
+            "counts": dict(counts.most_common()), "unmatched": len(unmatched),
+            "unmatched_examples": [x for x, _ in Counter(unmatched).most_common(10)],
+            "note": "write the keyword table before looking at outcomes; unmatched rows stay their own group; put this output in the report's appendix"}
+
+
 def cmd_profile(a):
     rows = read_csv(a.csv)
     cols = list(rows[0].keys()) if rows else []
@@ -407,6 +439,8 @@ def fill_gaps(rows, cols, gap=0.4):
 
 def winloss_tables(rows, cols, edges, base, a):
     tables = {}
+    amt_col = getattr(a, "amount", None)
+    won_total = sum((num(r.get(amt_col, "")) or 0.0) for r in rows if r["_y"] == 1) if amt_col else None
     for col in cols:
         groups = defaultdict(lambda: [0, 0])
         for r in rows:
@@ -417,10 +451,19 @@ def winloss_tables(rows, cols, edges, base, a):
         for key, (gn, gk) in sorted(groups.items(), key=lambda t: -t[1][0]):
             glo, ghi = wilson(gk, gn, a.conf)
             rate = gk / gn
-            table.append({"value": key, "n": gn, "won": gk, "rate": r4(rate), "ci": [r4(glo), r4(ghi)],
-                          "lift": r4(rate / base) if base else None,
-                          "small_sample": gn < a.min_n,
-                          "ci_excludes_base": (glo > base or ghi < base) if base is not None else None})
+            item = {"value": key, "n": gn, "won": gk, "rate": r4(rate), "ci": [r4(glo), r4(ghi)],
+                    "lift": r4(rate / base) if base else None,
+                    "small_sample": gn < a.min_n,
+                    "ci_excludes_base": (glo > base or ghi < base) if base is not None else None}
+            if amt_col:
+                vals = [num(r.get(amt_col, "")) for r in rows if r["_y"] == 1 and
+                        (band(r.get(col, ""), edges[col]) if col in edges else (r.get(col, "") or "(boş)")) == key]
+                vals = [v for v in vals if v is not None]
+                tot = sum(vals)
+                item.update(won_amount=round(tot, 2), avg_won_amount=round(tot / len(vals), 2) if vals else None,
+                            won_without_amount=gk - len(vals),
+                            share_of_won_amount=r4(tot / won_total) if won_total else None)
+            table.append(item)
         tables[col] = table
     return tables
 
@@ -772,12 +815,16 @@ def main(argv=None):
     p = sub.add_parser("flatten"); p.add_argument("file"); p.add_argument("--out"); p.add_argument("--sheet")
     p.add_argument("--header-row", type=int, help="1-based row holding the column names (default: guessed)")
     p.add_argument("--fill", help="columns to fill down (default: grouped columns on the left)")
+    p = sub.add_parser("map"); p.add_argument("csv"); p.add_argument("--from", dest="source", required=True, help="column to read, e.g. 'Opportunity Name'")
+    p.add_argument("--to", dest="target", required=True, help="new column name"); p.add_argument("--rules", required=True, help="keyword=value,... first match wins, case-insensitive")
+    p.add_argument("--default", default="(eşleşmedi)"); p.add_argument("--out")
     p = sub.add_parser("profile"); p.add_argument("csv"); p.add_argument("--key", help="column to check for duplicates")
     p.add_argument("--outcome", help="with --lost: show outcomes on spike days"); p.add_argument("--lost")
     p = sub.add_parser("winloss"); closed_args(p)
     p.add_argument("--by", required=True); p.add_argument("--bands", help="col:edge|edge,... e.g. calisan:50|200|1000")
     p.add_argument("--conf", type=float, default=0.95)
     p.add_argument("--within", help="repeat every table inside each value of this column (segment-mix check)")
+    p.add_argument("--amount", help="amount column: adds won amount, average won amount and share per value (one currency only)")
     p = sub.add_parser("rule"); closed_args(p); p.add_argument("--rule", required=True); p.add_argument("--segment")
     p = sub.add_parser("model"); closed_args(p)
     p.add_argument("--features", required=True); p.add_argument("--leaky", default="")
@@ -800,7 +847,7 @@ def main(argv=None):
         p.add_argument(f, type=float)
     p.add_argument("--new-customers", type=int)
     a = ap.parse_args(argv)
-    fn = {"flatten": cmd_flatten, "profile": cmd_profile, "winloss": cmd_winloss, "rule": cmd_rule, "model": cmd_model,
+    fn = {"flatten": cmd_flatten, "map": cmd_map, "profile": cmd_profile, "winloss": cmd_winloss, "rule": cmd_rule, "model": cmd_model,
           "velocity": cmd_velocity, "attribution": cmd_attribution, "efficiency": cmd_efficiency}[a.cmd]
     res = fn(a)
     print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
