@@ -1,6 +1,6 @@
 # Skill template
 
-Drawn from the skills that work in this family (company-context-builder, proposal-builder, biz-writing-kit, gtm-strategy-report). Use it when writing a new skill for the GTM, BDR or KAM plugins; it is a checklist, not text to copy.
+Drawn from the skills that work in this family (company-context-builder, proposal-builder, biz-writing-kit, gtm-strategy-report). Use it when writing a new skill for the gtm plugin (GTM, BDR or KAM family); it is a checklist, not text to copy.
 
 ## Files
 
