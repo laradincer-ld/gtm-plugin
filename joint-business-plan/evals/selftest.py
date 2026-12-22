@@ -79,4 +79,23 @@ assert n["last_day_for_notice"] == "2027-01-30" and n["last_working_day_for_noti
 p = changed(lambda q: q["initiatives"][0].update(first_milestone="2027-03-01", in_production=False, owner_customer="To be named"))
 w = pc.check(p)["warnings"]
 assert not any("blackout" in x for x in w) and any("still open" in x for x in w), w
+p = changed(lambda q: (q["initiatives"][0].update(first_milestone="2027-03-01"), q["blackouts"][0].update(applies_to=["I9"]), q["goals"][0].update(still_open="baseline")))
+r = pc.check(p)
+assert not any("blackout" in x for x in r["warnings"]) and r["counts"]["goals_agreed"] == 0 and r["counts"]["agreed_in_part"] == ["G1: baseline"], r
+# desk work inside the freeze, production after it; a customer goal with no joint work needs no baseline
+p = changed(lambda q: (q["initiatives"][0].update(end="2027-03-16", production_from="2027-03-12", milestones=[{"name": "design", "date": "2027-02-26"}]),
+                       q["goals"].append({"id": "G2", "name": "Carbon", "status": "proposed", "no_joint_work": True})))
+r = pc.check(p)
+assert r["problems"] == [] and not any("blackout" in x for x in r["warnings"]), r
+p["initiatives"][0]["production_from"] = "2027-03-05"
+assert any("first production change 2027-03-05 falls in a blackout" in x for x in pc.check(p)["warnings"])
+# one initiative for two goals; one small team behind two owners; an internal idea is not checked
+def teams(p):
+    p["goals"].append(dict(p["goals"][0], id="G2"))
+    base = p["initiatives"][0]
+    p["initiatives"] = [dict({k: v for k, v in base.items() if k != "goal"}, goals=["G1", "G2"], team_customer="IT team (3 people)")]
+    p["initiatives"] += [dict(base, id=f"I{k}", owner_customer=f"Owner {k}", owner_us=f"Us {k}", team_customer="IT team (3 people)") for k in (2, 3, 4)]
+    p["initiatives"].append({"id": "I9", "name": "Three-year term", "status": "internal"})
+r = pc.check(changed(teams))
+assert r["problems"] == ["IT team (3 people) (customer) carries 4 initiatives in 2027-Q1: I1, I2, I3, I4"], r["problems"]
 print("plan_check self-test OK")

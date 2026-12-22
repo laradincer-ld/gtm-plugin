@@ -59,12 +59,17 @@ def validate(m):
                 errs.append(f"{tag}: no source")
             if sec != "investment" and it.get("status") not in STATUSES:
                 errs.append(f"{tag}: status must be one of {STATUSES}")
+            if sec == "investment" and it.get("status") not in (None, "agreed", "quoted", "estimated"):
+                errs.append(f"{tag}: an investment line is agreed (signed), quoted or estimated (our sizing)")
             if it.get("currency") and it["currency"] != m.get("currency"):
                 errs.append(f"{tag}: currency {it['currency']} differs from the model's {m.get('currency')}; convert only with a rate the user gives")
             if sec == "benefits" and "margin" in it and not 0 < it["margin"] <= 1:
                 errs.append(f"{tag}: margin is the buyer's gross margin, between 0 and 1")
             if sec == "benefits":
-                if "monthly" not in it and not all(k in it for k in ("people", "hours_per_person_month", "value_per_hour", "improvement")):
+                if "yearly" in it:
+                    if not isinstance(it.get("first_month"), int) or not 1 <= it["first_month"] <= 12:
+                        errs.append(f"{tag}: a yearly benefit needs first_month, the model month (1 to 12) in which it first falls")
+                elif "monthly" not in it and not all(k in it for k in ("people", "hours_per_person_month", "value_per_hour", "improvement")):
                     errs.append(f"{tag}: give monthly, or people, hours_per_person_month, value_per_hour and improvement")
             elif "monthly" not in it and "one_off" not in it:
                 errs.append(f"{tag}: give monthly or one_off")
@@ -86,7 +91,9 @@ def series_investment(m):
 
 
 def benefit_monthly(it):
-    if "monthly" in it:
+    if "yearly" in it:  # an event once a year: the average month, for the item table only
+        v = it["yearly"] / 12
+    elif "monthly" in it:
         v = it["monthly"]
     else:
         v = it["people"] * it["hours_per_person_month"] * it["value_per_hour"] * it["improvement"]
@@ -107,6 +114,10 @@ def series_benefits(m, weights, skip=None):
         if it is skip:
             continue
         w = weights[it["status"]]
+        if "yearly" in it:  # lands whole in its month, every year of the period
+            for k in range(it["first_month"], n + 1, 12):
+                s[k - 1] += it["yearly"] * it.get("margin", 1) * w
+            continue
         full = benefit_monthly(it)
         start, ramp = it.get("from_month", 1), max(1, it.get("ramp_months", 1))
         for k in range(start, n + 1):
@@ -122,7 +133,9 @@ def summarise(m, inv, ben):
     cum, payback = 0.0, None
     for k in range(n):
         cum += ben[k] - inv[k]
-        if payback is None and cum >= 0 and any(ben[: k + 1]):
+        if cum < -1e-6:
+            payback = None  # back below zero: a yearly event or a later cost can undo an early crossing
+        elif payback is None and any(ben[: k + 1]):
             payback = k + 1
     ti, tb = sum(inv), sum(ben)
     npv = sum((ben[k] - inv[k]) / ((1 + mr) ** (k + 1)) for k in range(n))
@@ -158,12 +171,12 @@ def run(m):
     out = {"currency": m["currency"], "months": m["months"], "tco": tco(m), "scenarios": {},
            "weights": scen,
            "formulas": {"roi_pct": "(total benefit - total investment) / total investment x 100 over the period",
-                        "payback_month": "first month in which cumulative benefit minus cumulative investment is zero or more",
+                        "payback_month": "first month from which cumulative benefit minus cumulative investment is zero or more and stays there to the end of the period",
                         "npv": "monthly net discounted at the annual rate converted to monthly",
                         "extra_monthly_benefit_to_break_even": "benefit a month, every month of the period, to add for net 0 (0 when the scenario already breaks even)",
                         "break_even_benefit_factor": "share of the scenario's benefits needed to cover the investment over the period (below 1 means room to spare)",
                         "time_benefit": "people x hours per person per month x value per hour x improvement, ramped linearly over ramp_months"},
-           "items": {"investment": [{"name": it["name"], "source": it["source"]} for it in m.get("investment", [])],
+           "items": {"investment": [{"name": it["name"], "status": it.get("status"), "source": it["source"]} for it in m.get("investment", [])],
                      "current_costs": [{"name": it["name"], "monthly": it["monthly"], "status": it["status"], "source": it["source"],
                                         "replaced_from_month": it.get("replaced_from_month")} for it in m.get("current_costs", [])],
                      "benefits": [{"name": it["name"], "monthly_at_full": r2(benefit_monthly(it)), "status": it["status"], "source": it["source"]} for it in m.get("benefits", [])]}}
@@ -181,6 +194,13 @@ def run(m):
     statuses = [it["status"] for sec in ("current_costs", "benefits") for it in m.get(sec, []) if not (sec == "current_costs" and it.get("replaced_from_month") is None)]
     if statuses and all(s == "estimated" for s in statuses):
         out["warning"] = "every benefit is an estimate: the conservative case counts none of them; say so wherever the ROI is quoted"
+    siz = [it["name"] for it in m.get("investment", []) if it.get("status") == "estimated"]
+    if siz:
+        out["investment_note"] = f"our own costs still estimated ({', '.join(siz)}): they count in full in every case; run the model again with the quoted or signed amounts"
+    if m.get("first_term_months"):
+        k = m["first_term_months"]
+        out["at_first_term_end"] = {"month": k, "net": {name: r2(sum(series_benefits(m, w)[:k]) - sum(inv[:k])) for name, w in scen.items()},
+                                    "reading": "position when the first contract ends; a payback month after it is a renewal the buyer has not decided"}
     rev = [it["name"] for it in m.get("benefits", []) if it.get("kind") == "revenue" and "margin" not in it]
     if rev:
         out["revenue_warning"] = f"revenue counted without the buyer's gross margin ({', '.join(rev)}): payback and ROI are on revenue, not profit; label them so and ask for the margin"

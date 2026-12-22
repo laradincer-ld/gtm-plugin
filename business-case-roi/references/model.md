@@ -18,9 +18,10 @@ One JSON file. Amounts are per month unless the field says one-off; months count
 | `currency` | One currency per model file; an option billed in two currencies is two files (see 7) |
 | `months` | Period, usually the contract term (36 for three years) |
 | `annual_discount_rate` | For NPV; 0 when the buyer gives none (say so) |
-| `investment[]` | `name`, `monthly` (+ `from_month`, `to_month`) or `one_off` (+ `month`), `source` |
+| `first_term_months` | Optional: the length of the first contract when it is shorter than the period; the output then gives the position at its end |
+| `investment[]` | `name`, `monthly` (+ `from_month`, `to_month`) or `one_off` (+ `month`), `source`, `status` (`agreed` when signed, `quoted`, `estimated` when it is our sizing) |
 | `current_costs[]` | `name`, `monthly`, `replaced_from_month` (null if it continues), `status`, `source` |
-| `benefits[]` | `name`, either `monthly` or `people` × `hours_per_person_month` × `value_per_hour` × `improvement`; `from_month`, `ramp_months`, `status`, `source`; optional `kind` (`revenue`) and `margin` (the buyer's gross margin, 0-1, with its source in `source`) |
+| `benefits[]` | `name`, either `monthly` or `people` × `hours_per_person_month` × `value_per_hour` × `improvement`; `from_month`, `ramp_months`, `status`, `source`; for something that happens once a year (a campaign night, a licence audit) `yearly` with `first_month`, the model month it first falls in, instead of a monthly average; optional `kind` (`revenue`) and `margin` (the buyer's gross margin, 0-1, with its source in `source`) |
 | `scenarios` | Optional weights by status; the defaults are below |
 
 `python3 scripts/roi_model.py --example` prints a filled example.
@@ -63,6 +64,8 @@ Status quo: every current cost for the period. Proposal: the investment plus cur
 - `extra_monthly_benefit_to_break_even` 31,667: the scenario needs that much more benefit every month of the period to reach net 0; quote this, never a hand-worked figure.
 - `sensitivity_expected`: the row with the largest change in payback is the input to verify first.
 - `warning`: every benefit is an estimate; the conservative case counts none.
+- `at_first_term_end`: where the case stands when the first contract ends. If payback comes later, say so to the user; it goes in the summary only as the plain month.
+- `investment_note`: our own sizing counts in full in every case; run again with the signed amounts.
 
 ## 7. Comparing options
 

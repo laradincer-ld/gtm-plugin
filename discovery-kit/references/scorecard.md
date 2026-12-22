@@ -22,11 +22,16 @@ A score cannot rest on silence ("they didn't object to the budget") or on what o
 
 ## Figures for a business case
 
-Collect, each with who said it and whether it was measured or the buyer's estimate:
+Collect, each with who said it, today's value and one of three statuses, the same ones business-case-roi uses: **verified** (we saw the invoice, report or data), **customer-stated** (they know it and said it), **estimated** (they guessed: "roughly", "I'd say"; or we did):
 - People affected (by role) and how often the problem happens
 - Time spent today (hours per week or per task)
 - Current costs: licences, hardware, maintenance, partner fees, internal staff time
 - Cost of incidents or delays (downtime, lost orders, penalties)
-- The number the buyer would watch if this worked, and its value today
+- **Always, money or not:** the number the buyer would watch if this worked, and its value today ("sales visible the next afternoon"). It becomes the baseline of the plan after signature.
 
-These go to business-case-roi as inputs; an estimate stays labelled as the buyer's estimate.
+These go to business-case-roi as inputs, with their status.
+
+## Two lists that travel
+
+- **Open questions,** numbered Q1…: question · who can answer · asked on · answered. The next skills keep the numbers, close what is answered and add at the end.
+- **Promises to correct:** what our side said beyond authority or proof ("we guarantee no outage"), who said it, to whom, corrected or not. It stays on the list until the user says it was corrected.

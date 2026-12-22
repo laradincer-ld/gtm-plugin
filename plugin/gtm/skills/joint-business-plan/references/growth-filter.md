@@ -20,7 +20,7 @@ Every candidate initiative goes through these questions before it enters the pla
 - **Internal only:** 1 or 2 fails. It stays on the internal page with the question that would change it. It does not go to the customer as an idea, a hint or an agenda item.
 - **Not for this customer:** 6 fails, or they have already said no. Say so and stop bringing it up.
 
-A question that nobody can answer yet is "unknown", not a pass. Two or more unknowns: not in the plan yet.
+A question that nobody can answer yet is "unknown", not a pass. Two or more unknowns: not in the plan yet, unless the customer asked for it or a goal cannot be reached without it; then it goes in, and each unknown is a named decision for the session or a check on our side before it.
 
 ## 3. Honest cases
 

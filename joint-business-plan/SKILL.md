@@ -7,7 +7,7 @@ description: Builds and keeps the plan an existing customer owns together with u
 
 Most joint plans are joint in the title only. The goals are ours ("increase consumption", "renew for three years") with the customer's logo on top; the initiatives list what we want to sell; one side has owners and the other has "the customer team"; nobody wrote down where things stand today; and the plan is e-mailed as finished, so the customer never decides anything in it. This skill starts from what the customer has said it wants, lets a growth idea in only when it serves one of those goals, gives every initiative an owner on both sides, and treats the plan as a draft until the customer has agreed each line.
 
-**Authority level: 1-2 (prepare and recommend).** It writes the plan, the internal page, the agenda and message drafts. It never sends anything, books a meeting or commits price, discount, credits, contract terms or a colleague's time. What our side brings stays "proposed" until the user confirms it.
+**Authority level: 1-2 (prepare and recommend).** It writes the plan and the drafts around it. It never sends anything, books a meeting or commits price, discount, credits, contract terms or a colleague's time. What our side brings stays "proposed" until the user confirms it.
 
 **Script:** `scripts/plan_check.py` (standard library). `check` finds goals without a baseline or an owner, dates on holidays or in a blackout, broken dependencies, overload per owner and quarter, and items that run past the contract end; `progress` gives each goal's share of the way against the share of time gone, and what is overdue. `--example` prints the input. Every date, count and percentage comes from it.
 
@@ -58,7 +58,7 @@ A deal that is not signed yet gets a first-year plan marked "conditional on sign
 ### Step 1 — Gather
 
 Take what exists, each with source and date, and say in one round what is missing:
-- **Their goals:** the strategy map (customer-strategy-decoder, P1…), the success plan and value ledger (value-ledger, G1…, V-01…), the business case behind the purchase (business-case-roi) and the discovery notes (discovery-kit), the last review's decisions (D1…). Keep those numbers; a goal that continues keeps its G number.
+- **Their goals:** the strategy map (customer-strategy-decoder, P1…), the success plan and value ledger (value-ledger, G1…, V-01…), the business case behind the purchase (business-case-roi) and the discovery notes (discovery-kit), the last review's decisions (D1…). Carry over the open questions (Q1…) and promises to correct from discovery; one still uncorrected goes to the top of the reply. Keep those numbers; a goal that continues keeps its G number.
 - **What is still open** from the last plan or review, ours and theirs.
 - **Contract:** what they bought, end date, commitment. A plan that runs past the end date says so.
 - **People by role:** sponsor, day-to-day owner, budget owner, who is new, who left.
@@ -77,31 +77,31 @@ Two to four, each one a result the customer has named, in its words with the sou
 
 ### Step 3 — Initiatives
 
-Candidates come from, in this order: what is late from the last period, what the business case promised, the strategy map, usage patterns in the data, the customer's requests, then growth ideas (from an expansion review if the user has one, or their own list). **Every candidate passes the growth filter** in `references/growth-filter.md` and lands in one place: in the plan, for later (the customer sees it), internal only, or not for this customer. Something that lowers their spend can pass; something that serves only our quota cannot.
+Candidates come from, in this order: what is late from the last period, what the business case promised, the strategy map, usage patterns in the data, the customer's requests, then growth ideas (from an expansion review if the user has one, or their own list). **Every candidate passes the growth filter** in `references/growth-filter.md` and lands in one place: in the plan, for later (the customer sees it), internal only, or not for this customer. What lowers their spend can pass; what serves only our quota cannot.
 
-What is late goes first: nothing new starts on top of a late item that uses the same people, and an item the customer has been blocking needs their owner named first.
+What is late goes first: nothing new starts on top of a late item that uses the same people.
 
-Each initiative in the plan has: the goal it serves, what changes for the customer when it is done, an owner by role on both sides, start and end, a first milestone within about 45 days, what it depends on, and its status (proposed or agreed). Three to five is normal; more than seven is a wish list. Work that needs a quote or an approval says "scope and price to be agreed separately", with no amount.
+Each initiative in the plan has: the goal it serves, what changes for the customer when it is done, an owner by role on both sides, start and end, a first milestone within about 45 days, what it depends on, and its status (proposed or agreed). Three to five; more than seven is a wish list. Work that needs a quote says "scope and price to be agreed separately", with no amount.
 
 ### Step 4 — Rhythm and what each side brings
 
-A short working check (monthly or every two weeks), the quarterly review (the QBR), an executive review once or twice a year, following the context's model: who attends by role, what each decides, who calls whom when something is stuck. What each side brings is specific ("application owners for two applications by 29 January", not "support").
+Working check, quarterly review (the QBR) and executive review, as often as the context's model gives: who attends, what each decides. What each side brings is specific ("application owners for two applications by 29 January", not "support").
 
 ### Step 5 — Check with the script, then write
 
-Write the plan as JSON (`later` for what waits, `dropped` for what is out), run `check`, fix every problem, and decide on each warning (`notice` gives the last working day for contract notice: internal page only). Keep the JSON as a file next to the internal page (`plan-verisi.json` / `plan-data.json`): the next version and the quarterly check start from it. Then the outputs, by `references/plan-structure.md`:
+Write the plan as JSON (`later` for what waits, `dropped` for what left a version the customer saw, `internal` for what never reached them), run `check`, fix every problem, and decide on each warning (`notice` gives the last working day for contract notice: internal page only). Keep the JSON as a file next to the internal page (`plan-verisi.json` / `plan-data.json`): the next version and the quarterly check start from it. Then the outputs, by `references/plan-structure.md`:
 1. **The plan, customer version**, marked draft until agreed.
 2. **The internal page:** the filter's results and reasons, the commercial reading, who has to be convinced, what our side must confirm before the session, what not to say.
 3. **The session:** a 60-90 minute agenda with the decisions the customer makes, and an invitation draft. A plan is agreed in a conversation, not by e-mail.
 
 ## Job B — Agree
 
-From the session notes, go through every goal and initiative and record what the customer said: agreed, changed, refused, or not discussed. Silence, "looks good overall" or our own summary is not agreement to a line. An agreed line carries who agreed (role) and when; when part of it is open (the target is agreed, the starting point is not measured yet), the line says which part.
+From the session notes, go through every goal and initiative and record what the customer said: agreed, changed, refused, or not discussed. Silence, "looks good overall" or our own summary is not agreement to a line. An agreed line carries who agreed (role) and when; when part of it is open (the target is agreed, the starting point is not measured yet), the line says which part (`still_open` in the JSON).
 - **Refused** leaves the plan, with a neutral line in the change log, and nobody brings it back under another name. A reason not everyone who reads the plan may know (a portfolio review, a person's plans) stays on the internal page.
-- **Not discussed** stays proposed, with who settles it and when.
+- **Not discussed** stays proposed, with who settles it and when. A detail of an agreed line that nobody objected to stays as drafted; it is not a new open item.
 - **A goal the person cannot sign up for** ("that sits with someone else") moves to later, together with the initiatives that serve only it. The next step is an introduction to its owner through the person who said so, not a direct approach.
 - **An owner who was not in the room** has not agreed; someone else's "I'll ask them" is an open item.
-- **What was agreed stands.** If the new numbers do not add up (one review a month is eight decisions by December, not twelve), tell the user with a way to close the gap, such as a second review a month; the plan and the follow-up do not reopen a target the day after it was agreed.
+- **What was agreed stands.** If the new numbers do not add up (one review a month is eight decisions by December, not twelve), tell the user, with a way to close the gap; the plan and the follow-up do not reopen a target the day after it was agreed.
 
 A promise made by our side in the room that goes beyond authority is listed for the user on the internal page, not written into the plan or the follow-up.
 
@@ -110,13 +110,13 @@ The update keeps the form and length of the version the customer saw: lines chan
 ## Job C — Check
 
 Update the current values and statuses from the data or the user's notes (`actual_end` for what finished, `blocked_by` for what cannot move), run `progress` and `check`, and write one page the customer can see:
-- **Goals:** each with its reading (on pace, behind, met, cannot be measured) and source, measured the way its baseline was. A baseline that is an average of three is compared with an average of three. When two sources disagree, use the one that counts like the baseline, name the other, and propose a joint count; the user's nicer number does not win. A target tied to a number that has grown (74 of 74 stores, now 77) is kept, and the new base goes to the customer as a decision.
+- **Goals:** each with its reading (on pace, behind, met, cannot be measured) and source, measured the way its baseline was. An average of three is compared with an average of three. When two sources disagree, use the one that counts like the baseline, name the other and propose a joint count. A target tied to a number that has grown (74 of 74 stores, now 77) is kept, and the new base goes to the customer as a decision.
 - **Initiatives:** done, late or blocked, and on whose side, ours included, in plain words. A goal that is not met and has no open initiative left is a question for the customer.
 - **Stop, move, change:** a quarter that only adds is not a plan. A goal the customer no longer has is dropped with them, not kept for our sake.
 - **Before the review:** what cannot wait for it (a new date for a postponed session, an owner for a blocked item, a review on a holiday, a decision needed before something starts), each with who and by when. A delay on our side is first made up inside the agreed date; a later date is proposed only when that cannot be done.
 - **Decisions at the review.** A new request from the customer goes through the growth filter; if it passes, it is a decision with the questions that would give it a measure, a baseline and an owner, not yet a line in the plan.
 
-Changes stay proposals until the customer agrees, then the version goes up. What the filter refused, and anything commercial, goes in the reply in one or two lines; a separate internal page only if there is more than that. The result feeds the quarterly review (qbr-ebr-builder).
+Changes stay proposals until the customer agrees, then the version goes up. What the filter refused, and anything commercial, goes in the reply in one or two lines. The result feeds the quarterly review (qbr-ebr-builder).
 
 ## Check, then deliver
 
@@ -125,7 +125,7 @@ Changes stay proposals until the customer agrees, then the version goes up. What
 - "Agreed" appears only with who and when.
 - The customer version holds nothing internal: no filter results, notice deadline, renewal or pricing strategy, health score, margin, competitor, our revenue, or words such as upsell or whitespace. Shareable as it is.
 - No price, discount, credit, term or named colleague's time is promised; what the customer asked for beyond authority goes to the approver on the internal page.
-- The plan, the agenda, the message and the internal page give the same dates, owners and numbers, and no customer file holds a note for us.
+- All files and the reply give the same dates, owners, numbers and readiness (nothing is "ready to send" while the internal page lists a check before sending), and no customer file holds a note for us.
 - People appear by role, with nothing personal.
 
 In the reply, for a draft: the goals in one line each, what was kept out and why in one or two sentences, what our side must confirm before the session, what was missing. For an agreed version: what is agreed, what is open and with whom, and any promise made in the room that needs an approver. For a check: the reading of each goal, what is late on our side, every change the page proposes to an agreed line, the decisions to ask for.

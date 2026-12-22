@@ -40,9 +40,16 @@ EXAMPLE = {
 }
 
 BASELINE_STATUS = ("verified", "customer-stated", "estimated")
-GOAL_STATUS = ("proposed", "agreed", "met", "later", "dropped")
-OUT = ("later", "dropped")  # not in this period's plan: "later" is shown to the customer, "dropped" is only in the change log
-INIT_STATUS = ("proposed", "agreed", "in progress", "done", "later", "dropped")
+GOAL_STATUS = ("proposed", "agreed", "met", "later", "dropped", "internal")
+# not in this period's plan: "later" is shown to the customer; "dropped" was in a version the customer saw and is in the
+# change log; "internal" never reached the customer and never appears in anything they read
+OUT = ("later", "dropped", "internal")
+INIT_STATUS = ("proposed", "agreed", "in progress", "done", "later", "dropped", "internal")
+
+
+def serves(i):
+    """Goal numbers an initiative serves: "goal": "G1" or "goals": ["G1", "G2"], the main one first."""
+    return i.get("goals") or ([i["goal"]] if i.get("goal") else [])
 TR_MOVING = {  # first to last day; the half day before each is listed apart
     2026: [("2026-03-20", "2026-03-22", "Ramazan Bayramı"), ("2026-05-27", "2026-05-30", "Kurban Bayramı")],
     2027: [("2027-03-09", "2027-03-11", "Ramazan Bayramı"), ("2027-05-16", "2027-05-19", "Kurban Bayramı")],
@@ -168,7 +175,7 @@ def check(p, max_init=7, max_owner=3):
         hn, _ = holidays(p.get("country", "TR"), (n.year,), p.get("holidays", []))
         notice = {"contract_end": p["contract_end"], "notice_days": p["notice_days"], "last_day_for_notice": str(n), "last_working_day_for_notice": str(last_workday(n, hn))}
 
-    def workday(tag, s, freeze=True):
+    def workday(tag, s, freeze=True, ident=None):
         d = day(s)
         why = not_working(d, hol)
         if why:
@@ -176,6 +183,8 @@ def check(p, max_init=7, max_owner=3):
         elif s in TR_HALF and p.get("country", "TR") == "TR":
             warnings.append(f"{tag} {s} is a half day ({TR_HALF[s]})")
         for bl in p.get("blackouts", []) if freeze else []:
+            if bl.get("applies_to") and ident not in bl["applies_to"]:  # a freeze of one team: list its initiatives
+                continue
             if day(bl["start"]) <= d <= day(bl["end"]):
                 warnings.append(f"{tag} {s} falls in a blackout: {bl.get('reason', '')}")
 
@@ -194,7 +203,7 @@ def check(p, max_init=7, max_owner=3):
         t = f"{g['id']} {g.get('name', '')}".strip()
         if g.get("status") not in GOAL_STATUS:
             problems.append(f"{t}: status must be one of {GOAL_STATUS}")
-        if g.get("status") in OUT:
+        if g.get("status") in OUT or g.get("no_joint_work"):
             continue
         for k, n in (("metric", "measure"), ("owner_customer", "owner on the customer's side")):
             if not g.get(k):
@@ -220,9 +229,9 @@ def check(p, max_init=7, max_owner=3):
     if len(live) > max_init:
         problems.append(f"{len(live)} live initiatives; more than {max_init} is a wish list, choose or move some to later")
     for g in live_g:
-        if not g.get("no_joint_work") and not any(i.get("goal") == g["id"] for i in inits.values() if i.get("status") not in OUT):
+        if not g.get("no_joint_work") and not any(g["id"] in serves(i) for i in inits.values() if i.get("status") not in OUT):
             problems.append(f"{g['id']}: no initiative serves this goal; add one, or mark it no_joint_work")
-        elif not g.get("no_joint_work") and not any(i.get("goal") == g["id"] for i in live):
+        elif not g.get("no_joint_work") and not any(g["id"] in serves(i) for i in live):
             warnings.append(f"{g['id']}: every initiative for this goal is done and the goal is not met; ask what closes the rest of the gap")
     load, by_q = {}, {q: {"starts": [], "ends": [], "meetings": []} for q in quarters(a, b)}
     for i in inits.values():
@@ -231,10 +240,10 @@ def check(p, max_init=7, max_owner=3):
             problems.append(f"{t}: status must be one of {INIT_STATUS}")
         if i.get("status") in OUT + ("done",):
             continue
-        if i.get("goal") not in goals:
+        if not serves(i) or any(k not in goals for k in serves(i)):
             problems.append(f"{t}: serves no goal in the plan")
-        elif goals[i["goal"]].get("status") in OUT + ("met",):
-            problems.append(f"{t}: its goal {i['goal']} is {goals[i['goal']]['status']}")
+        elif all(goals[k].get("status") in OUT + ("met",) for k in serves(i)):
+            problems.append(f"{t}: its goal {serves(i)[0]} is {goals[serves(i)[0]]['status']}")
         for k, n in (("owner_customer", "owner on the customer's side"), ("owner_us", "owner on our side")):
             if not i.get(k):
                 problems.append(f"{t}: no {n}")
@@ -249,11 +258,19 @@ def check(p, max_init=7, max_owner=3):
             continue
         if s < a and i.get("status") != "in progress" or e > b:
             problems.append(f"{t}: {i['start']} to {i['end']} is outside the plan's period")
-        live_work = i.get("in_production", True)  # false for desk work a freeze does not stop
-        workday(f"{t}: start", i["start"], live_work)
-        workday(f"{t}: end", i["end"], live_work)
+        # in_production false: desk work a freeze does not stop; production_from: desk work until that date
+        def hits(x):
+            return i.get("in_production", True) and not (i.get("production_from") and day(x) < day(i["production_from"]))
+        workday(f"{t}: start", i["start"], hits(i["start"]), i["id"])
+        workday(f"{t}: end", i["end"], hits(i["end"]), i["id"])
+        if i.get("production_from"):
+            workday(f"{t}: first production change", i["production_from"], True, i["id"])
+        for m in i.get("milestones", []):
+            workday(f"{t}: {m['name']}", m["date"], hits(m["date"]), i["id"])
+            if not s <= day(m["date"]) <= e:
+                problems.append(f"{t}: milestone \"{m['name']}\" {m['date']} is outside its own dates")
         if i.get("first_milestone"):
-            workday(f"{t}: first milestone", i["first_milestone"], live_work)
+            workday(f"{t}: first milestone", i["first_milestone"], hits(i["first_milestone"]), i["id"])
             if not s <= day(i["first_milestone"]) <= e:
                 problems.append(f"{t}: the first milestone is outside its own dates")
             elif (day(i["first_milestone"]) - s).days > 45:
@@ -262,7 +279,7 @@ def check(p, max_init=7, max_owner=3):
             warnings.append(f"{t}: no first milestone")
         if end_c and e > end_c:
             warnings.append(f"{t}: runs past the contract end ({p['contract_end']}); the plan says it depends on the term continuing")
-        gd = goals.get(i.get("goal"), {}).get("target_date")
+        gd = goals.get((serves(i) or [None])[0], {}).get("target_date")
         if gd and e <= day(gd) and (day(gd) - e).days < 14:
             warnings.append(f"{t}: ends {(day(gd) - e).days} days before its goal's date ({gd}); there is no time to see the effect")
         for k in i.get("depends_on", []):
@@ -273,7 +290,7 @@ def check(p, max_init=7, max_owner=3):
             elif inits[k].get("status") != "done" and inits[k].get("end") and day(inits[k]["end"]) > s:
                 problems.append(f"{t}: starts {i['start']} but depends on {k}, which ends {inits[k]['end']}")
         for q in quarters(max(s, a), min(e, b)):
-            for side in ("owner_customer", "owner_us"):
+            for side in ("owner_customer", "owner_us", "team_customer", "team_us"):  # a team shared by several owners
                 if i.get(side):
                     load.setdefault((side, i[side]), {}).setdefault(q, []).append(i["id"])
         if quarter(s) in by_q:
@@ -289,11 +306,12 @@ def check(p, max_init=7, max_owner=3):
     for (side, who), qs in load.items():
         for q, ids in qs.items():
             if len(ids) > max_owner:
-                problems.append(f"{who} ({'customer' if side == 'owner_customer' else 'us'}) carries {len(ids)} initiatives in {q}: {', '.join(ids)}")
+                problems.append(f"{who} ({'customer' if side.endswith('customer') else 'us'}) carries {len(ids)} initiatives in {q}: {', '.join(ids)}")
     return {"problems": problems, "warnings": warnings, "notice": notice, "by_quarter": by_q,
-            "load": [{"side": "customer" if s == "owner_customer" else "us", "owner": o, "initiatives_by_quarter": q} for (s, o), q in load.items()],
-            "counts": {"goals_live": len(live_g), "goals_agreed": sum(g.get("status") == "agreed" for g in live_g),
-                       "initiatives_live": len(live), "initiatives_agreed": sum(i.get("status") in ("agreed", "in progress") for i in live)}}
+            "load": [{"side": "customer" if s.endswith("customer") else "us", "owner": o, "initiatives_by_quarter": q} for (s, o), q in load.items()],
+            "counts": {"goals_live": len(live_g), "goals_agreed": sum(g.get("status") == "agreed" and not g.get("still_open") for g in live_g),
+                       "initiatives_live": len(live), "initiatives_agreed": sum(i.get("status") in ("agreed", "in progress") and not i.get("still_open") for i in live),
+                       "agreed_in_part": [f"{x['id']}: {x['still_open']}" for x in live_g + live if x.get("still_open")]}}
 
 
 def progress(p, as_of, tolerance=10.0):
