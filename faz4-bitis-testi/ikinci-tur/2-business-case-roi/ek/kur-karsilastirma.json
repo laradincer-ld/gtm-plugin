@@ -1,0 +1,25 @@
+{
+ "months": 36,
+ "options": [
+  {
+   "name": "Bugünkü düzen",
+   "parts": [
+    "kur-bugunku-duzen.json"
+   ]
+  },
+  {
+   "name": "Google Cloud",
+   "parts": [
+    "kur-google-cloud-usd.json",
+    "kur-google-cloud-tl.json"
+   ]
+  },
+  {
+   "name": "Google Cloud, danışman kalırsa",
+   "parts": [
+    "kur-google-cloud-usd.json",
+    "kur-google-cloud-tl-danisman-kalirsa.json"
+   ]
+  }
+ ]
+}

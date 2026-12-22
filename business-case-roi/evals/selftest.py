@@ -66,4 +66,20 @@ o = rm.run(mm)
 assert "revenue_warning" not in o and o["scenarios"]["conservative"]["total_benefit"] == 2400, o["scenarios"]["conservative"]
 mm["benefits"][0]["margin"] = 40
 assert rm.validate(mm), "margin above 1 must be refused"
+# 8. an event once a year: month 9, 21 and 33 of 36; position at the end of a 12-month first term
+y = {"currency": "TRY", "months": 36, "first_term_months": 12,
+     "investment": [{"name": "cloud", "monthly": 100, "status": "estimated", "source": "sizing"}],
+     "benefits": [{"name": "outage avoided", "yearly": 1200, "first_month": 9, "status": "estimated", "source": "x"}]}
+assert not rm.validate(y), rm.validate(y)
+o = rm.run(y)
+assert o["scenarios"]["optimistic"]["total_benefit"] == 3600 and o["scenarios"]["expected"]["total_benefit"] == 1800, o["scenarios"]
+assert o["at_first_term_end"]["net"] == {"conservative": -1200, "expected": -600, "optimistic": 0}, o["at_first_term_end"]
+assert "investment_note" in o
+del y["benefits"][0]["first_month"]
+assert rm.validate(y), "a yearly benefit without its month must be refused"
+# 9. payback must hold: month 1 brings 500, the monthly cost of 100 eats it by month 6, the next event comes in month 13
+z = {"currency": "TRY", "months": 18, "investment": [{"name": "c", "monthly": 100, "source": "s"}],
+     "benefits": [{"name": "e", "yearly": 1000, "first_month": 1, "status": "verified", "source": "s"}]}
+c = rm.run(z)["scenarios"]["conservative"]
+assert c["net"] == 200 and c["payback_month"] == 13, c  # positive from month 1 to 10, negative in 11 and 12
 print("roi_model self-test OK")

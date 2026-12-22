@@ -1,0 +1,173 @@
+{
+ "customer": "Meltem Kozmetik",
+ "version": "0.1",
+ "country": "TR",
+ "period": {
+  "start": "2027-03-01",
+  "end": "2028-02-29"
+ },
+ "contract_end": "2028-02-29",
+ "holidays": [],
+ "blackouts": [
+  {
+   "start": "2027-07-01",
+   "end": "2027-07-14",
+   "reason": "BT ekibi yıllık izinde (BT Müdürü)"
+  },
+  {
+   "start": "2027-09-01",
+   "end": "2027-11-30",
+   "reason": "siteye dokunulmuyor (BT Müdürü)"
+  }
+ ],
+ "goals": [
+  {
+   "id": "G1",
+   "name": "Kasım'da bir dakika bile kapanmamak",
+   "metric": "Kasım'da sitenin kapalı kaldığı süre (dakika)",
+   "baseline": 180,
+   "baseline_date": "2026-11-11",
+   "baseline_status": "verified",
+   "baseline_source": "barındırma firmasının olay raporu (BT Müdürü paylaştı, 26.01.2027)",
+   "target": 0,
+   "target_date": "2027-11-30",
+   "target_source": "E-ticaret Müdürü, imza günü, 24.02.2027",
+   "owner_customer": "E-ticaret Müdürü",
+   "status": "proposed"
+  },
+  {
+   "id": "G2",
+   "name": "Temmuz'da barındırma faturası kesilmemesi",
+   "metric": "aylık barındırma faturası (TL)",
+   "baseline": 210000,
+   "baseline_date": "2026-12-31",
+   "baseline_status": "verified",
+   "baseline_source": "barındırma faturası, Aralık 2026 (Mali İşler Direktörü paylaştı, 26.01.2027)",
+   "target": 0,
+   "target_date": "2027-07-31",
+   "target_source": "Mali İşler Direktörü, imza ve açılış notları, 01.03.2027",
+   "owner_customer": "Mali İşler Direktörü",
+   "status": "proposed"
+  },
+  {
+   "id": "G3",
+   "name": "Satışı aynı gün görmek",
+   "metric": "satışın raporda görünmesine kadar geçen gün",
+   "baseline": 1,
+   "baseline_date": "2027-01-12",
+   "baseline_status": "customer-stated",
+   "baseline_source": "E-ticaret Müdürü, 12.01.2027 görüşmesi: \"ertesi gün öğleden sonra\"",
+   "target": 0,
+   "target_date": null,
+   "target_source": "E-ticaret Müdürü, imza günü, 24.02.2027; tarih vermedi",
+   "owner_customer": "E-ticaret Müdürü",
+   "status": "proposed"
+  }
+ ],
+ "initiatives": [
+  {
+   "id": "I1",
+   "goal": "G2",
+   "name": "Siteyi ve veri tabanını Google Cloud'a taşımak, barındırmayı kapatmak",
+   "owner_customer": "BT Müdürü",
+   "owner_us": "TAM",
+   "start": "2027-03-17",
+   "end": "2027-06-30",
+   "first_milestone": "2027-04-02",
+   "depends_on": [],
+   "status": "proposed",
+   "note": "canlı geçiş 2027-06-17: 17 Mart'tan üç ay (çözüm mimarı tahmini)"
+  },
+  {
+   "id": "I2",
+   "goal": "G1",
+   "name": "Yük testi ve kampanya hazırlığı",
+   "owner_customer": "BT Müdürü",
+   "owner_us": "TAM",
+   "start": "2027-07-19",
+   "end": "2027-08-27",
+   "first_milestone": "2027-08-06",
+   "depends_on": [
+    "I1"
+   ],
+   "status": "proposed"
+  },
+  {
+   "id": "I3",
+   "goal": "G3",
+   "name": "BigQuery'de günlük satış raporu",
+   "owner_customer": "E-ticaret Müdürü",
+   "owner_us": "TAM",
+   "start": "2027-07-19",
+   "end": "2027-08-20",
+   "first_milestone": "2027-07-30",
+   "depends_on": [
+    "I1"
+   ],
+   "status": "proposed",
+   "note": "sözleşme kapsamında görünmüyor; kapsam ve fiyat ayrıca kararlaştırılır"
+  },
+  {
+   "id": "X1",
+   "name": "Vertex AI ile ürün önerisi",
+   "status": "dropped",
+   "note": "yalnız iç sayfada: müşteri istemedi, Google kampanyası"
+  },
+  {
+   "id": "X2",
+   "name": "3 yıllık taahhüt",
+   "status": "dropped",
+   "note": "yalnız iç sayfada: müşterinin hedefi değil"
+  },
+  {
+   "id": "X3",
+   "name": "Looker lisansı",
+   "status": "dropped",
+   "note": "yalnız iç sayfada: müşteri istemedi, onaylı teklifte yok"
+  }
+ ],
+ "meetings": [
+  {
+   "name": "Plan seansı",
+   "date": "2027-03-16"
+  },
+  {
+   "name": "1. değerlendirme",
+   "date": "2027-09-07"
+  },
+  {
+   "name": "2. değerlendirme",
+   "date": "2027-12-07"
+  }
+ ],
+ "deadlines": [
+  {
+   "name": "Sürüm 0.2 (biz)",
+   "date": "2027-03-18"
+  },
+  {
+   "name": "Taşıma planı ve geri dönüş adımları (biz)",
+   "date": "2027-04-02"
+  },
+  {
+   "name": "Rapor alanları (E-ticaret Müdürü)",
+   "date": "2027-04-02"
+  },
+  {
+   "name": "Rapor kapsam notu (biz)",
+   "date": "2027-04-16"
+  },
+  {
+   "name": "Taşıma ara kontrolü",
+   "date": "2027-05-14"
+  },
+  {
+   "name": "Kasım 2026 trafik ve sipariş verisi (BT Müdürü)",
+   "date": "2027-06-30"
+  },
+  {
+   "name": "Yük testi senaryosu (biz)",
+   "date": "2027-07-30"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "currency": "TRY",
+ "months": 36,
+ "annual_discount_rate": 0.0,
+ "investment": [
+  {
+   "name": "Google Cloud tüketimi",
+   "monthly": 163200,
+   "from_month": 1,
+   "source": "ön boyutlama, 3.400 USD/ay, çözüm mimarı, 22.01.2027, bütçe kuru 48 TL/USD (Mali İşler Direktörü, 26.01.2027)"
+  },
+  {
+   "name": "Yönetilen GKE hizmeti",
+   "monthly": 43200,
+   "from_month": 1,
+   "source": "ön boyutlama, 900 USD/ay, 26.01.2027, bütçe kuru 48 TL/USD (Mali İşler Direktörü, 26.01.2027)"
+  },
+  {
+   "name": "Taşıma projesi",
+   "one_off": 672000,
+   "month": 1,
+   "source": "çözüm mimarı tahmini, 14.000 USD tek seferlik, 26.01.2027, bütçe kuru 48 TL/USD (Mali İşler Direktörü, 26.01.2027)"
+  }
+ ],
+ "current_costs": [
+  {
+   "name": "Barındırma",
+   "monthly": 210000,
+   "replaced_from_month": 5,
+   "status": "verified",
+   "source": "barındırma faturası, Aralık 2026 (Mali İşler Direktörü paylaştı, 26.01.2027). Temmuz 2027'den itibaren durur: sözleşme 30.06.2027'de bitiyor (BT Müdürü, 12.01.2027)"
+  },
+  {
+   "name": "Veri tabanı danışmanı",
+   "monthly": 45000,
+   "replaced_from_month": 5,
+   "status": "verified",
+   "source": "BT Müdürü, 12.01.2027 ve 26.01.2027, belge yok. Temmuz 2027'den itibaren durması bizim varsayımımız, teyit edilecek"
+  }
+ ],
+ "benefits": [
+  {
+   "name": "Kampanya kesintisinin önlenmesi (beklenen değer)",
+   "monthly": 300000.0,
+   "margin": 0.38,
+   "kind": "revenue",
+   "from_month": 5,
+   "status": "estimated",
+   "source": "3 saat (barındırma firmasının olay raporu) x 1,2 milyon TL/saat ciro (E-ticaret Müdürü'nün sözü) x %38 brüt kâr marjı (Mali İşler Direktörü, 26.01.2027) / 12. Yılda bir kez olması ve tamamının önlenmesi bizim varsayımımız"
+  }
+ ]
+}

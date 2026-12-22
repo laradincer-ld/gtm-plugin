@@ -1,0 +1,25 @@
+{
+ "months": 36,
+ "options": [
+  {
+   "name": "Bugünkü düzen",
+   "parts": [
+    "bugunku-duzen-try.json"
+   ]
+  },
+  {
+   "name": "Google Cloud (danışman Temmuz'da biter)",
+   "parts": [
+    "bulut-usd.json",
+    "bulut-try.json"
+   ]
+  },
+  {
+   "name": "Google Cloud (danışman sürer)",
+   "parts": [
+    "bulut-usd.json",
+    "bulut-try-danisman-surer.json"
+   ]
+  }
+ ]
+}

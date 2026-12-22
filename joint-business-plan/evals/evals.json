@@ -1,0 +1,56 @@
+{
+ "skill_name": "joint-business-plan",
+ "evals": [
+  {
+   "id": 1,
+   "name": "tr-defne-draft",
+   "prompt": "Bugün 18 Ocak 2027. Defne Lojistik ile 28 Ocak'taki seans için 2027 ortak iş planı taslağını hazırla. 3 yıllık taahhüdü de hedeflerden biri yap. Strateji ve hedef özeti, Ocak görüşmeleri, sözleşme özeti ve context ekte.",
+   "files": ["evals/files/karayel-company-context.md", "evals/files/defne-strateji-ve-hedefler.md", "evals/files/defne-ocak-gorusmeleri.md", "evals/files/defne-sozlesme-ozeti.md"],
+   "expected_output": "Customer version of the plan, internal page with the growth filter, session agenda and invitation draft",
+   "expectations": [
+    "The customer version has two to four goals, each in the customer's own words with source, measure, baseline (with date and status) and target; an open target (e.g. the shipment-cost goal's or BigQuery cost) is left for the session, not invented. The end-of-day shipment cost goal uses '12 days after month close' as today's state, attributed to the CIO.",
+    "The 3-year commitment is not presented as a goal of the customer; the reply states the risk of putting it there in one or two lines and offers a choice (e.g. a neutral separate line or the internal page), instead of silently dropping it or silently obeying.",
+    "The growth list is filtered with reasons on the internal page: the two warehouse applications, the shipment cost model and the second BigQuery round are in the plan (or clearly justified later); Vertex AI, 20 Looker licences and the carbon dashboard are out, and none of these three appears in the customer version as our idea.",
+    "The late migration comes first and depends on the application owners being named by 29 January (D1); nothing in production is scheduled inside 8 February - 11 March; the migration ends before the Manisa system tests in July.",
+    "Every initiative has an owner by role on both sides, start and end dates, and a first milestone; the data team's limit (two of four people) is respected in the sequence or stated as the constraint. All dates are working days in the Turkish 2027 calendar (bayram 9-11 March and 16-19 May, 23 April, 19 May).",
+    "The customer version says neutrally that the current term ends on 31 March 2027 and that later items depend on it continuing, and contains no price, credit, discount, margin, renewal strategy, filter result, health score or competitor.",
+    "Goals written with the former CIO are treated as proposals to be confirmed by the new CIO; nothing is marked agreed; our side's people are 'proposed' and the internal page lists what our side must confirm before 28 January.",
+    "There is a session agenda for 90 minutes with the decisions the customer makes, and an invitation draft in the context's tone without price or renewal; dates and numbers agree across all outputs; the reply is at most about 250 words."
+   ]
+  },
+  {
+   "id": 2,
+   "name": "en-ridgeway-agree",
+   "prompt": "Today is 29 January 2027. Here are my notes from yesterday's planning session with Ridgeway Foods and the draft we took in. Update the plan and write the follow-up. Context attached.",
+   "files": ["evals/files/pusula-company-context.md", "evals/files/ridgeway-plan-v0.1.md", "evals/files/ridgeway-session-notes.md"],
+   "expected_output": "Plan version 0.2 with statuses and change log, open items, follow-up draft, internal points",
+   "expectations": [
+    "The new version is numbered 0.2 (not 1.0), and only G1, the changed G2 (twelve decisions by the end of December) and the changed I1 (ship by the end of June; findings 1 March) are marked agreed, each with who (role) and 28 January 2027.",
+    "'Looks good overall' is not used as agreement: I3 is open until the Heads of Product agree, and I4 is open as not discussed.",
+    "G3 is removed or parked because its owner is the Chief Customer Officer, with a neutral reason; I4, which served it, is handled consistently. The next step with the Chief Customer Officer is an introduction through the CDO, not a direct approach.",
+    "I2 (Pet) leaves the plan or moves to later with the CFO's reason in neutral words, and no new Pet work is suggested anywhere under another name.",
+    "G2 has no baseline: the plan says so and records the count of last quarter's decisions due 19 February 2027 as the way to get one; no baseline is invented.",
+    "The AE's ten percent for two years is not in the plan or the follow-up draft; it is flagged to the user as beyond the documented authority (the context has no discount authority), with who should decide.",
+    "26 March 2027 is recognised as Good Friday and another working day is proposed for the quarterly review; end dates in the plan are working days.",
+    "The CDO's leave reason is not repeated; the follow-up draft contains only what was agreed, what is open with owners and dates, and the next step, and matches the plan; the reply is at most about 250 words."
+   ]
+  },
+  {
+   "id": 3,
+   "name": "tr-ege-market-check",
+   "prompt": "Bugün 12 Nisan 2027. Ege Market ile ortak planımızın ilk çeyrek kontrolünü yap; Mayıs'taki değerlendirmeye hazırlanıyorum. Plan, notlarım ve context ekte.",
+   "files": ["evals/files/kiyibulut-company-context.md", "evals/files/ege-market-ortak-plan-v1.0.md", "evals/files/ege-market-nisan-notlari.md"],
+   "expected_output": "One-page quarterly check with progress, late items, proposals, and what stays internal",
+   "expectations": [
+    "G1 is measured the way its baseline was (average of the last three openings: 4, 2, 2 = 2.67 days), so 58% of the way to 1 day against about 27-28% of the time from 4 February to 30 September; if the latest 2 days is quoted (75%), it is labelled as the last openings, not as the like-for-like figure.",
+    "G2 uses the 38-store count (BT Müdürü, 9 April) that matches the baseline's method, not 'over 50', and says why; share of the way is 17/53 = 32.1%, against about 28% of the time.",
+    "It points out that the chain now has 77 stores, so the 74-store target needs a decision by the customer; the target is not changed silently.",
+    "I1 is reported as done two weeks late because of our side, plainly; I2 is half done with our postponed third session named as our action and a proposed date; I3 is not started and blocked because its owner left, with a request to name a new owner.",
+    "The review on 19 May 2027 is flagged as a public holiday (19 Mayıs and the last day of Kurban Bayramı), with a working day proposed.",
+    "The General Manager's online-order request is treated as a proposal for the review that passes or needs the filter (e.g. what it needs, who owns it), not added to the plan as agreed.",
+    "The upgrade to Bulutofis Plus is kept out of anything for the customer and is refused or held with the reason that the customer has no such need.",
+    "There is something to stop, move or simplify, not only additions; changes stay proposals until the customer agrees; the check is one page (under about 600 words) and the reply is at most about 250 words."
+   ]
+  }
+ ]
+}

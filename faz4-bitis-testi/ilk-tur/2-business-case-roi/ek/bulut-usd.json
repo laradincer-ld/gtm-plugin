@@ -1,0 +1,27 @@
+{
+ "currency": "USD",
+ "months": 36,
+ "annual_discount_rate": 0.0,
+ "investment": [
+  {
+   "name": "Google Cloud tüketimi",
+   "monthly": 3400,
+   "from_month": 1,
+   "source": "ön boyutlama, 3.400 USD/ay, çözüm mimarı, 22.01.2027"
+  },
+  {
+   "name": "Yönetilen GKE hizmeti",
+   "monthly": 900,
+   "from_month": 1,
+   "source": "ön boyutlama, 900 USD/ay, 26.01.2027"
+  },
+  {
+   "name": "Taşıma projesi",
+   "one_off": 14000,
+   "month": 1,
+   "source": "çözüm mimarı tahmini, 14.000 USD tek seferlik, 26.01.2027"
+  }
+ ],
+ "current_costs": [],
+ "benefits": []
+}

@@ -1,0 +1,23 @@
+{
+ "currency": "TRY",
+ "months": 36,
+ "annual_discount_rate": 0.0,
+ "investment": [],
+ "current_costs": [
+  {
+   "name": "Barındırma",
+   "monthly": 210000,
+   "replaced_from_month": null,
+   "status": "verified",
+   "source": "barındırma faturası, Aralık 2026 (Mali İşler Direktörü paylaştı, 26.01.2027). Temmuz 2027'den itibaren durur: sözleşme 30.06.2027'de bitiyor (BT Müdürü, 12.01.2027)"
+  },
+  {
+   "name": "Veri tabanı danışmanı",
+   "monthly": 45000,
+   "replaced_from_month": null,
+   "status": "customer-stated",
+   "source": "BT Müdürü, 12.01.2027; bu varyantta geçişten sonra da sürer"
+  }
+ ],
+ "benefits": []
+}

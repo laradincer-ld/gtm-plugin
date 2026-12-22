@@ -29,6 +29,7 @@ Skills are written in English and work in Turkish and English.
 | gtm-analytics | Win/loss and pipeline analytics from a CRM export: rates with their sample size and interval, the ICP tested as a rule, velocity and stale deals, attribution under four models side by side, CAC and payback only from given figures |
 | customer-strategy-decoder | A customer's priorities, KPIs and budget cycle from their own public material, mapped to the offer, with questions to validate |
 | value-ledger | Success plan and a running record of delivered value, each entry verified, customer-stated or estimated |
+| joint-business-plan | The plan an existing customer owns with us: goals in its words, initiatives with owners on both sides, a growth filter, agreed versions from session notes and a quarterly check |
 | qbr-ebr-builder | QBR or EBR deck on five questions, internal prep page and meeting drafts; every figure from a script |
 | champion-tracker | Relationship plan when a key person changes; a departed champion as a warm lead from public facts only |
 | renewal-negotiation | Renewal calendar, both sides' alternatives, a concession ladder with approvers, internal plan and customer note |
