@@ -175,6 +175,16 @@ def check(p, max_init=7, max_owner=3):
         hn, _ = holidays(p.get("country", "TR"), (n.year,), p.get("holidays", []))
         notice = {"contract_end": p["contract_end"], "notice_days": p["notice_days"], "last_day_for_notice": str(n), "last_working_day_for_notice": str(last_workday(n, hn))}
 
+    others = []
+    for c in p.get("contracts_to_end", []):  # the customer's contracts the plan closes (an old host, a rival tool)
+        k = c.get("notice_days")
+        n = day(c["end"]) - dt.timedelta(days=k or 90)
+        hn, _ = holidays(p.get("country", "TR"), (n.year,), p.get("holidays", []))
+        lw = str(last_workday(n, hn))
+        others.append({"name": c["name"], "end": c["end"], "notice_days": k, "last_working_day_for_notice": lw if k else None})
+        if not k:
+            warnings.append(f"contract \"{c['name']}\" ends {c['end']}, notice period unknown: ask now; if it is 90 days the last working day is {lw}")
+
     def workday(tag, s, freeze=True, ident=None):
         d = day(s)
         why = not_working(d, hol)
@@ -307,7 +317,7 @@ def check(p, max_init=7, max_owner=3):
         for q, ids in qs.items():
             if len(ids) > max_owner:
                 problems.append(f"{who} ({'customer' if side.endswith('customer') else 'us'}) carries {len(ids)} initiatives in {q}: {', '.join(ids)}")
-    return {"problems": problems, "warnings": warnings, "notice": notice, "by_quarter": by_q,
+    return {"problems": problems, "warnings": warnings, "notice": notice, "contracts_to_end": others, "by_quarter": by_q,
             "load": [{"side": "customer" if s.endswith("customer") else "us", "owner": o, "initiatives_by_quarter": q} for (s, o), q in load.items()],
             "counts": {"goals_live": len(live_g), "goals_agreed": sum(g.get("status") == "agreed" and not g.get("still_open") for g in live_g),
                        "initiatives_live": len(live), "initiatives_agreed": sum(i.get("status") in ("agreed", "in progress") and not i.get("still_open") for i in live),

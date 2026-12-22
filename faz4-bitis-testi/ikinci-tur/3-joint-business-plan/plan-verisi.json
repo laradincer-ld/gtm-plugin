@@ -1,0 +1,44 @@
+{
+ "customer": "Meltem Kozmetik", "version": "0.1", "country": "TR",
+ "period": {"start": "2027-03-01", "end": "2028-02-29"},
+ "contract_end": "2028-02-29",
+ "holidays": [],
+ "blackouts": [
+  {"start": "2027-07-01", "end": "2027-07-14", "reason": "BT ekibinin yıllık izni (BT Müdürü, 1 Mart 2027)"},
+  {"start": "2027-09-01", "end": "2027-11-30", "reason": "siteye dokunulmayan dönem (BT Müdürü, 1 Mart 2027)"}],
+ "goals": [
+  {"id": "G1", "name": "Kasım'da bir dakika bile kapanmayalım", "source": "E-ticaret Müdürü, imza günü (24 Şubat 2027)",
+   "metric": "Kasım'da planlanmadan kapalı kalınan dakika", "baseline": 180, "baseline_date": "2026-11-11", "baseline_status": "verified",
+   "baseline_source": "barındırma firmasının olay raporu", "target": 0, "target_date": "2027-11-30", "owner_customer": "E-ticaret Müdürü", "status": "proposed"},
+  {"id": "G2", "name": "Satışı aynı gün göreyim", "source": "E-ticaret Müdürü, imza günü (24 Şubat 2027)",
+   "metric": "bir günün satışının kaç gün sonra görüldüğü", "baseline": 1, "baseline_date": "2027-01-12", "baseline_status": "customer-stated",
+   "baseline_source": "E-ticaret Müdürü, 12 Ocak görüşmesi: ertesi gün öğleden sonra", "target": 0, "target_date": null, "owner_customer": "E-ticaret Müdürü", "status": "proposed"},
+  {"id": "G3", "name": "Barındırma faturasının Temmuz'da kesilmediğini görmek", "source": "Mali İşler Direktörü, imza ve açılış notları (1 Mart 2027)",
+   "metric": "aylık barındırma faturası, TL", "baseline": 210000, "baseline_date": "2026-12-31", "baseline_status": "verified",
+   "baseline_source": "Aralık 2026 faturası", "target": 0, "target_date": "2027-07-31", "owner_customer": "Mali İşler Direktörü", "status": "proposed"}],
+ "initiatives": [
+  {"id": "I1", "goals": ["G3", "G1"], "name": "Siteyi Google Cloud'a taşımak, barındırmayı kapatmak", "owner_customer": "BT Müdürü", "owner_us": "Teknik hesap yöneticisi", "team_customer": "BT ekibi (3 kişi)",
+   "start": "2027-03-17", "end": "2027-06-30", "first_milestone": "2027-04-16",
+   "milestones": [{"name": "test ortamı çalışıyor", "date": "2027-04-16"}, {"name": "takvim kontrolü", "date": "2027-05-28"}, {"name": "site Google Cloud'da yayında", "date": "2027-06-17"}, {"name": "barındırma kapandı", "date": "2027-06-30"}],
+   "depends_on": [], "status": "proposed", "scope": "sözleşmede"},
+  {"id": "I2", "goals": ["G1"], "name": "Yük testi ve kampanya hazırlığı", "owner_customer": "BT Müdürü", "owner_us": "Teknik hesap yöneticisi", "team_customer": "BT ekibi (3 kişi)",
+   "start": "2027-07-21", "end": "2027-08-27", "first_milestone": "2027-07-28",
+   "milestones": [{"name": "hedef yük yazıldı", "date": "2027-07-28"}, {"name": "ilk yük testi", "date": "2027-08-04"}, {"name": "düzeltmelerden sonra ikinci test", "date": "2027-08-25"}],
+   "depends_on": ["I1"], "status": "proposed", "scope": "kapsam ve bedel ayrıca"},
+  {"id": "I3", "goals": ["G2"], "name": "BigQuery'de günlük satış raporu", "owner_customer": "E-ticaret Müdürü", "owner_us": "Teknik hesap yöneticisi", "team_customer": "BT ekibi (3 kişi)",
+   "start": "2027-07-21", "end": "2027-09-30", "first_milestone": "2027-07-30", "in_production": false,
+   "milestones": [{"name": "rapor tanımı yazıldı", "date": "2027-07-30"}, {"name": "site verisi bağlandı", "date": "2027-08-27"}],
+   "depends_on": ["I1"], "status": "proposed", "scope": "kapsam ve bedel ayrıca"},
+  {"id": "X1", "name": "Vertex AI ile ürün önerisi", "status": "internal"},
+  {"id": "X2", "name": "3 yıllık taahhüt", "status": "internal"},
+  {"id": "X3", "name": "Looker lisansı", "status": "internal"}],
+ "meetings": [
+  {"name": "Plan seansı", "date": "2027-03-16"},
+  {"name": "Birinci gözden geçirme", "date": "2027-07-20"},
+  {"name": "İkinci gözden geçirme", "date": "2027-12-07"}],
+ "deadlines": [
+  {"name": "Barındırma sözleşmesinin bildirim süresi (BT Müdürü)", "date": "2027-03-05"},
+  {"name": "Bizim taraftaki teyitler", "date": "2027-03-05"},
+  {"name": "Sürüm 0.2", "date": "2027-03-18"},
+  {"name": "Yük testi ve rapor için kapsam ve bedel (KAM)", "date": "2027-06-25"}]
+}

@@ -10,7 +10,7 @@
 
 ## Files
 
-A document the customer can edit for the customer version (Word or a doc when the environment makes them, landscape if the tables need it, otherwise markdown), the internal page and the session paper as separate files, and the plan data as JSON. Never the internal page and the customer version in one file.
+A document the customer can edit for the customer version (Word or a doc when the environment makes them, landscape if the tables need it, otherwise markdown), the internal page and the session paper as separate files, and the plan data as JSON. Never the internal page and the customer version in one file; the reply lists internal files (the JSON too: it holds the refused ideas) apart from the customer's. The file properties name the user's company as author or nobody, not a tool. Body text at 10 pt or more: cut words before shrinking the type.
 
 ## 1. The customer version
 
@@ -19,8 +19,8 @@ Two pages, about 900 words at most (words in table cells count, table lines do n
 1. **Header:** both companies, period, version, date, status ("Draft for our session on 21 January" / "Agreed on 21 January with the CDO and the CFO"). Prepared by: the user's role, only if known; no blank to fill in.
 2. **Summary,** three to five sentences: what the customer wants to reach, what we do together, what has to be decided now.
 3. **Goals,** in number order (a number missing because a goal moved to later is explained in one line): # · goal in their words (source) · measure · where it stands today (value, date, source, status) · target and date · owner on their side. A missing target reads "to be set in the session". A target measured as an average needs its whole window: for a three-month average on 9 July the changes are live by early April, or the date moves.
-4. **What we do together:** # · goal · initiative and what changes when it is done · owner (customer) · owner (us) · start – end · first milestone · depends on · status. Late items carried over come first and say "carried over from …". Each says once whether it is in what the customer already pays for or needs its own scope and price, the follow-on work included (a review may be included, the changes it recommends may not).
-5. **By quarter:** one line per quarter, what finishes and which review falls in it. Public holidays, freezes and the busy season named where they shaped a date.
+4. **What we do together:** # · goal · initiative and what changes when it is done · owner (customer) · owner (us) · start – end · first milestone · depends on · status. Late items carried over come first and say "carried over from …". Each says once whether it is in what the customer already pays for or needs its own scope and price, the follow-on work included (a review may be included, the changes it recommends may not). Something the customer expected to be included and is not (check the business case and the discovery notes) is told to the user at the top of the reply, before the customer reads it in a plan.
+5. **By quarter:** one line per quarter, what finishes and which review falls in it. Public holidays, freezes and the busy season named where they shaped a date; work that runs during a freeze says what it does not touch. When a price or an approval comes shortly before the work starts, that is one of the risks in item 8.
 6. **What each side brings:** two short lists with dates.
 7. **How we work:** the meetings, who attends, what each decides, who to call when something is stuck.
 8. **What could get in the way:** two to four risks as shared problems, each with what we do about it. If the contract ends inside the period, one neutral line: "The current term ends on 31 March 2027; items after that date depend on the term continuing."
@@ -36,6 +36,7 @@ Not in it: anything from the internal page, a note about what was left out, the 
 Under about 600 words, titled internal:
 - **Filter table** (growth-filter.md, section 4).
 - **Commercial reading:** contract and commitment dates, the last working day for notice, and where they fall in the plan (a notice day that falls before or right after the session is raised by the user with whoever signs, before the session and outside the plan: put it at the top of the reply, with a two-line draft that asks for that talk by a date before the notice day); what the plan does to our revenue if the user gave figures, reductions included; who approves what the customer has asked for. If there is a business case, compare its payback month with the contract end: a case that pays back after the first term is a question the customer's finance lead may ask, and a renewal nobody has decided.
+- **Contracts the plan closes** (an old host, a tool being replaced): end date and last day for notice (`contracts_to_end` in the JSON). An unknown notice period is asked before the session, not in it.
 - **What the business case assumed:** each saving or benefit it counted, and where it is now: a goal, an initiative, a question for the session, or dropped. A saving that carries the case and that nobody at the customer has mentioned is a question for the session.
 - **People:** who supports it, who has to be convinced and of what, who has not met us; by role.
 - **Confirm before the session:** each thing our side is about to bring, and the colleague's role who has to say yes.

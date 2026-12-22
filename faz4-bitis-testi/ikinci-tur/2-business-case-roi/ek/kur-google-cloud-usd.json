@@ -1,0 +1,27 @@
+{
+ "currency": "USD",
+ "months": 36,
+ "investment": [
+  {
+   "name": "Google Cloud tüketimi",
+   "monthly": 3400,
+   "status": "estimated",
+   "source": "çözüm mimarı, 22.01.2027"
+  },
+  {
+   "name": "Yönetilen GKE hizmeti",
+   "monthly": 900,
+   "status": "estimated",
+   "source": "görüşme girdileri, 26.01.2027"
+  },
+  {
+   "name": "Taşıma projesi",
+   "one_off": 14000,
+   "month": 1,
+   "status": "estimated",
+   "source": "çözüm mimarı tahmini"
+  }
+ ],
+ "current_costs": [],
+ "benefits": []
+}

@@ -33,5 +33,7 @@ These go to business-case-roi as inputs, with their status.
 
 ## Two lists that travel
 
+One internal file, `acik-konular.md` / `open-items.md`, started here and carried on by business-case-roi and joint-business-plan. A question is open, answered (by whom, when) or no longer needed (why).
+
 - **Open questions,** numbered Q1…: question · who can answer · asked on · answered. The next skills keep the numbers, close what is answered and add at the end.
 - **Promises to correct:** what our side said beyond authority or proof ("we guarantee no outage"), who said it, to whom, corrected or not. It stays on the list until the user says it was corrected.

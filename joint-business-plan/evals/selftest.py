@@ -98,4 +98,9 @@ def teams(p):
     p["initiatives"].append({"id": "I9", "name": "Three-year term", "status": "internal"})
 r = pc.check(changed(teams))
 assert r["problems"] == ["IT team (3 people) (customer) carries 4 initiatives in 2027-Q1: I1, I2, I3, I4"], r["problems"]
+# the old host's contract ends 30 June 2027: 90 days before is Thursday 1 April; 60 days before is Saturday 1 May, so 30 April
+p = changed(lambda q: q.update(contracts_to_end=[{"name": "hosting", "end": "2027-06-30"}, {"name": "backup", "end": "2027-06-30", "notice_days": 60}]))
+r = pc.check(p)
+assert any("notice period unknown" in w and "2027-04-01" in w for w in r["warnings"]), r["warnings"]
+assert r["contracts_to_end"][1]["last_working_day_for_notice"] == "2027-04-30", r["contracts_to_end"]
 print("plan_check self-test OK")

@@ -58,7 +58,7 @@ A deal that is not signed yet gets a first-year plan marked "conditional on sign
 ### Step 1 — Gather
 
 Take what exists, each with source and date, and say in one round what is missing:
-- **Their goals:** the strategy map (customer-strategy-decoder, P1…), the success plan and value ledger (value-ledger, G1…, V-01…), the business case behind the purchase (business-case-roi) and the discovery notes (discovery-kit), the last review's decisions (D1…). Carry over the open questions (Q1…) and promises to correct from discovery; one still uncorrected goes to the top of the reply. Keep those numbers; a goal that continues keeps its G number.
+- **Their goals:** the strategy map (customer-strategy-decoder, P1…), the success plan and value ledger (value-ledger, G1…, V-01…), the business case behind the purchase (business-case-roi) and the discovery notes (discovery-kit), the last review's decisions (D1…). Carry on the open-items file (questions Q1…, promises to correct); a promise still uncorrected goes to the top of the reply. Keep those numbers; a goal that continues keeps its G number.
 - **What is still open** from the last plan or review, ours and theirs.
 - **Contract:** what they bought, end date, commitment. A plan that runs past the end date says so.
 - **People by role:** sponsor, day-to-day owner, budget owner, who is new, who left.

@@ -55,7 +55,14 @@ Status quo: every current cost for the period. Proposal: the investment plus cur
 3. The investment (one-off and monthly), from the proposal or the dated price list.
 4. Three cases in one small table: total benefit, net, ROI, payback month.
 5. What carries the case: the two or three inputs the sensitivity check names, their status, how to confirm them.
-6. The decision asked for and the next step.
+6. The decision asked for and the next step, with its date (the one already agreed in discovery, if there is one).
+
+Also in the summary, because finance will find them anyway:
+- **What would shrink the main benefit** (part of the lost orders came back later), with the result at half of it.
+- **What the buyer asked for and this price does not include** (a report, a test, training), in one line.
+- No sentence that reads as a guarantee when quoted alone: "the move is expected to prevent it (our assumption)", not "it will not happen after the move".
+- Our internal question numbers (Q1…) stay out of customer files; those number their own questions, and each question says truthfully whether its answer changes the result.
+- In a spreadsheet, the exchange rate and the inputs sit in cells and the totals are formulas over them, checked against the script's output.
 
 ## 6. Reading the output
 
