@@ -35,7 +35,8 @@ DESC_LIMIT = 980
 SHARED_HEAD = "**How context lines are read** (the same in every gtm skill):"
 SHARED_EXEMPT = {"company-context-builder"}
 # one script, several skills: the source lives in the first skill and the build copies it into the others
-SHARED_SCRIPTS = {"qbr-ebr-builder/scripts/qbr_metrics.py": ["value-ledger", "renewal-negotiation"]}  # it writes the context rather than reading it for buyer-facing work
+SHARED_SCRIPTS = {"qbr-ebr-builder/scripts/qbr_metrics.py": ["value-ledger", "renewal-negotiation"],
+                  "proposal-builder/scripts/price_engine.py": ["deal-desk"]}  # it writes the context rather than reading it for buyer-facing work
 
 
 LENGTH_HEAD = "**Length** (the same in every gtm skill):"  # in every skill, no exemption

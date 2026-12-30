@@ -19,6 +19,9 @@ Config:
   ]
 }
 freq: "once" (year 1 only), "monthly" (x months in each contract year), "annual" (each contract year).
+"from_year": 2 on a line starts it in the second contract year (a once line falls in that year); "to_year" is its last
+year, so a price that changes after year one is two lines. "free_months": 2 on a
+monthly line leaves its first two months unbilled; the line's effective discount, free months included, decides the approver.
 Discount per line: discount_pct OR unit_price, never both (the other is derived). Omit both for list price.
 A unit_price above list_price is refused unless the line says "above_list": true (a surcharge, no approval).
 
@@ -37,7 +40,7 @@ first option), vs_budget on the stated basis. Money is always formatted with two
 import json, sys
 from decimal import Decimal as D, ROUND_HALF_UP, InvalidOperation
 
-SYMBOL = {"TRY": ("₺", "prefix"), "EUR": ("€", "prefix"), "USD": ("USD", "suffix"), "GBP": ("£", "prefix")}
+SYMBOL = {"TRY": ("₺", "prefix"), "EUR": ("€", "prefix"), "USD": ("USD", "suffix"), "GBP": ("£", "prefix"), "$": ("$", "prefix")}
 FREQS = ("once", "monthly", "annual")
 
 
@@ -61,7 +64,7 @@ def fmt(x, locale):
 def fmt_cur(x, cur, locale):
     sym, pos = SYMBOL.get(cur, (cur, "suffix"))
     n = fmt(x, locale)
-    return f"{sym}{n}" if pos == "prefix" else f"{n} {sym}"
+    return n if not sym else f"{sym}{n}" if pos == "prefix" else f"{n} {sym}"
 
 
 def pct_str(p, locale):
@@ -123,6 +126,16 @@ def validate(cfg):
             f = l.get("freq", "once")
             if f not in FREQS:
                 errors.append(f"{where}: freq must be one of {', '.join(FREQS)} ({f!r})")
+            fy, fm = l.get("from_year", 1), l.get("free_months", 0)
+            if isinstance(fy, bool) or not isinstance(fy, int) or fy < 1 or (term is not None and term > 0 and fy > -(-int(term) // 12)):
+                errors.append(f"{where}: from_year must be a contract year of this term ({fy!r})")
+            elif l.get("to_year") is not None and (isinstance(l["to_year"], bool) or not isinstance(l["to_year"], int) or l["to_year"] < fy or f == "once"
+                                                   or (term is not None and term > 0 and l["to_year"] > -(-int(term) // 12))):
+                errors.append(f"{where}: to_year must be a contract year from from_year on, on a monthly or annual line ({l['to_year']!r})")
+            elif isinstance(fm, bool) or not isinstance(fm, int) or fm < 0:
+                errors.append(f"{where}: free_months must be a whole number, 0 or more ({fm!r})")
+            elif fm and (f != "monthly" or (term is not None and fm >= min(12, int(term) - 12 * (fy - 1)))):
+                errors.append(f"{where}: free_months belongs to a monthly line and must leave billed months in its first year ({fm!r})")
             has_disc, has_unit = l.get("discount_pct") is not None, l.get("unit_price") is not None
             if has_disc and has_unit:
                 errors.append(f"{where}: give discount_pct or unit_price, not both")
@@ -156,10 +169,12 @@ def approver_for(pct, rules):
 
 def run(cfg):
     validate(cfg)
-    cur, loc = cfg.get("currency", "USD"), cfg.get("locale", "en")
+    cur, loc = cfg.get("currency"), cfg.get("locale", "en")
     rules = cfg.get("approval_rules", [])
     top_limit = max((_rule_max(r) for r in rules), default=None)
     out = {"currency": cur, "locale": loc, "options": [], "warnings": []}
+    if cur in (None, "", "$"):
+        out["warnings"].append("the currency is not named in the source: ask which one it is before a price goes out" + (" (\"$\" is used by several)" if cur == "$" else ""))
     for opt in cfg["options"]:
         term = int(D(str(opt.get("term_months", 12))))
         years = max(1, -(-term // 12))
@@ -179,28 +194,35 @@ def run(cfg):
             qty = D(str(l["qty"]))
             per_period = money(net * qty)
             f = l.get("freq", "once")
+            first, free = l.get("from_year", 1) - 1, l.get("free_months", 0)
+            last = (l.get("to_year") or years) - 1
             per_year = []
             for y in range(years):
-                if f == "monthly":
-                    per_year.append(money(per_period * months_in_year[y]))
+                if y < first or y > last:
+                    per_year.append(D(0))
+                elif f == "monthly":
+                    per_year.append(money(per_period * (months_in_year[y] - (free if y == first else 0))))
                 elif f == "annual":
                     per_year.append(per_period)
                 else:
-                    per_year.append(per_period if y == 0 else D(0))
+                    per_year.append(per_period if y == first else D(0))
+            active = sum(months_in_year[first:last + 1]) if f == "monthly" else 0
+            eff = (D(1) - (D(1) - disc / 100) * (active - free) / active) * 100 if free else disc
             for y in range(years):
                 year_totals[y] += per_year[y]
             if f == "monthly": monthly += per_period
             elif f == "annual": annual += per_period
             else: one_time += per_period
-            needs, exceeds = approver_for(disc, rules) if disc > D("0.001") and rules else (None, False)
+            needs, exceeds = approver_for(eff, rules) if eff > D("0.001") and rules else (None, False)
             if exceeds:
                 out["warnings"].append(
-                    f"{opt.get('label', '')} / {l['item']}: discount {pct_str(disc, loc)} is above every approval limit "
+                    f"{opt.get('label', '')} / {l['item']}: discount {pct_str(eff, loc)} is above every approval limit "
                     f"(highest {pct_str(top_limit, loc)}, {needs}); the context names no approver for it")
             surcharge = disc < D("-0.001")
             lines_out.append({
                 "item": l["item"], "unit": l.get("unit", ""), "freq": f, "qty": str(l["qty"]),
                 "list_price": str(lp), "discount_pct": str(money(disc)), "net_unit": str(net),
+                "from_year": first + 1, "to_year": last + 1, "free_months": free, "effective_discount_pct": str(money(eff)),
                 "per_period": str(per_period), "per_year": [str(v) for v in per_year], "per_contract": str(sum(per_year, D(0))),
                 "approver_needed": needs, "exceeds_all_limits": exceeds, "above_list": surcharge,
                 "fmt": {"list_price": fmt(lp, loc), "net_unit": fmt(net, loc),
