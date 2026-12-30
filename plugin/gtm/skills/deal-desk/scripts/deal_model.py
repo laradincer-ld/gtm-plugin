@@ -11,7 +11,7 @@ Usage
                                              value, the break-even outcome, and whether the five areas are defined
   deal_model.py --example scenarios|outcome  print an example input (the word order does not matter)
 
-deal.json: {"currency", "locale", "approval_rules": [{"max_pct", "approver"}], "payment_rule": {"standard_days": 30,
+deal.json: {"currency" (as the source writes it: "USD", or "$" when it does not say which dollar), "locale", "approval_rules": [{"max_pct", "approver"}], "payment_rule": {"standard_days": 30,
 "approver": "CFO"}, "cost_of_money_pct": 12, "margin_floor_pct": 25, "margin_floor_approver": "CEO",
 "costs": {"<item>": <cost per unit and period>}, "budget": {"amount": 112000, "basis": "first_year" or "contract"},
 "also_compare_to": "<label of a second baseline: the published annual offer, or the request>",
@@ -82,7 +82,7 @@ def periods(line, term):
 def figures(cfg, s):
     """Value at list, net value, cost, gross margin and per-line effective discount of a scenario."""
     term, src = int(s.get("term_months", 12)), lines_of(s)
-    opt = pe.run({"currency": cfg.get("currency", "USD"), "locale": cfg.get("locale", "en"),
+    opt = pe.run({"currency": cfg.get("currency"), "locale": cfg.get("locale", "en"),
                   "options": [{"label": s["label"], "term_months": term, "lines": src}]})["options"][0]
     lst, cost, cost1, lines, unknown = D(0), D(0), D(0), [], []
     for l0, l in zip(src, opt["lines"]):
@@ -140,6 +140,8 @@ def scenarios(cfg):
     F = {s["label"]: figures(cfg, s) for s in cfg["scenarios"]}
     first = cfg["scenarios"][0]["label"]
     out, notes = [], []
+    if cfg.get("currency") in (None, "", "$"):
+        notes.append("the currency is not named in the source: write amounts as the source does and ask which one it is")
     miss = sorted({u for f in F.values() for u in f["unknown"]})
     if miss:
         notes.append("margin not computed where a cost is missing: " + ", ".join(miss) + "; ask whoever holds the cost figures, never estimate it")

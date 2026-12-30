@@ -35,11 +35,14 @@ assert pe.approver_for(D(3), rules) == ("Sales rep", False)
 assert pe.approver_for(D(5), rules) == ("Sales rep", False)
 assert pe.approver_for(D(10), rules) == ("Sales director", False)
 assert pe.approver_for(D(20), rules) == ("Sales director", True)
-r = pe.run({"approval_rules": rules, "options": [opt([
+r = pe.run({"currency": "USD", "approval_rules": rules, "options": [opt([
     {"item": "Plan", "qty": 10, "freq": "monthly", "list_price": "100", "discount_pct": "20"}])]})
 line = r["options"][0]["lines"][0]
 assert line["exceeds_all_limits"] and line["approver_needed"] == "Sales director"
 assert r["options"][0]["exceeds_all_limits"] and len(r["warnings"]) == 1 and "above every approval limit" in r["warnings"][0]
+# no currency given: nothing is filled in, and the user is told
+r = pe.run({"options": [opt([{"item": "Plan", "qty": 1, "freq": "once", "list_price": "100"}])]})
+assert r["currency"] is None and r["options"][0]["fmt"]["contract_total"] == "100.00" and "currency is not named" in r["warnings"][0], r["warnings"]
 # an open-ended top rule covers everything
 assert pe.approver_for(D(40), rules + [{"max_pct": None, "approver": "CEO"}]) == ("CEO", False)
 
@@ -56,7 +59,7 @@ assert len(errs) == 5, errs
 assert "not both" in joined and "above list_price" in joined and "freq must be one of" in joined
 assert "qty is not a number" in joined and "between 0 and 100" in joined
 # a deliberate surcharge is allowed and needs no approval
-r = pe.run({"approval_rules": rules, "options": [opt([
+r = pe.run({"currency": "USD", "approval_rules": rules, "options": [opt([
     {"item": "B", "qty": 1, "freq": "once", "list_price": "100", "unit_price": "110", "above_list": True}])]})
 l = r["options"][0]["lines"][0]
 assert l["above_list"] and l["approver_needed"] is None and l["fmt"]["discount"] == "-"

@@ -40,7 +40,7 @@ first option), vs_budget on the stated basis. Money is always formatted with two
 import json, sys
 from decimal import Decimal as D, ROUND_HALF_UP, InvalidOperation
 
-SYMBOL = {"TRY": ("₺", "prefix"), "EUR": ("€", "prefix"), "USD": ("USD", "suffix"), "GBP": ("£", "prefix")}
+SYMBOL = {"TRY": ("₺", "prefix"), "EUR": ("€", "prefix"), "USD": ("USD", "suffix"), "GBP": ("£", "prefix"), "$": ("$", "prefix")}
 FREQS = ("once", "monthly", "annual")
 
 
@@ -64,7 +64,7 @@ def fmt(x, locale):
 def fmt_cur(x, cur, locale):
     sym, pos = SYMBOL.get(cur, (cur, "suffix"))
     n = fmt(x, locale)
-    return f"{sym}{n}" if pos == "prefix" else f"{n} {sym}"
+    return n if not sym else f"{sym}{n}" if pos == "prefix" else f"{n} {sym}"
 
 
 def pct_str(p, locale):
@@ -169,10 +169,12 @@ def approver_for(pct, rules):
 
 def run(cfg):
     validate(cfg)
-    cur, loc = cfg.get("currency", "USD"), cfg.get("locale", "en")
+    cur, loc = cfg.get("currency"), cfg.get("locale", "en")
     rules = cfg.get("approval_rules", [])
     top_limit = max((_rule_max(r) for r in rules), default=None)
     out = {"currency": cur, "locale": loc, "options": [], "warnings": []}
+    if cur in (None, "", "$"):
+        out["warnings"].append("the currency is not named in the source: ask which one it is before a price goes out" + (" (\"$\" is used by several)" if cur == "$" else ""))
     for opt in cfg["options"]:
         term = int(D(str(opt.get("term_months", 12))))
         years = max(1, -(-term // 12))

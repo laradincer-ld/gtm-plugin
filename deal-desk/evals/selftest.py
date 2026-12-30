@@ -123,4 +123,11 @@ m = {"cost_of_money_pct": 12, "payment_rule": {"standard_days": 30, "approver": 
 r1 = by(dm.scenarios(m))["one"]
 assert (r1["room_to_margin_floor"], r1["cost_may_rise_by"]) == (1500, {"amount": 1200, "pct": 6.67}), r1    # 24000 - 18000 / 0.8; 24000 x 0.8 - 18000
 assert r1["longest_payment_days_within_floor"] == 182 and [x for x in r1["flags"] if x.startswith("without A the gross margin is 10.0%")] and not [x for x in r1["flags"] if "without B" in x], r1
+# no currency in the source: never filled in
+c0 = copy.deepcopy(dm.EX_SCEN); del c0["currency"]
+r0 = dm.scenarios(c0)
+assert r0["currency"] is None and any("currency is not named" in n for n in r0["notes"])
+e0 = pe.run(dm.export(c0, "List"))
+assert e0["currency"] is None and e0["options"][0]["fmt"]["contract_total"] == "14,000.00" and any("currency is not named" in x for x in e0["warnings"]), e0["warnings"]
+assert not any("currency" in n for n in dm.scenarios(dm.EX_SCEN)["notes"])
 print("deal_model self-test OK")

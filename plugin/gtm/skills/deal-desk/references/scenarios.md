@@ -6,7 +6,7 @@ Everything that makes the customer pay less, later or for more than it bought:
 
 | Looks like | Really is | In the model |
 | --- | --- | --- |
-| "Three months free" on 12 | 25% off the recurring fee | `free_months`; a published "2 months free" also gets `standard_free_months` |
+| "Three months free" on 12 | 25% off the recurring fee | `free_months`; a published "2 months free" also gets `standard_free_months`, which stays on the line when a discount replaces those months |
 | "Setup is on us" | 100% off that line | the line stays, `discount_pct: 100` |
 | The bigger plan at the smaller plan's price | the price difference | the bigger plan's list price with its discount |
 | 60 or 90 days to pay | the cost of money for the extra days, and a risk | `payment_days`, with `cost_of_money_pct` if given |
