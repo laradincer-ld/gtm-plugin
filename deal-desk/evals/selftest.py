@@ -121,5 +121,6 @@ assert "-32.12% once what we lose elsewhere" in q["cases"][0]["under_margin_floo
 m = {"cost_of_money_pct": 12, "payment_rule": {"standard_days": 30, "approver": "CFO"}, "margin_floor_pct": 20, "costs": {"A": 600, "B": 900}, "scenarios": [
     {"label": s, "term_months": 12, "lines": [{"item": i, "qty": 1, "freq": "monthly", "list_price": "1000"} for i in "AB"]} for s in ("one", "two")]}
 r1 = by(dm.scenarios(m))["one"]
+assert (r1["room_to_margin_floor"], r1["cost_may_rise_by"]) == (1500, {"amount": 1200, "pct": 6.67}), r1    # 24000 - 18000 / 0.8; 24000 x 0.8 - 18000
 assert r1["longest_payment_days_within_floor"] == 182 and [x for x in r1["flags"] if x.startswith("without A the gross margin is 10.0%")] and not [x for x in r1["flags"] if "without B" in x], r1
 print("deal_model self-test OK")

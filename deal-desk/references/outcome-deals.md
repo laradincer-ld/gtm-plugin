@@ -33,7 +33,7 @@ Then offer a fixed price, or a fixed price with a modest bonus on one measure th
 
 ## 4. The customer's questions
 
-Their own page opens with one line: the questions are to understand, no offer has been made. While an area is open it asks only what settles that area. Structure is asked, not proposed ("How would you want us both to handle a month we read differently?"); no cap, period or percentage of ours is in it. What we already know from our own files is not asked as if we did not. A vendor's price change known only from an internal announcement is first confirmed as public; until then the question is neutral ("which price changes do you expect this year?").
+Their own page opens with one line: the questions are to understand, no offer has been made. While an area is open it asks only what settles that area. Structure is asked, not proposed ("How would you want us both to handle a month we read differently?"); no cap, period or percentage of ours is in it. What we already know from our own files is not asked as if we did not; what we have only assumed is asked, not told. A vendor's price change known only from an internal announcement is first confirmed as public; until then the question is neutral ("which price changes do you expect this year?").
 
 ## 5. Next to what the customer proposed
 
@@ -48,6 +48,7 @@ The page compares our recommendation with the customer's own idea case by case: 
 - `side_effect_pct_of_value`: on the whole result by default; `side_effect_on: attributed` when part of the change would have happened without us.
 - `total_bill_against_old_level`: positive means the bill rose although we saved. A customer who looks at the total will say nothing was saved.
 - `under_margin_floor`: the fee against our cost and the floor, case by case, with what we lose elsewhere counted as well. A fixed price can pass on the fee and still fail here.
+  Say which reading the page uses (on the fee alone, or after what we lose elsewhere), give both when they fall on different sides of the floor, and hold the stop line to the same test.
 - `share_that_must_be_ours_pct`: how much of the result has to count as ours before the case earns. Set it against what the customer plans to do itself; it shows how much the attribution rule is worth.
 - `variable.type: share_of_bill_drop`: the fee when it is read on the total bill. Run it whenever the customer said "if the bill falls" and the volume grows.
 - `fee_share_of_value_pct`: a customer who hands over more than about half of the result will renegotiate; treat it as a warning, not a rule.

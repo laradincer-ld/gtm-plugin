@@ -211,6 +211,8 @@ def scenarios(cfg):
             if floor is not None:
                 fl = D(str(floor))
                 r["room_to_margin_floor"] = num(f["net"] - f["cost"] / (1 - fl / 100))
+                spare = f["net"] * (1 - fl / 100) - f["cost"]
+                r["cost_may_rise_by"] = {"amount": num(spare), "pct": num(spare / f["cost"] * 100) if f["cost"] else None}
                 if r["room_to_margin_floor"] < 0:
                     flags.append(f"gross margin {num(pct)}% is under the {floor}% floor")
                     appr.append({"what": f"gross margin under the {floor}% floor", "approver": cfg.get("margin_floor_approver"), "above_every_limit": False})
@@ -234,7 +236,8 @@ def scenarios(cfg):
     return {"currency": cfg.get("currency"), "reference": first, "scenarios": out, "notes": sorted(set(notes)),
             "formulas": {"effective_discount_pct": "1 - contract value / value at list for the same scope and term, free months and free lines included",
                          "gross_margin": "contract value - cost of everything delivered over the term (free months cost us too); the wait for payment is shown apart",
-                         "room_to_margin_floor": "contract value - cost / (1 - floor): what can still be given before the floor, negative when below it"}}
+                         "room_to_margin_floor": "contract value - cost / (1 - floor): how far the PRICE can fall before the floor, negative when below it",
+                         "cost_may_rise_by": "contract value x (1 - floor) - cost: how far our COST can rise over the term before the floor"}}
 
 
 def export(cfg, label):
