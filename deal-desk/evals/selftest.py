@@ -130,4 +130,9 @@ assert r0["currency"] is None and any("currency is not named" in n for n in r0["
 e0 = pe.run(dm.export(c0, "List"))
 assert e0["currency"] is None and e0["options"][0]["fmt"]["contract_total"] == "14,000.00" and any("currency is not named" in x for x in e0["warnings"]), e0["warnings"]
 assert not any("currency" in n for n in dm.scenarios(dm.EX_SCEN)["notes"])
+# a wait that takes the margin under the floor names the floor's approver too; a check comes back apart
+assert ("CEO", True) in [(a["approver"], "read that way" in a["what"]) for a in z["approvals"]], z["approvals"]
+w["scenarios"].append(dict(copy.deepcopy(w["scenarios"][1]), label="what if", check=True))
+zz = dm.scenarios(w)
+assert [c["label"] for c in zz["checks"]] == ["what if"] and zz["checks"][0]["gross_margin_pct"] == 25 and "what if" not in by(zz)
 print("deal_model self-test OK")

@@ -16,7 +16,8 @@ deal.json: {"currency" (as the source writes it: "USD", or "$" when it does not 
 "costs": {"<item>": <cost per unit and period>}, "budget": {"amount": 112000, "basis": "first_year" or "contract"},
 "also_compare_to": "<label of a second baseline: the published annual offer, or the request>",
 "scenarios": [{"label", "term_months", "lines": [as in price_engine, with from_year, to_year and free_months],
-"free_months": 0 (for every monthly line without its own), "payment_days": 30, "gets": ["what the customer gives"]}]}
+"free_months": 0 (for every monthly line without its own), "payment_days": 30, "gets": ["what the customer gives"],
+"check": true for a what-if that is not an option; it comes back apart and short}]}
 The first scenario is the reference (normally list price, standard terms). A line given away stays in with
 "discount_pct": 100. What the context grants by rule is not a concession: "standard_pct" (a commitment discount) or
 "standard_free_months" (a published "2 months free") on the line. When a scenario replaces the published free months
@@ -139,7 +140,7 @@ def scenarios(cfg):
     rate, floor, budget = cfg.get("cost_of_money_pct"), cfg.get("margin_floor_pct"), cfg.get("budget")
     F = {s["label"]: figures(cfg, s) for s in cfg["scenarios"]}
     first = cfg["scenarios"][0]["label"]
-    out, notes = [], []
+    out, checks, notes = [], [], []
     if cfg.get("currency") in (None, "", "$"):
         notes.append("the currency is not named in the source: write amounts as the source does and ask which one it is")
     miss = sorted({u for f in F.values() for u in f["unknown"]})
@@ -220,6 +221,7 @@ def scenarios(cfg):
                     appr.append({"what": f"gross margin under the {floor}% floor", "approver": cfg.get("margin_floor_approver"), "above_every_limit": False})
                 elif wait and (m - wait) / f["net"] * 100 < fl:
                     flags.append(f"gross margin holds the {floor}% floor, but falls to {r['after_waiting_for_payment']['margin_pct']}% once the wait for payment is counted")
+                    appr.append({"what": f"margin under the {floor}% floor once the wait for payment is counted; needed if the floor is read that way", "approver": cfg.get("margin_floor_approver"), "above_every_limit": False})
                 if rate and r["room_to_margin_floor"] >= 0 and f["net"]:
                     r["longest_payment_days_within_floor"] = int((std_days or 0) + (m / f["net"] - fl / 100) * 365 / (D(str(rate)) / 100))
                     for l in f["lines"]:
@@ -234,8 +236,11 @@ def scenarios(cfg):
                                                          "reading": "how much larger the deal has to be, at this price, to bring the reference's margin per month"}
         if any(a["approver"] is None for a in appr):
             flags.append("no approver in the context for: " + "; ".join(a["what"] for a in appr if a["approver"] is None))
-        out.append(r)
-    return {"currency": cfg.get("currency"), "reference": first, "scenarios": out, "notes": sorted(set(notes)),
+        if s.get("check"):
+            checks.append({k: r[k] for k in ("label", "contract_value", "first_year", "effective_discount_pct", "gross_margin", "gross_margin_pct", "after_waiting_for_payment", "vs_budget", "flags") if k in r})
+        else:
+            out.append(r)
+    return {"currency": cfg.get("currency"), "reference": first, "scenarios": out, "checks": checks, "notes": sorted(set(notes)),
             "formulas": {"effective_discount_pct": "1 - contract value / value at list for the same scope and term, free months and free lines included",
                          "gross_margin": "contract value - cost of everything delivered over the term (free months cost us too); the wait for payment is shown apart",
                          "room_to_margin_floor": "contract value - cost / (1 - floor): how far the PRICE can fall before the floor, negative when below it",
