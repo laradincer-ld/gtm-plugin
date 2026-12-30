@@ -81,4 +81,20 @@ p = subprocess.run([sys.executable, os.path.join(HERE, "..", "scripts", "price_e
 os.unlink(f.name)
 assert p.returncode == 1 and "Traceback" not in p.stderr and len(json.loads(p.stdout)["errors"]) == 5
 
+# later start, last year, free months: 36 months, 100 a month at 12% off, the retainer of 900 a year from year two
+r = pe.run({"approval_rules": [{"max_pct": 15, "approver": "Director"}, {"max_pct": None, "approver": "CEO"}], "options": [opt([
+    {"item": "SOC", "qty": 1, "freq": "monthly", "list_price": "100", "discount_pct": "12"},
+    {"item": "Retainer", "qty": 1, "freq": "annual", "list_price": "900", "from_year": 2}], term=36)]})["options"][0]
+assert r["year_totals"] == ["1056.00", "1956.00", "1956.00"] and r["contract_total"] == "4968.00", r["year_totals"]
+r = pe.run({"approval_rules": [{"max_pct": 15, "approver": "Director"}, {"max_pct": None, "approver": "CEO"}], "options": [opt([
+    {"item": "SOC", "qty": 1, "freq": "monthly", "list_price": "100", "discount_pct": "10", "free_months": 2}])]})["options"][0]
+assert r["contract_total"] == "900.00" and r["lines"][0]["effective_discount_pct"] == "25.00" and r["lines"][0]["approver_needed"] == "CEO", r["lines"][0]
+r = pe.run({"options": [opt([  # 20% off in year one only
+    {"item": "P", "qty": 1, "freq": "monthly", "list_price": "100", "discount_pct": "20", "to_year": 1},
+    {"item": "P", "qty": 1, "freq": "monthly", "list_price": "100", "from_year": 2}], term=24)]})["options"][0]
+assert r["year_totals"] == ["960.00", "1200.00"], r["year_totals"]
+assert errors_of({"options": [opt([{"item": "x", "qty": 1, "freq": "monthly", "list_price": "1", "from_year": 2}])]})
+assert errors_of({"options": [opt([{"item": "x", "qty": 1, "freq": "annual", "list_price": "1", "free_months": 1}])]})
+assert errors_of({"options": [opt([{"item": "x", "qty": 1, "freq": "monthly", "list_price": "1", "free_months": 12}])]})
+
 print("price_engine self-test OK")

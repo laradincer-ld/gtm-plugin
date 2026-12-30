@@ -12,12 +12,19 @@ Usage
   deal_model.py --example scenarios|outcome  print an example input
 
 deal.json: {"currency", "locale", "approval_rules": [{"max_pct", "approver"}], "payment_rule": {"standard_days": 30,
-"approver": "CFO"}, "cost_of_money_pct": 12, "margin_floor_pct": 25, "costs": {"<item>": <cost per unit and period>},
-"scenarios": [{"label", "term_months", "lines": [as in price_engine], "free_months": 0, "payment_days": 30,
-"gets": ["what the customer gives in return"]}]}
+"approver": "CFO"}, "cost_of_money_pct": 12, "margin_floor_pct": 25, "margin_floor_approver": "CEO",
+"costs": {"<item>": <cost per unit and period>}, "budget": {"amount": 112000, "basis": "first_year" or "contract"},
+"also_compare_to": "<label of a second baseline, such as the published annual offer>",
+"scenarios": [{"label", "term_months", "lines": [as in price_engine, with from_year, to_year and free_months],
+"free_months": 0 (for every monthly line without its own), "payment_days": 30, "gets": ["what the customer gives"]}]}
 The first scenario is the reference (normally list price, standard terms). A line given away stays in with
-"discount_pct": 100. "standard_pct" on a line is the part the context grants by rule (a commitment discount).
-Costs, margin floor and cost of money are used only when given; nothing is assumed for them.
+"discount_pct": 100. What the context grants by rule is not a concession: "standard_pct" (a commitment discount) or
+"standard_free_months" (a published "2 months free") on the line.
+Costs, margin floor, cost of money and payment terms are used only when given; nothing is assumed for them.
+
+outcome.json: see --example outcome. "variable" may be {"type": "none"} for a plain fixed price. A case gives "value"
+(to the customer) or, with "baseline": {"monthly", "months", "growth_pct_per_month"}, a "saving_pct"; the output then also
+shows what the total bill alone would say. "side_effect_on" is "whole" (default) or "attributed".
 """
 import json, os, sys
 from decimal import Decimal as D
@@ -56,38 +63,45 @@ def num(x):
     return None if x is None else float(D(x).quantize(D("0.01"), rounding=pe.ROUND_HALF_UP))
 
 
-def cost_of(line, costs, term):
-    c = costs.get(line["item"])
-    if c is None:
-        return None
-    n = {"once": 1, "monthly": term, "annual": max(1, -(-term // 12))}[line.get("freq", "once")]
-    return D(str(c)) * D(str(line["qty"])) * n
+def lines_of(s):
+    """The scenario's lines with its free months written on every monthly line that has none of its own."""
+    f = s.get("free_months", 0)
+    return [dict(l, free_months=l.get("free_months", f)) if l.get("freq", "once") == "monthly" and (f or l.get("free_months")) else dict(l) for l in s["lines"]]
 
 
-def figures(cfg, s, term=None):
-    """Value at list, net value, margin and per-line effective discount of a scenario, for its own or another term."""
-    term = term or int(s.get("term_months", 12))
-    free = int(s.get("free_months", 0))
-    opt = pe.run({"currency": cfg.get("currency", "USD"), "locale": cfg.get("locale", "en"), "approval_rules": [],
-                  "options": [{"label": s["label"], "term_months": term, "lines": s["lines"]}]})["options"][0]
-    lst, net, cost, lines, unknown = D(0), D(0), D(0), [], []
-    for src, l in zip(s["lines"], opt["lines"]):
-        n = {"once": 1, "monthly": term, "annual": opt["years"]}[l["freq"]]
+def periods(line, term):
+    """How many times the line is delivered in the term; free months count, we deliver them."""
+    years = max(1, -(-term // 12))
+    first, last = line.get("from_year", 1), line.get("to_year") or years
+    f = line.get("freq", "once")
+    return 1 if f == "once" else last - first + 1 if f == "annual" else min(term, 12 * last) - 12 * (first - 1)
+
+
+def figures(cfg, s):
+    """Value at list, net value, cost, gross margin and per-line effective discount of a scenario."""
+    term, src = int(s.get("term_months", 12)), lines_of(s)
+    opt = pe.run({"currency": cfg.get("currency", "USD"), "locale": cfg.get("locale", "en"),
+                  "options": [{"label": s["label"], "term_months": term, "lines": src}]})["options"][0]
+    lst, cost, lines, unknown = D(0), D(0), [], []
+    for l0, l in zip(src, opt["lines"]):
+        n, got = periods(l0, term), D(l["per_contract"])
         at_list = pe.money(D(l["list_price"]) * D(l["qty"])) * n
-        got = D(l["per_contract"]) - (D(l["per_period"]) * free if l["freq"] == "monthly" else 0)
-        c = cost_of(src, cfg.get("costs", {}), term)
+        c = cfg.get("costs", {}).get(l["item"])
+        c = None if c is None else D(str(c)) * D(l["qty"]) * n
         if c is None:
             unknown.append(l["item"])
         else:
             cost += c
         eff = (1 - got / at_list) * 100 if at_list else D(0)
-        std = D(str(src.get("standard_pct", 0)))
-        lines.append({"item": l["item"], "freq": l["freq"], "net_unit": l["net_unit"], "at_list": at_list, "net": got, "headline_pct": D(l["discount_pct"]),
-                      "effective_pct": eff, "standard_pct": std, "beyond_standard_pct": max(D(0), eff - std), "cost": c})
+        std = D(str(l0.get("standard_pct", 0)))
+        if l0.get("standard_free_months"):
+            std = (1 - (1 - std / 100) * (n - l0["standard_free_months"]) / n) * 100
+        lines.append({"item": l["item"], "net_unit": l["net_unit"], "free_months": l["free_months"], "at_list": at_list, "net": got, "headline_pct": D(l["discount_pct"]),
+                      "effective_pct": eff, "standard_pct": std, "beyond_standard_pct": max(D(0), eff - std) if eff - std > D("0.005") else D(0), "cost": c})
         lst += at_list
-        net += got
-    known = bool(cfg.get("costs")) and not unknown
-    return {"term": term, "list": lst, "net": net, "cost": cost if known else None, "margin": net - cost if known else None, "lines": lines, "unknown": unknown}
+    known, net = bool(cfg.get("costs")) and not unknown, D(opt["contract_total"])
+    return {"term": term, "list": lst, "net": net, "first_year": D(opt["first_year"]), "cost": cost if known else None,
+            "margin": net - cost if known else None, "lines": lines, "unknown": unknown}
 
 
 def check_deal(cfg):
@@ -97,15 +111,16 @@ def check_deal(cfg):
         errs.append("give at least two scenarios: the reference first, then what is being considered")
     if len({s.get("label") for s in ss}) != len(ss):
         errs.append("every scenario needs its own label")
+    if cfg.get("also_compare_to") and cfg["also_compare_to"] not in [s.get("label") for s in ss]:
+        errs.append(f"also_compare_to: no scenario called {cfg['also_compare_to']!r}")
+    if cfg.get("budget") and cfg["budget"].get("basis") not in ("first_year", "contract"):
+        errs.append("budget.basis is first_year or contract")
     for s in ss:
-        t, f = s.get("term_months", 12), s.get("free_months", 0)
-        if not isinstance(f, int) or not 0 <= f < t:
-            errs.append(f"{s.get('label')}: free_months must be a whole number below the term")
         for l in s.get("lines", []):
             if l.get("currency") and l["currency"] != cfg.get("currency"):
                 errs.append(f"{s.get('label')} / {l.get('item')}: {l['currency']} in a {cfg.get('currency')} deal; convert at a rate the user gives, or model it apart")
     try:
-        pe.validate({"approval_rules": cfg.get("approval_rules", []), "options": [{"label": s.get("label"), "term_months": s.get("term_months", 12), "lines": s.get("lines")} for s in ss]})
+        pe.validate({"approval_rules": cfg.get("approval_rules", []), "options": [{"label": s.get("label"), "term_months": s.get("term_months", 12), "lines": lines_of(s) if s.get("lines") else []} for s in ss]})
     except pe.ConfigError as e:
         errs += e.errors
     return errs
@@ -116,19 +131,29 @@ def scenarios(cfg):
     if errs:
         return {"errors": errs}
     rules, pay = cfg.get("approval_rules", []), cfg.get("payment_rule") or {}
-    rate, floor = cfg.get("cost_of_money_pct"), cfg.get("margin_floor_pct")
-    ref = figures(cfg, cfg["scenarios"][0])
+    rate, floor, budget = cfg.get("cost_of_money_pct"), cfg.get("margin_floor_pct"), cfg.get("budget")
+    F = {s["label"]: figures(cfg, s) for s in cfg["scenarios"]}
+    first = cfg["scenarios"][0]["label"]
     out, notes = [], []
-    if ref["margin"] is None:
-        miss = sorted({u for s in cfg["scenarios"] for u in figures(cfg, s)["unknown"]})
-        notes.append("margin not computed: no cost for " + ", ".join(miss) + "; ask whoever holds the cost figures, never estimate it")
+    miss = sorted({u for f in F.values() for u in f["unknown"]})
+    if miss:
+        notes.append("margin not computed where a cost is missing: " + ", ".join(miss) + "; ask whoever holds the cost figures, never estimate it")
+
+    def against(f, label):
+        r = F[label]
+        d = {"contract_value": num(f["net"] - r["net"]), "first_year": num(f["first_year"] - r["first_year"]), "same_term": f["term"] == r["term"]}
+        if f["margin"] is not None and r["margin"] is not None:
+            d["margin"], d["margin_per_month"] = num(f["margin"] - r["margin"]), num(f["margin"] / f["term"] - r["margin"] / r["term"])
+        return d
+
     for s in cfg["scenarios"]:
-        f = figures(cfg, s)
+        f, ref = F[s["label"]], F[first]
         eff = (1 - f["net"] / f["list"]) * 100 if f["list"] else D(0)
-        days = int(s.get("payment_days", pay.get("standard_days", 30)))
-        extra = days - int(pay.get("standard_days", 30))
+        std_days, days = pay.get("standard_days"), s.get("payment_days", pay.get("standard_days"))
+        extra = days - std_days if days is not None and std_days is not None else 0
         wait = f["net"] * D(str(rate)) / 100 * extra / 365 if rate is not None and extra > 0 else None
         appr, flags = [], []
+        beyond = [l["item"] for l in f["lines"] if l["beyond_standard_pct"] > 0]
         for l in f["lines"]:
             if l["effective_pct"] > D("0.001") and rules:
                 who, over = pe.approver_for(l["effective_pct"], rules)
@@ -140,49 +165,57 @@ def scenarios(cfg):
             who, over = pe.approver_for(eff, rules)
             appr.append({"what": f"whole deal: {num(eff)}% off list", "approver": who, "above_every_limit": over})
         if extra > 0:
-            appr.append({"what": f"payment in {days} days (standard {days - extra})", "approver": pay.get("approver"), "above_every_limit": False})
+            appr.append({"what": f"payment in {days} days (standard {std_days})", "approver": pay.get("approver"), "above_every_limit": False})
             if rate is None:
                 notes.append("longer payment has a cost that is not in the figures: no cost of money was given")
-        if any(a["approver"] is None for a in appr):
-            flags.append("no approver in the context for part of this; ask who decides")
-        if not rules and eff > D("0.001"):
-            flags.append("the context has no discount rule: the approver is a question, not an assumption")
-        beyond = [l["item"] for l in f["lines"] if l["beyond_standard_pct"] > D("0.001")]
+        if s.get("payment_days") is not None and std_days is None:
+            flags.append(f"payment in {s['payment_days']} days: the context gives no standard term to compare with; ask")
+        if not rules and beyond:
+            flags.append("more than the published offer, and the context has no discount rule: the approver is a question, not an assumption")
         if (beyond or extra > 0) and not s.get("gets"):
             flags.append("something is given and nothing is asked in return")
-        months = D(f["term"])
-        r = {"label": s["label"], "term_months": f["term"], "free_months": int(s.get("free_months", 0)), "payment_days": days,
-             "value_at_list": num(f["list"]), "contract_value": num(f["net"]), "given_away": num(f["list"] - f["net"]),
-             "effective_discount_pct": num(eff), "cost_of_waiting_for_payment": num(wait), "value_per_month": num(f["net"] / months),
-             "lines": [{"item": l["item"], "net_unit": l["net_unit"], "net_total": num(l["net"]), "headline_pct": num(l["headline_pct"]), "effective_pct": num(l["effective_pct"]),
-                        "standard_pct": num(l["standard_pct"]), "beyond_standard_pct": num(l["beyond_standard_pct"]),
+        r = {"label": s["label"], "term_months": f["term"], "payment_days": days, "value_at_list": num(f["list"]), "contract_value": num(f["net"]),
+             "first_year": num(f["first_year"]), "given_away": num(f["list"] - f["net"]), "effective_discount_pct": num(eff),
+             "cost_of_waiting_for_payment": num(wait), "value_per_month": num(f["net"] / f["term"]),
+             "lines": [{"item": l["item"], "net_unit": l["net_unit"], "free_months": l["free_months"], "net_total": num(l["net"]), "headline_pct": num(l["headline_pct"]),
+                        "effective_pct": num(l["effective_pct"]), "standard_pct": num(l["standard_pct"]), "beyond_standard_pct": num(l["beyond_standard_pct"]),
                         "margin_pct": num((l["net"] - l["cost"]) / l["net"] * 100) if l["cost"] is not None and l["net"] else None,
                         "below_cost": bool(l["cost"] is not None and l["net"] < l["cost"])} for l in f["lines"]],
-             "approvals": appr, "gets": s.get("gets", []), "flags": flags,
-             "vs_reference": {"contract_value": num(f["net"] - ref["net"]), "same_term": f["term"] == ref["term"]}}
+             "approvals": appr, "gets": s.get("gets", []), "flags": flags, "vs_reference": against(f, first)}
+        if cfg.get("also_compare_to"):
+            r["vs_" + cfg["also_compare_to"]] = against(f, cfg["also_compare_to"])
+        if budget:
+            got = f["first_year"] if budget["basis"] == "first_year" else f["net"]
+            r["vs_budget"] = {"basis": budget["basis"], "over_or_under": num(got - D(str(budget["amount"]))), "fits": got <= D(str(budget["amount"]))}
         if f["margin"] is not None:
-            m = f["margin"] - (wait or 0)
-            r["margin"], r["margin_pct"], r["margin_per_month"] = num(m), num(m / f["net"] * 100) if f["net"] else None, num(m / months)
-            r["vs_reference"]["margin"] = num(m - ref["margin"])
-            r["vs_reference"]["margin_per_month"] = num(m / months - ref["margin"] / D(ref["term"]))
+            m = f["margin"]
+            pct = m / f["net"] * 100 if f["net"] else None
+            r["gross_margin"], r["gross_margin_pct"], r["gross_margin_per_month"] = num(m), num(pct), num(m / f["term"])
+            if wait:
+                r["after_waiting_for_payment"] = {"margin": num(m - wait), "margin_pct": num((m - wait) / f["net"] * 100)}
             below = [l["item"] for l in f["lines"] if l["cost"] is not None and l["net"] < l["cost"]]
             if below:
                 flags.append("sold below cost: " + ", ".join(below))
             if floor is not None:
-                need = f["cost"] / (1 - D(str(floor)) / 100) + (wait or 0)
-                r["room_to_margin_floor"] = num(f["net"] - need)
-                if f["net"] < need:
-                    flags.append(f"margin {r['margin_pct']}% is under the {floor}% floor")
-            if s is not cfg["scenarios"][0] and ref["margin"] > 0:
+                fl = D(str(floor))
+                r["room_to_margin_floor"] = num(f["net"] - f["cost"] / (1 - fl / 100))
+                if r["room_to_margin_floor"] < 0:
+                    flags.append(f"gross margin {num(pct)}% is under the {floor}% floor")
+                    appr.append({"what": f"gross margin under the {floor}% floor", "approver": cfg.get("margin_floor_approver"), "above_every_limit": False})
+                elif wait and (m - wait) / f["net"] * 100 < fl:
+                    flags.append(f"gross margin holds the {floor}% floor, but falls to {r['after_waiting_for_payment']['margin_pct']}% once the wait for payment is counted")
+            if s["label"] != first and ref["margin"] is not None and ref["margin"] > 0:
                 if m <= 0:
                     r["to_earn_the_reference_margin"] = "not possible at this price: the deal earns nothing"
-                elif m / months < ref["margin"] / D(ref["term"]):
-                    r["to_earn_the_reference_margin"] = {"more_of_the_same_volume_pct": num(((ref["margin"] / D(ref["term"])) / (m / months) - 1) * 100),
+                elif m / f["term"] < ref["margin"] / ref["term"]:
+                    r["to_earn_the_reference_margin"] = {"more_of_the_same_volume_pct": num(((ref["margin"] / ref["term"]) / (m / f["term"]) - 1) * 100),
                                                          "reading": "how much larger the deal has to be, at this price, to bring the reference's margin per month"}
+        if any(a["approver"] is None for a in appr):
+            flags.append("no approver in the context for: " + "; ".join(a["what"] for a in appr if a["approver"] is None))
         out.append(r)
-    return {"currency": cfg.get("currency"), "reference": cfg["scenarios"][0]["label"], "scenarios": out, "notes": sorted(set(notes)),
+    return {"currency": cfg.get("currency"), "reference": first, "scenarios": out, "notes": sorted(set(notes)),
             "formulas": {"effective_discount_pct": "1 - contract value / value at list for the same scope and term, free months and free lines included",
-                         "margin": "contract value - cost over the whole term (free months cost us too) - cost of waiting for payment when a rate is given",
+                         "gross_margin": "contract value - cost of everything delivered over the term (free months cost us too); the wait for payment is shown apart",
                          "room_to_margin_floor": "contract value - cost / (1 - floor): what can still be given before the floor, negative when below it"}}
 
 
@@ -193,82 +226,112 @@ def export(cfg, label):
     s = next((x for x in cfg["scenarios"] if x["label"] == label), None)
     if s is None:
         return {"errors": [f"no scenario called {label!r}; there are: " + ", ".join(x["label"] for x in cfg["scenarios"])]}
-    lines = [{k: v for k, v in l.items() if k in ("item", "qty", "unit", "freq", "list_price", "discount_pct", "unit_price", "above_list")} for l in s["lines"]]
-    res = {"currency": cfg.get("currency"), "locale": cfg.get("locale", "en"), "approval_rules": cfg.get("approval_rules", []),
-           "options": [{"label": s["label"], "term_months": s.get("term_months", 12), "lines": lines}]}
-    if s.get("free_months"):
-        res["_note"] = f"{s['free_months']} free months are not in this config: price_engine has no field for them. Write them in the proposal as their own line, and quote the contract value from deal_model ({num(figures(cfg, s)['net'])})."
-    return res
+    keep = ("item", "qty", "unit", "freq", "list_price", "discount_pct", "unit_price", "above_list", "from_year", "to_year", "free_months")
+    return {"currency": cfg.get("currency"), "locale": cfg.get("locale", "en"), "approval_rules": cfg.get("approval_rules", []),
+            "options": [{"label": s["label"], "term_months": s.get("term_months", 12), "lines": [{k: v for k, v in l.items() if k in keep} for l in lines_of(s)]}]}
 
 
 def outcome(o):
     errs = []
     v = o.get("variable") or {}
-    if v.get("type") not in ("share_of_value", "per_unit"):
-        errs.append("variable.type is share_of_value (with pct) or per_unit (with amount)")
+    if v.get("type") not in ("share_of_value", "per_unit", "none"):
+        errs.append("variable.type is share_of_value (with pct), per_unit (with amount) or none (a plain fixed price)")
     elif v["type"] == "share_of_value" and not 0 < v.get("pct", 0) <= 100:
         errs.append("variable.pct is between 0 and 100")
     elif v["type"] == "per_unit" and not v.get("amount", 0) > 0:
         errs.append("variable.amount is above 0")
+    if o.get("side_effect_on", "whole") not in ("whole", "attributed"):
+        errs.append("side_effect_on is whole or attributed")
     for a in AREAS:
         st = (o.get("areas", {}).get(a) or {}).get("status")
         if st not in ("defined", "partly", "missing"):
             errs.append(f"areas.{a}.status is defined, partly or missing")
     if not o.get("cases"):
         errs.append("give at least one case")
+    base = o.get("baseline")
     for c in o.get("cases", []):
         if v.get("type") == "per_unit" and "units" not in c:
             errs.append(f"case {c.get('name')}: units missing")
-        if "value" not in c:
-            errs.append(f"case {c.get('name')}: value (to the customer) missing")
+        if "value" not in c and not (base and "saving_pct" in c):
+            errs.append(f"case {c.get('name')}: value (to the customer) missing, or baseline with saving_pct")
     if errs:
         return {"errors": errs}
     att, fixed = D(str(o.get("attribution_pct", 100))) / 100, D(str(o.get("fixed_fee", 0)))
     cap = D(str(o["cap"])) if o.get("cap") is not None else None
     low = D(str(o["floor"])) if o.get("floor") is not None else None
     cost = D(str(o["our_cost"])) if o.get("our_cost") is not None else None
-    side = D(str(o.get("side_effect_pct_of_value", 0))) / 100
+    side = D(str(o.get("side_effect_pct_of_value", 0))) / 100 * (att if o.get("side_effect_on") == "attributed" else 1)
+    mfl = o.get("margin_floor_pct")
 
-    def fee(value, units):
-        var = value * att * D(str(v["pct"])) / 100 if v["type"] == "share_of_value" else units * att * D(str(v["amount"]))
+    def clamp(x):
+        x = max(x, low) if low is not None else x
+        return min(x, cap) if cap is not None else x
+
+    def row(name, value, units, extra=None):
+        var = value * att * D(str(v["pct"])) / 100 if v["type"] == "share_of_value" else units * att * D(str(v["amount"])) if v["type"] == "per_unit" else D(0)
         raw = fixed + var
-        f = max(raw, low) if low is not None else raw
-        return (min(f, cap) if cap is not None else f), raw
-
-    def row(name, value, units):
-        f, raw = fee(value, units)
+        f = clamp(raw)
         r = {"case": name, "customer_value": num(value), "attributed_to_us": num(value * att), "fee": num(f), "customer_keeps": num(value - f),
              "fee_share_of_value_pct": num(f / value * 100) if value else None, "cap_reached": bool(cap is not None and raw > cap), "floor_applied": bool(low is not None and raw < low)}
+        r.update(extra or {})
         if side:
             r["effect_on_our_other_revenue"] = num(-value * side)
         if cost is not None:
             r["our_margin"] = num(f - cost - value * side)
+            if mfl is not None and f and (f - cost) / f * 100 < D(str(mfl)):
+                r["under_margin_floor"] = f"{num((f - cost) / f * 100)}% on the fee, floor {mfl}%"
         if f > value:
             r["warning"] = "the customer pays more than it gains" if value else "the customer pays this for no result"
         return r
 
-    rows = [row(c["name"], D(str(c["value"])), D(str(c.get("units", 0)))) for c in o["cases"]]
+    rows = []
+    for c in o["cases"]:
+        extra = None
+        if "value" in c:
+            val = D(str(c["value"]))
+        else:
+            b, n, g, s = D(str(base["monthly"])), int(base["months"]), D(str(base.get("growth_pct_per_month", 0))) / 100, D(str(c["saving_pct"])) / 100
+            grown = sum((b * (1 + g) ** k for k in range(1, n + 1)), D(0))
+            val = grown * s
+            extra = {"saving_pct": c["saving_pct"], "total_bill_against_old_level": num(grown * (1 - s) - b * n)}
+        rows.append(row(c["name"], val, D(str(c.get("units", 0))), extra))
     zero = row("nothing happens", D(0), D(0))
     res = {"currency": o.get("currency"), "period_months": o.get("period_months"), "cases": rows, "if_nothing_happens": zero}
+    if base and base.get("growth_pct_per_month"):
+        res["measure_warning"] = "volume grows: total_bill_against_old_level shows the bill next to the old level times the months; a positive figure means the total bill rose although we saved, so measure cost per unit"
     if cost is None:
         res["note"] = "our margin not computed: our cost was not given; ask, never estimate it"
-    elif v["type"] == "share_of_value":
-        slope = att * D(str(v["pct"])) / 100 - side
-        if zero["our_margin"] >= 0:
-            res["break_even_value"] = 0
-        elif slope <= 0:
-            res["break_even_value"] = "never: what we lose elsewhere grows as fast as the fee"
+    elif v["type"] == "per_unit":
+        if not side:
+            x = max(D(0), (cost - fixed) / (att * D(str(v["amount"]))))
+            res["break_even_units"] = 0 if zero["our_margin"] >= 0 else num(x) if cap is None or cost <= cap else "never: the cap is under our cost"
+    else:
+        # where our margin is positive: the fee is flat, then rises, then flat again, while the side effect always pulls down
+        p = att * D(str(v["pct"])) / 100 if v["type"] == "share_of_value" else D(0)
+        m = lambda x: clamp(fixed + p * x) - cost - side * x
+        pts = sorted({D(0)} | {(lim - fixed) / p for lim in (low, cap) if lim is not None and p and lim > fixed})
+        far = max(pts[-1], (cost + fixed + (cap or 0) + 1) / (p or 1), D(1)) * 1000 + 1
+        zeros, xs = [], pts + [far]
+        for x0, x1 in zip(xs, xs[1:]):
+            m0, m1 = m(x0), m(x1)
+            if (m0 < 0) != (m1 < 0):
+                zeros.append(x0 + (x1 - x0) * m0 / (m0 - m1))
+        if not zeros:
+            res["we_earn_when"] = "at any result" if m(D(0)) >= 0 else "never: the fee does not cover our cost" + (" and what we lose elsewhere" if side else "")
+        elif m(D(0)) >= 0:
+            res["we_earn_when"] = f"the customer's gain stays under {num(zeros[0])}; above it, what we lose elsewhere is more than the fee"
+            res["earn_until_value"] = num(zeros[0])
         else:
-            x = (cost - fixed) / slope
-            res["break_even_value"] = num(x) if cap is None or fee(x, D(0))[1] <= cap else "never: the cap is under our cost"
-    elif not side:
-        x = max(D(0), (cost - fixed) / (att * D(str(v["amount"]))))
-        res["break_even_units"] = 0 if zero["our_margin"] >= 0 else num(x) if cap is None or cost <= cap else "never: the cap is under our cost"
+            res["break_even_value"] = num(zeros[0])
+            res["we_earn_when"] = f"the customer's gain is above {num(zeros[0])}" + (f" and under {num(zeros[1])}" if len(zeros) > 1 else "")
+        if side:
+            res["after_the_period"] = "the fee stops at the end of the period; what the result takes from our other revenue goes on"
     open_a = {a: o["areas"][a] for a in AREAS if o["areas"][a]["status"] != "defined"}
     res["ready_to_offer"] = not open_a
     res["still_open"] = open_a
     res["formulas"] = {"fee": "fixed + variable on the value attributed to us, not below the floor, not above the cap",
-                       "our_margin": "fee - our cost - what the outcome takes from our other revenue"}
+                       "our_margin": "fee - our cost - what the outcome takes from our other revenue",
+                       "customer_value": "with a baseline: the grown monthly bill times the saving, summed over the months"}
     return res
 
 

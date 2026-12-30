@@ -4,9 +4,9 @@
 
 | Area | Defined means | Ask |
 | --- | --- | --- |
-| **Outcome** | One measure, its data source, who reads it, the baseline with its period, and how it is corrected when the business grows or shrinks | "If this works, which number on which report changes? What was it in the last three months? What else moves it?" |
+| **Outcome** | One measure, its data source, who reads it, the baseline with its period, and how it is corrected when the business grows or shrinks (`baseline` with its growth in the model shows what the total bill alone would say) | "If this works, which number on which report changes? What was it in the last three months? What else moves it?" |
 | **Attribution** | A written rule for what counts as ours when others act too | "What are you also planning in this period that would move it?" |
-| **Cost** | What the work costs us if nothing happens, from the person who knows | Our own people: days, licences, the cost of measuring |
+| **Cost** | What the work costs us if nothing happens, from the person who knows; the cost of measuring too, or a note that it is not in | Our own people: days, licences, the cost of measuring |
 | **Customer value** | What the change is worth to the customer in their figures, and who there confirms it | "What is one point of this worth to you a year? Who in finance would sign that number?" |
 | **Contract structure** | Fixed part, variable part, cap, floor, period, measuring party, dispute rule, early exit, what happens to results that come later | "Who measures, when, and what do we do if we read it differently?" |
 
@@ -34,7 +34,10 @@ Then offer a fixed price, or a fixed price with a modest bonus on one measure th
 ## 4. Reading the output
 
 - `if_nothing_happens`: what each side loses in the worst case. If the user would not accept this line, the deal is wrong whatever the expected case says.
-- `break_even_value`: the result at which we stop losing money. Compare it with the poor case, not the expected one.
+- `break_even_value`, `we_earn_when`: the results at which we earn. Compare them with the poor case, not the expected one. When we earn only up to a point, the more we succeed the more we lose: that needs a different deal, not a higher cap.
+- `side_effect_pct_of_value`: on the whole result by default; `side_effect_on: attributed` when part of the change would have happened without us.
+- `total_bill_against_old_level`: positive means the bill rose although we saved. A customer who looks at the total will say nothing was saved.
+- `under_margin_floor`: the fee against our cost and the floor, case by case.
 - `fee_share_of_value_pct`: a customer who hands over more than about half of the result will renegotiate; treat it as a warning, not a rule.
 - `cap_reached`: above it, extra effort earns us nothing.
 - `ready_to_offer`: false while any area is open. The page then carries the questions, not a price.

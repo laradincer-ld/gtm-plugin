@@ -15,6 +15,8 @@ How proposal-builder lays out and builds the proposal document. Read before Step
 | 5 | **Fiyatlandırma / Pricing** | The engine tables (one per option), services, optional items, then VAT and currency wording |
 | 6 | **Ödeme Koşulları / Payment Terms** | Payment term, invoicing, validity, minimum term and the conditional clauses for the chosen options, all from the clause library |
 
+**Free months and later starts** (`free_months`, `from_year`, `to_year` in the config, often from a deal-desk scenario). The customer sees them as what they are: a line under the price table names the unbilled months and when billing starts ("İlk 2 ay ücretsizdir; faturalama 1 Nisan 2027'de başlar"), a line that starts in year two says so in its own row, and a price that changes after year one is shown for each year. The year totals from the engine already include them; the approver shown in the approval summary is the one for the effective discount.
+
 Number sections 1-6 as headings (Heading 1 style, so Word users can also build their own TOC). A quick quote uses the same order; Scope and Solution are simply shorter. **Next steps do not go in the document:** they belong in the cover email (step 7), where the customer acts on them and where they can change without reissuing the proposal.
 
 **Table of contents.** Write each TOC line as the heading text, a right-aligned tab with dot leader, and `{{PAGE}}` in its own text run. After converting to PDF, run `docx_fill.py --fix-toc file.docx file.pdf` (it reads the page of each heading from the PDF), then convert again. LibreOffice does not refresh Word TOC fields, which is why the numbers are written this way.

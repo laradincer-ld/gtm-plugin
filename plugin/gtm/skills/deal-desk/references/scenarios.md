@@ -6,10 +6,12 @@ Everything that makes the customer pay less, later or for more than it bought:
 
 | Looks like | Really is | In the model |
 | --- | --- | --- |
-| "Three months free" on 12 | 25% off the recurring fee | `free_months` |
+| "Three months free" on 12 | 25% off the recurring fee | `free_months`; a published "2 months free" also gets `standard_free_months` |
 | "Setup is on us" | 100% off that line | the line stays, `discount_pct: 100` |
 | The bigger plan at the smaller plan's price | the price difference | the bigger plan's list price with its discount |
 | 60 or 90 days to pay | the cost of money for the extra days, and a risk | `payment_days`, with `cost_of_money_pct` if given |
+| A discount in the first year only | its share of the contract, and a price that jumps in year two | two lines, `to_year: 1` and `from_year: 2` |
+| Something that starts later | not a discount: scope moved, and room in the first budget | `from_year` |
 | Price fixed for three years | the increases we will not make | say it in words unless the user gives the expected increase |
 | Extra person-days, training, a dedicated contact | their list price | an extra line at 100% off |
 | Vendor credit or funding | someone else's money, with its own approval | not in the figures until granted; one line in words |
@@ -32,8 +34,10 @@ A give without a get is allowed only when the recommendation says why.
 
 - `effective_discount_pct`: against list for the same scope and term. This is the number for the approver.
 - `approvals`: one line per item, one for the whole deal, one for payment. The highest applies; `above_every_limit` means the context names nobody for it.
-- `margin_per_month` and `value_per_month`: for options with different terms.
-- `room_to_margin_floor`: what can still be given before the floor. Negative: already below it.
+- `gross_margin_per_month` and `value_per_month`: for options with different terms.
+- `gross_margin`: contract value less the cost of what is delivered. The floor is read on it. `after_waiting_for_payment` shows the margin once a longer payment term is counted; if only that one falls under the floor, say so.
+- `room_to_margin_floor`: what can still be given before the floor. Negative: already below it, and the floor's own approver joins the list.
+- `vs_budget`: the fit with the customer's limit, first year or contract.
 - `to_earn_the_reference_margin`: how much bigger the deal has to be at this price to bring the same margin per month. The plainest answer to "it's only ten percent".
 - `flags`: nothing in return, below cost, under the floor, a higher approver than the headline suggests. Each one is dealt with in the text.
 
@@ -47,4 +51,4 @@ Cost of the free months counts: we deliver them.
 4. What can be said today.
 5. Open questions and what each would change; stale prices; promises to correct.
 
-One page. Line-level detail stays in the JSON.
+One page, at most 600 words (words in table cells count, table lines do not), in the format the user works in; markdown if nothing says otherwise. Two companies' CFOs in one deal are "our CFO" and "the customer's CFO". Line-level detail stays in the JSON.
