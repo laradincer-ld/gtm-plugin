@@ -49,6 +49,8 @@ The page compares our recommendation with the customer's own idea case by case: 
 - `total_bill_against_old_level`: positive means the bill rose although we saved. A customer who looks at the total will say nothing was saved.
 - `under_margin_floor`: the fee against our cost and the floor, case by case, with what we lose elsewhere counted as well. A fixed price can pass on the fee and still fail here.
   Say which reading the page uses (on the fee alone, or after what we lose elsewhere), give both when they fall on different sides of the floor, and hold the stop line to the same test.
+- `fixed_price_that_holds_the_floor`: the least a plain fixed price has to be, case by case. The cost-plus-floor minimum is only right when nothing happens; when we resell what we cut, take the figure of the expected case or better.
+- `growth_pct_per_month` in the baseline is how the bill itself would move without us. When the bill grows more slowly than the volume, use the bill's own pace and run the volume's as a check; say which one is on the page.
 - `share_that_must_be_ours_pct`: how much of the result has to count as ours before the case earns. Set it against what the customer plans to do itself; it shows how much the attribution rule is worth.
 - `variable.type: share_of_bill_drop`: the fee when it is read on the total bill. Run it whenever the customer said "if the bill falls" and the volume grows.
 - `fee_share_of_value_pct`: a customer who hands over more than about half of the result will renegotiate; treat it as a warning, not a rule.

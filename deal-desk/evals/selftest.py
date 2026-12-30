@@ -117,6 +117,7 @@ assert dm.outcome(dict(b, side_effect_on="attributed"))["cases"][0]["share_that_
 # a fixed price at the 30% floor loses it once the lost resale is counted: (8229 - 5760 - 5112) / 8229 = -32.12%
 q = dm.outcome(dict(b, variable={"type": "none"}, fixed_fee=8229))
 assert "-32.12% once what we lose elsewhere" in q["cases"][0]["under_margin_floor"], q
+assert (q["cases"][0]["fixed_price_that_holds_the_floor"], q["if_nothing_happens"]["fixed_price_that_holds_the_floor"]) == (15531.43, 8228.57), q    # (5760 + 5112) / 0.7; 5760 / 0.7
 # an item that carries the margin, and the payment term the floor allows: 1000/600 and 1000/900 a month = 25%; without the first 10%
 m = {"cost_of_money_pct": 12, "payment_rule": {"standard_days": 30, "approver": "CFO"}, "margin_floor_pct": 20, "costs": {"A": 600, "B": 900}, "scenarios": [
     {"label": s, "term_months": 12, "lines": [{"item": i, "qty": 1, "freq": "monthly", "list_price": "1000"} for i in "AB"]} for s in ("one", "two")]}

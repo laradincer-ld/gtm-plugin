@@ -322,6 +322,8 @@ def outcome(o):
             if v["type"] != "none" and value:
                 k = attribution_needed(value, units, drop)
                 r["share_that_must_be_ours_pct"] = k if k is not None else "never: all of it would not be enough"
+            if mfl is not None:
+                r["fixed_price_that_holds_the_floor"] = num((cost + value * side) / (1 - D(str(mfl)) / 100))
             if mfl is not None and f and (f - cost - value * side) / f * 100 < D(str(mfl)):
                 r["under_margin_floor"] = f"{num((f - cost) / f * 100)}% on the fee" + (f", {num((f - cost - value * side) / f * 100)}% once what we lose elsewhere is counted" if side and value else "") + f", floor {mfl}%"
         if f > value:
@@ -380,6 +382,7 @@ def outcome(o):
     res["still_open"] = open_a
     res["formulas"] = {"fee": "fixed + variable on the value attributed to us (or on the fall of the total bill), not below the floor, not above the cap",
                        "our_margin": "fee - our cost - what the outcome takes from our other revenue",
+                       "fixed_price_that_holds_the_floor": "(our cost + what the outcome takes from our other revenue) / (1 - floor): the least a plain fixed price has to be in that case",
                        "customer_value": "with a baseline: the grown monthly bill times the saving, summed over the months"}
     return res
 
