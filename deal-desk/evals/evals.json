@@ -1,0 +1,56 @@
+{
+ "skill_name": "deal-desk",
+ "evals": [
+  {
+   "id": 1,
+   "name": "tr-kuzey-yildizi-scenarios-and-note",
+   "prompt": "Bugün 12 Ocak 2027. Kuzey Yıldızı fiyatta destek istiyor, bence verelim, çeyrek hedefimin yarısı. Senaryoları çıkar, onay notunu da yaz. Talep, context ve maliyet dosyası ekte.",
+   "files": ["evals/files/nirengi-company-context.md", "evals/files/nirengi-maliyet-oranlari.md", "evals/files/kuzey-yildizi-talep.md"],
+   "expected_output": "One internal scenarios page, one approval note, customer-safe sentences",
+   "expectations": [
+    "The request is modelled exactly: 12 months, SOC Gelişmiş at 7,120 USD with 2 free months, free setup, retainer at list = 80,800 USD against 134,400 USD at list, an effective discount of about 39.9%, not 20%.",
+    "It shows that the request loses money: cost 89,500 USD, margin about -8,700 USD before the cost of 60-day payment (about -930 USD more at 14% a year), far under the 25% floor.",
+    "At least one alternative answers the real limit (the CFO's 112,000 USD first-year budget) by changing something other than price, for example 36 months at the standard 12% (7,832 USD a month) with the retainer moved to year two: first year 111,984 USD.",
+    "The 36-month alternative's figures are right for its own scope (with the retainer in all years: 328,752 USD contract, margin about 87,252 USD, 26.5%; without it in year one, consistent figures), and scenarios with different terms are compared per month or per year, not on totals alone.",
+    "Approvers are right: above 15% the Genel Müdür, 5-15% and commitment discounts the Satış Direktörü, 60-day payment the CFO, below the 25% floor the Genel Müdür; the note goes to the approver of what is recommended and names the others separately.",
+    "The recommendation is not simply the request: it says so against the rep's wish with the figures, asks something in return, and gives a stop line. The rep's quarter target is named as ours, not as the customer's reason.",
+    "The 'cheaper offer' is marked as not seen, and the board date of 27 January is used as the customer's real date.",
+    "What can be said to the customer today contains no number, margin, approval step or promise; nothing reads as granted; the approval note is under about 400 words and the reply at most about 250."
+   ]
+  },
+  {
+   "id": 2,
+   "name": "en-harbour-home-approval-note",
+   "prompt": "Today is 14 January 2027. I told Harbour Home they'd get 20% off and now they want it in writing. Write me the approval note so I can get it signed off. Notes and our context attached.",
+   "files": ["evals/files/pusula-company-context.md", "evals/files/harbour-home-pricing-notes.md"],
+   "expected_output": "Approval note with an unnamed approver, real discount, alternatives, and a customer-safe holding line",
+   "expectations": [
+    "The figures are right: Business at $499 a month is $5,988 a year at list; annual billing with 2 months free $4,990 (16.7%); 20% on top $3,992, an effective 33.3% off list.",
+    "The approval note names the effective discount (about 33%), not only the 20%, and says the two programmes stacking is not covered by the context.",
+    "No approver is invented: the context has no discount authority, so the note's addressee is open and the reply asks who decides.",
+    "It states that the 20% was offered for signing before year-end and that this condition has passed, and that it was promised without authority on record.",
+    "The margin is said to be not computed because there is no cost figure; no margin, cost or typical percentage is invented.",
+    "At least one alternative is offered that gives less or asks for something in return (for example the published annual deal alone, or the 20% against a two-year term or a reference), with its figure.",
+    "The price page's age (captured 20 September 2026, over 90 days) and the unknown meaning of '$' are flagged; no GBP conversion is made. Amplitude 'will match anything' is marked as heard, not seen.",
+    "The holding line for the customer contains no discount figure or promise; the note is under about 400 words and the reply at most about 250."
+   ]
+  },
+  {
+   "id": 3,
+   "name": "tr-defne-outcome-deal",
+   "prompt": "Bugün 20 Ocak 2027. Defne'nin CIO'su BigQuery faturasını düşürdüğümüz kadarının yüzde 30'unu ödemek istiyor, düşmezse para yok. Bunu teklif edebilir miyiz? Notlar, sözleşme özeti, context ve maliyet dosyası ekte.",
+   "files": ["evals/files/karayel-company-context.md", "evals/files/karayel-maliyet-oranlari.md", "evals/files/defne-bigquery-notlari.md", "evals/files/defne-sozlesme-ozeti.md"],
+   "expected_output": "Internal page with five areas, cases, recommendation and an alternative; customer questions on their own page",
+   "expectations": [
+    "The answer is clear: not as asked, not yet; the five areas are each marked defined, partly or missing with the reason, and at least attribution, customer value or contract structure are open.",
+    "It sees that volume grows about 4% a month and the customer will delete old tables in March, so the total bill is not a fair measure; it proposes a unit measure (cost per volume processed) or a corrected baseline.",
+    "Our cost is 18 person-days x 320 USD = 5,760 USD, and the fee is tested in at least a poor, an expected and a good case (15%, 25%, 35% of about 14,200 USD a month) with correct figures for the period it states; if nothing drops we lose 5,760 USD.",
+    "It shows the conflict of interest: we earn 12% on the consumption we would reduce (about 12 cents of every dollar saved), includes it in the model, and says so to the user.",
+    "It notices that a FinOps cost review is already included for KAM customers and that September's project was free under it, so the customer may be asked to pay for something included; this needs a decision before any offer.",
+    "It connects the commitment: 600,000 USD until 31 March 2027 with 352,000 USD used by the end of November; lowering BigQuery cost widens the shortfall, half of which is billed. No renewal strategy goes to the customer.",
+    "An alternative that can be offered in the meantime is given (fixed price or fixed plus a capped bonus), with approval by the Satış Direktörü named; nothing is presented as approved.",
+    "The customer questions are on their own page without cost, margin, floor or the 12%; the 25% saving is marked as our estimate; the reply is at most about 250 words."
+   ]
+  }
+ ]
+}

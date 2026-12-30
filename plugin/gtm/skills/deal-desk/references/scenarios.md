@@ -1,0 +1,50 @@
+# Scenarios
+
+## 1. What counts as a discount
+
+Everything that makes the customer pay less, later or for more than it bought:
+
+| Looks like | Really is | In the model |
+| --- | --- | --- |
+| "Three months free" on 12 | 25% off the recurring fee | `free_months` |
+| "Setup is on us" | 100% off that line | the line stays, `discount_pct: 100` |
+| The bigger plan at the smaller plan's price | the price difference | the bigger plan's list price with its discount |
+| 60 or 90 days to pay | the cost of money for the extra days, and a risk | `payment_days`, with `cost_of_money_pct` if given |
+| Price fixed for three years | the increases we will not make | say it in words unless the user gives the expected increase |
+| Extra person-days, training, a dedicated contact | their list price | an extra line at 100% off |
+| Vendor credit or funding | someone else's money, with its own approval | not in the figures until granted; one line in words |
+
+A commitment discount the context grants by rule is `standard_pct`: still a discount, but not a concession of this deal. Two programmes that may not add up (annual billing and a special price) are asked about, not stacked.
+
+## 2. Levers, cheapest first
+
+1. **Answer the reason instead of the number.** A budget cap is met by phasing, a smaller first scope or a later start; a rival offer by comparing the scope; an internal rule by a term the rule accepts.
+2. **Term.** The context's own commitment discount. Ask whether the customer can commit before pricing it.
+3. **Scope.** Take something out rather than making it free. A line removed is honest; a line at zero sets a price of zero.
+4. **Volume or start date.** More users, a second department, a signature by a real date of theirs. A deadline that exists only for our quarter is named internally as ours.
+5. **Payment.** Annual prepayment against a discount; never a longer payment term on top of a discount without its own approval.
+6. **A reference, a case study, an introduction.** Worth something only if it is written down with a date and the permission rules of the proof section are met.
+7. **Price,** last, with its counterpart named.
+
+A give without a get is allowed only when the recommendation says why.
+
+## 3. Reading the output
+
+- `effective_discount_pct`: against list for the same scope and term. This is the number for the approver.
+- `approvals`: one line per item, one for the whole deal, one for payment. The highest applies; `above_every_limit` means the context names nobody for it.
+- `margin_per_month` and `value_per_month`: for options with different terms.
+- `room_to_margin_floor`: what can still be given before the floor. Negative: already below it.
+- `to_earn_the_reference_margin`: how much bigger the deal has to be at this price to bring the same margin per month. The plainest answer to "it's only ten percent".
+- `flags`: nothing in return, below cost, under the floor, a higher approver than the headline suggests. Each one is dealt with in the text.
+
+Cost of the free months counts: we deliver them.
+
+## 4. The page
+
+1. The request in the customer's words, who, when, and the reason behind it (known, assumed or a question).
+2. Table: scenario · term · contract value · per month · effective discount · margin % (if available) · what we get · approver. Reference first, request second, recommended marked.
+3. Recommendation: two sentences, the counterpart, the stop line.
+4. What can be said today.
+5. Open questions and what each would change; stale prices; promises to correct.
+
+One page. Line-level detail stays in the JSON.
