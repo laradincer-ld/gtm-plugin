@@ -51,7 +51,7 @@ Cost of the free months counts: we deliver them.
 
 1. The request in the customer's words, who, when, and the reason behind it (known, assumed or a question).
 2. Table: scenario · term · contract value · per month · effective discount · margin % (if available) · what we get · approver. Reference first, request second, recommended marked.
-3. Recommendation: two sentences, the counterpart, the stop line.
+3. Recommendation: two sentences, the counterpart, the stop line. When the recommendation is already at the stop line, say that nothing is left to give, or open above it.
 4. What can be said today: nothing that sounds as if the discount is agreed and only the wording is open ("I want to get the wording right"); the message says the answer itself is still to come. No number, no "one all-in price", no "that offer has ended", nothing decided. If a promise was made, the user corrects it in person once the decision is taken.
 5. Open questions and what each would change; stale prices; promises to correct. A currency the context does not name stays unnamed in the data file too.
 

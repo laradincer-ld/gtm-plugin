@@ -37,7 +37,7 @@ Their own page opens with one line: the questions are to understand, no offer ha
 
 ## 5. Next to what the customer proposed
 
-Any share, cap or fixed amount we try is our own trial figure: the page says so, and it is not a price.
+Any share, cap or fixed amount we try is our own trial figure: the page says so, and it is not a price. A structure with a share always has a cap in it. The least we could accept is not where we open.
 
 The page compares our recommendation with the customer's own idea case by case: what they pay in each, and what they pay if nothing happens. If ours costs them more in the likely case, say so to the user, with the reason the customer would accept it. A fixed price is tested the same way (`we_earn_when`): a price that covers the cost can still lose money when we resell what we cut.
 
