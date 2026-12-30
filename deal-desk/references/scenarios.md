@@ -37,9 +37,12 @@ A give without a get is allowed only when the recommendation says why.
 - `gross_margin_per_month` and `value_per_month`: for options with different terms.
 - `gross_margin`: contract value less the cost of what is delivered. The floor is read on it. `after_waiting_for_payment` shows the margin once a longer payment term is counted; if only that one falls under the floor, say so.
 - `room_to_margin_floor`: what can still be given before the floor. Negative: already below it, and the floor's own approver joins the list.
+- `longest_payment_days_within_floor`: the answer to "can they have 60 days?" before anyone asks. Between the standard term and this number it is the payment approver's decision; past it, the floor's approver is needed too.
 - `vs_budget`: the fit with the customer's limit, first year or contract.
 - `to_earn_the_reference_margin`: how much bigger the deal has to be at this price to bring the same margin per month. The plainest answer to "it's only ten percent".
-- `flags`: nothing in return, below cost, under the floor, a higher approver than the headline suggests. Each one is dealt with in the text.
+- `if_it_ends_after_year_one`: value and margin if a longer deal stops after twelve months.
+- `flags`, "without ... the gross margin is": one item carries the deal. It goes in the counterpart line, because the price no longer holds if the customer drops it.
+- Other `flags`: nothing in return, below cost, under the floor, a higher approver than the headline suggests. Each one is dealt with in the text.
 
 Cost of the free months counts: we deliver them.
 
@@ -48,7 +51,7 @@ Cost of the free months counts: we deliver them.
 1. The request in the customer's words, who, when, and the reason behind it (known, assumed or a question).
 2. Table: scenario · term · contract value · per month · effective discount · margin % (if available) · what we get · approver. Reference first, request second, recommended marked.
 3. Recommendation: two sentences, the counterpart, the stop line.
-4. What can be said today.
-5. Open questions and what each would change; stale prices; promises to correct.
+4. What can be said today: no number, no "one all-in price", no "that offer has ended", nothing decided. If a promise was made, the user corrects it in person once the decision is taken.
+5. Open questions and what each would change; stale prices; promises to correct. A currency the context does not name stays unnamed in the data file too.
 
 One page, at most 600 words (words in table cells count, table lines do not), in the format the user works in; markdown if nothing says otherwise. Two companies' CFOs in one deal are "our CFO" and "the customer's CFO". Line-level detail stays in the JSON.

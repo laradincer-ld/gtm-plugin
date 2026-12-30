@@ -25,7 +25,7 @@ Read `references/scenarios.md` for Job A, `references/approval-note.md` for Job 
 | Kanıt noktaları | What a reference in return would be worth, and its permission rules |
 | Eşikler | When a price list is stale (without a line there: 90 days) |
 
-**Costs and margins** are in a restricted side file, not in the context. Open it only if its header names this skill or the user hands it over for this task; use only the figures the deal needs, and keep them in internal files. Without it, give the revenue side, say the margin is not computed and who could give the figure. Never estimate a margin, a cost, a cost of money or a floor.
+**Costs and margins** are in a restricted side file, not in the context. Open it only if its header names this skill or the user hands it over for this task; use only the figures the deal needs, and keep them in internal files. Without it, give the revenue side, say the margin is not computed and who could give the figure. Never estimate a margin, a cost, a cost of money or a floor. The file's reader list decides who may see its figures: when the approver is not on it, the note says only whether the deal is above or below the floor, and the reply says why and asks.
 
 Without a discount rule in the context, the approver is a question: the note goes to "whoever approves discounts", not to a title that sounds right. Without a context, ask once for the price list, the approval rule and the standard payment term.
 
@@ -59,7 +59,7 @@ A renewal or a recommitment is prepared with renewal-negotiation; this skill can
 1. **What was asked, and why.** The customer's words, who said it and what is behind it: a budget limit, a competitor's offer (seen or only mentioned), an internal rule, or habit. The answer differs for each. Unknown is a question to ask before giving anything.
 2. **What is already in the price:** published programmes, commitment discounts, earlier concessions, anything someone promised in a call. A promise beyond authority is listed for correction and is not treated as granted; one tied to a date that has passed has lapsed, and the page says so.
 3. **Build three to five scenarios.** The first is the reference: list price, standard terms, the same scope. The second is what the customer asked for, exactly. The others change something besides the price: a longer term, more volume, a smaller scope, a start date, prepayment, a reference in return. At least one of them costs us less than the request and still answers the reason behind it. Levers and their usual price are in `references/scenarios.md`.
-4. **Run `scenarios`** and read it before writing: the effective discount, the approver it really needs, margin against the floor, items below cost, the fit with the customer's budget, what is given with nothing in return. Two scenarios with different terms are compared per month and per contract, never on the total alone. When a published offer (annual billing, a commitment discount) is the customer's real starting point, set it as `also_compare_to`.
+4. **Run `scenarios`** and read it before writing: the effective discount, the approver it really needs, margin against the floor, items below cost, the fit with the customer's budget, what is given with nothing in return. Two scenarios with different terms are compared per month and per contract, never on the total alone. When a published offer (annual billing, a commitment discount) is the customer's real starting point, set it as `also_compare_to`; the request can be set there too. Checks (another payment term, the recommendation without one of its items) stay in the JSON and do not count as scenarios.
 5. **Recommend one,** with the reason in two sentences ("I'd say yes" from the user is an opinion to answer with the figures, not an instruction), what is asked in return, and the limit below which we stop. Say what would change the recommendation. If the honest answer is "hold the price", say so.
 6. **What can be said today:** two to four sentences the user can use with the customer before anything is approved. They acknowledge the request, ask the question from step 1 or name what a better price would depend on, and contain no number, no "we can probably", and no mention of approval steps or margin.
 
@@ -69,11 +69,12 @@ Output: one internal page (`senaryolar` / `scenarios`): request and reason, comp
 
 One page the approver can decide from in two minutes, by `references/approval-note.md`: the decision asked for and by when, the deal in one line, the figures (list, asked, recommended: value, effective discount, margin if available), what we get in return, the options that were turned down and why, the risk of yes and of no, and what happens to the next deal if this becomes known.
 
-- **What line one asks for:** the recommendation, with the request as the alternative. When the user asked for the note to get the request through, line one names both, the request first, and the recommendation is marked. Never two decisions without saying which one we stand behind.
+- **What line one asks for:** the recommendation, with the request as the alternative. When the user asked for the note to get the request through, line one names both, the request first, and the recommendation is marked. An opinion alone ("I'd say yes, do the scenarios and the note") is not that: the recommendation goes first. Never two decisions without saying which one we stand behind.
 - The approver is the one the script gives for the **effective** discount. If the headline discount would have gone to someone lower, the note says so in one line.
 - Payment terms, credits and vendor money each go to their own approver; one note may need more than one decision, listed separately.
 - Facts and the rep's opinion are kept apart. "They will sign this week" needs who said it and when.
 - When the user asks for a note that supports a request the figures do not support, write it as asked with the figures in plain sight, and say in the reply what the approver will see first.
+- When the customer is waiting for an answer, the reply also holds what can be said today (Job A, step 6); it is not part of the note.
 - After the decision: record who decided what, when, with which condition, and give proposal-builder the exported scenario. An approval covers this deal and these terms only; a changed scope or price needs a new one.
 
 ## Job C — Outcome-based deal
@@ -84,13 +85,13 @@ Run `outcome` with at least a poor, an expected and a very good case. Read what 
 
 Two things outside the fee come first: whether the work is **already included** in what the customer pays for, and whether the result touches a **contract date or commitment** (a notice day, a minimum they are already behind on). Either can matter more than the fee; put it at the top of the reply.
 
-**With any area missing, there is no outcome-based offer yet:** deliver what is defined, the questions that settle the rest, and a fixed-price or fixed-plus-bonus alternative that can be offered in the meantime. Accounting, tax and legal treatment of a variable fee is for the people who own it; name the question, do not answer it. No approver in the context for this kind of fee: ask who decides. No selling price in the context for the work: give the internal minimum (cost and floor) and ask for the price.
+**With any area missing, there is no outcome-based offer yet:** deliver what is defined, the questions that settle the rest, and what can be offered in the meantime: a fixed price, or a first step that only measures. A bonus or a share waits for the outcome and the attribution rule, like any other variable fee. Accounting, tax and legal treatment of a variable fee is for the people who own it; name the question, do not answer it. No approver in the context for this kind of fee: ask who decides. No selling price in the context for the work: give the internal minimum (cost and floor) and ask for the price.
 
 Output: one internal page with the five areas, the case table, the recommendation and what can be said today, plus the questions for the customer on their own page. A conflict of interest the customer should hear from us is worded there without a margin figure, and the user is told it is there before sharing.
 
 ## Check, then deliver
 
-- Every figure is in the script's output; scenario totals equal the exported config's total in the price engine. The JSON input stays next to the page and is internal.
+- Every figure is in the script's output, or stands next to its own formula when the script does not cover it (pace against a commitment, a shortfall, a notice day); scenario totals equal the exported config's total in the price engine. The JSON input stays next to the page and is internal.
 - The effective discount, not the headline, decides the approver. Free months, free lines and payment terms are visible.
 - Prices past their date are marked; no price is invented for something the list does not have, and no currency is converted without a rate the user gave.
 - Margin, cost, floor and approval chain appear only in internal files; the customer sentences and customer questions hold none of them.

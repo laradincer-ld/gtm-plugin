@@ -91,4 +91,35 @@ assert q["break_even_value"] == 30000 and "under 60000.0" in q["we_earn_when"], 
 u.update(baseline={"monthly": 100, "months": 2, "growth_pct_per_month": 10}, cases=[{"name": "x", "saving_pct": 10}])
 q = dm.outcome(u)
 assert q["cases"][0]["customer_value"] == 23.1 and q["cases"][0]["total_bill_against_old_level"] == 7.9 and "measure_warning" in q, q
+# year one of the 24-month deal: 12 x 920 + 2000 = 13040, cost 7200 + 1500 = 8700, margin 4340 = 33.28%
+y1 = by(dm.scenarios(dm.EX_SCEN))["24 months, 8%"]["if_it_ends_after_year_one"]
+assert (y1["value"], y1["gross_margin"], y1["gross_margin_pct"]) == (13040, 4340, 33.28), y1
+# a published "2 months free" replaced by 20% off: 9600 against 10000 = 4% on top of the offer, 20% off list
+L = {"item": "Suite", "qty": 1, "freq": "monthly", "list_price": "1000", "standard_free_months": 2}
+rp = by(dm.scenarios({"also_compare_to": "Offer", "scenarios": [{"label": "List", "term_months": 12, "lines": [dict(L)]},
+    {"label": "Offer", "term_months": 12, "lines": [dict(L, free_months=2)]}, {"label": "20% instead", "term_months": 12, "lines": [dict(L, discount_pct="20")]},
+    {"label": "Longer", "term_months": 24, "lines": [dict(L, discount_pct="20")]}]}))
+assert (rp["20% instead"]["vs_Offer"]["change_pct"], rp["20% instead"]["vs_reference"]["change_pct"]) == (-4.0, -20.0), rp["20% instead"]
+assert "change_pct" not in rp["Longer"]["vs_Offer"], "different terms are not compared by percentage"
+# the fee read on the total bill: 100 a month for 12 months, 10% saved, flat = 120 less, 30% = 36; growing 4% a month the bill rises, so no fee
+b = copy.deepcopy(dm.EX_OUT); b.update(variable={"type": "share_of_bill_drop", "pct": 30}, fixed_fee=0, cap=None, floor=None, attribution_pct=100, our_cost=20,
+    side_effect_pct_of_value=0, baseline={"monthly": 100, "months": 12}, cases=[{"name": "x", "saving_pct": 10}])
+q = dm.outcome(b)
+assert (q["cases"][0]["fee"], q["cases"][0]["our_margin"], q["we_earn_when"]) == (36, 16, "in these cases only: x"), q
+b["baseline"]["growth_pct_per_month"] = 4
+q = dm.outcome(b)
+assert q["cases"][0]["fee"] == 0 and q["we_earn_when"] == "in none of the cases", q
+assert "errors" in dm.outcome(dict(b, cases=[{"name": "x", "value": 5}]))
+# how much must be ours: 30% of 42600 x a has to cover 5760 plus the 12% we lose on all of it (5112): 85.07%, so 86; on our part only: 75.1%, so 76
+b = copy.deepcopy(dm.EX_OUT); b.update(variable={"type": "share_of_value", "pct": 30}, fixed_fee=0, cap=None, floor=None, attribution_pct=100, our_cost=5760, side_effect_pct_of_value=12, margin_floor_pct=30, cases=[{"name": "x", "value": 42600}])
+assert dm.outcome(b)["cases"][0]["share_that_must_be_ours_pct"] == 86
+assert dm.outcome(dict(b, side_effect_on="attributed"))["cases"][0]["share_that_must_be_ours_pct"] == 76
+# a fixed price at the 30% floor loses it once the lost resale is counted: (8229 - 5760 - 5112) / 8229 = -32.12%
+q = dm.outcome(dict(b, variable={"type": "none"}, fixed_fee=8229))
+assert "-32.12% once what we lose elsewhere" in q["cases"][0]["under_margin_floor"], q
+# an item that carries the margin, and the payment term the floor allows: 1000/600 and 1000/900 a month = 25%; without the first 10%
+m = {"cost_of_money_pct": 12, "payment_rule": {"standard_days": 30, "approver": "CFO"}, "margin_floor_pct": 20, "costs": {"A": 600, "B": 900}, "scenarios": [
+    {"label": s, "term_months": 12, "lines": [{"item": i, "qty": 1, "freq": "monthly", "list_price": "1000"} for i in "AB"]} for s in ("one", "two")]}
+r1 = by(dm.scenarios(m))["one"]
+assert r1["longest_payment_days_within_floor"] == 182 and [x for x in r1["flags"] if x.startswith("without A the gross margin is 10.0%")] and not [x for x in r1["flags"] if "without B" in x], r1
 print("deal_model self-test OK")
