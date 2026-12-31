@@ -64,6 +64,13 @@ y = c.check(d, 20)
 assert y["run_sheet"][1]["words"] == 3 and y["short_version"]["minutes_left"] == 4 and y["short_version"]["parts"][1]["minutes"] == 8, y["short_version"]
 n = " | ".join(y["notes"])
 assert "needs at least Free" in n and "GA import (to verify)" in n and "leaves 0.0 minutes for their questions" in " | ".join(x["notes"]), n
+# two versions of the main scene while a feature is being verified
+v = copy.deepcopy(E); v["parts"][1]["variant"] = "a"; v["parts"].insert(2, dict(copy.deepcopy(E["parts"][1]), id="S2b", name="The same without it", variant="b", minutes=9))
+v["environment"][0]["needed_for"] = ["S2"]
+assert "check each with --variant" in c.check(v)["errors"][0]
+va, vb = c.check(v, None, "a"), c.check(v, None, "b")
+assert [p["id"] for p in va["run_sheet"]] == ["S1", "S2", "S3", "S4", "S5"] and vb["minutes"]["planned"] == 39 and not vb["not_ready"] and va["not_ready"], (va, vb)
+assert "is in Enterprise" not in flags(lambda d: (d["features"][1].update(plan="Enterprise"), part(d, 2).update(plan_said=True)))
 # the end
 assert "keep five" in flags(lambda d: part(d, 4).update(minutes=3)) and "not the next step" in flags(lambda d: d["parts"].pop())
 assert "not asked for" in flags(lambda d: part(d, 4).pop("questions"))

@@ -2,7 +2,7 @@
 """Checks a demo plan before it is given: time, needs, people, questions, features, environment. Standard library only.
 
 Usage
-  demo_check.py check demo.json [--short 20]    the run sheet with clock times, what does not fit, what nobody asked for, who
+  demo_check.py check demo.json [--short 20] [--variant a]    the run sheet with clock times, what does not fit, what nobody asked for, who
                                                 sees nothing for them, what is shown but not confirmed, what is not ready;
                                                 and which parts stay when only 20 minutes are left
   demo_check.py --example                       print an example demo.json
@@ -19,6 +19,8 @@ demo.json
                   "say": "the words to be spoken", "questions": ["to the buyer"], "keep": 1}]
                   keep: 1 stays in the shortest version, 2 next, 3 goes first; open and close always stay
                   "short_minutes": how long the part is in the short version, when it can be told shorter
+                  "variant": "a" or "b" for a part that depends on something still to be verified: check each with --variant
+                  "plan_said": true when the words name the higher package
                   stage directions in [brackets] inside "say" are not counted as spoken
   "features"     [{"name", "status": "confirmed", "to verify", "roadmap" or "not offered", "plan", "source"}]
   "offer_plan"   the plan or package they would buy, left out while it is open    "plans": from smallest to largest
@@ -50,8 +52,15 @@ def r(x, n=1):
     return None if x is None else round(x + 0.0, n)
 
 
-def check(d, short=None):
+def check(d, short=None, variant=None):
     errs = []
+    kinds = sorted({p["variant"] for p in d.get("parts", []) if p.get("variant")})
+    if kinds and variant not in kinds:
+        return {"errors": [f"this plan has the variants {', '.join(kinds)}: check each with --variant"]}
+    if kinds:
+        d = dict(d, parts=[p for p in d["parts"] if p.get("variant") in (None, variant)])
+        gone = {p["id"] for p in d["parts"]}
+        d["environment"] = [dict(e, needed_for=[x for x in e.get("needed_for", []) if x in gone]) for e in d.get("environment", []) if not e.get("needed_for") or set(e["needed_for"]) & gone]
     if not isinstance(d.get("minutes"), (int, float)) or d["minutes"] <= 0:
         errs.append("minutes: how long is the meeting?")
     parts, needs = d.get("parts", []), {n.get("id"): n for n in d.get("needs", [])}
@@ -173,7 +182,7 @@ def check(d, short=None):
                 flags.append({"to verify": f"{p['id']}: {n} is not confirmed; check it before the demo or leave it out",
                               "roadmap": f"{p['id']}: {n} does not exist yet; not on the screen, and only named as planned if that may be said",
                               "not offered": f"{p['id']}: {n} is not something we offer; take it out"}[f["status"]])
-            if f.get("plan") in order and d.get("offer_plan") in order and order.index(f["plan"]) > order.index(d["offer_plan"]):
+            if f.get("plan") in order and d.get("offer_plan") in order and order.index(f["plan"]) > order.index(d["offer_plan"]) and not p.get("plan_said"):
                 flags.append(f"{p['id']}: {n} is in {f['plan']}, they are looking at {d['offer_plan']}: say so while showing it, or leave it out")
     if order and not d.get("offer_plan"):
         have = [order.index(feats[n]["plan"]) for n in used if feats[n].get("plan") in order]
@@ -240,7 +249,8 @@ def main(argv):
         print(__doc__)
         return 2
     short = float(argv[argv.index("--short") + 1]) if "--short" in argv else None
-    res = check(json.load(open(argv[1], encoding="utf-8")), short)
+    variant = argv[argv.index("--variant") + 1] if "--variant" in argv else None
+    res = check(json.load(open(argv[1], encoding="utf-8")), short, variant)
     print(json.dumps(res, ensure_ascii=False, indent=1))
     return 1 if res.get("errors") else 0
 
