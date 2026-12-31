@@ -43,6 +43,8 @@ assert not [f for f in c.check(dict(tr, partial=True))["flags"] if "missing" in 
 assert "let go: speaks of price" in run(lambda d: d["objections"][0].update(let_go='say "then 20% off" and stop'))[0]
 assert "E1 is published" in run(lambda d: d["facts"][0].update(status="published"))[1]
 assert not run(lambda d: L(d, 5).update(text="Shall we? Tuesday or Friday?"))[0]
+again = lambda d: (L(d, 0).update(text="Hi Sam, Alex from Example Backup. When did you last restore something as a test?"), d["objections"][0].update(question="When did you last restore a server as a test?"))
+assert "I1: asks the question of O1 again" in run(again)[0]
 # after a change: 14 of 38 before; of the next 40, 24 are more than chance (p 0.046), 23 are not (0.075)
 assert (c.look(14, 38, 40)["better_from"], c.look(14, 38, 40)["not_better_up_to"]) == (24, 14) and c.fisher(24, 40, 14, 38, 9) <= 0.05 < c.fisher(23, 40, 14, 38, 9), c.look(14, 38, 40)
 # objections
@@ -67,6 +69,7 @@ assert s["dialled"] == 6 and [(p["k"], p["n"]) for p in s["steps"]] == [(5, 6), 
 assert s["most_reached_people_lost"] == {"after": "opener", "people": 2, "of": 5} and s["objections"][0] == {"words": "vaktim yok", "times": 2, "ended_after": {"opener": 1, "reason": 1}}, s
 assert len(s["should_not_have_happened"]) == 2 and "called on 2027-01-14 after asking on 2027-01-13" in s["should_not_have_happened"][1] and "row 8 (E)" in s["log"][0], s
 assert "D" not in " ".join(s["should_not_have_happened"][1].split(" at ")[1:2])[:1]        # "ücretsiz" holds "ret" and is no refusal
+assert s["who_is_left"] == {"called": 4, "never_reached": 1, "asked_us_to_stop": 1, "note": "is that enough people for the next look?"}, s
 assert [g["hour"] for g in c.stats(rows, by="hour")["by_hour"]] == ["10", "18"]
 # Fisher: 1 of 10 against 9 of 10; sample size from 10% to 20%
 assert c.fisher(1, 10, 9, 10) == 0.001 and c.fisher(3, 23, 1, 21) == 0.609 and c.size(0.10, 0.20) == 199, (c.fisher(1, 10, 9, 10), c.fisher(3, 23, 1, 21), c.size(0.1, 0.2))

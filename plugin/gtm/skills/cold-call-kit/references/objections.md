@@ -25,8 +25,10 @@ Replace them by the ones from your own calls as soon as there are some. Shapes, 
 6. **"Fiyatı ne?"** With a price we may say: the figure, per what, what it depends on. Without: "Rakamı uydurmak istemem; … sorup size … yazarım", with the person and the day agreed before the first call. What it depends on is only said when the context says it. Never "it depends" alone.
 7. **"Sizi tanımıyorum" / "Farkınız ne?"** One sentence, checked, about what we do; one proof within its permission; a question. No superlative.
 8. **"Bu konuya ben bakmıyorum."** "Kim bakıyor, sizin adınızı söyleyebilir miyim?" If not, the name is not used.
-9. **"Numaramı nereden buldunuz?"** The truth in one sentence, from the list's source. "İsterseniz kaydınızı hemen kapatırım." If they want that: closed, on every channel.
+9. **"Numaramı nereden buldunuz?"** The truth in one sentence, from the list's source, and on with the reason. Only when they sound annoyed: "İsterseniz kaydınızı hemen kapatırım." If they want that: closed, on every channel.
 10. **"Daha önce de aradınız, istemedik."** "Haklısınız, kusura bakmayın. Kaydı kapatıyorum." Then find out why it was called again.
+
+**"Niye soruyorsunuz?"** comes when the call starts with a question, above all about security or backups. One honest sentence: what happens where the answer is yes, and that this is why we call.
 
 For English the same ten, in English manners: "Not interested" → "Fair enough. So I don't bother you again: is it sorted, or just not now?"; "Send me an e-mail" → "Happy to. So it isn't a brochure: is it more about … or …?"
 

@@ -34,7 +34,7 @@ They say "evet, buyurun": reason. "Çok kısa": reason in one sentence, then one
 
 ## 2. Reason
 
-Two sentences. The first about people in their post, not about us; the second what we do about it. Where the pain is only a hypothesis, it is offered as a choice: "Konuştuğum BT müdürlerinde genelde iki şeyden biri çıkıyor: … ya da … Sizde hangisi daha yakın?" Only say "people I talk to" when that is true; a new caller says "I'd like to find out whether …".
+Two sentences. The first about people in their post, not about us; the second what we do about it. Where the pain is only a hypothesis, it is offered as a choice between two situations of theirs, not between two things of ours: "Konuştuğum BT müdürlerinde genelde iki şeyden biri çıkıyor: … ya da … Sizde hangisi daha yakın?" Only say "people I talk to" when that is true; a new caller says "I'd like to find out whether …".
 
 One proof at most, and only if it is about somebody like them.
 

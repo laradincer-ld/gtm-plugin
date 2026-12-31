@@ -168,6 +168,16 @@ def check(k):
         flags += [f"{o['id']}, let go: says \"{n}\"" for n in k.get("never_say", []) if low(n) and low(n) in low(said)]
         if re.search(r"%|indirim|discount|\d+\s?(?:TL|USD|EUR|GBP)", said, re.I):
             flags.append(f"{o['id']}, let go: speaks of price")
+    asked = {}                                                     # the question of the opener is not asked a second time
+    for x in lines:
+        for s in re.findall(r"[^.!?:;,]+\?", x["text"]):
+            words = {w for w in re.findall(r"\w{4,}", low(s))}
+            if x["part"] == "opener" and len(words) >= 3:
+                asked[x["id"]] = words
+            elif x["part"] == "answer":
+                for o, w in asked.items():
+                    if len(words & w) >= 0.7 * min(len(words), len(w)) and len(words) >= 3:
+                        flags.append(f"{x['id']}: asks the question of {o} again; they have just heard it")
     have = {p: sum(x["part"] == p for x in lines) for p in PARTS}
     if not k.get("partial"):
         flags += [f"missing: {n - have[p]} {p}" for p, n in NEEDED.items() if have[p] < n]
@@ -302,6 +312,12 @@ def stats(rows, by="opener", country="TR", hours=(9, 18)):
                 count[low(o)] = count.get(low(o), 0) + 1
                 where.setdefault(low(o), []).append(STAGES[r["_s"]])
     out["objections"] = [{"words": o, "times": c, "ended_after": {s: where[o].count(s) for s in STAGES if s in where[o]}} for o, c in sorted(count.items(), key=lambda x: (-x[1], x[0]))]
+    best = {}
+    for r in good:
+        k = (low(r["account"]), low(r["person"]))
+        best[k] = max(best.get(k, 0), r["_s"])
+    out["who_is_left"] = {"called": len(best), "never_reached": sum(v == 0 for v in best.values()), "asked_us_to_stop": len(stop),
+                          "note": "is that enough people for the next look?"}
     return {**out, "should_not_have_happened": flags, "log": log}
 
 
