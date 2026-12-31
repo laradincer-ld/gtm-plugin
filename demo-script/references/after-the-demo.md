@@ -39,8 +39,8 @@ The day promised for an answer is one that the person who has to give it has agr
 
 Left out: prices, guarantees, a list of features, "do not hesitate", and what was said when it could embarrass the speaker in front of the people in copy. Open questions are "you will have the answer on X by Tuesday". The line about a statement that is taken back is written so that it is true whether or not the call took place; tell the user which version to use.
 
-If several people were there, the mail goes to one of them, and says what is in it for the others. The one who was silent gets a question of their own, from the user, separately.
+If several people were there, the mail goes to one of them, and says what is in it for the others. The one who was silent gets a question of their own, from the user, separately; when they were the one who heard a wrong answer, the two go in one short message.
 
 ## 4. The next step when none was agreed
 
-It can still be proposed the same day. It is built from a date that is theirs (a licence that ends, a budget that closes) counted back: signature, contract check, decision, the meeting with the person who signs. Show the days; the meeting usually turns out to be next week.
+It can still be proposed the same day. It is built from a date that is theirs (a licence that ends, a budget that closes) counted back: signature, contract check, decision, the meeting with the person who signs. Show the days, with the durations we assumed marked and a week of slack; the meeting usually turns out to be next week or the one after. It comes after the day on which our open answers are due, not before.
