@@ -24,7 +24,7 @@ Then a line of dates from today to theirs, counted back: when they would have to
 | Role | Part (signs, decides with, uses, checks, opens the door) | We know them? | In their words | Assumed | Who of ours |
 | --- | --- | --- | --- | --- | --- |
 
-Three to six roles. Someone who opted out stays on the map with "not contacted", and the plan says how that function comes in later (they are brought in by a colleague of theirs, not by us).
+Three to six roles. A role nobody knows (who signs?) is a row of its own with "not known" and the question that will answer it. Someone who opted out stays on the map with "not contacted", and the plan says how that function comes in later (they are brought in by a colleague of theirs, not by us).
 
 ## 4. The way in
 

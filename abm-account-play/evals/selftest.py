@@ -26,6 +26,15 @@ assert "nobody on the map for: who can stop it" in " | ".join(c.check(c.EXAMPLE)
 # why now
 assert "hold: Tender" in flags(lambda d: d["signals"][0].update(hold=True))
 assert "another company of the group" in flags(lambda d: d["signals"][0].update(about="group"))
+# waiting: the incident needs a gate; with one it is a note; the same play begun ten working days later
+inc = {"id": "W2", "what": "portal down", "date": "2027-01-08", "source": "news", "about": "account", "hold": True}
+assert "write the gate" in flags(lambda d: d["signals"].append(inc))
+g = copy.deepcopy(E); g["signals"].append(inc); g["gate"] = {"what": "closed publicly", "who": "BDR", "look_on": ["2027-01-15"], "latest_start": "2027-02-01"}
+out = c.check(g)
+assert not out["flags"] and any(n.startswith("waiting: closed publicly") for n in out["notes"]), out
+assert "W2 is their trouble" in " | ".join(c.check(dict(g, touches=[dict(t, reason="W2") if t["id"] == "T4" else t for t in g["touches"]]))["flags"])
+z = c.later(g, "2027-02-01")
+assert [t["date"] for t in z["touches"]] == ["2027-02-02", "2027-02-09", "2027-02-16", "2027-02-23"] and (z["end"], z["decide_on"]) == ("2027-03-05", "2027-03-17"), z   # 26 February is 29 working days after 18 January; from 1 February that is 17 March, 9-11 March being a holiday
 assert "T4: W1 will be 131 days old on 2027-02-09 (limit 90)" in flags(lambda d: d["signals"][0].update(date="2026-10-01"))      # 1 October to 9 February
 assert "cold list" in flags(lambda d: (d.update(signals=[]), T(d, 0).update(reason="hello"), T(d, 3).update(reason="hello")))
 # opt-out, holiday, weekend, past
@@ -49,6 +58,13 @@ def twins(d):
     T(d, 2).update(date="2027-01-19", reason="W1", gives="a question about night cover for two sites")
 assert "T1 and T3 say the same thing to two people on the same day" in flags(twins)
 assert "4 working days after the last touch: leave five" in flags(lambda d: d.update(decide_on="2027-02-15")) and "no day on which" in flags(lambda d: d.pop("decide_on"))
+
+# told in confidence: only for the one who said it; hours in one week; a person with two parts; a month is not a day
+assert "T4 to R3 Deputy General Manager rests on W1, which is only for R1 CISO" in flags(lambda d: d["signals"][0].update(only_for=["R1"]))
+assert "SOC manager: 4 hours in the week of 2027-01-18, there are 3" in flags(lambda d: d.update(hours_per_week={"SOC manager": 3, "Senior rep": 1}))
+assert not flags(lambda d: (d["people"].pop(), d["people"][1].update(part=["uses", "checks"])))
+m = copy.deepcopy(E); m["signals"][0]["date"] = "2026-12"
+assert "is not a day" in c.check(m)["errors"][0]
 
 # after reactions
 s = copy.deepcopy(E)

@@ -6,21 +6,28 @@ Usage
   play_check.py check play.json                       before it starts: stale or foreign signals, people nobody has thought of,
                                                       touches too close together or on a holiday, the same reason used twice, things
                                                       that are not ready in time, hours per person, the calendar week by week
+  play_check.py check play.json --start 2027-02-01    the same play begun later: every date moves by working days (for a play that
+                                                      waits: does the latest start still work?)
   play_check.py status play.json --as-of 2027-02-10   after reactions ("happened"): what still stands, what falls away, who is due,
                                                       who is silent, whether to go on
   play_check.py --example
 
 play.json
   "account", "country", "today", "start", "end", "decide_on"      dates are YYYY-MM-DD
+  "gate"       {"what": "the company has closed the incident publicly", "who": "BDR", "look_on": ["2027-01-18", "2027-01-25"],
+                "latest_start": "2027-02-01"}    for a play that waits; "start" is then the earliest day
   "signals"    [{"id": "W1", "what", "date", "source", "about": "account", "group" or "sector", "hold": true when nobody should
-                write now (an incident still open, layoffs)}]     "signal_max_age_days": 90
-  "people"     [{"id": "R1", "role", "part": "signs", "decides with", "uses", "checks", "opens the door" or "unknown",
+                write now (an incident still open, layoffs), "only_for": ["R1"] when it was told in confidence or known from
+                inside: nobody else hears it}]                    "signal_max_age_days": 90
+  "people"     [{"id": "R1", "role", "part": one or a list of "signs", "decides with", "uses", "checks", "opens
+                the door", "unknown",
                 "known": "met", "named" or "role only", "status": "open", "opted out" or "not to be contacted",
                 "cares_about": {"text", "status": "said" or "assumed", "source"}, "last_contact": "2026-11-02"}]
   "things"     what we bring: [{"id": "A1", "what", "owner", "hours", "ready_by"}]
   "touches"    [{"id": "T1", "date", "to": "R1", "by": "BDR", "channel", "reason": "W1" (or a sentence), "gives": "what the reader
                 has from it", "uses": ["A1"], "after": ["T0"], "only_if": "R2 agreed to introduce us", "hours": 0.5}]
                "answers": true for a short reply to what they said; "later": true for a day agreed after the play ends
+  "hours_per_week" {"Senior rep": 3}    what each of ours has for this account
   "limits"     {"touches_per_person": 5, "workdays_between": 3, "people_per_week": 3, "last_contact_days": 90}
   "happened"   [{"touch": "T1", "date", "result": "reply", "meeting", "not now", "referred", "no", "opted out", "bounced" or "nothing",
                 "what": "their words", "until": "2027-04-01" for not now, "to": "R3" for referred, "whole_company": true}]
@@ -52,8 +59,21 @@ EXAMPLE = {
 }
 
 
+def parts_of(x):
+    v = x.get("part")
+    return v if isinstance(v, list) else [v]
+
+
 def base(p):
     errs = []
+    for where, items, keys in (("signal", p.get("signals", []), ("date",)), ("touch", p.get("touches", []), ("date",)), ("person", p.get("people", []), ("last_contact",)), ("thing", p.get("things", []), ("ready_by",)), ("happened", p.get("happened", []), ("date", "until"))):
+        for x in items:
+            for k in keys:
+                if x.get(k):
+                    try:
+                        pc.day(x[k])
+                    except ValueError:
+                        errs.append(f"{where} {x.get('id') or x.get('touch')}: {k} {x[k]!r} is not a day (YYYY-MM-DD); when only the month is known, take its first day and say so in 'what'")
     for k in ("account", "start", "end"):
         if not p.get(k):
             errs.append(f"{k} missing")
@@ -65,7 +85,7 @@ def base(p):
         if s.get("about", "account") not in ("account", "group", "sector"):
             errs.append(f"signal {s.get('id')}: about is account, group or sector")
     for x in people.values():
-        if x.get("part") not in PARTS:
+        if any(v not in PARTS for v in parts_of(x)):
             errs.append(f"{x.get('id')} {x.get('role')}: part is one of {', '.join(PARTS)}")
         if x.get("known") not in KNOWN:
             errs.append(f"{x.get('id')} {x.get('role')}: known is one of {', '.join(KNOWN)}")
@@ -100,6 +120,23 @@ def gap(a, b, hol):
     return n
 
 
+def later(p, start):
+    """The play begun on another day: every date keeps its distance in working days."""
+    old, new = pc.day(p["start"]), pc.day(start)
+    hol, _ = pc.holidays(p.get("country", "TR"), {old.year, new.year, new.year + 1}, p.get("holidays", []))
+
+    def move(s):
+        n, d = gap(old, pc.day(s), hol), pc.next_workday(new, hol)
+        while n > 0:
+            d = pc.next_workday(d + dt.timedelta(days=1), hol)
+            n -= 1
+        return str(d)
+    q = dict(p, start=start, end=move(p["end"]), touches=[t if t.get("later") else dict(t, date=move(t["date"])) for t in p.get("touches", [])])
+    if p.get("decide_on"):
+        q["decide_on"] = move(p["decide_on"])
+    return q
+
+
 def check(p):
     errs, people, things, signals = base(p)
     if errs:
@@ -116,19 +153,31 @@ def check(p):
         flags.append("no dated reason to come now: this is a cold list, not a play")
     for s in signals.values():
         if s.get("hold"):
-            flags.append(f"hold: {s['what']} ({s['date']}); nobody writes until it is over")
-        if s.get("about") == "group":
+            g = p.get("gate") or {}
+            if not g.get("what") or not g.get("look_on") or not g.get("who"):
+                flags.append(f"hold: {s['what']} ({s['date']}); nobody writes until it is over: write the gate (what has to be true, who looks, on which days)")
+            else:
+                notes.append(f"waiting: {g['what']}; {g['who']} looks on {', '.join(g['look_on'])}; the dates below hold only if it is open by {p['start']}")
+                if D(min(g["look_on"])) >= a:
+                    flags.append(f"the first look is on {min(g['look_on'])}, the play starts on {p['start']}: look before")
+                if not g.get("latest_start"):
+                    flags.append("the gate has no latest start: until when does the plan still make sense?")
+            if any(t["reason"] == s["id"] for t in T):
+                flags.append(f"{s['id']} is their trouble, not a reason to write")
+        if s.get("about") == "group" and any(t["reason"] == s["id"] for t in T):
             flags.append(f"{s['id']} is about another company of the group: a question, not a reason for this one")
         use = [t for t in T if t["reason"] == s["id"]]
         for t in use:
             age = (D(t["date"]) - D(s["date"])).days
             if age > p.get("signal_max_age_days", 90):
                 flags.append(f"{t['id']}: {s['id']} will be {age} days old on {t['date']} (limit {p.get('signal_max_age_days', 90)})")
+            if s.get("only_for") and t["to"] not in s["only_for"]:
+                flags.append(f"{t['id']} to {name(t['to'])} rests on {s['id']}, which is only for {', '.join(name(v) for v in s['only_for'])}: another reason, or their agreement first")
         if not use and not s.get("hold"):
             notes.append(f"{s['id']} is not used in any touch")
 
     # who
-    parts = {x["part"] for x in people.values()}
+    parts = {v for x in people.values() for v in parts_of(x)}
     for need, why in (("signs", "who signs"), ("uses", "who lives with the problem"), ("checks", "who can stop it (security, legal, purchasing)")):
         if need not in parts:
             flags.append(f"nobody on the map for: {why}")
@@ -136,7 +185,7 @@ def check(p):
     if len(reached) == 1:
         flags.append(f"everything goes through one person ({name(next(iter(reached)))}): when they are silent the play is over")
     for i, x in people.items():
-        if x["part"] in ("signs", "decides with") and i not in reached:
+        if {"signs", "decides with"} & set(parts_of(x)) and i not in reached:
             notes.append(f"{name(i)} is not reached in this play: say how they come in later")
         if not (x.get("cares_about") or {}).get("text"):
             notes.append(f"{name(i)}: nothing known about what they care about; the first contact asks")
@@ -201,6 +250,19 @@ def check(p):
             flags.append(f"{x['id']} {x['what']}: nobody makes it")
         if not any(x["id"] in t.get("uses", []) for t in T):
             flags.append(f"{x['id']} {x['what']}: made and never used")
+    for who, most in (p.get("hours_per_week") or {}).items():
+        load = {}
+        for t in T:
+            if t["by"] == who:
+                k = D(t["date"]).isocalendar()[:2]
+                load[k] = load.get(k, 0) + (t.get("hours") or 0)
+        for x in things.values():
+            if x.get("owner") == who and x.get("ready_by"):
+                k = D(x["ready_by"]).isocalendar()[:2]
+                load[k] = load.get(k, 0) + (x.get("hours") or 0)
+        for k, h in sorted(load.items()):
+            if h > most:
+                flags.append(f"{who}: {round(h, 1)} hours in the week of {dt.date.fromisocalendar(*k, 1)}, there are {most}")
     if p.get("decide_on"):
         last = max((D(t["date"]) for t in T if not t.get("later")), default=b)
         n = gap(last, D(p["decide_on"]), hol)
@@ -321,6 +383,8 @@ def main(argv):
         print(__doc__)
         return 2
     p = json.load(open(argv[1], encoding="utf-8"))
+    if argv[0] == "check" and "--start" in argv:
+        p = later(p, argv[argv.index("--start") + 1])
     res = check(p) if argv[0] == "check" else status(p, argv[argv.index("--as-of") + 1])
     print(json.dumps(res, ensure_ascii=False, indent=1))
     return 1 if res.get("errors") else 0
