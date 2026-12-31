@@ -61,9 +61,13 @@ assert "08:30-09:00 in their time" in flags(uk("2027-03-30T10:30")) and "07:30-0
 d = copy.deepcopy(E); uk("2027-03-25T15:00")(d); c.plan(d); assert Y(d, 0)["_shown"] == ["Thursday 25 March 12:00 their time (15:00 ours)"], Y(d, 0)
 assert "offered the same time" in flags(lambda d: Y(d, 2).update({"class": "meeting", "slots": ["2027-01-08T14:15"]}))
 assert "today or past" in flags(lambda d: Y(d, 0).update(slots=["2027-01-06T14:00"]))
+assert flags(lambda d: d.update(free={"AE": [["2027-01-08T13:00", "2027-01-08T15:00"]]})) == "Y1: 2027-01-08T16:00 is not in the free times of AE"
+# a word to us alone changes nothing for that person, only for the one to be left out
+out = run(lambda d: Y(d, 0).update({"class": "aside", "also": [], "slots": [], "keep_out": ["CFO"]}))
+assert {s["person"]: s["do"] for s in out["steps"] if s["account"] == "Example Foods"} == {"CFO": "hold until IT Manager agrees"} and "others_there" not in out["answer_in_this_order"][1], out
 # drafts
 assert "names %10" in flags(lambda d: Y(d, 0).update(draft="Size %10 indirim yaparız.")) and "asks 2 questions" in flags(lambda d: Y(d, 0).update(draft="When? Where?"))
-assert "has 121 words (limit 100)" in flags(lambda d: Y(d, 0).update(draft="word " * 121)) and "words" not in flags(lambda d: Y(d, 0).update(asked=2, draft="word " * 121))
+assert "has 121 words (limit 90)" in flags(lambda d: Y(d, 0).update(draft="word " * 121)) and "words" not in flags(lambda d: Y(d, 0).update(asked=3, draft="word " * 121))
 assert "speaks of soc 2" in flags(lambda d: Y(d, 0).update(draft="We are SOC 2 ready."))
 # two written messages of one person both count; somebody to be left out is held until they agree
 out = run(lambda d: (d["replies"].append(dict(Y(d, 0), id="Y5", also=[], slots=[], draft="", keep_out=["CFO"], **{"class": "question"})), Y(d, 0).update(slots=["2027-01-09T14:00"])))

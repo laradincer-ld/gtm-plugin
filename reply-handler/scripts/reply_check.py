@@ -16,19 +16,20 @@ replies.json     dates are YYYY-MM-DD, times YYYY-MM-DDTHH:MM in our own time zo
   "as_of", "country" (ours, TR or GB), "tz" (ours, "Europe/Istanbul"), "holidays" [{"date", "name"}]
   "replies"  [{"id": "Y1", "account", "person": role or name as in the steps, "received", "said": their words,
       "class": one of CLASSES below, "also": [other classes in the same message, e.g. "question"],
-      "asked": how many things they asked, when more than one;   "keep_out": [roles] they asked us not to write to for now;
+      "asked": how many things they asked, a proposed time included, when more than one;   "keep_out": [roles] they asked us not to write to for now;
       "replaced_by": id of a later message of the same person that says something else;
       "whole_company": true when they spoke for the company ("nobody from you, please"),
       "back_on": first day back, for away;  "come_back": day, for not now;  "to": role, for referral;
       "tz_theirs", "country_theirs" when they sit elsewhere;
-      "slots": ["2027-01-08T14:00"], "minutes": 30;   "draft": the text we would send}]
+      "slots": ["2027-01-08T14:00"] what we offer and what they proposed, "minutes": 30;   "draft": the text we would send}]
   "steps"    planned touches: [{"account", "person", "step", "date", "channel", "status", "by"}]; or --steps with the
              tracker's sheet as CSV (Hesap, Kişi (rol), Adım, Tarih, Kanal, Durum; or Account, Contact (role), Step, Date, Channel,
              Status). Open statuses: bekliyor, taslak hazır, pending, draft ready
   "suppression"  [{"account", "person", "date"}]          "days_between_steps": 2
   "busy"     {"BDR": [["2027-01-15T14:00", "2027-01-15T15:00"]]}    of everybody of ours who has to be in the talk; offered times are
              compared with all of them
-  "limits"   {"words": 100, "questions": 1}    30 words more for each further thing they asked
+  "free"     the same with the free times, when that is what the notes give
+  "limits"   {"words": 90, "questions": 1}    30 words more for each further thing they asked
 
 returns.json
   "as_of", "country", "holidays", "reason_max_age_days": 90, "per_day": 5
@@ -50,6 +51,7 @@ CLASSES = {
     "customer": (1, "stop", 0, "stop"),          # an existing customer got a prospecting message
     "meeting": (1, "stop", 0, "pause"),
     "question": (1, "stop", 0, "pause"),         # a real question, also about price
+    "aside": (1, None, 0, None),                 # a word to us alone ("between us"); with "keep_out"
     "send info": (2, "stop", 1, None),
     "referral": (2, "stop", 1, None),
     "left": (3, "stop", 2, None),
@@ -198,7 +200,7 @@ def plan(p, steps=None):
         return {"errors": errs}
     today = D(p["as_of"])
     hol, warn = cal(p, today)
-    lim = {"words": 100, "questions": 1, **p.get("limits", {})}
+    lim = {"words": 90, "questions": 1, **p.get("limits", {})}
     gap = p.get("days_between_steps", 2)
     same = lambda a, b: low(a["account"]) == low(b["account"]) and low(a["person"]) == low(b["person"])
     open_ = [s for s in steps if low(s.get("status")) in OPEN]
@@ -212,8 +214,8 @@ def plan(p, steps=None):
             dropped.append(y["id"])
             continue
         use.append(y)
-        later = [z["id"] for z in others if z["class"] != "away" and z["id"] > y["id"]]
-        if y["class"] != "away" and later:
+        later = [z["id"] for z in others if z["class"] not in ("away", "aside") and z["id"] > y["id"]]
+        if y["class"] not in ("away", "aside") and later:
             notes.append(f"{y['id']} and {', '.join(later)} are from the same person: read them together; where they contradict each other the later one counts (\"replaced_by\")")
 
     def rank(y):
@@ -270,7 +272,7 @@ def plan(p, steps=None):
                 if there:
                     flags.append(f"{y['id']}: {y['to']} at {y['account']} is already in the plan ({len(there)} steps); one thread, not two")
         # the others at the same company
-        others = sorted({s["person"] for s in open_ if low(s["account"]) == low(y["account"]) and not same(s, y)})
+        others = sorted({s["person"] for s in open_ if low(s["account"]) == low(y["account"]) and not same(s, y)} - {s["person"] for s in open_ for z in use for w in z.get("keep_out", []) if low(z["account"]) == low(y["account"]) and low(w) == low(s["person"])})
         rule = "stop" if low(y["account"]) in stop_all else next((CLASSES[c][3] for c in sorted(classes, key=lambda c: CLASSES[c][0]) if CLASSES[c][3]), None)
         if others and rule:
             row["others_there"] = {"who": others, "do": rule}
@@ -341,6 +343,9 @@ def slots(p, replies, hol, today):
                 for u, v in blocks:
                     if a < dt.datetime.fromisoformat(v).replace(tzinfo=ours) and dt.datetime.fromisoformat(u).replace(tzinfo=ours) < b:
                         flags.append(f"{y['id']}: {s} clashes with {who} ({u[11:]}-{v[11:]})")
+            for who, blocks in p.get("free", {}).items():
+                if not any(dt.datetime.fromisoformat(u).replace(tzinfo=ours) <= a and b <= dt.datetime.fromisoformat(v).replace(tzinfo=ours) for u, v in blocks):
+                    flags.append(f"{y['id']}: {s} is not in the free times of {who}")
             if a.date() <= today:
                 flags.append(f"{y['id']}: {s} is today or past; offer a later one unless they asked for today")
             for x, z, side in ((a, b, "our"), (t, b.astimezone(theirs), "their")):
@@ -365,7 +370,7 @@ def due(p, as_of, days=7):
     if errs:
         return {"errors": errs}
     go, blocked, wait, later, promises, flags, seen, load = [], [], [], [], [], [], {}, {}
-    lim = {"words": 100, "questions": 1, **p.get("limits", {})}
+    lim = {"words": 90, "questions": 1, **p.get("limits", {})}
     for r in sorted(p["returns"], key=lambda r: r["come_back"]):
         if r.get("done_on"):
             continue
