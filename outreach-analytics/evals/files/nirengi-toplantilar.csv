@@ -1,0 +1,10 @@
+Hesap,Kişi (rol),Toplantı,Durum,AE kabul etti,AE notu
+Vadi Bank,BT Direktörü,2026-10-28,yapıldı,evet,
+Pınar Faktoring,Bilgi Güvenliği Müdürü,2026-10-13,yapıldı,evet,
+Fırat Faktoring,BT Müdürü,2026-10-28,yapıldı,hayır,"karar veren değil, bilgi aldı"
+Pınar Yatırım,CISO,2026-11-12,yapıldı,evet,
+Hisar Elektrik,BT Direktörü,2026-11-19,yapıldı,hayır,"karar veren değil, bilgi aldı"
+Hisar Faktoring,BT Müdürü,2026-11-19,yapıldı,hayır,"karar veren değil, bilgi aldı"
+Kuzey Yatırım,CISO,2026-11-19,yapıldı,evet,
+Akarsu Dağıtım,BT Müdürü,2026-12-04,yapıldı,hayır,"karar veren değil, bilgi aldı"
+Pınar Dağıtım,Bilgi Güvenliği Müdürü,2026-12-07,yapıldı,hayır,EPS çok düşük
