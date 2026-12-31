@@ -14,7 +14,10 @@ P = {"start": "2027-02-01", "end": "2027-02-12", "country": "TR", "goal": {"stag
 x = c.plan(P)
 assert x["goal"]["total"] == {"low": 4, "expected": 4, "high": 4} and x["goal"]["accounts_needed_at_expected_rates"] == 300 and not x["goal"]["in_reach"]["high"], x["goal"]
 assert x["channels"][0]["accounts_for_one_opp"] == 50 and x["money"]["cost_per_opp"]["expected"] == 250 and x["money"]["wins_to_pay_it_back"] == 1 and x["money"]["over_budget_by"] == 100, x["money"]
-assert x["channels"][0]["work"] == {"owner": "BDR", "days_needed": 11, "days_there_are": 10, "fits": False}, x["channels"][0]["work"]   # 1-12 February: ten working days
+wk = x["channels"][0]["work"]
+assert (wk["days_needed"], wk["days_there_are"], wk["fits"]) == (11, 10, False), wk   # 1-12 February: ten working days
+assert wk["accounts_reachable_in_its_days"] == 181 and wk["accounts_reachable_from_today_to_the_goal_date"] == 381 and "unused_days_before_it_starts" not in wk, wk   # 10 x 20 / 1.1; 1 February - 1 March is 21 days: 21 x 20 / 1.1
+assert c.plan(dict(copy.deepcopy(P), today="2027-01-25"))["channels"][0]["work"]["unused_days_before_it_starts"] == 5
 assert x["meetings"]["expected_and_high"] == [10, 10] and not x["meetings"]["fits"], x["meetings"]
 assert any("A: opp" in n for n in x["notes"]) and any("over the budget" in f for f in x["flags"]) and any("out of reach" in f for f in x["flags"])
 # two channels on the same 200 accounts: 1 - (1 - .02)(1 - .02) = 3.96%, so 7.92, not 8; on their own accounts: 8
@@ -67,6 +70,9 @@ with tempfile.TemporaryDirectory() as d:
         y2 = c.audience(A2)
         assert y2["marked"] == {"kaybedilmiş fırsat": 4} and y2["clean_accounts"] == 96 and y2["removed_by_first_reason"]["tekrar"] == 6, y2
         assert sum(r["not"] == "kaybedilmiş fırsat" for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))) == 4
+        c.audience(dict(A, order_by=[{"column": "sektor", "first": ["Enerji", "Finans"]}, {"column": "calisan", "desc": True}]))
+        L = [(r["sektor"], int(r["calisan"])) for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))]
+        assert L[0][0] == "Enerji" and L[-1][0] == "Finans" and L[0][1] == max(v for s, v in L if s == "Enerji") and L == sorted(L, key=lambda v: (v[0] != "Enerji", -v[1])), L[:3]
         c.audience(A)
         g = [r["group"] for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))]
         assert g.count("holdout") == 10 and c.audience(A) == y and g == [r["group"] for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))]   # the same accounts every time

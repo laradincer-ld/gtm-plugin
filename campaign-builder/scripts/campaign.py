@@ -17,7 +17,8 @@ plan.json: channels share the same accounts unless "own_accounts": true is set o
 "meeting_step" names the step that takes a meeting slot (default "meeting"). A test needs "base_rate" and "accounts"; "hoped_rate"
 only when there is one.
 audience.json: "lang": "tr" writes the reasons in Turkish; "mark": [{"file", "label", "account", "domain", "only_if"}] keeps an account
-and writes the label next to it (a deal lost before, a past customer).
+and writes the label next to it (a deal lost before, a past customer); "order_by": [{"column", "first": ["Energy", "Finance"]},
+{"column", "desc": true}] puts the list in calling order.
 results.json: "plan" holds the planned rate of each step per channel; "changes": [{"date", "what"}] cuts each channel into
 accounts first touched before and after that day; "balance_by": ["sector"] shows whether the groups are alike.
 
@@ -105,6 +106,10 @@ def workdays(a, b, hol, per_week=5):
     return n * per_week / 5
 
 
+def end_of(p):
+    return max([pc.day(p["end"])] + [pc.day(c["end"]) for c in p["channels"] if c.get("end")])
+
+
 def move(d, n, hol):
     """n working days after d (before it when n is negative)."""
     one = dt.timedelta(days=1 if n > 0 else -1)
@@ -173,6 +178,15 @@ def plan(p):
             need = math.ceil(c["units"] / c["units_per_day"])
             have = workdays(pc.day(c.get("start", p["start"])), pc.day(c.get("end", p["end"])), hol, c.get("days_per_week", 5))
             out["work"] = {"owner": c.get("owner"), "days_needed": need, "days_there_are": r(have, 1), "fits": need <= have}
+            if n:
+                each = c["units"] / n
+                out["work"]["accounts_reachable_in_its_days"] = int(have * c["units_per_day"] / each)
+                a0 = pc.day(p["today"]) if p.get("today") else a
+                last = pc.day(goal["by"]) if goal.get("by") else end_of(p)
+                out["work"]["accounts_reachable_from_today_to_the_goal_date"] = int(workdays(a0, last, hol, c.get("days_per_week", 5)) * c["units_per_day"] / each)
+                idle = workdays(a0, pc.day(c.get("start", p["start"])) - dt.timedelta(days=1), hol, c.get("days_per_week", 5))
+                if idle >= 3:
+                    out["work"]["unused_days_before_it_starts"] = r(idle, 1)
             if need > have:
                 flags.append(f"{c['name']}: {c['units']} units at {c['units_per_day']} a day take {need} days; {c.get('owner') or 'the owner'} has {r(have, 1)}")
         chans.append(out)
@@ -207,7 +221,7 @@ def plan(p):
                 sens.append({"channel": c["name"], "rate": s["to"], "status": s["rate"]["status"], "from": r(base * q["low"] / q["expected"], 1), "to": r(base * q["high"] / q["expected"], 1)})
     sens.sort(key=lambda x: x["from"] - x["to"])
     res = {"goal": g, "channels": chans, "most_sensitive": sens[:3]}
-    end = max([b] + [pc.day(c["end"]) for c in p["channels"] if c.get("end")])
+    end = end_of(p)
     if p.get("meeting_slots_per_week"):
         weeks = workdays(a, max(end, pc.day(goal["by"])) if goal.get("by") else end, hol) / 5
         slots = p["meeting_slots_per_week"] * weeks
@@ -409,6 +423,12 @@ def audience(a, base="."):
     keys = sorted({k for _, k, _ in clean}, key=lambda k: hashlib.sha256(f"{a.get('name', '')}|{k}".encode()).hexdigest())
     hold = set(keys[:round(len(keys) * a.get("holdout_pct", 0) / 100)])
     cols = list(rows[0])
+    for o in reversed(a.get("order_by", [])):      # who comes first in the list: a value list, or a number from high to low
+        if "first" in o:
+            f = [str(v).lower().translate(TR) for v in o["first"]]
+            clean.sort(key=lambda v: f.index(z) if (z := (v[0][o["column"]] or "").strip().lower().translate(TR)) in f else len(f))
+        else:
+            clean.sort(key=lambda v: number(v[0][o["column"]]) or 0, reverse=bool(o.get("desc")))
     if a.get("out"):
         with open(P(a["out"]), "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)

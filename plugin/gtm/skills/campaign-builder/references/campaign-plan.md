@@ -9,11 +9,12 @@
 - **Same step names.** What counted as a meeting last time has to count as one now.
 - **A rate that does not exist** (a channel never used) is not entered. Leave the channel out of the forecast and plan it as a test: how much money at most, what would be learned, when to stop.
 - `total` is not the sum of the channels when they reach the same accounts. A channel with accounts of its own gets `"own_accounts": true`.
-- `low` takes every rate at its low at once. It is a floor for planning, not a prediction; `high` likewise.
+- `low` takes every rate at its low at once. It is a floor for planning, not a prediction; `high` likewise. A range in the plan is one of these or has its own calculation.
+- `accounts_reachable_in_its_days` holds for the days you gave the channel; `..._from_today_to_the_goal_date` is the person's real limit. Say which one you quote.
 - `most_sensitive` shows where one hour of work changes the result most. That is where the plan puts its effort, usually the follow-up and not the invitation.
 - `wins_to_pay_it_back` on revenue is not the same as on margin: say which.
 
-**When the goal does not fit,** the plan does not hide it in a risk table. First sentence: what these accounts and rates give. Then the choices, with their price: more accounts (how many, from where), another route with a better rate (partners, existing customers, referrals: only if the context or the data shows one), a later date, or a smaller goal. Recommend one. The person who asked for the number should be able to use the paragraph as it is.
+**When the goal does not fit,** the plan does not hide it in a risk table. First sentence: what these accounts and rates give. Then the choices, with their price: more accounts (how many, from where, who finds them), another route with a better rate (partners, existing customers, referrals: only if the context or the data shows one), a later date, or a smaller goal. Recommend one. The person who asked for the number should be able to use the paragraph as it is.
 
 ## 2. The offer
 
@@ -22,6 +23,7 @@ The offer is what the reader gets for their time, not the product. Test each can
 | Test | Passes | Fails |
 | --- | --- | --- |
 | Worth it without buying | "You leave with the answers for your own security form" | "Learn about our platform" |
+| The reader can do it | In the time given, with what they have at hand | Needs data they would have to ask three teams for |
 | Specific to this segment | A question they have to answer this quarter | Would fit any company |
 | We can deliver it | In the context's offer, or approved with an owner and hours | Needs a report nobody has written |
 | Leads to the next step | The gap it shows is one we close | A prize, a voucher |
@@ -69,9 +71,12 @@ At most four pages, internal.
 2. **Goal and arithmetic:** one table with low, expected and high; the rates with their counts and source; what the goal would take.
 3. **Audience:** usable accounts by segment and owner; what was removed and why; who is left to decide on.
 4. **Offer and message:** the offer, why this one, the one-sentence message, what may be used as proof.
-5. **Channels and calendar:** one table: date, weekday, what, to whom, who does it.
+5. **Channels and calendar:** one table: date, weekday, what, to whom, who does it, content and speaker included.
 6. **Money and people:** cost as a request, hours against capacity.
 7. **Rules:** what is recorded, stop or change, reading date.
-8. **Open:** questions, each with who can answer.
+8. **What could sink it:** two or three risks from this company's own past (what such deals were lost to), each with what we do.
+9. **First five working days,** then open questions, each with who can answer.
+
+In a Word file decisions are a plain table (what, owner, by when), not `[[KARAR]]` markers.
 
 A line that would be the same for any company is cut.

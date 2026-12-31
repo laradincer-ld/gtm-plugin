@@ -28,7 +28,7 @@ Word limits are for the body: subject, signature and footer do not count.
 
 | What happened | What it says | Next step |
 | --- | --- | --- |
-| Came | One thing from the session that fits their question, what was promised | A short talk about their own case |
+| Came | One thing from the session that fits their question, what was promised | The step the campaign is counted on (an evaluation, a meeting), asked for plainly; an easy no is a line, not the last word of the text |
 | Registered, did not come | No reproach; the recording or notes, the one part worth two minutes | Watch, or a question back |
 | Clicked or replied, did not book | Answers what they asked | Two concrete times |
 | Never answered | Once, short, new information or a different question; closing the topic is fine | A reply or nothing |
