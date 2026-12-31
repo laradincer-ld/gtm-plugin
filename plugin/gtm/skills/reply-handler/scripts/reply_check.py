@@ -308,7 +308,9 @@ def plan(p, steps=None):
             flags.append(f"step {s.get('step')} on {s['date']} is for {s['person']} at {s['account']}, who is on the suppression list")
     flags += slots(p, use, hol, today)
     keyed = sorted(changed.values(), key=lambda c: (c[0]["date"], c[0]["account"]))
-    return {"as_of": named(today), "answer_in_this_order": out, "same_person_twice": dropped,
+    return {"as_of": named(today),
+            "do_not_send_today": [f"{s['account']}, {s['person']}: {s['channel']} of {s['date']}" + (f", now {named(new)}" if new else "") for s, what, why, new in keyed if D(s["date"]) <= today],
+            "answer_in_this_order": out, "same_person_twice": dropped,
             "steps": [{"account": s["account"], "person": s["person"], "step": s.get("step"), "channel": s["channel"], "planned": s["date"], "by": s.get("by"),
                        "do": what + (f" to {named(new)}" if new else ""), "because": why} for s, what, why, new in keyed],
             "come_back": [{"account": r["account"], "person": r["person"], "day": r["come_back"]} for r in out if r.get("come_back")],

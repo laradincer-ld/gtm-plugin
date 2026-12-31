@@ -25,6 +25,7 @@ def run(change):
 
 Y = lambda d, i: d["replies"][i]
 flags = lambda change: " | ".join(run(change)["flags"])
+assert run(lambda d: d["steps"][3].update(date="2027-01-06"))["do_not_send_today"] == ["Example Retail, Data Lead: E-mail of 2027-01-06, now 2027-01-19 Tuesday"] and not x["do_not_send_today"]
 # a refusal of somebody with a colleague in the plan; for the whole company everybody stops
 both = lambda d: d["steps"].append({"account": "Example Steel", "person": "Plant Manager", "step": 1, "date": "2027-01-12", "channel": "E-mail", "status": "pending", "by": "Colleague"})
 assert "Plant Manager at Example Steel in the plan: hold until the owner" in flags(both) and {s["person"]: s["do"] for s in run(both)["steps"]}["Plant Manager"].startswith("hold until the owner")
