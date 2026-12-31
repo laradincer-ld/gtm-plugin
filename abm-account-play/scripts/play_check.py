@@ -26,8 +26,11 @@ play.json
   "things"     what we bring: [{"id": "A1", "what", "owner", "hours", "ready_by"}]
   "touches"    [{"id": "T1", "date", "to": "R1", "by": "BDR", "channel", "reason": "W1" (or a sentence), "gives": "what the reader
                 has from it", "uses": ["A1"], "after": ["T0"], "only_if": "R2 agreed to introduce us", "hours": 0.5}]
+               "follows_on": true when it continues the last contact with that person;
                "answers": true for a short reply to what they said; "later": true for a day agreed after the play ends
   "contract_end" {"date": "2027-04-03", "source", "notice_days": 60 when known}    of the one who is in there now
+  "quiet"      [{"start", "end", "what": "school holiday"}]    weeks in which nobody should get a first message
+  "tasks"      [{"day", "who", "what", "hours"}]    our own work, this week and later; counted in the hours
   "hours_per_week" {"Senior rep": 3}    what each of ours has for this account
   "limits"     {"touches_per_person": 5, "workdays_between": 3, "people_per_week": 3, "last_contact_days": 90}
   "happened"   [{"touch": "T1", "date", "result": "reply", "meeting", "not now", "referred", "no", "opted out", "bounced" or "nothing",
@@ -194,7 +197,12 @@ def check(p):
     ram = [t["id"] for t in T if any(0 < (d - D(t["date"])).days <= 29 for d in fast)]
     if ram:
         notes.append("in Ramazan: " + ", ".join(ram) + "; no lunch, no late afternoon")
-    notes.append("school holidays are not built in: look them up for these weeks")
+    if "quiet" not in p:
+        notes.append("school holidays are not built in: look them up for these weeks and put them under \"quiet\" (an empty list when there are none)")
+    for w in p.get("quiet", []):
+        for t in T:
+            if D(w["start"]) <= D(t["date"]) <= D(w["end"]) and not t.get("answers"):
+                flags.append(f"{t['id']} on {t['date']} falls into {w['what']} ({w['start']} to {w['end']})")
     # touches
     by_person, week, week_people = {}, {}, {}
     for t in T:
@@ -227,7 +235,7 @@ def check(p):
             same = [v["id"] for v in prev if v["reason"] == t["reason"]]
             if same:
                 flags.append(f"{name(t['to'])}: {t['id']} gives the same reason as {', '.join(same)}")
-        elif x.get("last_contact") and (d - D(x["last_contact"])).days < lim["last_contact_days"]:
+        elif x.get("last_contact") and not t.get("follows_on") and (d - D(x["last_contact"])).days < lim["last_contact_days"]:
             flags.append(f"{name(t['to'])} was last contacted on {x['last_contact']}, {(d - D(x['last_contact'])).days} days before {t['id']} (window {lim['last_contact_days']}): it has to follow on from that")
         prev.append(t)
         k = d.isocalendar()[:2]
@@ -249,6 +257,8 @@ def check(p):
     hours = {}
     for t in T:
         hours[t["by"]] = hours.get(t["by"], 0) + (t.get("hours") or 0)
+    for x in p.get("tasks", []):
+        hours[x["who"]] = hours.get(x["who"], 0) + (x.get("hours") or 0)
     for x in things.values():
         o = x.get("owner") or "nobody named"
         hours[o] = hours.get(o, 0) + (x.get("hours") or 0)
@@ -262,6 +272,10 @@ def check(p):
             if t["by"] == who:
                 k = D(t["date"]).isocalendar()[:2]
                 load[k] = load.get(k, 0) + (t.get("hours") or 0)
+        for x in p.get("tasks", []):
+            if x["who"] == who:
+                k = D(x["day"]).isocalendar()[:2]
+                load[k] = load.get(k, 0) + (x.get("hours") or 0)
         for x in things.values():
             if x.get("owner") == who and x.get("ready_by"):
                 k = D(x["ready_by"]).isocalendar()[:2]

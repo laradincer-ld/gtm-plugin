@@ -63,7 +63,7 @@ Several accounts at once: hook-research and cadence-designer. An existing custom
 8. **This week.** Whatever the verdict, the play has work for the next five working days on our side: whom of ours to ask what, what to make, who looks at the gate, with minutes. The texts for it are ready too.
 9. **The end is set now:** the day to decide, what counts as going on, what as stopping, and when we may come back.
 
-Output: the play (a Word file unless the user works otherwise; at most three pages, about 1,200 words): verdict and next step, this week, why now, people, way in, calendar, what we bring, stop rule, open questions. The first messages are in the reply, or in a second file when there are more than three. The script's input stays next to it as an internal file. In the reply also the answer to anything the user or their manager proposed and the play does not do, as a message they can forward when it is the manager who has to be told.
+Output: the play (a Word file unless the user works otherwise; at most three pages, about 1,200 words): verdict and next step, this week, why now, people, way in, calendar, what we bring, stop rule, open questions. The messages are in the reply, or in a second file when there are more than three; the one that goes out first is in the reply in any case. The script's input stays next to it as an internal file. In the reply also the answer to anything the user or their manager proposed and the play does not do, as a message they can forward when it is the manager who has to be told.
 
 ## Job B — Next move
 
@@ -81,10 +81,10 @@ Output: one page and a half at most, with the messages in the reply, and the upd
 - The verdict (now, later, not) comes first and follows from what is known today.
 - Every reason has a date and a source and is about this company; nothing uses their trouble.
 - Nobody who opted out is on the calendar, for any sender.
-- Nothing in an outward text comes from inside: lost deals, contract lengths, usage figures, what a user told us, who else is a customer.
+- Nothing in an outward text comes from inside: lost deals, contract lengths, usage figures, what a user told us (to anyone but that user, whose own request may be answered), who else is a customer.
 - Every message goes to one person, has one reason and one question, and an easy way to say no.
 - Two people do not get the same text; nobody gets the same reason twice.
 - Dates are working days, hours fit the people, somebody makes each thing we bring.
 - What is assumed is called assumed, on the map and in the reply.
 
-In the reply: the verdict, the way in and why, what was left out or not done and why, the first thing to do tomorrow and by whom.
+In the reply: the verdict, the way in and why, what was left out or not done and why, the first thing to do, today if it can be done today, and by whom.
