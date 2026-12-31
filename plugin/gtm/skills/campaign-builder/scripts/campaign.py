@@ -129,8 +129,8 @@ def sample(p1, p2):
 def plan(p):
     errs, flags, notes = [], [], []
     goal = p.get("goal") or {}
-    if not goal.get("stage") or not goal.get("count"):
-        errs.append("goal: stage and count are needed")
+    if not goal.get("stage"):
+        errs.append("goal: stage is needed (count and by when there is a target)")
     for k in ("start", "end"):
         if not p.get(k):
             errs.append(f"{k} (YYYY-MM-DD) missing")
@@ -202,14 +202,17 @@ def plan(p):
     if len(shared) > 1:
         notes.append("channels that reach the same accounts are not added up; the total assumes one channel does not change the other")
     exp = raw["expected"]
-    g = {"goal": goal, "in_reach": {c: raw[c] >= goal["count"] for c in CASES}, "total": total, "gap_expected": r(goal["count"] - exp, 1)}
-    if exp:
+    aim = goal.get("count")
+    g = {"goal": goal, "total": total}
+    if aim:
+        g.update({"in_reach": {c: raw[c] >= aim for c in CASES}, "gap_expected": r(aim - exp, 1)})
+    if exp and aim:
         g["accounts_needed_at_expected_rates"] = math.ceil(r(goal["count"] * reach / exp, 6))
         if avail is not None:
             g["accounts_available"] = avail
-    if raw["high"] < goal["count"]:
+    if aim and raw["high"] < aim:
         flags.append(f"the goal is out of reach even in the high case: {total['high']} against {goal['count']}")
-    elif exp < goal["count"]:
+    elif aim and exp < aim:
         flags.append(f"the goal is reached only above the expected case: {total['expected']} expected against {goal['count']}")
     # which rate matters most: each one alone from expected to low and to high
     sens = []
@@ -487,7 +490,7 @@ def results(q, base="."):
     D = lambda v: pc.day(v.strip()) if v and v.strip() else None
     gi, seen = names.index(q["goal_stage"]), set()
     ch, before, hold, dup, gaps = {}, [], [0, 0], 0, 0
-    mix, cuts = {b: {} for b in q.get("balance_by", [])}, {}
+    mix, cuts, held, first_touch = {b: {} for b in q.get("balance_by", [])}, {}, [], None
     last_touch = None
     for x in rows:
         k = norm_name(x[acc["account"]])
@@ -498,8 +501,7 @@ def results(q, base="."):
         d = [D(x[s[1]]) for s in stages]
         d = [v if v and v <= as_of else None for v in d]
         if acc.get("group") and x[acc["group"]].strip().lower() == str(acc.get("holdout", "holdout")).lower():
-            hold[0] += 1
-            hold[1] += d[gi] is not None
+            held.append(d[gi])
             for b in mix:
                 g = mix[b].setdefault("holdout", {})
                 g[x[b]] = g.get(x[b], 0) + 1
@@ -507,6 +509,8 @@ def results(q, base="."):
         c = ch.setdefault(x[acc["channel"]].strip(), {"n": [0] * len(stages), "amount": 0.0, "before": 0})
         touch = D(x[acc["first_touch"]])
         last_touch = max(filter(None, [last_touch, touch]), default=None)
+        first_touch = min(filter(None, [first_touch, touch]), default=None)
+        c["last"] = max(filter(None, [c.get("last"), touch]), default=None)
         if touch and d[gi] and d[gi] < touch:
             before.append({"account": x[acc["account"]], "channel": x[acc["channel"]], q["goal_stage"]: str(d[gi]), "first_touch": str(touch), "amount": number(x[acc["amount"]]) if acc.get("amount") else None})
             c["before"] += 1
@@ -525,6 +529,10 @@ def results(q, base="."):
                     g["before" if touch < pc.day(k) else "after"][i] += 1
         if d[gi] and acc.get("amount"):
             c["amount"] += number(x[acc["amount"]]) or 0
+    old = [v for v in held if v and first_touch and v < first_touch]
+    hold = [len(held) - len(old), sum(v is not None for v in held) - len(old)]
+    if old:
+        flags.append(f"{len(old)} holdout accounts had their {q['goal_stage']} before the campaign began: out of the comparison, by the same rule as the campaign accounts")
     if dup:
         notes.append(f"{dup} repeated account rows counted once")
     if gaps:
@@ -574,7 +582,7 @@ def results(q, base="."):
     given = 0.0
     for name, c in ch.items():
         pl = (q.get("plan") or {}).get(name, {})
-        given = None if given is None or any(s not in pl for s in names[1:gi + 1]) else given + c["n"][0] * math.prod(pl[s] for s in names[1:gi + 1])
+        given = None if given is None or any(s not in pl for s in names[1:gi + 1]) else given + (c["n"][0] + c["before"]) * math.prod(pl[s] for s in names[1:gi + 1])
     if q.get("goal") is not None:
         res["goal"] = {"planned": q["goal"], "reached": tot[gi], "with_those_already_moving": tot[gi] + len(before)}
         if given is not None and ch:
@@ -592,7 +600,8 @@ def results(q, base="."):
         notes.append("nothing here shows that the holdout is like the campaign accounts (sector, size, owner): check how it was chosen, or give balance_by")
     if hold[0]:
         d = diff(tot[gi], tot[0], hold[1], hold[0])
-        res["holdout"] = {"accounts": hold[0], q["goal_stage"]: hold[1], "campaign_pct": r(100 * tot[gi] / tot[0], 1), "holdout_pct": r(100 * hold[1] / hold[0], 1), "difference_points": d[0], "range_points": d[1:],
+        res["holdout"] = {"accounts": hold[0], q["goal_stage"]: hold[1], "campaign_pct": r(100 * tot[gi] / tot[0], 1), "campaign_range_pct": [r(100 * v, 1) for v in wilson(tot[gi], tot[0])],
+                          "holdout_pct": r(100 * hold[1] / hold[0], 1), "holdout_range_pct": [r(100 * v, 1) for v in wilson(hold[1], hold[0])], "difference_points": d[0], "range_points": d[1:],
                           "extra_results_from_campaign": r(tot[gi] - tot[0] * hold[1] / hold[0], 1),
                           "reading": "the campaign brought more than would have come anyway" if d[1] > 0 else "it cannot be shown that the campaign brought more than would have come anyway"}
     else:
@@ -601,6 +610,7 @@ def results(q, base="."):
         gone, ends = (as_of - last_touch).days, last_touch + dt.timedelta(days=q["cycle_days"])
         hol = pc.holidays(q.get("country", "TR"), (ends.year, ends.year + 1), q.get("holidays", []))[0]
         res["maturity"] = {"last_first_touch": str(last_touch), "days_since": gone, "cycle_days": q["cycle_days"], "cycle_ends_on": str(ends), "read_again_on": str(pc.next_workday(ends, hol))}
+        res["maturity"]["by_channel"] = {n: str(c["last"] + dt.timedelta(days=q["cycle_days"])) for n, c in ch.items() if c.get("last")}
         if gone < q["cycle_days"]:
             flags.append(f"{gone} of {q['cycle_days']} days of the usual cycle have passed since the last account was contacted: later stages are not finished")
     if tot[gi] < 5:

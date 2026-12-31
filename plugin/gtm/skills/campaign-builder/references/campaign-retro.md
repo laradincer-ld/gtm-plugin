@@ -11,7 +11,7 @@
 - `channels_compared`: with "no difference can be shown", neither channel is better. Cost per result can still differ; with one or two results it is an anecdote with a price.
 - `holdout`: what comes without a campaign. `extra_results_from_campaign` is the best guess, the reading says whether it holds.
 - `maturity`: before the usual cycle has passed, later stages are not finished. Say when to read again.
-- Amounts: one large deal decides a sum. Give the number of deals first, the sum second, and never a value per channel from fewer than five: list those deals one by one, by name when the reader is inside the company and the data policy allows it, otherwise by sector, date and amount.
+- Amounts: one large deal decides a sum. Give the number of deals first, the sum second, and never a value per channel from fewer than five: list those deals one by one by sector, date and amount; the names go in the reply to the user.
 
 ## 2. What is not evidence
 

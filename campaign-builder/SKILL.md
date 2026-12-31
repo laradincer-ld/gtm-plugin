@@ -77,14 +77,14 @@ Output: one file with the texts, ready to paste, in the order they go out, each 
 
 ## Job C — Retro
 
-1. **Before the numbers, the questions:** what was planned, what was changed on the way and when, what was already open. Without a plan there is nothing to compare with; say so and use the counts alone.
+1. **Before the numbers, the questions:** what was planned, what was changed on the way and when, what was already open, and whether the costs are what was spent or what was planned. Without a plan there is nothing to compare with; say so and use the counts alone.
 2. **Run `results`** on the account-level export. It leaves out accounts whose deal is older than the first touch, sets each step against the plan with its range, compares channels, and sets the campaign against the holdout. Read `campaign-retro.md` before writing a sentence about any of it.
 3. **Three different sentences:** what happened (counts), what it may mean (with the range), what it cannot tell. Fewer than five results are named one by one. A channel is not better because its deals were larger. Opens are not evidence: mail programs open messages by themselves.
 4. **Answer the user's own conclusion** directly, with the figures, also when it is wrong. Do not replace a wrong conclusion with its opposite: "not proven" goes both ways.
 5. **Next time:** keep, stop, change. One change at a time, with what it would show and how many accounts that takes; a holdout; the date of the next reading. Money moves in steps, inside the season it is meant for. The user's proposal and ours are costed with the same price per account; a lower price has a reason and holds for both.
 6. **What goes into the context:** only what passes its evidence threshold, as a proposal with its counts. Usually that is a rate with its `k of n`, not a rule.
 
-Output: the retro (at most two pages, conclusion first), the script's input and output kept beside it. When it goes to someone who does not know the campaign, it stands on its own and holds no names of accounts unless they need them.
+Output: the retro (at most two pages, conclusion first; a Word file when it will be presented or forwarded, otherwise markdown), the script's input and output kept beside it. When it goes to someone who does not know the campaign, it stands on its own; accounts are described by sector, date and amount, and the names go in the reply.
 
 ## Check, then deliver
 

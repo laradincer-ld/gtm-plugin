@@ -30,6 +30,8 @@ one = copy.deepcopy(P); one["channels"][0]["steps"] = [{"to": "opp", "rate": {"k
 o = c.plan(one)["channels"][0]
 lo, hi = c.wilson(1, 210, 1.2816)
 assert (round(100 * lo, 2), round(100 * hi, 2)) == (0.14, 1.58) and o["thin_counts"] == ["opp (1 of 210)"], (lo, hi)
+nog = copy.deepcopy(P); nog["goal"] = {"stage": "opp"}
+assert "in_reach" not in c.plan(nog)["goal"] and c.plan(nog)["goal"]["total"]["expected"] == 4 and not any("goal" in f for f in c.plan(nog)["flags"])
 # refusals: no source, wrong last step, rates out of order
 bad = copy.deepcopy(P); bad["channels"][0]["steps"][0]["rate"].pop("source"); bad["channels"][0]["steps"][-1]["to"] = "won"
 assert len(c.plan(bad)["errors"]) == 2, c.plan(bad)
@@ -88,11 +90,22 @@ with tempfile.TemporaryDirectory() as d:
         assert z["goal"] == {"planned": 9, "reached": 5, "with_those_already_moving": 7} and z["channels_compared"][0]["reading"].startswith("no difference")
         assert (z["holdout"]["campaign_pct"], z["holdout"]["holdout_pct"]) == (2.8, 1.7) and "cannot be shown" in z["holdout"]["reading"]
         assert (z["maturity"]["cycle_ends_on"], z["maturity"]["read_again_on"], z["maturity"]["days_since"]) == ("2027-01-01", "2027-01-04", 58)   # 1 January is a holiday, then a weekend
+        assert z["maturity"]["by_channel"] == {"E-posta": "2027-01-01", "LinkedIn reklamı": "2026-12-25"} and z["holdout"]["holdout_range_pct"][1] == 8.9, z["maturity"]
+        # a holdout account whose deal is older than the campaign leaves the comparison too: 0 of 59
+        rows = list(csv.DictReader(open(q["accounts"]["file"], encoding="utf-8")))
+        for v in rows:
+            if v["grup"] == "kontrol" and v["firsat_acilis"]:
+                v["firsat_acilis"] = "2026-09-01"
+        alt = os.path.join(d, "alt.csv")
+        with open(alt, "w", newline="", encoding="utf-8") as fh:
+            wr = csv.DictWriter(fh, rows[0].keys()); wr.writeheader(); wr.writerows(rows)
+        za = c.results(dict(q, accounts=dict(q["accounts"], file=alt)))
+        assert (za["holdout"]["accounts"], za["holdout"]["opp"]) == (59, 0) and any("holdout accounts had" in v for v in za["flags"]), za["holdout"]
         assert "the_plan_s_own_rates_gave" not in z["goal"] and any("balance_by" in n for n in z["notes"])
-        # the plan's own rates: 120 x .1 x .5 x .5 = 3, 58 x .15 x .6 x .5 = 2.61: 5.6 against a goal of 9
+        # the plan's own rates: 120 x .1 x .5 x .5 = 3, 60 x .15 x .6 x .5 = 2.7 (the plan had 60 accounts, old deals included): 5.7 against a goal of 9
         q2 = dict(q, plan={"E-posta": {"reply": 0.1, "meeting": 0.5, "opp": 0.5}, "LinkedIn reklamı": {"reply": 0.15, "meeting": 0.6, "opp": 0.5}}, changes=[{"date": "2026-10-26", "what": "subject"}, {"date": "2026-10-26", "what": "form"}], balance_by=["kanal"])
         z2 = c.results(q2)
-        assert z2["goal"]["the_plan_s_own_rates_gave"] == 5.6 and any("never in the plan" in f for f in z2["flags"]), z2["goal"]
+        assert z2["goal"]["the_plan_s_own_rates_gave"] == 5.7 and any("never in the plan" in f for f in z2["flags"]), z2["goal"]
         em = next(v for v in z2["before_and_after_a_change"] if v["channel"] == "E-posta")
         assert em["before"]["touched"] == em["after"]["touched"] == 60 and em["before"]["reply"] + em["after"]["reply"] == 14 and any("several things changed" in n for n in z2["notes"]), em
         # 3 of 58 against 15%: the 95% range ends at 14.1%, one more reply and it would not
