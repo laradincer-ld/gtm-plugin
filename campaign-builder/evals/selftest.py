@@ -30,6 +30,9 @@ assert any("A: opp" in n for n in x["notes"]) and any("over the budget" in f for
 # two channels on the same 200 accounts: 1 - (1 - .02)(1 - .02) = 3.96%, so 7.92, not 8; on their own accounts: 8
 two = copy.deepcopy(P); two["channels"].append(dict(copy.deepcopy(P["channels"][0]), name="B"))
 assert c.plan(two)["goal"]["total"]["expected"] == 7.9 and "not added up" in " ".join(c.plan(two)["notes"])
+assert c.plan(two)["meetings"]["expected_and_high"] == [19.5, 19.5]      # 200 x (1 - .95 x .95), not 20
+two["channels"][1].pop("cost")
+assert "cost_per_opp" not in c.plan(two)["money"] and c.plan(two)["money"]["cost_missing_for"] == ["B"]
 two["channels"][1]["own_accounts"] = True
 assert c.plan(two)["goal"]["total"]["expected"] == 8
 # our own counts: 1 of 210 is thin; its 80% range by Wilson: centre .0086053, half-width .0071799, so 0.14% to 1.58%
@@ -50,6 +53,8 @@ assert any("Ramazan" in f for f in c.plan(ev)["flags"])
 ev.update(event="2027-03-24", calendar=[{"name": "Invitation", "workdays_before_event": 10, "owner": "M"}, {"name": "Calls", "workdays_after_event": 1}, {"name": "Old", "date": "2027-01-04", "owner": "M"}])
 k = {v["name"]: v for v in c.plan(ev)["calendar"]}
 assert (k["Invitation"]["date"], k["Calls"]["date"], k["Calls"]["owner"], k["Old"]["problem"]) == ("2027-03-05", "2027-03-25", "nobody named", "in the past"), k
+hd = c.plan(dict(copy.deepcopy(P), days_to_goal=21, goal={"stage": "opp", "count": 6, "by": "2027-03-31"}))
+assert hd["channels"][0]["work"]["last_useful_day"] == "2027-03-08", hd["channels"][0]["work"]   # 10 March is a holiday
 # a test: 10% against 15% needs 686 in each group (80% power, 5%)
 assert c.sample(0.10, 0.15) == 686
 assert "Ramazan" in c.plan(dict(copy.deepcopy(P), event="2027-02-17"))["event"]["note"] and "note" not in c.plan(dict(copy.deepcopy(P), event="2027-02-03"))["event"]   # Ramazan 8 February - 8 March 2027
@@ -80,7 +85,8 @@ with tempfile.TemporaryDirectory() as d:
         y2 = c.audience(A2)
         assert y2["marked"] == {"kaybedilmiş fırsat": 4} and y2["clean_accounts"] == 96 and y2["removed_by_first_reason"]["tekrar"] == 6, y2
         assert list(csv.DictReader(open(A["out"], encoding="utf-8-sig")))[0]["ilk_temas"] == ""
-        assert sum(r["not"] == "kaybedilmiş fırsat" for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))) == 4
+        assert sum("önce bakın" in r["not"] for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))) == 19
+        assert sum("kaybedilmiş fırsat" in r["not"] for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))) == 4
         c.audience(dict(A, order_by=[{"column": "sektor", "first": ["Enerji", "Finans"]}, {"column": "calisan", "desc": True}]))
         L = [(r["sektor"], int(r["calisan"])) for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))]
         assert L[0][0] == "Enerji" and L[-1][0] == "Finans" and L[0][1] == max(v for s, v in L if s == "Enerji") and L == sorted(L, key=lambda v: (v[0] != "Enerji", -v[1])), L[:3]

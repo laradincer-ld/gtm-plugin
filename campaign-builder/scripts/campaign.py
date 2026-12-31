@@ -187,7 +187,7 @@ def plan(p):
                 a0 = pc.day(p["today"]) if p.get("today") else a
                 last = pc.day(goal["by"]) if goal.get("by") else end_of(p)
                 if p.get("days_to_goal"):
-                    last -= dt.timedelta(days=p["days_to_goal"])
+                    last = pc.last_workday(last - dt.timedelta(days=p["days_to_goal"]), hol)
                     out["work"]["last_useful_day"] = str(last)
                 out["work"]["accounts_reachable_from_today_to_the_goal_date"] = math.floor(workdays(a0, last, hol, c.get("days_per_week", 5)) * c["units_per_day"] / each + 1e-9)
                 idle = workdays(a0, pc.day(c.get("start", p["start"])) - dt.timedelta(days=1), hol, c.get("days_per_week", 5))
@@ -245,16 +245,30 @@ def plan(p):
         ms = p.get("meeting_step", "meeting")
         if not any(ms in ch["cases"]["expected"] for ch in chans):
             notes.append(f"meeting slots not checked: no step is called {ms!r}; name it in \"meeting_step\"")
-        m = {case: r(sum(ch["cases"][case].get(ms, 0) for ch in chans), 1) for case in CASES}
-        res["meetings"] = {"expected_and_high": [m["expected"], m["high"]], "slots": r(slots, 1), "fits": m["high"] <= slots}
+        def joined(case):
+            miss, own = 1.0, 0.0
+            for c in p["channels"]:
+                to = [s["to"] for s in c["steps"]]
+                if ms in to:
+                    q = math.prod(v[case] for v in rates[c["name"]][:to.index(ms) + 1])
+                    if c.get("own_accounts"):
+                        own += c["accounts"] * q
+                    else:
+                        miss *= 1 - q * c["accounts"] / top
+            return r(top * (1 - miss) + own, 1)
+        m = {case: joined(case) for case in CASES}
+        res["meetings"] = {"expected_and_high": [m["expected"], m["high"]], "low": m["low"], "slots": r(slots, 1), "fits": m["high"] <= slots}
         if m["high"] > slots:
             flags.append(f"{m['high']} meetings in the high case, {r(slots, 1)} slots: follow-up would wait")
     cost = [c.get("cost") for c in p["channels"]]
     if any(x is not None for x in cost):
         tot = sum(x or 0 for x in cost)
-        money = {"currency": p.get("currency"), "cost": tot, "cost_per_" + goal["stage"]: {c: r(tot / raw[c]) if raw[c] else None for c in CASES}}
+        money = {"currency": p.get("currency"), "cost": tot}
         if None in cost:
             money["cost_missing_for"] = [c["name"] for c in p["channels"] if c.get("cost") is None]
+            notes.append("no overall cost per result: " + ", ".join(money["cost_missing_for"]) + " has no cost entered, so its results would look free; use each channel's own figure")
+        else:
+            money["cost_per_" + goal["stage"]] = {c: r(tot / raw[c]) if raw[c] else None for c in CASES}
         if p.get("budget") is not None:
             money["over_budget_by"] = r(max(0, tot - p["budget"]))
             if tot > p["budget"]:
@@ -447,12 +461,20 @@ def audience(a, base="."):
             clean.sort(key=lambda v: f.index(z) if (z := (v[0][o["column"]] or "").strip().lower().translate(TR)) in f else len(f))
         else:
             clean.sort(key=lambda v: number(v[0][o["column"]]) or 0, reverse=bool(o.get("desc")))
+    said, kin = set(), []
+    if ex and not ex[0]["mark"]:      # a sister company of one that opted out: same first word, another name
+        said = {n.split(" ")[0] for n in ex[0]["names"] if len(n.split(" ")[0]) > 3}
+        for x, _, g in clean:
+            if norm_name(x[a["account"]]).split(" ")[0] in said:
+                kin.append(x[a["account"]])
+                g.append(T(f"same name as an account marked '{ex[0]['reason']}': look first", f"'{ex[0]['reason']}' kaydındaki bir firmayla aynı ad: önce bakın"))
+    noted = bool(a.get("mark") or kin)
     if a.get("out"):
         with open(P(a["out"]), "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)
-            w.writerow(cols + ([T("note", "not")] if a.get("mark") else []) + (["group"] if hold else []) + more)
+            w.writerow(cols + ([T("note", "not")] if noted else []) + (["group"] if hold else []) + more)
             for x, k, g in clean:
-                w.writerow([x[c] for c in cols] + (["; ".join(g)] if a.get("mark") else []) + ((["holdout"] if k in hold else ["campaign"]) if hold else []) + [""] * len(more))
+                w.writerow([x[c] for c in cols] + (["; ".join(g)] if noted else []) + ((["holdout"] if k in hold else ["campaign"]) if hold else []) + [""] * len(more))
     if a.get("removed"):
         with open(P(a["removed"]), "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)
@@ -466,12 +488,9 @@ def audience(a, base="."):
         first[k] = first.get(k, 0) + 1
     res = {"rows": len(rows), "clean_rows": len(clean), "clean_accounts": len(keys), "removed_rows": len(removed), "removed_by_first_reason": first,
            "campaign_accounts": len(keys) - len(hold), "holdout_accounts": len(hold), "check_by_hand": check}
-    if ex and not ex[0]["mark"]:      # a sister company of one that opted out: same first word, another name
-        w1 = lambda s: s.split(" ")[0]
-        said = {w1(n) for n in ex[0]["names"] if len(w1(n)) > 3}
-        kin = sorted({x[a["account"]] for x, _, _ in clean if w1(norm_name(x[a["account"]])) in said})
-        if kin:
-            res["same_first_word_as_" + re.sub(r"\W+", "_", ex[0]["reason"])] = {"count": len(kin), "accounts": kin[:30], "note": "may belong to the same group: look before writing"}
+    kin = sorted(set(kin))
+    if kin:
+        res["same_first_word_as_" + re.sub(r"\W+", "_", ex[0]["reason"])] = {"count": len(kin), "accounts": kin[:30], "note": "may belong to the same group: look before writing"}
     for c in a.get("count_by", []):
         t, done = {}, set()
         for x, k, _ in clean:
