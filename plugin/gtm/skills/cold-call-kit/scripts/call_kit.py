@@ -135,7 +135,7 @@ def check(k):
             closed = not re.search(OPEN_TR, low(last)) if lang == "tr" else bool(re.match(CLOSED_EN, last.lower()))
             if q and closed:
                 notes.append(f"{w}: can be answered with yes or no; fine to confirm, weak to learn something")
-            if not q:
+            if not q and part == "question":
                 flags.append(f"{w}: a question without a question mark")
             if re.search(r"\b(bütçe\w*|budget|kaç (?:kişi|çalişan|eps|kullanici)\w*|how many (?:people|employees|users)|who decides|karari kim)", low(text)):
                 notes.append(f"{w}: a survey question; it belongs into the meeting")
@@ -143,7 +143,7 @@ def check(k):
             f = facts.get(u)
             if not f:
                 flags.append(f"{w}: no fact called {u}")
-            elif f["status"] == "hypothesis" and not (x.get("asks_hypothesis") and (q or re.search(r"whether|find out|merak ed|öğrenmek ist|acaba", low(text)))):
+            elif f["status"] == "hypothesis" and not (x.get("asks_hypothesis") and (q or re.search(r"whether|find out|merak ed|öğrenmek ist|acaba|diye sor|m[iuü] diye", low(text)))):
                 flags.append(f"{w}: {u} is a hypothesis and is said as a fact; ask it")
             elif f["status"] == "published":
                 said = f"{u} is published but not confirmed for calls; ask its owner"
@@ -173,6 +173,7 @@ def check(k):
         flags += [f"{o['id']}, let go: says \"{n}\"" for n in k.get("never_say", []) if low(n) and low(n) in low(said)]
         if re.search(r"%|indirim|discount|\d+\s?(?:TL|USD|EUR|GBP)", said, re.I):
             flags.append(f"{o['id']}, let go: speaks of price")
+    why_asked = {o["id"]: o["words"] for o in k.get("objections", [])}
     asked = {}                                                     # the question of the opener is not asked a second time
     for x in lines:
         for s in re.findall(r"[^.!?:;,]+\?", x["text"]):
@@ -181,6 +182,8 @@ def check(k):
                 asked[x["id"]] = words
             elif x["part"] == "answer":
                 for o, w in asked.items():
+                    if "niye soruyor" in low(why_asked.get(x["id"], "")) or "why do you ask" in low(why_asked.get(x["id"], "")):
+                        continue
                     if len(words & w) >= 0.7 * min(len(words), len(w)) and len(words) >= 3:
                         flags.append(f"{x['id']}: asks the question of {o} again; they have just heard it")
     have = {p: sum(x["part"] == p for x in lines) for p in PARTS}

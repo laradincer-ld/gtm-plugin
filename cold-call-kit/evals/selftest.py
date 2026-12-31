@@ -46,7 +46,7 @@ assert not run(lambda d: L(d, 5).update(text="Shall we? Tuesday or Friday?"))[0]
 assert not run(lambda d: (L(d, 0).update(text="Hi Sam, Alex here. How does an invoice get into your books today?", reason_follows=False), d["lines"].pop(2)))[0] and "missing: 1 question" in run(lambda d: d["lines"].pop(2))[0]
 assert c.syllables("[[AD]] Bey", "tr") == 3 and c.syllables("[[yeni fabrikanızı gördüm]]", "tr") == 2 + 5 + 2
 again = lambda d: (L(d, 0).update(text="Hi Sam, Alex from Example Ledger. How does an invoice get into your books today?"), d["objections"][0].update(question="How does an invoice get into the books today?"))
-assert "I1: asks the question of O1 again" in run(again)[0]
+assert "I1: asks the question of O1 again" in run(again)[0] and "again" not in run(lambda d: (again(d), d["objections"][0].update(words="Why do you ask?")))[0]
 # after a change: 14 of 38 before; of the next 40, 24 are more than chance (p 0.046), 23 are not (0.075)
 assert (c.look(14, 38, 40)["better_from"], c.look(14, 38, 40)["not_better_up_to"]) == (24, 14) and c.fisher(24, 40, 14, 38, 9) <= 0.05 < c.fisher(23, 40, 14, 38, 9), c.look(14, 38, 40)
 assert "survey question" in run(lambda d: L(d, 3).update(text="How many people work there?"))[1]

@@ -28,7 +28,7 @@ Replace them by the ones from your own calls as soon as there are some. Shapes, 
 9. **"Numaramı nereden buldunuz?"** The truth in one sentence, from the list's source, and on with the reason. Only when they sound annoyed: "İsterseniz kaydınızı hemen kapatırım." If they want that: closed, on every channel.
 10. **"Daha önce de aradınız, istemedik."** "Haklısınız, kusura bakmayın. Kaydı kapatıyorum." Then find out why it was called again.
 
-**"Niye soruyorsunuz?"** comes when the call starts with a question, above all about security or money. One honest sentence: what happens where the answer is yes, and that this is why we call.
+**"Niye soruyorsunuz?"** comes when the call starts with a question, above all about security or money. One honest sentence: what happens where the answer is yes, and that this is why we call; then the opener's question may be asked again, here only.
 
 For English the same ten, in English manners: "Not interested" → "Fair enough. So I don't bother you again: is it sorted, or just not now?"; "Send me an e-mail" → "Happy to. So it isn't a brochure: is it more about … or …?"
 
@@ -36,7 +36,7 @@ For English the same ten, in English manners: "Not interested" → "Fair enough.
 
 Ordered by how often they come in the user's own calls, with the count. What is only expected stands below, marked "beklenen / expected". A competitor's name in an objection comes only from the context or their calls.
 
-An objection the context answers only with a hypothesis ("they are more expensive", "no support at weekends") is answered with a question or with what we do ourselves. The remark itself is not said, and not hinted at.
+An objection the context answers only with a hypothesis ("they are more expensive", "their service is slow") is answered with a question. What we do ourselves is said when they ask about it, without comparing.
 
 ## 4. Never
 
