@@ -2,7 +2,7 @@
 
 The first one is usually not about us: it is the wish to get back to work. The second one is meant. After the second no, stop.
 
-An answer has three steps: take it as said, one fact or one sentence, one question. No "ama". No joke at their expense. No answer longer than theirs was plus ten seconds.
+An answer has three steps: take it as said, one fact or one sentence, one question. No "ama". No joke at their expense, no mark for their answer ("good, then you know the subject"). No answer longer than theirs was plus ten seconds.
 
 ## 1. The kinds
 

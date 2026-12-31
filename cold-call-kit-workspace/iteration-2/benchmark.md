@@ -1,0 +1,3 @@
+# cold-call-kit · iteration 2 · all three with the changed skill
+
+Not graded as a round. tr-poyraz-bt-muduru-kit was thrown out: the Turkish example lines in the skill had the trade, the names and nearly the opener of this very case. The examples in cold-call-kit and reply-handler now come from another trade, the example in the script too, and the case was run again in iteration 3. en-pusula-uk-kit and tr-nirengi-after-calls of this round are graded in iteration 3; for the second one the example numbers of `look` in after-calls.md were those of the case (the script computes them anyway), they have been replaced as well.
