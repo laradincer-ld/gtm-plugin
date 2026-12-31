@@ -38,7 +38,7 @@ How each channel's step is written, the personalisation slots, and what never go
 ## 3. Call and voicemail
 
 - Opener: who you are and the reason in one sentence, then a permission question ("İki dakikanız var mı, uygun değilse sonra arayayım.").
-- One discovery question from the persona's pain; the likely objection and a short answer (call-block-sheet builds the full sheet).
+- One discovery question from the persona's pain; the likely objection and a short answer (cold-call-kit has the words for a persona, call-block-sheet the day's sheet).
 - Voicemail: 20-30 seconds; name, company, the reason in one sentence, "I'll also send a short e-mail"; no number read out twice, no pressure.
 - A refusal on the phone ("beni aramayın") is a refusal for every channel.
 

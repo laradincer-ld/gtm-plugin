@@ -55,7 +55,7 @@ Without a context, use the hooks and notes the user gives and keep openers to th
 | --- | --- |
 | Order, person (role), company, number | Number exactly as given |
 | Why now | The hook in about ten words, with its date. No hook: "no hook, ICP fit only" |
-| Opener | One sentence, about 25 words: who you are, the reason, a question. Facts only from the hook or the context; no price, discount or promise; no internal notes inside it. Internal evidence (anything the context marks internal: win-loss counts, a competitor's price gap) never goes into an opener, answer or voicemail |
+| Opener | From the persona's card when there is one (cold-call-kit), with this account's hook in it; otherwise one sentence, about 25 words: who you are, the reason, a question. Facts only from the hook or the context; no price, discount or promise; no internal notes inside it. Internal evidence (anything the context marks internal: win-loss counts, a competitor's price gap) never goes into an opener, answer or voicemail |
 | Discovery question | One open question tied to the pain hypothesis |
 | Likely objection → answer | From the context's competitors and messaging; one line each. A competitor is answered with what we do, never by running it down. A competitor or messaging row marked as a hypothesis turns into a question to the buyer, not a statement |
 | Voicemail | About 20 words: name, company, the reason, a callback line. No proof figures |
