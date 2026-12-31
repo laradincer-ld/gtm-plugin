@@ -77,6 +77,18 @@ assert [s["do"] for s in out["steps"] if s["person"] == "CFO"] == ["hold until I
 w = lambda *a: c.when(["when", *a])["day"]
 assert w("--month", "2027-04") == "2027-04-06 Tuesday" and w("--quarter", "2027-Q2") == "2027-04-06 Tuesday" and w("--month", "2027-02") == "2027-02-09 Tuesday" and w("--month", "2027-03") == "2027-03-15 Monday"
 assert w("--weeks", "3", "--from", "2027-01-06") == "2027-01-27 Wednesday" and w("--after", "2027-03-11") == "2027-03-15 Monday" and w("--day", "2027-04-23") == "2027-04-26 Monday"
+# finished in a month: April 2027 ends on a Friday, so its last week; January 2027 ends on a Sunday; December 2026 on a Thursday
+assert w("--done-in", "2027-04") == "2027-04-27 Tuesday" and w("--done-in", "2027-01") == "2027-01-26 Tuesday" and w("--done-in", "2026-12") == "2026-12-22 Tuesday"
+assert "names yüzde 20" in flags(lambda d: Y(d, 0).update(draft="Size yüzde 20 veririz.")) and "names 5 bin lira" in flags(lambda d: Y(d, 0).update(draft="Aylığı 5 bin lira."))
+# the copy we give back
+new = copy.deepcopy(E["steps"])
+assert len(c.verify(E, E["steps"], new)["problems"]) == 5
+for s, st, day_ in zip(new, ("stopped", "on hold", "stopped", "pending", "pending"), (None, None, None, "2027-01-19", "2027-01-21")):
+    s.update(status=st, date=day_ or s["date"])
+assert c.verify(E, E["steps"], new)["ok"], c.verify(E, E["steps"], new)
+new.append({"account": "Example Steel", "person": "CIO", "step": 9, "date": "2027-01-30", "channel": "E-mail", "status": "pending"})
+b = c.verify(E, E["steps"], new[1:])["problems"]
+assert len(b) == 3 and b[0].startswith("row lost: Example Foods, IT Manager") and "who asked us to stop" in b[1] and b[2].endswith("Saturday"), b
 # the tracker's sheet as CSV, semicolons and Turkish capitals
 with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as f:
     f.write("Kadans;Hesap;Kişi (rol);Adım;Tarih;Kanal;Durum\nK1;EXAMPLE STEEL;CIO;2;2027-01-07;Telefon;Bekliyor\nK1;Example Steel;CIO;1;2027-01-04;E-posta;gönderildi\n")

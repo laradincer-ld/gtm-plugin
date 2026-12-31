@@ -8,7 +8,9 @@ Usage
                                                          that stop, pause or move (also those of colleagues at the same company),
                                                          days to come back, clashes in offered times, simple checks of the drafts
   reply_check.py due returns.json --as-of 2027-04-05 [--days 7]     who is due, overdue or blocked, and which return has no new reason
-  reply_check.py when --month 2027-04 | --quarter 2027-Q2 | --weeks 3 --from 2027-01-06 | --after 2027-05-19 | --day 2027-04-23
+  reply_check.py verify replies.json --steps old.csv --after new.csv    the tracker copy we give back: is everything stopped or
+                                                         moved that has to be, is any row lost, anything new for somebody who said stop
+  reply_check.py when --month 2027-04 | --done-in 2027-04 (something is finished in that month) | --quarter 2027-Q2 | --weeks 3 --from 2027-01-06 | --after 2027-05-19 | --day 2027-04-23
                       [--country TR]                     the working day that such words stand for
   reply_check.py --example
 
@@ -182,7 +184,7 @@ def draft(who, text, most, asks_max, said_no=False):
         flags.append(f"{who}: the draft asks {asks} questions (limit {asks_max})")
     if asks and said_no:
         flags.append(f"{who}: the draft asks something of somebody who said no")
-    money = re.findall(r"%\s?\d+|\d+\s?%|[€$£₺]\s?\d[\d.,]*|\d[\d.,]*\s?(?:TL|TRY|USD|EUR|GBP)\b", text)
+    money = re.findall(r"%\s?\d+|\d+\s?%|yüzde \w+|\d+ per ?cent|[€$£₺]\s?\d[\d.,]*|\d[\d.,]*\s?(?:bin |milyon )?(?:TL|TRY|USD|EUR|GBP|lira|dolar|euro|avro)\b", text, re.I)
     if money:
         flags.append(f"{who}: the draft names {', '.join(money)}; is it in the context and within the sender's authority?")
     claims = sorted({m.lower() for m in re.findall(r"certifi\w*|guarante\w*|SOC ?2|ISO ?\d+|sertifika\w*|garanti\w*|belgeli", text, re.I)})
@@ -252,6 +254,8 @@ def plan(p, steps=None):
                 if str(new) != s["date"]:
                     changed[key] = (s, "move", y["id"], new)
                 prev, shift_from = s, new
+        if y["class"] == "bounced" and any(low(s["channel"]) not in MAIL for s in mine):
+            notes.append(f"{y['id']}: the call or LinkedIn step stays and is now the first contact; nothing about an earlier e-mail")
         if y["class"] == "away" and not y.get("back_on"):
             flags.append(f"{y['id']}: no day given for the return; steps are paused, look again in five working days ({named(add(today, 5, hol))})")
         if y["class"] == "not now":
@@ -265,6 +269,8 @@ def plan(p, steps=None):
                 if n <= today:
                     flags.append(f"{y['id']}: come back on {n} is not in the future")
         if "referral" in classes:
+            if y.get("to"):
+                notes.append(f"{y['id']}: a new row for {y['to']} at {y['account']}, first message today; one follow-up about ten working days later ({named(add(today, 10, hol))})")
             if not y.get("to"):
                 flags.append(f"{y['id']}: a referral without the role we were sent to")
             else:
@@ -317,6 +323,39 @@ def plan(p, steps=None):
                        "do": what + (f" to {named(new)}" if new else ""), "because": why} for s, what, why, new in keyed],
             "come_back": [{"account": r["account"], "person": r["person"], "day": r["come_back"]} for r in out if r.get("come_back")],
             "flags": flags, "notes": notes}
+
+
+def verify(p, old, new):
+    """Compares the tracker we give back with what plan() says about the one we got."""
+    res = plan(p, old)
+    if res.get("errors"):
+        return res
+    key = lambda s: (low(s["account"]), low(s["person"]), str(s.get("step") or ""), low(s["channel"]))
+    now, bad = {key(s): s for s in new}, []
+    for s in old:
+        if key(s) not in now:
+            bad.append(f"row lost: {s['account']}, {s['person']}, step {s.get('step')} ({s['channel']})")
+    for c in res["steps"]:
+        s = now.get((low(c["account"]), low(c["person"]), str(c.get("step") or ""), low(c["channel"])))
+        if not s:
+            continue
+        is_open = low(s["status"]) in OPEN
+        if c["do"].startswith("move"):
+            to = c["do"].split()[2]
+            if not is_open or s["date"] != to:
+                bad.append(f"{c['account']}, {c['person']}, step {c['step']}: should be open on {to}, is {s['status']} on {s['date']}")
+        elif is_open:
+            bad.append(f"{c['account']}, {c['person']}, step {c['step']} ({c['channel']}, {s['date']}): should {c['do']}, is still {s['status']}")
+    had = {key(s) for s in old}
+    said_stop = [y for y in p.get("replies", []) if "opt out" in [y["class"]] + y.get("also", [])] + p.get("suppression", [])
+    for s in new:
+        if key(s) not in had and low(s["status"]) in OPEN:
+            if any(low(s["account"]) == low(z["account"]) and low(s["person"]) == low(z["person"]) for z in said_stop):
+                bad.append(f"new row for {s['person']} at {s['account']}, who asked us to stop")
+            w = pc.not_working(D(s["date"]), cal(p, D(s["date"]))[0])
+            if w:
+                bad.append(f"new row for {s['person']} at {s['account']} on {s['date']}: {w}")
+    return {"ok": not bad, "problems": bad, "rows": {"before": len(old), "after": len(new)}}
 
 
 def slots(p, replies, hol, today):
@@ -439,6 +478,9 @@ def when(argv):
     if v("--month"):
         y, m = map(int, v("--month").split("-"))
         base, how = dt.date(y, m, 1), "the first week that begins after the 1st: the days before are for closing the last month"
+    elif v("--done-in"):
+        y, m = map(int, v("--done-in").split("-"))
+        base, how = dt.date(y + m // 12, m % 12 + 1, 1) - ONE, "the last full week of the month: at its beginning it is not finished"
     elif v("--quarter"):
         y, q = v("--quarter").upper().split("-Q")
         base, how = dt.date(int(y), 3 * int(q) - 2, 1), "the first week of the quarter that begins after the 1st"
@@ -453,6 +495,8 @@ def when(argv):
         base += dt.timedelta(days=(7 - base.weekday()) % 7 or 7)       # the Monday after the 1st
         d = pc.next_workday(base + ONE, hol)                                # not on the Monday
         d = add(d, 1, hol) if d != base + ONE else d                        # nor on the first day after a holiday
+    elif v("--done-in"):
+        d = pc.next_workday(base - dt.timedelta(days=(base.weekday() - 4) % 7 + 3), hol)       # Tuesday of the last week whose Friday is in the month
     elif v("--after"):
         d = add(base + ONE, 1, hol)
     else:
@@ -464,7 +508,7 @@ def main(argv):
     if "--example" in argv:
         print(json.dumps(EXAMPLE, ensure_ascii=False, indent=1))
         return 0
-    if argv and argv[0] == "when" and any(k in argv for k in ("--month", "--quarter", "--weeks", "--after", "--day")):
+    if argv and argv[0] == "when" and any(k in argv for k in ("--month", "--done-in", "--quarter", "--weeks", "--after", "--day")):
         res = when(argv)
     elif len(argv) > 1 and argv[0] == "plan":
         p = json.load(open(argv[1], encoding="utf-8"))
@@ -473,6 +517,8 @@ def main(argv):
             y = next(y for y in p["replies"] if y["id"] == r["id"])
             if y.get("_shown"):
                 r["times"] = y["_shown"]
+    elif len(argv) > 5 and argv[0] == "verify" and "--steps" in argv and "--after" in argv:
+        res = verify(json.load(open(argv[1], encoding="utf-8")), read_steps(argv[argv.index("--steps") + 1]), read_steps(argv[argv.index("--after") + 1]))
     elif len(argv) > 3 and argv[0] == "due" and "--as-of" in argv:
         res = due(json.load(open(argv[1], encoding="utf-8")), argv[argv.index("--as-of") + 1], int(argv[argv.index("--days") + 1]) if "--days" in argv else 7)
     else:

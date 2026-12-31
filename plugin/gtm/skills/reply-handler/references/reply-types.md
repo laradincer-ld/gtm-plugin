@@ -16,7 +16,7 @@
 | Automatic: no longer here | left | Stops | None. The role is a new contact, found by research | Asking the machine for the successor |
 | Undeliverable | bounced | E-mail stops, other channels stay | None; the address is checked, never guessed | first.name@ |
 | "Between us: keep X out of this" | aside | Everything for X is held until they say otherwise, not only until the talk | One line to them alone: understood | A word of it to X, in copy, or to a colleague |
-| "We are your customer already" | customer | Everything at the company stops | Short, embarrassed, helpful: who takes care of it and when. If they have an open problem, that comes first | Going on as if nothing happened |
+| "We are your customer already" | customer | Everything at the company stops | Short, embarrassed, helpful: who takes care of it and when. If they have an open problem, that comes first. One missing in the CRM means others may be too: get the customer list before the next new contact | Going on as if nothing happened |
 
 Read twice: "tabii, gönderin bakalım" is send info, not a meeting. "Süper, tam ihtiyacımız olan şey 🙄" is a no. "Takip edelim" is a not now without a day. "Olabilir" with a time is a meeting. When in doubt, the reading that gives them less to do.
 
