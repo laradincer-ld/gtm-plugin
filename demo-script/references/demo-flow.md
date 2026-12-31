@@ -1,0 +1,63 @@
+# The demo
+
+## 1. Order
+
+| Part | Minutes of 45 | What happens |
+| --- | --- | --- |
+| Opening | 3-5 | Their problem in their words, "is that still it?", who is new in the room and what they need from the hour, how it will end |
+| First moment | 8-12 | What costs them most. The result first, then how it comes about |
+| Second moment | 6-10 | The next need, or the need of another person in the room |
+| Third moment, if there is one | 5-8 | Usually the worry: security, moving over, who looks after it |
+| Their questions | at least a fifth of the meeting, also in between | |
+| Next step | 5 | Asked for, with a day |
+
+No slides about us. One sentence when somebody new asks who we are. Introductions of more than four people cost five minutes: ask for them in the invitation.
+
+**Result first.** Show the finished picture (the report on the board's table, the funnel with the hole in it), let them look, then go back and show how one gets there in three clicks. A demo that builds up to the end is lost when somebody leaves at half past.
+
+**One story.** A person like them, a day like theirs, invented and called so ("this is a made-up shop with your kind of checkout"). The same person from the first screen to the last.
+
+## 2. Each part in the run sheet
+
+| Column | Rule |
+| --- | --- |
+| Time | Clock time and minutes |
+| On screen | The page or document and what is to be seen on it. Names of menus and buttons only when the notes give them; otherwise what has to be visible |
+| Say | One to four spoken sentences. Their words for the problem. Not a description of the click |
+| Ask | One open question that this screen makes easy to answer: "Who would look at this on a Monday?" Then wait |
+| For | The role |
+
+Around it, only where needed: "if they nod: ...", "if they say they have this already: ...".
+
+**The moment** has three beats: what they told us, what they see now, what it changes for them. The figure they gave belongs here ("two days a week"), a promise about it does not ("you'll save two days").
+
+**Speaking.** Write as the user talks: short sentences, no brochure words, no "as you can see". 100-130 words a minute with clicking. If the words fill the part, there is no demo left.
+
+## 3. What is shown, what is not
+
+- Confirmed by the context: shown.
+- Said by a colleague or the user, not in the context: verified first. Until then the plan has two versions of that part.
+- In a higher package: named with its package at the moment it appears, or not shown.
+- Planned: not on screen. If they ask: "it is planned; I don't give a date I can't keep", unless the context allows more.
+- A customer's account, screen, export or name: never, even with their public story. A former customer's test data too. Use invented data that looks like the buyer's world.
+- The buyer's own data or site: only if they offered it and someone has tried it; otherwise an offer for the next step.
+
+## 4. Before it starts
+
+**Readiness list:** item, needed for which part, status, owner, by when, fallback.
+
+Always on it: demo account with invented data; every shown page opened the day before on the same machine; connection (their room, a phone as second line); fallback (screenshots or a recording of the same screens, on the disk and not in the cloud); notifications off, other tabs closed, no other customer's name in the browser history or the file list; who clicks, who talks, who writes down questions; one run-through with a clock.
+
+On site: adapter, their screen, a printed page if the screen fails.
+
+## 5. Questions
+
+Prepare the ones they have already asked and the ones their role always asks: price, data, moving over, the rival, "do you have this with …". For each: a spoken answer in two sentences, from the context. When the context has no answer: "I don't know, I'll tell you by Thursday", and it is on the list with an owner. An answer that is better before the demo is found before the demo.
+
+- **Price:** a range or list price only from a list that is in date and by the context's rules. Otherwise: what it depends on, and when they get it.
+- **The rival:** what we do, with their need as the measure. Not what the other one lacks, unless the context has it from a source that may be used outside. A trial that is running is a chance: "what would it have to show you by the end of January?"
+- **"Can it also …?"** first "what would you use it for?", then the answer.
+
+## 6. The next step
+
+Decided before the demo, by what is missing for the decision: the person who signs, a test with their data, the security form, a measurement, a price. Asked for in the last five minutes as a sentence with a day in it: "Can we sit down with your finance director on the 28th, with this one page?" A second-best step is ready.

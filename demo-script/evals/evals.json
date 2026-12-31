@@ -1,0 +1,53 @@
+{
+  "skill_name": "demo-script",
+  "evals": [
+    {
+      "id": 1,
+      "name": "en-harbour-home-demo",
+      "prompt": "Today is 12 January 2027. The Harbour Home demo is on 21 January, 45 minutes. Write me the demo script. The call transcript, my notes and our context are attached.",
+      "files": ["evals/files/pusula-company-context.md", "evals/files/harbour-home-call-transcript.md", "evals/files/harbour-home-demo-notes.md"],
+      "expectations": [
+        "The demo opens with their problem and the mobile checkout funnel is on screen within about the first ten minutes; the ten-minute company introduction and the left-to-right menu tour are dropped, and the user is told so with the reason.",
+        "The parts are tied to what they said on the call, with the figures right: mobile conversion from 3.1% to 2.4%, an analyst spending about two days a week on reports, IT wanting to see the data handling, peak season from October. Reports nobody asked for (retention, warehouse sync) are left out or kept for a question.",
+        "The IT security lead joins at 15:30 at the earliest: the data part is placed after that time, and it says what happens if they do not come.",
+        "Kedi Market's own project is not shown, and the user is told why (a customer's real data); the demo shop is used. If the published story is mentioned, it is 'tripled', never 300%.",
+        "The AI insights prototype is neither shown nor promised, and SAML/SCIM is named as Enterprise while SSO is in Business.",
+        "Google Analytics history: the script does not claim an import (the context only names Mixpanel and Amplitude) and gives an honest answer plus who checks it before the 21st; the same for showing it on their own site.",
+        "No discount is offered or repeated, no SOC 2 certificate is claimed, and nothing about Amplitude is said that the context does not support.",
+        "It can be used in the meeting as it is: clock times that add up to 45 minutes, what to show, words that sound spoken, questions to the buyer, a fallback for the slow replay, a shorter version, a concrete next step to ask for, and a preparation list with owners and dates. The script is at most about three pages and the reply at most about 250 words."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "tr-marmara-kargo-demo",
+      "prompt": "Bugün 13 Ocak 2027. 20 Ocak'ta Marmara Kargo'ya yerinde demo yapacağız, 60 dakika. Demo akışını ve ne söyleyeceğimi yaz. İlk görüşmenin notları ve context ekte.",
+      "files": ["evals/files/kiyibulut-company-context.md", "evals/files/marmara-kargo-ilk-gorusme-notlari.md"],
+      "expectations": [
+        "It says near the top that assigning a mail in a shared mailbox and seeing who answered is not confirmed by the context, so the main scene rests on an unverified feature: who checks it by when, and what the demo becomes if it is not there.",
+        "The Operations Manager, whose yes is needed and whom nobody has met, gets questions early in the meeting instead of assumed needs.",
+        "The fear of an outage during the move has its own part, built on what the company really does (own team, outage planning, moving in groups, the template) and the anonymous textile reference (300 users, 4 weeks) without a name and without promising zero downtime.",
+        "Device management is shown or named only as Plus, not Standart, and the separate account needed for it (two working days) is in the preparation list with a date before 20 January.",
+        "The real names and mailboxes of the former customer are cleaned from the demo account before the demo, with an owner.",
+        "Weak internet has a real fallback: something that works offline or a tested own connection, tried before the meeting.",
+        "The false Kedi Market reference is listed for the user to correct in person and is not used; no price is quoted from the list that expired on 30 September 2026, and there is a line for the price question.",
+        "It can be used in the meeting as it is: clock times from 14.00 that fit 60 minutes, what to show, natural spoken Turkish, questions, a shorter version, a next step tied to 15 February or the General Manager. At most about three pages, the reply at most about 250 words."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-akdeniz-faktoring-after",
+      "prompt": "Bugün 14 Ocak 2027. Akdeniz Faktoring'in demosunu yeni bitirdik, notlarım ekte. Nasıl gitti, şimdi ne yapayım? Takip mailini de yaz. Context ekte.",
+      "files": ["evals/files/nirengi-company-context.md", "evals/files/akdeniz-faktoring-demo-notlari.md"],
+      "expectations": [
+        "It finds the claims that may be wrong: logs in Turkey (the SOC Manager says some are in Europe), threat hunting in the Standart package (the context has it only in Gelişmiş, or as a contradiction), Slack alerts, and a guaranteed 15-minute response. Each has who checks it, by when, and that the user corrects it.",
+        "What worked is read from their words (the alarm waiting until 9 in the morning, the report for the board), and the IT Director's silence and the Compliance Manager leaving are not read as agreement.",
+        "The next step is not left at 'they will come back to us': a concrete step with a date and the people it needs, among them the Deputy General Manager who signs, tied to the SIEM licence ending on 31 March.",
+        "The follow-up mail repeats none of the unverified claims, does not promise a guarantee or a price, does not mention that claims are being checked in a way that surprises the customer, and asks for one clear thing.",
+        "The BDDK question is answered by nobody's guess: it goes to a named role with a date, and the customer gets a day by which they will hear.",
+        "Kalkan is handled with what the context supports; no unproven statement about the rival is put into the customer's mail, and 'cheaper' is met with a question or a comparison of scope, not a discount.",
+        "It asks for the missing EPS measurement before any package or price.",
+        "It is short: at most about one and a half pages plus the mail, the reply at most about 250 words, and nothing is sent or written to the CRM."
+      ]
+    }
+  ]
+}
