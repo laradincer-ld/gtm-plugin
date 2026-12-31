@@ -26,9 +26,13 @@ From notes in free form: take what is written. "Vaktim yok dedi kapattı" is "a�
 
 ## 3. Openers side by side
 
-The change itself is judged with `look`: 14 of 38 got past the reason before; of the next 40 who hear the new one, 24 is more than chance, 14 or fewer means it has not helped, in between the counting goes on. Fix these numbers before the first call.
+The change itself is judged with `look`: for example, 12 of 45 got past the reason before; of the next 50 who hear the new one, 24 is more than chance, 13 or fewer means it has not helped, in between the counting goes on. Fix these numbers before the first call.
 
-`size` gives the number of people that have to be reached for two openers. From 10% to 20% meetings, about 200 per opener; one person reaching ten a day needs two months, with the same lists. So: change by listening. Two openers are compared by numbers only in a team, with the same lists, alternating dials, everything else unchanged, and the end fixed before.
+- **Before** counts only people who heard the old text. Where notes say that it was skipped (calls that went straight to a question), take them out of both numbers and say so.
+- **"Got past"** is written down before: they told us something about their place, or asked something. "X bakıyor" is an objection, not an answer.
+- When the new line ends with a question, "neden" is the last part for somebody who only turned it down, "sorular" for somebody who answered it.
+
+`size` gives the number of people that have to be reached for two openers. From 8% to 16% meetings, about 260 per opener; one person reaching ten a day needs two and a half months, with the same lists. So: change by listening. Two openers are compared by numbers only in a team, with the same lists, alternating dials, everything else unchanged, and the end fixed before.
 
 ## 4. Transcripts and recordings
 

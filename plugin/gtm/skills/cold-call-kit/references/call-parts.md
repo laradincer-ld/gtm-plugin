@@ -15,14 +15,14 @@ Working limits, checked by the script at a calm pace (4.5 syllables a second in 
 
 ## 1. Opener
 
-**When a question works in their own calls,** the opener is name, company, first contact, and that question: "Merhaba Murat Bey, Poyraz Veri'den Deniz ben. Sizi ilk kez arıyorum, hemen sorayım: yedekleriniz aynı binada mı duruyor?" Then silence. The reason comes when they ask, or after their answer.
+**When a question works in their own calls,** the opener is name, company, first contact, and that question: "Merhaba Nil Hanım, [[ŞİRKET]]'ten Can ben. Sizi ilk kez arıyorum, hemen sorayım: tedarikçi faturalarını hâlâ elle mi giriyorsunuz?" Then silence. The reason comes when they ask, or after their answer.
 
 **When nothing is known yet,** name and company, said slowly. That it is the first contact. Then permission, with a promise that is kept: "half a minute, then you tell me whether we go on".
 
-- TR: "Merhaba Murat Bey, ben Deniz, Poyraz Veri'den. Daha önce konuşmadık. Neden aradığımı yarım dakikada söyleyeyim mi, sonra devam edip etmeyeceğimize siz karar verin?"
+- TR: "Merhaba Nil Hanım, ben Can, [[ŞİRKET]]'ten. Daha önce konuşmadık. Neden aradığımı yarım dakikada söyleyeyim mi, sonra devam edip etmeyeceğimize siz karar verin?"
 - EN: "Hi Sam, it's Alex from … We haven't spoken before. Can I take half a minute to tell you why I'm calling, and then you decide?"
 
-With a dated fact the reason moves into the opener: "… Çorlu'daki yeni deponuz için aradım." With a name: "… Orhan Bey bu konuya sizin baktığınızı söyledi, o yüzden sizi arıyorum." Only when that person did say it. Somebody who knows us: "Aralıkta konuşmuştuk, iki hafta sonra arayın demiştiniz"; "You're on our Business plan, so you know the product; I look after …"; "You downloaded our guide on … in December". Usage we can see in the product is not mentioned unless the context allows it.
+With a dated fact the reason moves into the opener: "… ikinci fabrikanızın açılışını gördüm, onun için aradım." With a name: "… [[AD]] bu konuya sizin baktığınızı söyledi, o yüzden sizi arıyorum." Only when that person did say it. Somebody who knows us: "Kasımda konuşmuştuk, yıl kapanışından sonra arayın demiştiniz"; "You're on our Business plan, so you know the product; I look after …"; "You downloaded our guide on … in December". Usage we can see in the product is not mentioned unless the context allows it.
 
 What to avoid, and why:
 - "Müsait misiniz?", "Did I catch you at a bad time?": asks for a no before they know what it is about. One vendor's data on recorded calls also found fewer meetings after the English line and more when the reason was stated (outside source: gong.io, published 2018; its own customers' calls, a correlation, not a test, not Turkish calls).
@@ -34,7 +34,7 @@ They say "evet, buyurun": reason. "Çok kısa": reason in one sentence, then one
 
 ## 2. Reason
 
-Two sentences. The first about people in their post, not about us; the second what we do about it. Where the pain is only a hypothesis, it is offered as a choice between two situations of theirs, not between two things of ours: "Konuştuğum BT müdürlerinde genelde iki şeyden biri çıkıyor: … ya da … Sizde hangisi daha yakın?" Only say "people I talk to" when that is true; a new caller says "I'd like to find out whether …".
+Two sentences. The first about people in their post, not about us; the second what we do about it. Where the pain is only a hypothesis, it is offered as a choice between two situations of theirs, not between two things of ours: "Konuştuğum mali işler müdürlerinde genelde iki şeyden biri çıkıyor: … ya da … Sizde hangisi daha yakın?" Only say "people I talk to" when that is true; a new caller says "I'd like to find out whether …".
 
 One proof at most, and only if it is about somebody like them.
 
@@ -44,8 +44,8 @@ Three, in this order: how it is today, what happens when it goes wrong or what i
 
 | Question | If they say … | Then |
 | --- | --- | --- |
-| "Geri dönüş testini en son ne zaman yaptınız?" | "Yapmıyoruz" / "bilmiyorum" | "Bir şey olsa ne kadar sürede ayağa kalkarsınız?" |
-| | "Geçen ay yaptık" | "Güzel. Ne kadar sürdü?" If short: this is not their problem, say so |
+| "Bir fatura geldikten sonra ne kadar sürede kayda giriyor?" | "Bir hafta" / "bilmiyorum" | "Ay kapanışında bu size kaça mal oluyor?" |
+| | "Aynı gün" | "Güzel. Bunu nasıl yapıyorsunuz?" If it runs well: this is not their problem, say so |
 
 An answer that shows there is no need is a result: exit, no second try.
 
@@ -57,11 +57,11 @@ When they have said something that would be worth twenty minutes, in their words
 
 ## 5. Switchboard and assistants
 
-Say who you are and what it is about, and ask for help: "Merhaba, Poyraz Veri'den Deniz. Yedekleme konusuna sizde kim bakıyor?" Asked "ne hakkında?", answer truthfully in one sentence. Never "he is expecting my call", never "it's personal". A person who screens is told the truth and remembered by name only with the user's own notes.
+Say who you are and what it is about, and ask for help: "Merhaba, [[ŞİRKET]]'ten Can. Tedarikçi faturalarına sizde kim bakıyor?" Asked "ne hakkında?", answer truthfully in one sentence. Never "he is expecting my call", never "it's personal". A person who screens is told the truth and remembered by name only with the user's own notes.
 
 ## 6. Voicemail
 
-Once per person, not on every dial. Name, company, one question, that two lines come by e-mail. No number read out twice, no "it's urgent". In Turkey many mobile phones have no voicemail or nobody listens to it: then a short e-mail the same hour takes its place; say so on the card.
+Once per person, not on every dial. Name, company, one question, that two lines come by e-mail, and then they do come: the same short mail as after "send me an e-mail". No number read out twice, no "it's urgent". In Turkey many mobile phones have no voicemail or nobody listens to it: then a short e-mail the same hour takes its place; say so on the card.
 
 ## 7. Exit
 
@@ -72,4 +72,4 @@ For a no, a wrong number, a bad moment: "Anladım, teşekkür ederim. İyi günl
 - Words the user uses when they talk. No "çözüm ortağınız", "uçtan uca", "we help companies like yours to unlock".
 - Company and product names once.
 - On the card: the words to stress in bold, a slash where to breathe, the name as a gap `[[AD]]`.
-- Turkish: "Bey/Hanım", siz, full sentences, no English terms where a Turkish one is usual. English (UK): first name, understatement; "to be honest", "quick one" and "would it be mad to …" are not everybody's voice. For somebody who has never called in English: short words, no line over ten seconds, two sentences to fall back on ("Sorry, could you say that once more?", "Let me check that and write to you today"), and times said in the other person's time zone.
+- Turkish: "Bey/Hanım", siz, full sentences, no English terms where a Turkish one is usual. English (UK): first name, understatement; "to be honest", "quick one" and "would it be mad to …" are not everybody's voice. For somebody who has never called in English: short words, a pause after every sentence, no sentence over about twelve words, two sentences to fall back on ("Sorry, could you say that once more?", "Let me check that and write to you today"), and times said in the other person's time zone.

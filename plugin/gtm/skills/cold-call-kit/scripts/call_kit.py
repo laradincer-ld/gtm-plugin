@@ -5,10 +5,11 @@ plan_check.py next to this file.
 Usage
   call_kit.py check kit.json                      seconds per line, missing parts, facts that may not be said, several or closed
                                                   questions, figures, objections without an answer, a source or a point to let go
-  call_kit.py stats calls.csv [--by opener|version|who|persona|hour|weekday] [--country TR] [--hours 9-18]
+  call_kit.py stats calls.csv [--by opener|version|who|persona|hour|weekday] [--country TR] [--hours 9-18] [--list]
                                                   how far the calls got, with the base and the range of every rate; where most are lost;
                                                   openers (or versions, hours ...) side by side; objections counted; mistakes
-                                                  in the log and calls that should not have been made
+                                                  in the log and calls that should not have been made; what we still owe
+                                                  somebody; with --list the people never reached
   call_kit.py look --before 14/38 --people 40     after a change: how many of the next 40 have to get past that place before it is
                                                   more than chance, and how many mean that nothing has changed
   call_kit.py size --from 0.10 --to 0.20          people to reach per variant before such a difference can be seen
@@ -17,8 +18,9 @@ Usage
 kit.json
   "language": "tr" or "en", "persona", "syllables_per_second": 4.5 for tr, 4.0 for en, about 3.5 in a language that is not yours (a calm voice
                 on the phone; time yourself and change it)
-  "facts"       [{"id": "E1", "text", "status": "approved", "proof", "anonymous proof", "published" (by us, not confirmed for calls), "hypothesis",
-                "internal" or "expired", "source"}]
+  "facts"       [{"id": "E1", "text", "status": "approved", "own" (true about us or the list, e.g. where the number is from), "proof", "anonymous
+                proof", "published" (by us, not confirmed for calls), "hypothesis",
+                "internal", "expired" or "rejected" (the context says otherwise), "source"}]
   "partial"     true for a card that is only being changed: nothing is reported as missing
   "never_say"   words that may not be heard outside: customer names without permission, rejected claims
   "lines"       [{"id": "O1", "part": one of PARTS below, "text", "uses": ["E1"], "asks_hypothesis": true when a hypothesis is asked as a
@@ -36,10 +38,10 @@ import csv, datetime as dt, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plan_check as pc
 
-PARTS = {"opener": 12, "reason": 18, "question": 10, "follow-up": 10, "answer": 15, "ask": 12, "voicemail": 25, "switchboard": 12, "exit": 10}  # most seconds
+PARTS = {"opener": 12, "reason": 18, "question": 10, "follow-up": 10, "answer": 15, "ask": 12, "voicemail": 25, "switchboard": 12, "exit": 10, "mail": 50}  # most seconds
 NEEDED = {"opener": 1, "reason": 1, "question": 3, "ask": 1, "voicemail": 1, "switchboard": 1, "exit": 1}
 TALK = 30            # seconds the caller may talk before the first question
-STATUS = ("approved", "proof", "anonymous proof", "published", "hypothesis", "internal", "expired")
+STATUS = ("approved", "own", "proof", "anonymous proof", "published", "hypothesis", "internal", "expired", "rejected")
 STAGES = ("not reached", "opener", "reason", "questions", "ask", "meeting")
 STAGE_WORDS = {"ulaşilamadi": 0, "not reached": 0, "santral": 0, "switchboard": 0, "sesli mesaj": 0, "voicemail": 0, "açiliş": 1, "opener": 1, "neden": 2, "reason": 2,
                "sorular": 3, "questions": 3, "teklif": 4, "ask": 4, "toplanti": 5, "meeting": 5}
@@ -51,22 +53,22 @@ OPEN_TR = r"\b(ne|neyi|neye|neden|niye|nasil|kim|kimi|kime|kimler|kimin|kiminle|
 CLOSED_EN = r"^(is|are|do|does|did|have|has|can|could|would|will|was|were|should)\b"
 
 EXAMPLE = {
-    "language": "en", "persona": "IT manager, 200-1,000 people", "syllables_per_second": 4.5,
-    "facts": [{"id": "E1", "text": "backups in two data centres in the country", "status": "approved", "source": "context, Messaging"},
-              {"id": "E2", "text": "restores are seldom tested", "status": "hypothesis", "source": "context, ICP"}],
+    "language": "en", "persona": "finance manager, 200-1,000 people",
+    "facts": [{"id": "E1", "text": "reads supplier invoices and books them the same day", "status": "approved", "source": "context, Messaging"},
+              {"id": "E2", "text": "invoices are typed in by hand", "status": "hypothesis", "source": "context, ICP"}],
     "never_say": ["Example Foods"],
     "lines": [
-        {"id": "O1", "part": "opener", "text": "Hi Sam, this is Alex from Example Backup, we haven't spoken before. May I tell you in half a minute why I'm calling?"},
-        {"id": "N1", "part": "reason", "text": "I speak to IT managers with several sites. We keep their backups in two data centres here and test the restore with them.", "uses": ["E1"]},
-        {"id": "S1", "part": "question", "text": "When did you last restore something as a test?", "uses": ["E2"], "asks_hypothesis": True},
-        {"id": "S2", "part": "question", "text": "Who looks after it when a site goes down at night?"},
-        {"id": "S3", "part": "question", "text": "What would have to happen for you to look at this again?"},
-        {"id": "A1", "part": "ask", "text": "Shall we take twenty minutes on Tuesday at ten and look at your last test?"},
-        {"id": "V1", "part": "voicemail", "text": "Hi Sam, Alex from Example Backup. I had one question about how you test restores. I'll send you two lines by e-mail."},
-        {"id": "C1", "part": "switchboard", "text": "Hello, Alex from Example Backup. Who looks after backups in your IT team?"},
+        {"id": "O1", "part": "opener", "text": "Hi Sam, this is Alex from Example Ledger, we haven't spoken before. May I tell you in half a minute why I'm calling?"},
+        {"id": "N1", "part": "reason", "text": "I speak to finance managers with several sites. We read their supplier invoices and book them the same day.", "uses": ["E1"]},
+        {"id": "S1", "part": "question", "text": "How does an invoice get into your books today?", "uses": ["E2"], "asks_hypothesis": True},
+        {"id": "S2", "part": "question", "text": "What happens when one is late at the end of the month?"},
+        {"id": "S3", "part": "question", "text": "What would have to change for you to look at this again?"},
+        {"id": "A1", "part": "ask", "text": "Shall we take twenty minutes on Tuesday at ten and look at your last closing?"},
+        {"id": "V1", "part": "voicemail", "text": "Hi Sam, Alex from Example Ledger. I had one question about how invoices reach your books. I'll send you two lines by e-mail."},
+        {"id": "C1", "part": "switchboard", "text": "Hello, Alex from Example Ledger. Who looks after supplier invoices at your place?"},
         {"id": "X1", "part": "exit", "text": "Understood, thank you for telling me. Have a good day."}],
     "objections": [
-        {"id": "I1", "words": "Just send me an e-mail.", "heard": None, "source": "typical, not from our calls", "answer": "Gladly.", "question": "So that it's not a brochure: is it more about the restore or about the sites?", "let_go": "after that answer; the mail goes out today"}],
+        {"id": "I1", "words": "Just send me an e-mail.", "heard": None, "source": "typical, not from our calls", "answer": "Gladly.", "question": "So that it's not a brochure: is it more the typing or the checking that costs you time?", "let_go": "after that answer; the mail goes out today"}],
 }
 
 
@@ -76,7 +78,7 @@ def low(s):
 
 
 def syllables(text, lang):
-    t = re.sub(r"\[\[.*?\]\]|\{.*?\}", " Ayşe ", text)
+    t = re.sub(r"\[\[(.*?)\]\]|\{(.*?)\}", lambda m: " Ayşe " if len((m.group(1) or m.group(2) or "").split()) < 2 else f" {m.group(1) or m.group(2)} ", text)      # a gap with an example in it counts as said
     t = re.sub(r"\b(\d{1,2})[.:]00\b", r"\1", t)                                                    # 10.00 is said "ten"
     t = re.sub(r"\b[BCÇDFGĞHJKLMNPRSŞTVYZXWQ]{2,4}\b", lambda m: " a" * len(m.group()) + " ", t)      # BT is spelled
     t = re.sub(r"\d+", lambda m: " iki " * len(m.group()) if lang == "tr" else " seven " * len(m.group()), t)
@@ -135,6 +137,8 @@ def check(k):
                 notes.append(f"{w}: can be answered with yes or no; fine to confirm, weak to learn something")
             if not q:
                 flags.append(f"{w}: a question without a question mark")
+            if re.search(r"\b(bütçe\w*|budget|kaç (?:kişi|çalişan|eps|kullanici)\w*|how many (?:people|employees|users)|who decides|karari kim)", low(text)):
+                notes.append(f"{w}: a survey question; it belongs into the meeting")
         for u in x.get("uses", []):
             f = facts.get(u)
             if not f:
@@ -142,8 +146,9 @@ def check(k):
             elif f["status"] == "hypothesis" and not (x.get("asks_hypothesis") and (q or re.search(r"whether|find out|merak ed|öğrenmek ist|acaba", low(text)))):
                 flags.append(f"{w}: {u} is a hypothesis and is said as a fact; ask it")
             elif f["status"] == "published":
-                notes.append(f"{w}: {u} is published but not confirmed for calls; ask its owner")
-            elif f["status"] in ("internal", "expired"):
+                said = f"{u} is published but not confirmed for calls; ask its owner"
+                notes += [] if said in notes else [said]
+            elif f["status"] in ("internal", "expired", "rejected"):
                 flags.append(f"{w}: {u} is {f['status']} and is not said to anybody outside")
         for n in k.get("never_say", []):
             if low(n) and low(n) in low(text):
@@ -180,6 +185,7 @@ def check(k):
                         flags.append(f"{x['id']}: asks the question of {o} again; they have just heard it")
     have = {p: sum(x["part"] == p for x in lines) for p in PARTS}
     if not k.get("partial"):
+        have["question"] += any(x["part"] == "opener" and "?" in x["text"] and x.get("reason_follows") is False for x in lines)      # it is the first question
         flags += [f"missing: {n - have[p]} {p}" for p, n in NEEDED.items() if have[p] < n]
     own = [o for o in k.get("objections", []) if o.get("heard")]
     if k.get("objections") and not own:
@@ -255,7 +261,7 @@ def funnel(rows):
     return [{"step": names[i - 1], **share(n[i], n[i - 1])} for i in range(1, 6)], n
 
 
-def stats(rows, by="opener", country="TR", hours=(9, 18)):
+def stats(rows, by="opener", country="TR", hours=(9, 18), names=False):
     flags, log, good = [], [], []
     for i, r in enumerate(rows, 2):
         s = STAGE_WORDS.get(low(r["got"]))
@@ -305,19 +311,24 @@ def stats(rows, by="opener", country="TR", hours=(9, 18)):
         a, b = real[:2]
         t = {f"{a[by]} against {b[by]}": {k: fisher(a[k]["k"], a[k]["n"], b[k]["k"], b[k]["n"]) for k in ("past_opener", "meetings")}}
         out["could_be_chance"] = {"p": t, "reading": "above 0.05 the difference can well be chance" + ("; fewer than 100 people reached per opener: directional only" if min(a["reached"], b["reached"]) < 100 else "")}
-    count, where = {}, {}
+    count, where, said = {}, {}, {}
     for r in good:
         for o in re.split(r"\s*[|/]\s*", r.get("objection", "")):
             if o:
+                said.setdefault(low(o), o)
                 count[low(o)] = count.get(low(o), 0) + 1
                 where.setdefault(low(o), []).append(STAGES[r["_s"]])
-    out["objections"] = [{"words": o, "times": c, "ended_after": {s: where[o].count(s) for s in STAGES if s in where[o]}} for o, c in sorted(count.items(), key=lambda x: (-x[1], x[0]))]
+    out["objections"] = [{"words": said[o], "times": c, "ended_after": {s: where[o].count(s) for s in STAGES if s in where[o]}} for o, c in sorted(count.items(), key=lambda x: (-x[1], x[0]))]
     best = {}
     for r in good:
         k = (low(r["account"]), low(r["person"]))
         best[k] = max(best.get(k, 0), r["_s"])
     out["who_is_left"] = {"called": len(best), "never_reached": sum(v == 0 for v in best.values()), "asked_us_to_stop": len(stop),
                           "note": "is that enough people for the next look?"}
+    owed = [r for r in good if re.search(r"bilgi gönder|bilgi iste|send info|tekrar ara|call back|mail at", low(r.get("outcome")))]
+    out["we_owe_them_something"] = [f"{r['date']} {r['account']}, {r['person']}: {r['outcome']}" for r in owed]
+    if names:
+        out["never_reached"] = [f"{r['account']}, {r['person']}" for r in {(low(r["account"]), low(r["person"])): r for r in good}.values() if best[(low(r["account"]), low(r["person"]))] == 0]
     return {**out, "should_not_have_happened": flags, "log": log}
 
 
@@ -331,7 +342,7 @@ def main(argv):
         res = check(json.load(open(argv[1], encoding="utf-8")))
     elif len(argv) > 1 and argv[0] == "stats":
         h = v("--hours", "9-18").split("-")
-        res = stats(read(argv[1]), v("--by", "opener"), v("--country", "TR"), (int(h[0]), int(h[1])))
+        res = stats(read(argv[1]), v("--by", "opener"), v("--country", "TR"), (int(h[0]), int(h[1])), "--list" in argv)
     elif argv and argv[0] == "look" and v("--before") and v("--people"):
         k, n = map(int, v("--before").split("/"))
         res = look(k, n, int(v("--people")))

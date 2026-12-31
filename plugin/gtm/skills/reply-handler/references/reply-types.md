@@ -44,9 +44,9 @@ Read twice: "tabii, gönderin bakalım" is send info, not a meeting. "Süper, ta
 
 Turkish and English in the sender's voice, following `writing-voice.md`. These are shapes, not texts to copy.
 
-- **Yes with a price question:** "Merhaba Murat Bey, cuma öğleden sonra uygun: 14.00 ya da 16.00. Fiyat, yedeklenecek veri miktarına göre değişiyor; kabaca kaç TB olduğunu yazarsanız görüşmeye bir rakamla gelirim."
+- **Yes with a price question:** "Merhaba Nil Hanım, salı sabahı uygun: 9.30 ya da 11.00. Fiyat aylık fatura sayısına göre değişiyor; kabaca kaç fatura geldiğini yazarsanız görüşmeye bir rakamla gelirim."
 - **Send info:** three sentences: what we do in their situation, what it changed at a comparable company (within permission), the question that decides whether it is worth going on.
-- **Referral, to the one who sent us:** "Teşekkür ederim, Ece Hanım'a yazıyorum." **To the new person:** who gave the name and when, why we wrote, one question.
+- **Referral, to the one who sent us:** "Teşekkür ederim, [[AD]]'a yazıyorum." **To the new person:** who gave the name and when, why we wrote, one question.
 - **Not now:** "Anladım, teşekkür ederim. Bütçe döneminiz başlarken, 7 Eylül haftasında yazarım." The day is the promise.
 - **No:** "Teşekkürler, haber verdiğiniz için sağ olun." Often better: nothing.
 - **After a request to stop and to an annoyed customer** the closing is the formal one, whatever the everyday closing is.

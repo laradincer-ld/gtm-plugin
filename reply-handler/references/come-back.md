@@ -44,7 +44,7 @@ Not new: our award, our webinar, an article about their sector, the end of our q
 
 40 to 80 words. Their words first, then what is new, then one question that can be answered with one word or with no.
 
-"Merhaba Selin Hanım, ocakta depo taşınması bitmeden bu konuya bakamayacağınızı yazmıştınız, nisanı söylemiştiniz. Taşınmanın geçen hafta bittiğini gördüm. Yedekleme tarafına şimdi bakmak ister misiniz, yoksa yaza mı bırakalım?"
+"Merhaba Nil Hanım, haziranda denetim bitmeden bu konuya bakamayacağınızı yazmıştınız, eylülü söylemiştiniz. Yıllık raporunuzun geçen hafta yayımlandığını gördüm. Fatura tarafına şimdi bakmak ister misiniz, yoksa yıl kapanışından sonraya mı bırakalım?"
 
 - What they told us is repeated to them only, and only what they would expect us to remember.
 - The question leaves both ways open. A meeting is asked for when they have said that the topic is open again.

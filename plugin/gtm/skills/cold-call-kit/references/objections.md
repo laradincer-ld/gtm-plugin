@@ -17,7 +17,7 @@ An answer has three steps: take it as said, one fact or one sentence, one questi
 
 Replace them by the ones from your own calls as soon as there are some. Shapes, not texts to copy; facts come from the context.
 
-1. **"Vaktim yok."** "Anlıyorum, tek bir sorum var: … ?" or, when they are really on the run: "Ne zaman arayayım, yarın 10.00 mı 16.00 mı?"
+1. **"Vaktim yok."** "Anlıyorum, tek bir sorum var: … ?" or, when they are really on the run: "Ne zaman arayayım, yarın onda mı, dörtte mi?"
 2. **"Mail atın."** "Atarım. Boş bir broşür olmasın diye: sizde konu daha çok … mı, … mı?" Then the mail goes out today with exactly that: three sentences, the question again, the day of the next call. Its text is on page 2.
 3. **"İlgilenmiyoruz."** "Tamam. Şunu bileyim ki bir daha boşuna aramayayım: konu sizde çözülmüş mü, yoksa sırası mı değil?" Either answer ends the call well.
 4. **"Biriyle çalışıyoruz."** "İyi, o zaman konu sizde var. Memnun olduğunuz ve olmadığınız bir şey sorsam?" Or, when they are satisfied: "Ne zaman yeniden bakarsınız?" Nothing about that supplier.
@@ -28,7 +28,7 @@ Replace them by the ones from your own calls as soon as there are some. Shapes, 
 9. **"Numaramı nereden buldunuz?"** The truth in one sentence, from the list's source, and on with the reason. Only when they sound annoyed: "İsterseniz kaydınızı hemen kapatırım." If they want that: closed, on every channel.
 10. **"Daha önce de aradınız, istemedik."** "Haklısınız, kusura bakmayın. Kaydı kapatıyorum." Then find out why it was called again.
 
-**"Niye soruyorsunuz?"** comes when the call starts with a question, above all about security or backups. One honest sentence: what happens where the answer is yes, and that this is why we call.
+**"Niye soruyorsunuz?"** comes when the call starts with a question, above all about security or money. One honest sentence: what happens where the answer is yes, and that this is why we call.
 
 For English the same ten, in English manners: "Not interested" → "Fair enough. So I don't bother you again: is it sorted, or just not now?"; "Send me an e-mail" → "Happy to. So it isn't a brochure: is it more about … or …?"
 
