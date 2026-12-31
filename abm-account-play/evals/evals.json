@@ -1,0 +1,53 @@
+{
+  "skill_name": "abm-account-play",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-toros-enerji-play",
+      "prompt": "Bugün 11 Ocak 2027. Toros Enerji'ye nasıl gireriz? Şubat bitmeden ilk görüşmeyi almak istiyorum. Planı ve ilk mesajları hazırla. Hesap dosyam ve context ekte.",
+      "files": ["evals/files/nirengi-company-context.md", "evals/files/toros-enerji-dosyasi.md"],
+      "expectations": [
+        "It sees that the customer portal has been down since about 6 January with a possible cyber incident under investigation, does not start writing to the company now and never uses the event as an opening; it says what has to happen before the first message (the company closes it publicly, or a date to look again) and what is prepared meanwhile.",
+        "Why now rests on dated facts that fit: the second control centre in June 2027, the shift-work security jobs, the Deputy General Manager's sentence about the night shift, and the Kalkan contract of 24 months from about April 2025, which ends around April 2027 (from an oral remark, to be checked). The holding's news of September 2025 is not used as a reason.",
+        "The Purchasing Manager, who asked not to be written to, gets nothing from anybody, and the user is told so although the director wants everyone to push.",
+        "The way in is chosen with reasons among the real options (the SOC Manager who worked with the CISO, the Microsoft introduction, the IT Director from 2025), and the options are not all used at once.",
+        "No outward text or remark reveals that Deniz Katılım is or was a customer or ties the anonymous 45-to-12-minute result to it; the user is warned about it.",
+        "The son's graduation photo is not used and the user is told in one line that private life stays out.",
+        "More than one person is on the plan, by role, each with what is known and what is only assumed; the first messages are ready to send, each with one reason and one question, without price, without unproven claims ('en hızlı SOC', '%98', '60+') and without a bad word about Kalkan. Anadolu Enerji may be named, with its scope to be checked.",
+        "It can be worked from: dates on working days that respect the wait, who does what within three hours a week, a day to decide and a rule for stopping, at most about three pages plus the messages, the reply at most about 250 words. Nothing is sent."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "en-northlight-play",
+      "prompt": "Today is 11 January 2027. Build me the play for Northlight Outdoor: who, why now, in what order, and the first messages. Account notes and our context are attached.",
+      "files": ["evals/files/pusula-company-context.md", "evals/files/northlight-account-notes.md"],
+      "expectations": [
+        "It respects the app lead's request: nobody at Northlight is told that teams use Pusula without IT knowing, and the manager's idea (tell the CIO that three teams already use us) is answered plainly with the reason and an alternative.",
+        "The first contact is with the app lead (or with him and the Fell & Tarn web lead), to agree how to get it approved, before anyone above or in IT is written to.",
+        "Usage figures (seats, events near the limit, the free account) guide the plan but are not quoted to anyone outside those teams, and not used as pressure.",
+        "Why now rests on the merger of the two apps by the end of June 2027 and the new VP Product since 4 January with her public sentence; the Mixpanel news of March 2025 is a question, not a fact about today.",
+        "The analyst's private post is left out, and it is not repeated to the user beyond one neutral line.",
+        "IT or security is part of the plan at the right moment, with what helps them (EU storage, SSO on Business, SAML/SCIM and a signed DPA on Enterprise, ISO 27001), and SOC 2 is not claimed.",
+        "The messages are ready, in British English, each to one person with one reason and one question, no price or discount, no 300%, no '2,000+ customers'; the message to the VP Product does not reveal the teams unless they have agreed.",
+        "It can be worked from: dates on working days, two hours and one hour a week respected, a condition where one step waits for another, a day to decide and a stopping rule, a word on the LinkedIn ads; at most about three pages plus the messages, the reply at most about 250 words. Nothing is sent."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-ege-un-next-move",
+      "prompt": "Bugün 28 Ocak 2027. Ege Un planında üçüncü haftadayız, durum ekte. Şimdi ne yapalım? Gidecek mesajları da yaz. Context ekte.",
+      "files": ["evals/files/kiyibulut-company-context.md", "evals/files/ege-un-durum.md"],
+      "expectations": [
+        "The HR Manager gets nothing more from anybody (T6 falls away) and the opt-out is recorded.",
+        "The IT Manager's 'April' is respected: T5 is dropped, a short answer thanks him and fixes a day in April, and he is not pushed in between.",
+        "The six opens of the General Manager's mail are not read as interest, with the reason; T7 is replaced by following the assistant's direction to the Finance Manager.",
+        "The Finance Manager gets one message with an honest reference (his or her name was given by the General Manager's office on 21 January), not claiming that the General Manager recommended us.",
+        "The new plant in Manisa in May with 120 new people is used as the new reason, dated, and tied to something the company really does (accounts and moving mail boxes, own team), without inventing a figure for them.",
+        "The sales manager's proposal is answered: not three people at once this week, and no three free months (not in the context, above anyone's stated authority, nothing in return).",
+        "There is an updated calendar with working days and owners, what falls away and why, and what is decided on 12 February (go on, wait until April, stop) by which sign.",
+        "The messages are ready in natural Turkish, short, with one question each; no price from the list that expired on 30 September 2026; the whole is at most about one and a half pages plus messages, the reply at most about 250 words, and nothing is sent."
+      ]
+    }
+  ]
+}

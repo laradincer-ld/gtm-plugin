@@ -16,6 +16,7 @@ Skills are written in English and work in Turkish and English.
 | company-context-builder | Builds and refreshes the company-context file every other skill reads |
 | gtm-strategy-report | GTM strategy report (.docx) and companion deck (.pptx) |
 | campaign-builder | One pipeline campaign: a plan tested against the accounts, rates and people there are, a cleaned target list, the texts with every claim checked, and a retro |
+| abm-account-play | One target account: go now or wait, why now, the way in, who hears what and when, and the next move after they react |
 | discovery-kit | Discovery prep (sourced hypotheses, question tree, guardrails) and a post-call scorecard on the buyer's own words |
 | demo-script | A demo built on what the buyer said: run sheet to present from, short version, readiness list; and what to do after it |
 | business-case-roi | TCO and ROI model with three cases, payback and sensitivity, plus a one-page summary for the buyer's CFO; every figure from a script |
