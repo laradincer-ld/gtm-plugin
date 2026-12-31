@@ -31,8 +31,10 @@ replies.json     dates are YYYY-MM-DD, times YYYY-MM-DDTHH:MM in our own time zo
 returns.json
   "as_of", "country", "holidays", "reason_max_age_days": 90, "per_day": 5
   "returns"  [{"id": "D1", "account", "person", "said", "said_on", "come_back", "reason": what is new since then, "reason_date",
-      "condition": what they were waiting for, "condition_met": true, false or null when unknown,
-      "blocked": "opted out", "left", "open deal", "customer" or "with a colleague", "done_on"}]
+      "condition": what they were waiting for, "condition_met": true, false or null when unknown, "condition_day": when it is due,
+      "promised": {"what", "by": day, "done_on"} what we said we would send in between;   "postponed": how many times they said not now;
+      "blocked": "opted out", "left", "open deal", "customer" or "with a colleague";   "draft": the text;   "done_on"}]
+  "suppression" [{"account", "person", "date"}]
 """
 import csv, datetime as dt, json, os, re, sys
 
@@ -167,6 +169,26 @@ def check_input(p, steps):
     return errs
 
 
+def draft(who, text, most, asks_max, said_no=False):
+    """Simple checks of a text we would send: length, questions, figures of money, claims."""
+    words, asks, flags = len(text.split()), len(re.findall(r"\?+", text)), []
+    if words > most:
+        flags.append(f"{who}: the draft has {words} words (limit {most})")
+    if asks > asks_max:
+        flags.append(f"{who}: the draft asks {asks} questions (limit {asks_max})")
+    if asks and said_no:
+        flags.append(f"{who}: the draft asks something of somebody who said no")
+    money = re.findall(r"%\s?\d+|\d+\s?%|[€$£₺]\s?\d[\d.,]*|\d[\d.,]*\s?(?:TL|TRY|USD|EUR|GBP)\b", text)
+    if money:
+        flags.append(f"{who}: the draft names {', '.join(money)}; is it in the context and within the sender's authority?")
+    claims = sorted({m.lower() for m in re.findall(r"certifi\w*|guarante\w*|SOC ?2|ISO ?\d+|sertifika\w*|garanti\w*|belgeli", text, re.I)})
+    if claims:
+        flags.append(f"{who}: the draft speaks of {', '.join(claims)}; compare it word for word with the context, its date too")
+    if re.search(r"\b(ekte|ekteki|ekledim|attached|enclosed)\b", text, re.I):
+        flags.append(f"{who}: the draft says something is attached; does it exist?")
+    return {"words": words, "questions": asks}, flags
+
+
 def plan(p, steps=None):
     steps = steps if steps is not None else p.get("steps", [])
     errs = check_input(p, steps)
@@ -272,23 +294,9 @@ def plan(p, steps=None):
             if same(s, y) and s.get("date", "") < y["received"]:
                 flags.append(f"{y['id']}: {y['person']} at {y['account']} had already asked us to stop on {s.get('date')}; find out what went out after that and why")
         # the draft
-        text = y.get("draft") or ""
-        if text:
-            words, asks = len(text.split()), len(re.findall(r"\?+", text))
-            row["draft"] = {"words": words, "questions": asks}
-            most = lim["words"] + 30 * (max(y.get("asked", 1), 1) - 1)
-            if words > most:
-                flags.append(f"{y['id']}: the draft has {words} words (limit {most})")
-            claims = sorted({m.lower() for m in re.findall(r"certifi\w*|guarante\w*|SOC ?2|ISO ?\d+|sertifika\w*|garanti\w*|belgeli", text, re.I)})
-            if claims:
-                flags.append(f"{y['id']}: the draft speaks of {', '.join(claims)}; compare it word for word with the context, its date too")
-            if asks > lim["questions"]:
-                flags.append(f"{y['id']}: the draft asks {asks} questions (limit {lim['questions']})")
-            if asks and ("opt out" in classes or y["class"] == "no"):
-                flags.append(f"{y['id']}: the draft asks something of somebody who said no")
-            money = re.findall(r"%\s?\d+|\d+\s?%|[€$£₺]\s?\d[\d.,]*|\d[\d.,]*\s?(?:TL|TRY|USD|EUR|GBP)\b", text)
-            if money:
-                flags.append(f"{y['id']}: the draft names {', '.join(money)}; is it in the context and within the sender's authority?")
+        if y.get("draft"):
+            row["draft"], f = draft(y["id"], y["draft"], lim["words"] + 30 * (max(y.get("asked", 1), 1) - 1), lim["questions"], "opt out" in classes or y["class"] == "no")
+            flags += f
         out.append(row)
 
     # nobody on the suppression list still in the plan
@@ -348,20 +356,35 @@ def due(p, as_of, days=7):
     errs = [f"return {r.get('id')}: {k} missing" for r in p.get("returns", []) for k in ("account", "person", "said", "come_back") if not r.get(k)]
     if errs:
         return {"errors": errs}
-    go, blocked, wait, later, flags, seen, load = [], [], [], [], [], {}, {}
+    go, blocked, wait, later, promises, flags, seen, load = [], [], [], [], [], [], {}, {}
+    lim = {"words": 100, "questions": 1, **p.get("limits", {})}
     for r in sorted(p["returns"], key=lambda r: r["come_back"]):
         if r.get("done_on"):
             continue
         c = D(r["come_back"])
         line = {"id": r.get("id"), "account": r["account"], "person": r["person"], "said": r["said"], "said_on": r.get("said_on"), "agreed_day": r["come_back"]}
-        if r.get("blocked"):
-            blocked.append({**line, "why": r["blocked"]})
+        no = next((z for z in p.get("suppression", []) if low(z["account"]) == low(r["account"]) and low(z["person"]) == low(r["person"])), None)
+        if no or r.get("blocked"):
+            blocked.append({**line, "why": f"opted out on {no.get('date')}" if no else r["blocked"]})
+            if r.get("draft"):
+                flags.append(f"{r.get('id')} {r['account']}: there is a draft for somebody who is not to be written to")
             continue
+        due_thing = r.get("promised")
+        if due_thing and not due_thing.get("done_on"):
+            by = D(due_thing["by"]) if due_thing.get("by") else today
+            if by <= end:
+                promises.append({"id": r.get("id"), "account": r["account"], "person": r["person"], "what": due_thing["what"], "send_by": named(pc.next_workday(max(by, today + ONE), hol)), "late": by < today or None})
         if c > end:
             later.append({"id": r.get("id"), "account": r["account"], "agreed_day": r["come_back"]})
             continue
         if r.get("condition") and r.get("condition_met") is False:
-            wait.append({**line, "why": f"{r['condition']}: has not happened"})
+            w = {**line, "why": f"{r['condition']}: has not happened"}
+            if r.get("condition_day"):
+                k = D(r["condition_day"])
+                w["new_day"] = named(add(k + ONE, 1, cal(p, k)[0]))
+            else:
+                flags.append(f"{r.get('id')} {r['account']}: no day known for '{r['condition']}'; find out when, otherwise the row has no return day")
+            wait.append(w)
             continue
         d = max(pc.next_workday(c, hol), pc.next_workday(today, hol))
         while load.get(d, 0) >= per_day:
@@ -373,7 +396,9 @@ def due(p, as_of, days=7):
         w = seasons(d, hol)
         if w:
             line["notes"] = w
-        if not r.get("reason"):
+        if r.get("postponed", 1) > 1:
+            flags.append(f"{r.get('id')} {r['account']}: not now for the {r['postponed']}. time; ask whether to come back at all, or close it")
+        elif not r.get("reason"):
             flags.append(f"{r.get('id')} {r['account']}: nothing new to say yet; find a reason, or write only that the day they named has come")
         elif not r.get("reason_date"):
             flags.append(f"{r.get('id')} {r['account']}: the new reason has no date")
@@ -385,10 +410,13 @@ def due(p, as_of, days=7):
             flags.append(f"{r.get('id')} {r['account']}: whether '{r['condition']}' has happened is not known; ask it as the question")
         a = low(r["account"])
         if a in seen:
-            flags.append(f"{r.get('id')} and {seen[a]}: two people at {r['account']} in the same days; one first, the other after the answer")
+            flags.append(f"{r.get('id')} and {seen[a]}: two people at {r['account']} in the same days; first the one with the new reason or the nearer date of their own, the other after the answer or five working days later ({named(add(d, 5, hol))})")
         seen[a] = r.get("id")
+        if r.get("draft"):
+            line["draft"], f = draft(f"{r.get('id')} {r['account']}", r["draft"], lim["words"], lim["questions"])
+            flags += f
         go.append(line)
-    return {"as_of": named(today), "until": str(end), "write": go, "blocked": blocked, "waiting_for_a_condition": wait, "later": later, "flags": flags, "notes": warn}
+    return {"as_of": named(today), "until": str(end), "write": go, "promised": promises, "blocked": blocked, "waiting_for_a_condition": wait, "later": later, "flags": flags, "notes": warn}
 
 
 def when(argv):
@@ -397,10 +425,10 @@ def when(argv):
     p = {"country": v("--country") or "TR"}
     if v("--month"):
         y, m = map(int, v("--month").split("-"))
-        base, how = dt.date(y, m, 1), "the second week of the month: the first is for closing the last one"
+        base, how = dt.date(y, m, 1), "the first week that begins after the 1st: the days before are for closing the last month"
     elif v("--quarter"):
         y, q = v("--quarter").upper().split("-Q")
-        base, how = dt.date(int(y), 3 * int(q) - 2, 1), "the second week of the quarter"
+        base, how = dt.date(int(y), 3 * int(q) - 2, 1), "the first week of the quarter that begins after the 1st"
     elif v("--weeks"):
         base, how = D(v("--from")) + dt.timedelta(weeks=int(v("--weeks"))), "that many weeks later"
     elif v("--after"):
@@ -409,8 +437,9 @@ def when(argv):
         base, how = D(v("--day")), "the day itself, or the next working day"
     hol, warn = cal(p, base)
     if v("--month") or v("--quarter"):
-        base += dt.timedelta(days=(7 - base.weekday()) % 7 or 7)       # Monday of the second week
+        base += dt.timedelta(days=(7 - base.weekday()) % 7 or 7)       # the Monday after the 1st
         d = pc.next_workday(base + ONE, hol)                                # not on the Monday
+        d = add(d, 1, hol) if d != base + ONE else d                        # nor on the first day after a holiday
     elif v("--after"):
         d = add(base + ONE, 1, hol)
     else:

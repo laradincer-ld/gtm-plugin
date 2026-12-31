@@ -68,7 +68,7 @@ assert not out["same_person_twice"] and "Y1 and Y5 are from the same person" in 
 assert [s["do"] for s in out["steps"] if s["person"] == "CFO"] == ["hold until IT Manager agrees"] and "tell BDR to hold the E-mail to CFO, without IT Manager's reason" in " | ".join(out["notes"]), out
 # words to days: April 2027 begins on a Thursday, so the second week starts on the 5th; 9-11 March is a holiday
 w = lambda *a: c.when(["when", *a])["day"]
-assert w("--month", "2027-04") == "2027-04-06 Tuesday" and w("--quarter", "2027-Q2") == "2027-04-06 Tuesday" and w("--month", "2027-02") == "2027-02-09 Tuesday"
+assert w("--month", "2027-04") == "2027-04-06 Tuesday" and w("--quarter", "2027-Q2") == "2027-04-06 Tuesday" and w("--month", "2027-02") == "2027-02-09 Tuesday" and w("--month", "2027-03") == "2027-03-15 Monday"
 assert w("--weeks", "3", "--from", "2027-01-06") == "2027-01-27 Wednesday" and w("--after", "2027-03-11") == "2027-03-15 Monday" and w("--day", "2027-04-23") == "2027-04-26 Monday"
 # the tracker's sheet as CSV, semicolons and Turkish capitals
 with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as f:
@@ -90,5 +90,10 @@ assert [(r["id"], r["write_on"]) for r in o["write"]] == [("D2", "2027-04-05 Mon
 assert [r["id"] for r in o["blocked"]] == ["D3"] and [r["id"] for r in o["waiting_for_a_condition"]] == ["D4"] and [r["id"] for r in o["later"]] == ["D6"], o
 f = " | ".join(o["flags"])
 assert "D2 B: the reason is 125 days old" in f and "D5 A: nothing new to say yet" in f and "D5 and D1: two people at A" in f, f
+S = copy.deepcopy(R); S["suppression"] = [{"account": "B", "person": "cfo", "date": "2027-02-10"}]
+S["returns"][1]["draft"] = "x"; S["returns"][3]["condition_day"] = "2027-05-01"; S["returns"][0].update(postponed=2, draft="Planı ekte gönderiyorum. Uygun mu? Yoksa yaza mı?"); S["returns"][5]["promised"] = {"what": "sample plan", "by": "2027-03-01"}
+o = c.due(S, "2027-04-05"); f = " | ".join(o["flags"])
+assert o["blocked"][0]["why"] == "opted out on 2027-02-10" and "D2 B: there is a draft for somebody" in f and o["waiting_for_a_condition"][0]["new_day"] == "2027-05-04 Tuesday", o      # 1 May 2027 is a Saturday
+assert o["promised"] == [{"id": "D6", "account": "E", "person": "CIO", "what": "sample plan", "send_by": "2027-04-06 Tuesday", "late": True}] and "not now for the 2. time" in f and "something is attached" in f and "asks 2 questions" in f, o
 assert [r["write_on"] for r in c.due(dict(R, per_day=1), "2027-04-06")["write"]] == ["2027-04-06 Tuesday", "2027-04-07 Wednesday", "2027-04-08 Thursday"]
 print("reply_check self-test OK")

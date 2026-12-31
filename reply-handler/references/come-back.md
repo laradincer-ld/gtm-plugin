@@ -16,10 +16,11 @@ From words to days (`when`):
 
 | They said | Day |
 | --- | --- |
-| A month | Tuesday of its second week: the first week closes the last month |
+| A month | Tuesday of the first week that begins after the 1st: the days before close the last month |
 | A quarter | The same in the quarter's first month |
 | "After the holiday / Ramazan / the summer" | Two working days after it |
 | "In three weeks" | Three weeks later |
+| "After the opening / the go-live" | Two working days after its day, when that is known; otherwise find it out |
 | "When the budget is through" | Ask when that usually is; until then their next quarter, marked as our guess |
 | "Next year" | The third week of January |
 | No day at all | One question in the thank-you ("Eylül uygun olur mu?"), or 90 days, marked as our guess |
@@ -47,8 +48,9 @@ Not new: our award, our webinar, an article about their sector, the end of our q
 - What they told us is repeated to them only, and only what they would expect us to remember.
 - The question leaves both ways open. A meeting is asked for when they have said that the topic is open again.
 - The same thread, if it is less than about six months old. Otherwise a new one with a subject of its own.
-- The person has left: the successor did not say anything. Start new, by role, without "your predecessor said".
-- Two people of one company due in the same week: one first.
+- The person has left: the successor did not say anything. Start new, by role, without "your predecessor said"; that is a first message of the usual kind (hook-research, cadence-designer), not a return, so it is only named here.
+- Two people of one company due in the same week: first the one with the new reason or a date of their own; the other after the answer, or five working days later.
+- Something was promised and not sent: that comes before everything else on the list. Who makes it, by when; the message goes out with it, not before, and says sorry in half a sentence. Never "attached" for something that does not exist yet.
 
 ## 4. When it ends
 
