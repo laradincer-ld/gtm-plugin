@@ -13,6 +13,7 @@ P = {"start": "2027-02-01", "end": "2027-02-12", "country": "TR", "goal": {"stag
      "deal": {"value": 5000, "margin_pct": 20, "cycle_days": 30, "win_rate": FX(0.25)}, "meeting_slots_per_week": 1}
 x = c.plan(P)
 assert x["goal"]["total"] == {"low": 4, "expected": 4, "high": 4} and x["goal"]["accounts_needed_at_expected_rates"] == 300 and not x["goal"]["in_reach"]["high"], x["goal"]
+assert x["channels"][0]["what_the_money_buys"]["meeting"] == {"expected": 10, "cost_each": 100}
 assert x["channels"][0]["accounts_for_one_opp"] == 50 and x["money"]["cost_per_opp"]["expected"] == 250 and x["money"]["wins_to_pay_it_back"] == 1 and x["money"]["over_budget_by"] == 100, x["money"]
 wk = x["channels"][0]["work"]
 assert (wk["days_needed"], wk["days_there_are"], wk["fits"]) == (11, 10, False), wk   # 1-12 February: ten working days
@@ -84,11 +85,14 @@ with tempfile.TemporaryDirectory() as d:
         A2 = dict(A, lang="tr", add_columns=["kanal", "ilk_temas"], mark=[{"file": f + "acik-firsatlar.csv", "label": "kaybedilmiş fırsat", "account": "firma", "domain": "alan_adi", "only_if": {"column": "durum", "in": ["kaybedildi"]}}])
         y2 = c.audience(A2)
         assert y2["marked"] == {"kaybedilmiş fırsat": 4} and y2["clean_accounts"] == 96 and y2["removed_by_first_reason"]["tekrar"] == 6, y2
-        assert list(csv.DictReader(open(A["out"], encoding="utf-8-sig")))[0]["ilk_temas"] == ""
-        assert sum("önce bakın" in r["not"] for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))) == 19
-        assert sum("kaybedilmiş fırsat" in r["not"] for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))) == 4
+        rd = lambda: list(csv.DictReader(open(A["out"], encoding="utf-8-sig"), delimiter=";"))
+        assert rd()[0]["ilk_temas"] == ""
+        assert sum("önce bakın" in r["not"] for r in rd()) == 19
+        assert sum("kaybedilmiş fırsat" in r["not"] for r in rd()) == 4
         c.audience(dict(A, order_by=[{"column": "sektor", "first": ["Enerji", "Finans"]}, {"column": "calisan", "desc": True}]))
-        L = [(r["sektor"], int(r["calisan"])) for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))]
+        L = list(csv.DictReader(open(A["out"], encoding="utf-8-sig")))
+        assert not any(r["note"] for r in L[:77]) and all(r["note"] for r in L[77:]), "19 rows to look at first come last"
+        L = [(r["sektor"], int(r["calisan"])) for r in L[:77]]
         assert L[0][0] == "Enerji" and L[-1][0] == "Finans" and L[0][1] == max(v for s, v in L if s == "Enerji") and L == sorted(L, key=lambda v: (v[0] != "Enerji", -v[1])), L[:3]
         c.audience(A)
         g = [r["group"] for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))]

@@ -21,7 +21,7 @@ come too late. deal.cycle_days runs from the end of the campaign, or from the go
 only when there is one.
 audience.json: "lang": "tr" writes the reasons in Turkish; "mark": [{"file", "label", "account", "domain", "only_if"}] keeps an account
 and writes the label next to it (a deal lost before, a past customer); "order_by": [{"column", "first": ["Energy", "Finance"]},
-{"column", "desc": true}] puts the list in calling order; "add_columns": ["first_touch", "channel"] adds empty columns to fill in later.
+{"column", "desc": true}] puts the list in calling order; "add_columns": ["first_touch", "channel"] adds empty columns to fill in later. With "tr" the files are separated by semicolons, as Turkish Excel expects ("delimiter" overrides).
 results.json: "plan" holds the planned rate of each step per channel; "changes": [{"date", "what"}] cuts each channel into
 accounts first touched before and after that day; "balance_by": ["sector"] shows whether the groups are alike.
 
@@ -175,8 +175,12 @@ def plan(p):
             out["thin_counts"] = small
         if c.get("cost") is not None:
             out["cost"] = c["cost"]
-            e = out["cases"]["expected"][goal["stage"]]
             out[f"cost_per_{goal['stage']}_expected"] = r(c["cost"] / (whole * n)) if whole and n else None
+            x, buys = n, {}
+            for s, q in zip(c["steps"], R):
+                x *= q["expected"]
+                buys[s["to"]] = {"expected": r(x, 1), "cost_each": r(c["cost"] / x) if x else None}
+            out["what_the_money_buys"] = buys
         if c.get("units") and c.get("units_per_day"):
             need = math.ceil(c["units"] / c["units_per_day"])
             have = workdays(pc.day(c.get("start", p["start"])), pc.day(c.get("end", p["end"])), hol, c.get("days_per_week", 5))
@@ -469,15 +473,18 @@ def audience(a, base="."):
                 kin.append(x[a["account"]])
                 g.append(T(f"same name as an account marked '{ex[0]['reason']}': look first", f"'{ex[0]['reason']}' kaydındaki bir firmayla aynı ad: önce bakın"))
     noted = bool(a.get("mark") or kin)
+    if a.get("order_by"):
+        clean.sort(key=lambda v: bool(v[2]))      # rows that need a look first do not lead the list
+    sep = a.get("delimiter") or (";" if tr else ",")      # Turkish Excel opens a comma file in one column
     if a.get("out"):
         with open(P(a["out"]), "w", newline="", encoding="utf-8-sig") as f:
-            w = csv.writer(f)
+            w = csv.writer(f, delimiter=sep)
             w.writerow(cols + ([T("note", "not")] if noted else []) + (["group"] if hold else []) + more)
             for x, k, g in clean:
                 w.writerow([x[c] for c in cols] + (["; ".join(g)] if noted else []) + ((["holdout"] if k in hold else ["campaign"]) if hold else []) + [""] * len(more))
     if a.get("removed"):
         with open(P(a["removed"]), "w", newline="", encoding="utf-8-sig") as f:
-            w = csv.writer(f)
+            w = csv.writer(f, delimiter=sep)
             w.writerow(cols + [T("why_removed", "cikarma_nedeni")])
             for _, x, why in removed:
                 w.writerow([x[c] for c in cols] + ["; ".join(why)])
