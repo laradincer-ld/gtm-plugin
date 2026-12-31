@@ -9,6 +9,9 @@ Usage
         SPF, DKIM, DMARC and MX of the domain that stands in From: what is broken, what is a gap, what was not looked up.
         One record per line in nearly any form: dig output, a zone file, "name TXT value", "name | TXT | value"; "none" or
         "yok" as the value means looked up and not there. Included SPF records pasted along are counted too
+  guard.py pieces  --file records.txt --name google._domainkey.D [--domain D]
+        the value of a long record ready to publish: as one line and cut into pieces of 255 characters. Keys are copied with
+        this, never typed
   guard.py headers --file mail.txt
         one received mail with its full headers ("Show original"): SPF, DKIM and DMARC as the receiver saw them, alignment
   guard.py bounces --file bounces.csv [--sent 240]
@@ -350,6 +353,16 @@ def records(text, domain, sends=(), selectors=()):
             "note": "records show what is published, not what a mail does: confirm with one received mail (headers)"}
 
 
+def pieces(text, name, domain=""):
+    rec, _, _ = parse(text, domain)
+    v = rec.get((name.lower().strip("."), "TXT"))
+    if not v:
+        return {"errors": [f"{name} is not in the file"]}
+    v = v[0]
+    p = tags(v).get("p")
+    return {"name": name, "characters": len(v), "one_line": v, "pieces": " ".join('"' + v[i:i + 255] + '"' for i in range(0, len(v), 255)), "ends_with": v[-12:], **({"key_bits": key_bits(p)} if p else {})}
+
+
 def names(domain, sends=(), selectors=()):
     domain = domain.lower().strip(".")
     sel = [x for s in sends for x in SENDERS.get(s.split("=")[0].strip().lower(), {"dkim": []})["dkim"]] + list(selectors)
@@ -647,7 +660,7 @@ def text(t, html=False):
 
 
 def main(argv):
-    cmds = ("names", "records", "headers", "bounces", "ramp", "watch", "resend", "text")
+    cmds = ("names", "records", "pieces", "headers", "bounces", "ramp", "watch", "resend", "text")
     if not argv or argv[0] not in cmds:
         print(__doc__)
         return 0 if argv and argv[0] in ("-h", "--help") else 2
@@ -662,6 +675,8 @@ def main(argv):
         res = names(argv[1], lst("--sends"), lst("--selectors"))
     elif c == "records":
         res = records(rd(), v("--domain"), lst("--sends"), lst("--selectors"))
+    elif c == "pieces":
+        res = pieces(rd(), v("--name"), v("--domain", ""))
     elif c == "headers":
         res = headers(rd())
     elif c == "bounces":

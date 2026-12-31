@@ -85,6 +85,8 @@ assert L(sent=40, bounced=2) == "look" and L(sent=200, bounced=7) == "pause" and
 # text
 t = g.text("Konu: Ynt: TEKLİF\nMerhaba https://bit.ly/x")
 assert len(t["findings"]) == 4 and not g.text("Konu: Depo raporu\nMerhaba, kısa bir soru. Uygun değilse yazın, bir daha yazmam.")["findings"], t
+q = g.pieces(good, "google._domainkey.a.example")
+assert q["key_bits"] == 2048 and "".join(q["pieces"].split('"')[1::2]) == q["one_line"] and all(len(x) <= 255 for x in q["pieces"].split('"')[1::2]) and "errors" in g.pieces(good, "x.a.example"), q
 s = [dict(zip(("Tarih", "Hesap", "Adres", "Durum", "Cevap"), x)) for x in (("2027-01-04", "A", "a@a.example", "gönderildi", "evet"), ("2027-01-14", "A", "b@a.example", "geri döndü", ""), ("2027-01-14", "B", "a@b.example", "geri döndü", ""),
      ("2027-01-05", "C", "a@c.example", "gönderildi", ""), ("2027-01-15", "C", "b@c.example", "geri döndü", ""), ("2027-01-15", "D", "x@d.example", "geri döndü", ""))]
 bb = [dict(zip(("Tarih", "Adres", "Hata mesajı"), x)) for x in (("2027-01-14", "b@a.example", "550 5.7.26 unauthenticated"), ("2027-01-14", "a@b.example", "550 5.7.26 unauthenticated"), ("2027-01-15", "b@c.example", "550 5.7.26 unauthenticated"), ("2027-01-15", "x@d.example", "550 5.1.1 User unknown"))]

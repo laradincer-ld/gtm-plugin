@@ -28,7 +28,7 @@ Proposed records are run through `records` once more before they are handed over
 
 **"Everything is green":** panels and many checkers test each record for itself. Two SPF records are each valid and fail together; a signature can pass for a foreign name. The answer is the received mail.
 
-**"DKIM is not required":** true for a small sender as long as SPF passes for our name. It is the second leg: SPF breaks when a mail is forwarded, DKIM does not.
+**"DKIM is not required":** for a small sender one of the two is enough, so it is true only while SPF passes for our name. When SPF fails, nothing vouches for us, and that is said first, not "you are right". Show the line with the foreign signature. It is also the second leg: SPF breaks when a mail is forwarded, DKIM does not. If SPF can be repaired today and DKIM next week, say both and give DKIM a day.
 
 ## 3. One received mail
 

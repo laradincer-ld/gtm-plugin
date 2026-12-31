@@ -57,7 +57,7 @@ A request for one of them often needs a look at another: a pace for a domain tha
    - *gap:* mail arrives, with less trust, or we would not notice misuse.
    - *not looked up:* unknown is not fine. Say who can look and how.
 5. **Decide:** send / send after the repair / do not send, with the day. What has to be true before the first mail is one test, made the same morning: a mail to a private address, and SPF *or* DKIM passes for our own name (DMARC then passes too). What may follow later is said as well, so that the start does not wait for the wrong thing. A changed record is seen by others only when the old one has run out (its TTL: 3600 is up to an hour); a test before that proves nothing.
-6. **The note to the person who manages the domain** (up to about 250 words, the urgent change first): the evidence that something is wrong, above all when they believe it is fine (the line from the received mail, not an opinion); then each change with record name, type, old value, new value, its reason in half a sentence, how to undo it, and the command or page that checks it. Values are built from what was pasted; a value only the provider can show (a DKIM key) is described with the way to it, not invented. Nothing is deleted while it is not known who uses it.
+6. **The note to the person who manages the domain** (up to about 250 words, the urgent change first): the evidence that something is wrong, above all when they believe it is fine (the line from the received mail, not an opinion); then each change with record name, type, old value, new value, its reason in half a sentence, how to undo it, and the command or page that checks it. Values are built from what was pasted; a value only the provider can show (a DKIM key) is described with the way to it, not invented. A long value that is known stands in the note complete and ready to paste (`pieces` copies and cuts it; a key is never typed). Nothing is deleted while it is not known who uses it.
 
 Output: the decision and the reason in the reply, the note as a text to paste. If the plan is asked about too, its table stands in the reply, with one number a day that includes the follow-ups and says what it leaves out. A page only when there is more than one domain.
 
@@ -70,7 +70,7 @@ Output: the decision and the reason in the reply, the note as a text to paste. I
 5. **Stop levels** before the start, written down in numbers a person can count at this volume ("in a week with 60 mails: the third one that comes back"), and who decides. `watch` reads them from the tracker each week.
 6. **What this skill does not plan,** also when an agency has offered it: domains that look like ours or like somebody else's, several mailboxes for one person to stay under a limit, a new domain after the old one was blocked, networks that open and answer each other's mails, texts varied by a machine so that a filter does not recognise them. Say it in a sentence with the reason (it is what filters look for, it breaks the provider's terms, and the domain with our name pays), name the rule by its title, and go on with what does work.
 
-Output: for somebody who decides, a message to paste of up to about 150 words: the answer, the sum in one line (people a day, people who write, people there are), what is at stake on the domain, what we do instead, what is needed from them. The strongest argument for the wish is answered, not left out. Beside it at most one page for those who send: domain, calendar, stop levels. The two are never one file. If an offer is turned down, two sentences to decline it.
+Output: for somebody who decides, a message to paste of up to about 150 words: the answer to the question as it was asked (so many mailboxes and domains for that number), the sum in one line (people a day, people who write, people there are) and why more mailboxes do not change it, what is at stake on the domain, what we do instead, what is needed from them. The strongest argument for the wish is answered, not left out. Beside it at most one page for those who send: domain, calendar, stop levels. The two are never one file. If an offer is turned down, two sentences to decline it.
 
 ## Job C — Trouble
 
@@ -88,6 +88,8 @@ Output: in the reply what stops, the cause with its evidence and what to do now 
 
 - Every statement about a record names the record that was read; what was not looked up is listed as unknown.
 - Proposed records are complete and were run through `records` again.
+- Rules of a provider are named for our own mail too, not only for an agency's.
+- Whoever asks not to be written to is stopped at once, alone; the stop levels are for the whole campaign.
 - Rules of a provider carry their source and date; our own settings are called our own; a time ("back by the end of the month") comes from the calendar or is not given.
 - Other mail that uses the domain (invoices, newsletters) was thought of.
 - The decision has a day and a check that would show that it worked.
