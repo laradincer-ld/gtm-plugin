@@ -10,7 +10,12 @@ Usage
                                          the rules; writes the clean and the removed list; sets a holdout group aside
   campaign.py results results.json       each step against the plan with its range; where the funnel broke; what was already
                                          moving before the campaign; channels compared; campaign against holdout
+  campaign.py size 0.033 0.066           accounts needed in each of two groups to see the first rate against the second
   campaign.py --example plan|audience|results
+
+plan.json: channels share the same accounts unless "own_accounts": true is set on a channel; then its results are added.
+results.json: "plan" holds the planned rate of each step per channel; "changes": [{"date", "what"}] cuts each channel into
+accounts first touched before and after that day; "balance_by": ["sector"] shows whether the groups are alike.
 
 A rate is {"k": 34, "n": 210} (our own counts; the 80% range becomes low and high) or {"low", "expected", "high"} as
 fractions, always with "status" (measured, reported, assumption) and "source". Nothing is assumed for a missing rate.
@@ -49,6 +54,7 @@ EX_RES = {
     "as_of": "2027-03-31", "goal_stage": "opportunity", "cycle_days": 60,
     "accounts": {"file": "campaign-accounts.csv", "account": "company", "channel": "channel", "group": "group", "holdout": "holdout",
                  "first_touch": "invited_on", "stages": [["invited", "invited_on"], ["replied", "replied_on"], ["meeting", "met_on"], ["opportunity", "opp_created_on"]], "amount": "amount"},
+    "country": "TR", "changes": [{"date": "2027-02-10", "what": "new subject line"}], "balance_by": ["sector"],
     "plan": {"E-mail": {"replied": 0.08, "meeting": 0.5, "opportunity": 0.4}}, "goal": 8, "costs": {"E-mail": 500, "LinkedIn ads": 4000},
 }
 
@@ -429,7 +435,7 @@ def results(q, base="."):
     rows = read_csv(path)
     stages = acc["stages"]
     names = [s[0] for s in stages]
-    need = [acc["account"], acc["channel"], acc["first_touch"]] + [s[1] for s in stages] + [acc[k] for k in ("group", "amount") if acc.get(k)]
+    need = [acc["account"], acc["channel"], acc["first_touch"]] + [s[1] for s in stages] + [acc[k] for k in ("group", "amount") if acc.get(k)] + q.get("balance_by", [])
     errs = [f"no column {c!r}" for c in need if rows and c not in rows[0]]
     if q["goal_stage"] not in names:
         errs.append("goal_stage is not one of the stages")
@@ -439,6 +445,7 @@ def results(q, base="."):
     D = lambda v: pc.day(v.strip()) if v and v.strip() else None
     gi, seen = names.index(q["goal_stage"]), set()
     ch, before, hold, dup, gaps = {}, [], [0, 0], 0, 0
+    mix, cuts = {b: {} for b in q.get("balance_by", [])}, {}
     last_touch = None
     for x in rows:
         k = norm_name(x[acc["account"]])
@@ -451,6 +458,9 @@ def results(q, base="."):
         if acc.get("group") and x[acc["group"]].strip().lower() == str(acc.get("holdout", "holdout")).lower():
             hold[0] += 1
             hold[1] += d[gi] is not None
+            for b in mix:
+                g = mix[b].setdefault("holdout", {})
+                g[x[b]] = g.get(x[b], 0) + 1
             continue
         c = ch.setdefault(x[acc["channel"]].strip(), {"n": [0] * len(stages), "amount": 0.0, "before": 0})
         touch = D(x[acc["first_touch"]])
@@ -463,6 +473,14 @@ def results(q, base="."):
         gaps += any(d[i] is None for i in range(top)) if top > 0 else 0
         for i in range(top + 1):
             c["n"][i] += 1
+        for b in mix:
+            g = mix[b].setdefault(x[acc["channel"]].strip(), {})
+            g[x[b]] = g.get(x[b], 0) + 1
+        for k in sorted({v["date"] for v in q.get("changes", [])}):
+            if touch:
+                g = cuts.setdefault((k, x[acc["channel"]].strip()), {"before": [0] * len(stages), "after": [0] * len(stages)})
+                for i in range(top + 1):
+                    g["before" if touch < pc.day(k) else "after"][i] += 1
         if d[gi] and acc.get("amount"):
             c["amount"] += number(x[acc["amount"]]) or 0
     if dup:
@@ -480,7 +498,10 @@ def results(q, base="."):
             if names[i] in pl and n:
                 t = pl[names[i]]
                 s["plan_pct"] = r(100 * t, 1)
-                s["against_plan"] = "below plan" if hi < t else "above plan" if lo > t else "within the range of the plan"
+                read = lambda m: "below plan" if wilson(m, n)[1] < t else "above plan" if wilson(m, n)[0] > t else "within the range of the plan"
+                s["against_plan"] = read(k)
+                if any(0 <= m <= n and read(m) != read(k) for m in (k - 1, k + 1)):
+                    s["fragile"] = "one result more or fewer would change this reading"
                 if hi < t and i <= gi and k:
                     lost = c["n"][gi] * (t * n / k - 1)
                     if worst is None or lost > worst["results_it_cost"]:
@@ -508,8 +529,25 @@ def results(q, base="."):
     res = {"as_of": q["as_of"], "channels": out, "total": dict(zip(names, tot)), "channels_compared": pairs, "taken_out_already_moving": before}
     if before:
         flags.append(f"{len(before)} {q['goal_stage']} records were opened before the first touch: those accounts are out of every count, they are not the campaign's result")
+    given = 0.0
+    for name, c in ch.items():
+        pl = (q.get("plan") or {}).get(name, {})
+        given = None if given is None or any(s not in pl for s in names[1:gi + 1]) else given + c["n"][0] * math.prod(pl[s] for s in names[1:gi + 1])
     if q.get("goal") is not None:
         res["goal"] = {"planned": q["goal"], "reached": tot[gi], "with_those_already_moving": tot[gi] + len(before)}
+        if given is not None and ch:
+            res["goal"]["the_plan_s_own_rates_gave"] = r(given, 1)
+            if given < q["goal"]:
+                flags.append(f"the goal of {q['goal']} was never in the plan: its own rates gave {r(given, 1)}")
+    if cuts:
+        res["before_and_after_a_change"] = [{"date": k[0], "what": "; ".join(v.get("what", "") for v in q["changes"] if v["date"] == k[0]), "channel": k[1],
+                                              "before": dict(zip(names, g["before"])), "after": dict(zip(names, g["after"]))} for k, g in sorted(cuts.items())]
+        same = [d for d in {v["date"] for v in q["changes"]} if sum(v["date"] == d for v in q["changes"]) > 1]
+        notes.append("before and after are different weeks and different accounts: a hint, not a test" + ("; several things changed on " + ", ".join(sorted(same)) + ", so none of them can be credited" if same else ""))
+    if mix:
+        res["groups_alike"] = mix
+    elif hold[0]:
+        notes.append("nothing here shows that the holdout is like the campaign accounts (sector, size, owner): check how it was chosen, or give balance_by")
     if hold[0]:
         d = diff(tot[gi], tot[0], hold[1], hold[0])
         res["holdout"] = {"accounts": hold[0], q["goal_stage"]: hold[1], "campaign_pct": r(100 * tot[gi] / tot[0], 1), "holdout_pct": r(100 * hold[1] / hold[0], 1), "difference_points": d[0], "range_points": d[1:],
@@ -518,8 +556,9 @@ def results(q, base="."):
     else:
         notes.append("no holdout: what would have come without the campaign is not known")
     if q.get("cycle_days") and last_touch:
-        gone = (as_of - last_touch).days
-        res["maturity"] = {"last_first_touch": str(last_touch), "days_since": gone, "cycle_days": q["cycle_days"], "read_again_on": str(last_touch + dt.timedelta(days=q["cycle_days"]))}
+        gone, ends = (as_of - last_touch).days, last_touch + dt.timedelta(days=q["cycle_days"])
+        hol = pc.holidays(q.get("country", "TR"), (ends.year, ends.year + 1), q.get("holidays", []))[0]
+        res["maturity"] = {"last_first_touch": str(last_touch), "days_since": gone, "cycle_days": q["cycle_days"], "cycle_ends_on": str(ends), "read_again_on": str(pc.next_workday(ends, hol))}
         if gone < q["cycle_days"]:
             flags.append(f"{gone} of {q['cycle_days']} days of the usual cycle have passed since the last account was contacted: later stages are not finished")
     if tot[gi] < 5:
@@ -544,6 +583,10 @@ def main(argv):
         return 0
     if "--example" in argv:
         print(json.dumps(EX_AUD if "audience" in argv else EX_RES if "results" in argv else EX_PLAN, ensure_ascii=False, indent=1))
+        return 0
+    if argv[0] == "size" and len(argv) == 3:
+        a, b = float(argv[1]), float(argv[2])
+        print(json.dumps({"rates": [a, b], "accounts_per_group": sample(a, b), "level": "80% power, 5%"}) if 0 < a < 1 and 0 < b < 1 and a != b else "two different rates between 0 and 1")
         return 0
     if argv[0] not in ("plan", "audience", "results") or len(argv) < 2:
         print(__doc__)

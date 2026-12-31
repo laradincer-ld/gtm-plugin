@@ -8,7 +8,7 @@
 - **Same unit all the way.** If the last campaign counted invited people and this one counts accounts, convert or say that the rates do not carry over.
 - **Same step names.** What counted as a meeting last time has to count as one now.
 - **A rate that does not exist** (a channel never used) is not entered. Leave the channel out of the forecast and plan it as a test: how much money at most, what would be learned, when to stop.
-- `total` is not the sum of the channels when they reach the same accounts.
+- `total` is not the sum of the channels when they reach the same accounts. A channel with accounts of its own gets `"own_accounts": true`.
 - `low` takes every rate at its low at once. It is a floor for planning, not a prediction; `high` likewise.
 - `most_sensitive` shows where one hour of work changes the result most. That is where the plan puts its effort, usually the follow-up and not the invitation.
 - `wins_to_pay_it_back` on revenue is not the same as on margin: say which.
@@ -54,7 +54,7 @@ Who may be written to, and on what basis, is the context's call (Gönderim altya
 ## 5. Before the start
 
 - **Recorded for every account:** campaign name, channel, first touch date, group (campaign or holdout), each stage with its date. Without the first touch date the retro cannot tell old deals from new ones.
-- **Holdout:** a tenth to a third of the clean list, set aside by the script (`holdout_pct`), by account and not by person, and not contacted. With fewer than about 150 accounts it will show nothing; say so and leave it out.
+- **Holdout:** a tenth to a third of the clean list, set aside by the script (`holdout_pct`), by account and not by person, from the same list and not contacted. A group picked by hand, or from other sectors, proves nothing. With fewer than about 150 accounts it will show nothing; say so and leave it out.
 - **Tests:** the script says how many accounts a comparison needs. If there are fewer, choose one version and do not call it a test.
 - **Stop or change:** a number and a date agreed now, tied to an early step ("fewer than 8 registrations from the first 60 invitations by 12 March: call the rest instead").
 - **Reading date:** last touch plus the usual cycle to the goal's stage.

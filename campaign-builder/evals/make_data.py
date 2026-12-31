@@ -58,13 +58,14 @@ def kiyibulut():
     rows = []
     kind = ["Tekstil", "Gıda", "Plastik", "Mobilya", "Ambalaj", "Makina", "Seramik", "Kimya"]
     names = [f"{a} {k}" for k in kind for a in A]
+    rnd.shuffle(names)                         # every sector in every group
     day = lambda d, n: str(d + dt.timedelta(days=n))
     def add(i, ch, grp, touch, opened, rep=None, met=None, opp=None, amt=""):
         rows.append([names[i], ch, grp, touch or "", opened or "", rep or "", met or "", opp or "", amt])
     i = 0
     for k in range(120):                       # e-mail: 120 contacted, 14 replied, 8 met, 4 opportunities of its own
         t = d0 + dt.timedelta(days=(k % 4) * 7)
-        op = day(t, 1) if k % 100 < 52 else None
+        op = day(t, 1) if k < 62 else None     # 62 of 120 = 52%
         rep = day(t, 3 + k % 5) if k < 14 else None
         met = day(t, 12 + k % 6) if k < 8 else None
         opp = day(t, 25 + k % 9) if k < 4 else None
