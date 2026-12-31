@@ -182,13 +182,13 @@ def plan(p):
             out["work"] = {"owner": c.get("owner"), "days_needed": need, "days_there_are": r(have, 1), "fits": need <= have}
             if n:
                 each = c["units"] / n
-                out["work"]["accounts_reachable_in_its_days"] = int(have * c["units_per_day"] / each)
+                out["work"]["accounts_reachable_in_its_days"] = math.floor(have * c["units_per_day"] / each + 1e-9)
                 a0 = pc.day(p["today"]) if p.get("today") else a
                 last = pc.day(goal["by"]) if goal.get("by") else end_of(p)
                 if p.get("days_to_goal"):
                     last -= dt.timedelta(days=p["days_to_goal"])
                     out["work"]["last_useful_day"] = str(last)
-                out["work"]["accounts_reachable_from_today_to_the_goal_date"] = int(workdays(a0, last, hol, c.get("days_per_week", 5)) * c["units_per_day"] / each)
+                out["work"]["accounts_reachable_from_today_to_the_goal_date"] = math.floor(workdays(a0, last, hol, c.get("days_per_week", 5)) * c["units_per_day"] / each + 1e-9)
                 idle = workdays(a0, pc.day(c.get("start", p["start"])) - dt.timedelta(days=1), hol, c.get("days_per_week", 5))
                 if idle >= 3:
                     out["work"]["unused_days_before_it_starts"] = r(idle, 1)
