@@ -4,14 +4,14 @@
 
 1. **First line:** the week in one sentence, with the result, not the effort. "Two meetings, both from people written to in December; three people are waiting for an answer from us."
 2. **Today:** somebody written to after a stop; the ones waiting, by days, with what they want.
-3. **What came back:** a small table by kind (yes and meetings, sent on, later, no, stop; automatic ones apart), and from which weeks' people.
+3. **What came back:** a small table by kind (yes and meetings, sent on, later, no, stop; automatic ones apart), each with the company, and from which weeks' people.
 4. **What was done:** by channel, planned against done on the days worked, new people. One line on why something was not done, if it is known.
 5. **Better or worse:** the ripe groups side by side on the same day (7, then 14), and the date on which the next comparison is possible.
 6. **What they wrote:** two or three short quotes that say something, without names.
 7. **Next week:** at most three things, who, when; how many touches each day.
 8. **How it was counted:** two lines, small.
 
-Nothing that happened is left out because it is unpleasant. An empty week is a page of five lines.
+Whoever will be shown the page finds their own question or claim answered on it ("are we calling enough?"). How the tracker is kept (which row stayed open, which step was closed) belongs in the reply. Nothing that happened is left out because it is unpleasant. An empty week is a page of five lines.
 
 ## 2. From a finding to an action
 
@@ -29,9 +29,9 @@ Nothing that happened is left out because it is unpleasant. An empty week is a p
 
 ## 3. The update
 
-"[Result]. [What it comes from]. [What we learned, with its base]. Next week: [one or two things]. I need [one thing] from you by [day]."
+"[Written to, answered, interested, meetings]. [What it comes from]. [What we learned, with its base]. Next week: [one or two things]. [What the user needs from the reader, if anything.]"
 
-Example (another trade, invented): "One meeting this week, with a hotel group we wrote to in October. Four more people answered, two of them asked for the price list for groups. That question comes up often enough that we now answer it in the first mail. Next week I start 20 spa hotels and answer the two who are waiting. I need the group price list from you by Tuesday."
+Example (another trade, invented): "Since October we have written to 140 hotels: 11 people answered, 5 of them want to know more and one meeting has been held. Three of the five asked for the price list for groups, so we now answer that in the first mail. Next week I start 20 spa hotels and answer the two who are waiting. I need the group price list from you by Tuesday."
 
 A question from above is answered right after the result, in one plain sentence ("Do we need a second caller? Not on these numbers: ..."). Notes for the user (what to do today, what to check before sending) stand outside the message.
 
