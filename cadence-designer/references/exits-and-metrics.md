@@ -48,6 +48,7 @@ Read these from "Gönderim altyapısı", "Veri politikası" and "Yazışma ve to
 - **KVKK:** what personal data about contacts may be held and used, and on what basis.
 - **EU and UK (GDPR, ePrivacy/PECR):** the lawful basis for B2B outreach and the rules for corporate addresses differ by country; follow the company's policy.
 - **Gmail recipients:** Google's sender guidelines ask all senders to keep the user-reported spam rate below 0.1% and never reach 0.3%, and require bulk senders (more than 5,000 messages a day to Gmail) to authenticate with SPF, DKIM and DMARC and to offer one-click unsubscribe. (dış kaynak: Google Email sender guidelines and FAQ, support.google.com/a/answer/81126 and /14229414)
+- **Checking the set-up, a new mailbox or domain, bounces and blocks:** deliverability-guard. The dated rules of the providers are in its `provider-rules.md`.
 - **Setup questions:** which domain and mailboxes send cold e-mail, their daily limits, SPF/DKIM/DMARC status, warm-up, whether open and click tracking is on (it adds tracking links and pixels), how a refusal flows to the suppression list and, in Turkey, to İYS.
 
 Default stop levels (settings): pause a cadence and check the list and the setup if a step's bounce rate passes 3%, its refusal rate passes 2% of delivered, or any spam complaint arrives.

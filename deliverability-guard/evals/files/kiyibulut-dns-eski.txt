@@ -1,0 +1,6 @@
+# Eski panelin dışa aktarımı, 12 Ocak 2027 (taşınmadan önce)
+@                      TXT    "v=spf1 include:_spf.google.com include:spf.gonderici.example ~all"
+@                      MX     1 smtp.google.com
+_dmarc                 TXT    "v=DMARC1; p=quarantine; pct=50; rua=mailto:dmarc@kiyibulut.example"
+google._domainkey      TXT    "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAhQEyeO2NurbPAUEwH/fyEhalkfTRSEyTvbOaYieh1AIF8gSrXlKE5PAa6pLzs+uXphjRQx2ltiexpHC2f1+WtopHOmpUNLa19O6aAwi40KBxHHGKnar5GWgiBLvgApcVxUyw5L0ao/H+0MQ1/2Ar2m/VygQK1n5ysaSk+TuR5XLr5xjfO3Tp+8BWhV/LM0RLJRmdYBG7" "Vfhtne7uldpRCe7KjChe/Op2A5107QDQci3J1NAgPG4wlocNZ5aBTTHoLv8vEoMwVQ/2lUK4zs+KF3mCe3rK6gUY/V5e4zdMt1bX4RsbeqZUDUgAdZaij1s3awQE8rCUkLhrAaHBKjohBwIDAQAB"
+gnd._domainkey         TXT    "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDuFTNr7IFhA7uuTV+vbTk5jU/CAe6dSwkt29IImeR2EPniCqdRx5h+DLaat/Wg0C5E7pvXO1NpChRkblfjuZxYyuZPplh8LhXg7ZgnpsOK0r1V/K0e3x8es7NAbC8rPyxyd1Zm/6ZCOZzzQsoGC7UlPhwm0yPvMj7oSPgI9U01vwIDAQAB"

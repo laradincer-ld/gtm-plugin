@@ -1,0 +1,78 @@
+Tarih,Adres,Liste,Hata mesajı
+2027-01-08,it@adaevcil.example,araştırma,550 5.1.1 The email account that you tried to reach does not exist.
+2027-01-14,satinalma@elmaevcil.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-14,satinalma@lalekirtasiye.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-14,info@tarcinevcil.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-14,it@papatyaspor.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-14,a.yilmaz@yoncaspor.example,araştırma,550 5.1.1 The email account that you tried to reach does not exist.
+2027-01-14,a.yilmaz@goncabebek.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-14,a.yilmaz@yoncamobilya.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-15,satinalma@bademmarket.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-15,a.yilmaz@tarcingiyim.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-15,a.yilmaz@visnemobilya.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-15,a.yilmaz@kestanepazar.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-15,mehmet.k@lalegiyim.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-15,burak.t@visneoyuncak.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-15,selin@fenermobilya.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-15,satinalma@fenerkirtasiye.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-15,selin@narinevcil.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-15,burak.t@narinpazar.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-15,info@selvikozmetik.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-18,selin@menekseoyuncak.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-18,info@meneksemarket.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-18,mehmet.k@cevizmobilya.example,fuar listesi 2024,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-18,mehmet.k@cevizevcil.example,fuar listesi 2024,550 5.1.1 User unknown
+2027-01-18,satinalma@papatyaoyuncak.example,fuar listesi 2024,550 5.1.1 User unknown
+2027-01-18,a.yilmaz@orkidepazar.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-18,satinalma@fenerbebek.example,fuar listesi 2024,550 5.1.1 User unknown
+2027-01-18,selin@bademkozmetik.example,fuar listesi 2024,550 5.1.1 The email account that you tried to reach does not exist.
+2027-01-18,a.yilmaz@meneksekozmetik.example,fuar listesi 2024,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-18,burak.t@elmapazar.example,fuar listesi 2024,550 5.1.1 User unknown
+2027-01-18,info@ilgazspor.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-18,info@cevizkozmetik.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-18,selin@selvibebek.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-18,satinalma@fenerpazar.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-18,satinalma@lalemobilya.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-19,satinalma@narinmobilya.example,fuar listesi 2024,550 5.1.1 The email account that you tried to reach does not exist.
+2027-01-19,mehmet.k@goncapazar.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-19,selin@bademkirtasiye.example,fuar listesi 2024,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-19,mehmet.k@goncakozmetik.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-19,selin@yoncagiyim.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-19,satinalma@visnemarket.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-19,mehmet.k@cevizbebek.example,fuar listesi 2024,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-19,satinalma@yoncakirtasiye.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-19,it@harmanevcil.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-19,info@harmankirtasiye.example,araştırma,452 4.2.2 The recipient's inbox is out of storage space.
+2027-01-19,satinalma@reyhanmarket.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-19,a.yilmaz@ugurmobilya.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-19,burak.t@badempazar.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-20,a.yilmaz@deryakozmetik.example,fuar listesi 2024,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-20,a.yilmaz@kestaneevcil.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-20,burak.t@orkidebebek.example,fuar listesi 2024,550 5.1.1 User unknown
+2027-01-20,satinalma@ilgazmobilya.example,fuar listesi 2024,550 5.1.1 User unknown
+2027-01-20,it@meneksegiyim.example,fuar listesi 2024,550 5.1.1 The email account that you tried to reach does not exist.
+2027-01-20,mehmet.k@elmakozmetik.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-20,selin@ugurevcil.example,fuar listesi 2024,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-20,satinalma@yoncaoyuncak.example,fuar listesi 2024,550 5.1.1 The email account that you tried to reach does not exist.
+2027-01-20,satinalma@yoncakozmetik.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-20,burak.t@fenerevcil.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-20,selin@zeytinpazar.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-21,satinalma@bademgiyim.example,fuar listesi 2024,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-21,info@reyhangiyim.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-21,selin@cevizpazar.example,fuar listesi 2024,550 5.1.1 User unknown
+2027-01-21,mehmet.k@adakirtasiye.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-21,satinalma@deryaoyuncak.example,fuar listesi 2024,550 5.1.1 The email account that you tried to reach does not exist.
+2027-01-21,burak.t@fenergiyim.example,fuar listesi 2024,550 5.1.1 The email account that you tried to reach does not exist.
+2027-01-21,it@tarcinspor.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-21,info@lalebebek.example,fuar listesi 2024,550 5.1.1 User unknown
+2027-01-21,info@zeytinevcil.example,fuar listesi 2024,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-21,it@tarcinmarket.example,fuar listesi 2024,550 5.1.1 User unknown
+2027-01-21,selin@adaevcil.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-21,a.yilmaz@harmanpazar.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-21,info@adabebek.example,fuar listesi 2024,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-21,a.yilmaz@bademmobilya.example,fuar listesi 2024,550 5.1.1 User unknown
+2027-01-21,a.yilmaz@selvigiyim.example,fuar listesi 2024,550 5.1.1 The email account that you tried to reach does not exist.
+2027-01-21,mehmet.k@fenerspor.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-21,satinalma@papatyamobilya.example,araştırma,550 5.7.26 This mail has been blocked because the sender is unauthenticated. Gmail requires all senders to authenticate with either SPF or DKIM.
+2027-01-21,burak.t@elmaspor.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation
+2027-01-21,a.yilmaz@adamobilya.example,araştırma,550 5.7.23 The message was rejected because of Sender Policy Framework violation

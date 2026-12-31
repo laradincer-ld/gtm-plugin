@@ -1,0 +1,7 @@
+# 22 Ocak 2027, 10.15'te bakıldı (Ayça, büyüme ekibi)
+kiyibulut.example.                        TXT    "v=spf1 include:spf.gonderici.example ~all"
+kiyibulut.example.                        MX     1 smtp.google.com
+_dmarc.kiyibulut.example.                 TXT    "v=DMARC1; p=quarantine; pct=50; rua=mailto:dmarc@kiyibulut.example"
+google._domainkey.kiyibulut.example.      TXT    "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAhQEyeO2NurbPAUEwH/fyEhalkfTRSEyTvbOaYieh1AIF8gSrXlKE5PAa6pLzs+uXphjRQx2ltiexpHC2f1+WtopHOmpUNLa19O6aAwi40KBxHHGKnar5GWgiBLvgApcVxUyw5L0ao/H+0MQ1/2Ar2m/VygQK1n5ysaSk+TuR5XLr5xjfO3Tp+8BWhV/LM0RLJRmdYBG7"
+gnd._domainkey.kiyibulut.example.         TXT    "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDuFTNr7IFhA7uuTV+vbTk5jU/CAe6dSwkt29IImeR2EPniCqdRx5h+DLaat/Wg0C5E7pvXO1NpChRkblfjuZxYyuZPplh8LhXg7ZgnpsOK0r1V/K0e3x8es7NAbC8rPyxyd1Zm/6ZCOZzzQsoGC7UlPhwm0yPvMj7oSPgI9U01vwIDAQAB"
+spf.gonderici.example.                    TXT    "v=spf1 ip4:192.0.2.128/25 ~all"
