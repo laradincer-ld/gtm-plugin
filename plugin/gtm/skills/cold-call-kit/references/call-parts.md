@@ -1,11 +1,11 @@
 # The parts of the call
 
-Working limits, checked by the script at a calm 4.5 syllables a second (time yourself and change it).
+Working limits, checked by the script at a calm pace (4.5 syllables a second in Turkish, 4 in English, 3.5 in a language that is not yours; time yourself and change it).
 
 | Part | At most | Job |
 | --- | --- | --- |
 | Opener with permission | 12 seconds | Who, from where, that we have not spoken, may I say why |
-| Reason | 20 seconds | Why somebody in their post might care, and one thing we do about it |
+| Reason | 18 seconds | Why somebody in their post might care, and one thing we do about it |
 | Question | 10 seconds | Get them talking about their place |
 | Ask | 12 seconds | A small next step with a day and a time |
 | Answer to an objection, its question included | 15 seconds | Take it seriously, one fact, one question |
@@ -15,12 +15,14 @@ Working limits, checked by the script at a calm 4.5 syllables a second (time you
 
 ## 1. Opener
 
-Name and company, said slowly. That it is the first contact. Then permission, with a promise that is kept: "half a minute, then you tell me whether we go on".
+**When a question works in their own calls,** the opener is name, company, first contact, and that question: "Merhaba Murat Bey, Poyraz Veri'den Deniz ben. Sizi ilk kez arıyorum, hemen sorayım: yedekleriniz aynı binada mı duruyor?" Then silence. The reason comes when they ask, or after their answer.
+
+**When nothing is known yet,** name and company, said slowly. That it is the first contact. Then permission, with a promise that is kept: "half a minute, then you tell me whether we go on".
 
 - TR: "Merhaba Murat Bey, ben Deniz, Poyraz Veri'den. Daha önce konuşmadık. Neden aradığımı yarım dakikada söyleyeyim mi, sonra devam edip etmeyeceğimize siz karar verin?"
 - EN: "Hi Sam, it's Alex from … We haven't spoken before. Can I take half a minute to tell you why I'm calling, and then you decide?"
 
-With a dated fact the reason moves into the opener: "… Çorlu'daki yeni deponuz için aradım." With a name: "… Orhan Bey bu konuya sizin baktığınızı söyledi, o yüzden sizi arıyorum." Only when that person did say it.
+With a dated fact the reason moves into the opener: "… Çorlu'daki yeni deponuz için aradım." With a name: "… Orhan Bey bu konuya sizin baktığınızı söyledi, o yüzden sizi arıyorum." Only when that person did say it. Somebody who knows us: "Aralıkta konuşmuştuk, iki hafta sonra arayın demiştiniz"; "You're on our Business plan, so you know the product; I look after …"; "You downloaded our guide on … in December". Usage we can see in the product is not mentioned unless the context allows it.
 
 What to avoid, and why:
 - "Müsait misiniz?", "Did I catch you at a bad time?": asks for a no before they know what it is about. One vendor's data on recorded calls also found fewer meetings after the English line and more when the reason was stated (outside source: gong.io, published 2018; its own customers' calls, a correlation, not a test, not Turkish calls).
@@ -51,7 +53,7 @@ Not a survey: no company size, no budget, no "who decides" in the first two minu
 
 ## 4. Ask
 
-When they have said something that would be worth twenty minutes, in their words: "Dediğiniz şu: … Bunu yirmi dakikada, bir uzmanımızla birlikte bakalım mı? Salı 10.00 ya da perşembe 14.00?" What they get from it, who comes, how long. Two real times. Then the e-mail address is confirmed, not asked for as a favour. A soft yes ("gönderin bakalım") is information, not a meeting.
+When they have said something that would be worth twenty minutes, in their words: "Dediğiniz şu: … Buna yirmi dakika bir uzmanımızla bakalım mı? Salı on mu, perşembe iki mi?" What they get from it, who comes, how long. Two real times. Then the e-mail address is confirmed, not asked for as a favour. A soft yes ("gönderin bakalım") is information, not a meeting.
 
 ## 5. Switchboard and assistants
 
@@ -70,4 +72,4 @@ For a no, a wrong number, a bad moment: "Anladım, teşekkür ederim. İyi günl
 - Words the user uses when they talk. No "çözüm ortağınız", "uçtan uca", "we help companies like yours to unlock".
 - Company and product names once.
 - On the card: the words to stress in bold, a slash where to breathe, the name as a gap `[[AD]]`.
-- Turkish: "Bey/Hanım", siz, full sentences, no English terms where a Turkish one is usual. English (UK): first name, understatement, "would it be mad to …" is not everybody's voice.
+- Turkish: "Bey/Hanım", siz, full sentences, no English terms where a Turkish one is usual. English (UK): first name, understatement; "to be honest", "quick one" and "would it be mad to …" are not everybody's voice. For somebody who has never called in English: short words, no line over ten seconds, two sentences to fall back on ("Sorry, could you say that once more?", "Let me check that and write to you today"), and times said in the other person's time zone.

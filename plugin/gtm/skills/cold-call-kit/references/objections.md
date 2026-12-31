@@ -18,11 +18,11 @@ An answer has three steps: take it as said, one fact or one sentence, one questi
 Replace them by the ones from your own calls as soon as there are some. Shapes, not texts to copy; facts come from the context.
 
 1. **"Vaktim yok."** "Anlıyorum, tek bir sorum var: … ?" or, when they are really on the run: "Ne zaman arayayım, yarın 10.00 mı 16.00 mı?"
-2. **"Mail atın."** "Atarım. Boş bir broşür olmasın diye: sizde konu daha çok … mı, … mı?" Then the mail goes out today with exactly that.
+2. **"Mail atın."** "Atarım. Boş bir broşür olmasın diye: sizde konu daha çok … mı, … mı?" Then the mail goes out today with exactly that: three sentences, the question again, the day of the next call. Its text is on page 2.
 3. **"İlgilenmiyoruz."** "Tamam. Şunu bileyim ki bir daha boşuna aramayayım: konu sizde çözülmüş mü, yoksa sırası mı değil?" Either answer ends the call well.
 4. **"Biriyle çalışıyoruz."** "İyi, o zaman konu sizde var. Memnun olduğunuz ve olmadığınız bir şey sorsam?" Or, when they are satisfied: "Ne zaman yeniden bakarsınız?" Nothing about that supplier.
 5. **"Bütçemiz yok."** "Bu yıl için mi, hiç mi?" and "Bütçe ne zaman konuşuluyor?" The date is the result.
-6. **"Fiyatı ne?"** With a price we may say: the figure, per what, what it depends on. Without: "Rakamı uydurmak istemem; … bağlı. Onu bilirsem … size … günü yazar." Never "it depends" alone.
+6. **"Fiyatı ne?"** With a price we may say: the figure, per what, what it depends on. Without: "Rakamı uydurmak istemem; … sorup size … yazarım", with the person and the day agreed before the first call. What it depends on is only said when the context says it. Never "it depends" alone.
 7. **"Sizi tanımıyorum" / "Farkınız ne?"** One sentence, checked, about what we do; one proof within its permission; a question. No superlative.
 8. **"Bu konuya ben bakmıyorum."** "Kim bakıyor, sizin adınızı söyleyebilir miyim?" If not, the name is not used.
 9. **"Numaramı nereden buldunuz?"** The truth in one sentence, from the list's source. "İsterseniz kaydınızı hemen kapatırım." If they want that: closed, on every channel.
@@ -34,7 +34,7 @@ For English the same ten, in English manners: "Not interested" → "Fair enough.
 
 Ordered by how often they come in the user's own calls, with the count. What is only expected stands below, marked "beklenen / expected". A competitor's name in an objection comes only from the context or their calls.
 
-An objection the context answers only with a hypothesis ("they are more expensive", "no support at weekends") is answered with a question or with what we do ourselves. That remark is not on the card, not even as background.
+An objection the context answers only with a hypothesis ("they are more expensive", "no support at weekends") is answered with a question or with what we do ourselves. The remark itself is not said, and not hinted at.
 
 ## 4. Never
 

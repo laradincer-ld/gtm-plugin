@@ -5,23 +5,29 @@ plan_check.py next to this file.
 Usage
   call_kit.py check kit.json                      seconds per line, missing parts, facts that may not be said, several or closed
                                                   questions, figures, objections without an answer, a source or a point to let go
-  call_kit.py stats calls.csv [--by opener] [--country TR] [--hours 9-18]
+  call_kit.py stats calls.csv [--by opener|version|who|persona|hour|weekday] [--country TR] [--hours 9-18]
                                                   how far the calls got, with the base and the range of every rate; where most are lost;
-                                                  openers (or hour, weekday, who, persona) side by side; objections counted; mistakes
+                                                  openers (or versions, hours ...) side by side; objections counted; mistakes
                                                   in the log and calls that should not have been made
+  call_kit.py look --before 14/38 --people 40     after a change: how many of the next 40 have to get past that place before it is
+                                                  more than chance, and how many mean that nothing has changed
   call_kit.py size --from 0.10 --to 0.20          people to reach per variant before such a difference can be seen
   call_kit.py --example
 
 kit.json
-  "language": "tr" or "en", "persona", "syllables_per_second": 4.5 (a calm voice on the phone; time yourself and change it)
-  "facts"       [{"id": "E1", "text", "status": "approved", "proof", "anonymous proof", "hypothesis", "internal" or "expired", "source"}]
+  "language": "tr" or "en", "persona", "syllables_per_second": 4.5 for tr, 4.0 for en, about 3.5 in a language that is not yours (a calm voice
+                on the phone; time yourself and change it)
+  "facts"       [{"id": "E1", "text", "status": "approved", "proof", "anonymous proof", "published" (by us, not confirmed for calls), "hypothesis",
+                "internal" or "expired", "source"}]
+  "partial"     true for a card that is only being changed: nothing is reported as missing
   "never_say"   words that may not be heard outside: customer names without permission, rejected claims
   "lines"       [{"id": "O1", "part": one of PARTS below, "text", "uses": ["E1"], "asks_hypothesis": true when a hypothesis is asked as a
-                question, "variant": "A"}]
-  "objections"  [{"id": "I1", "words", "heard": times in our own calls or null, "source", "answer", "question", "uses", "let_go": when we stop}]
+                question, "variant": "A" (a reason with a variant belongs to that opener), "reason_follows": false for an
+                opener that goes straight to the question}]
+  "objections"  [{"id": "I1", "words", "heard": times in our own calls, or null (not counted, or only expected; "source" says which), "source", "answer", "question", "uses", "let_go": when we stop}]
 
 calls.csv    one row per dial; Turkish or English headings: Tarih/Date, Saat/Time, Hesap/Account, Kişi (rol)/Contact (role), Arayan/Caller,
-             Persona, Açılış/Opener (variant), Nereye kadar/Got to, Sonuç/Outcome, İtiraz/Objection, Not/Note
+             Persona, Açılış/Opener (variant), Nereye kadar/Got to, Sonuç/Outcome, İtiraz/Objection, Sürüm/Version (of the card), Not/Note
   Got to     ulaşılamadı/not reached · açılış/opener · neden/reason · sorular/questions · teklif/ask · toplantı/meeting: the last part that was
              reached. Santral/switchboard counts as not reached.
 """
@@ -30,18 +36,18 @@ import csv, datetime as dt, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plan_check as pc
 
-PARTS = {"opener": 12, "reason": 20, "question": 10, "follow-up": 10, "answer": 15, "ask": 12, "voicemail": 25, "switchboard": 12, "exit": 10}  # most seconds
+PARTS = {"opener": 12, "reason": 18, "question": 10, "follow-up": 10, "answer": 15, "ask": 12, "voicemail": 25, "switchboard": 12, "exit": 10}  # most seconds
 NEEDED = {"opener": 1, "reason": 1, "question": 3, "ask": 1, "voicemail": 1, "switchboard": 1, "exit": 1}
-SAYABLE = ("approved", "proof", "anonymous proof")
-STATUS = SAYABLE + ("hypothesis", "internal", "expired")
+TALK = 30            # seconds the caller may talk before the first question
+STATUS = ("approved", "proof", "anonymous proof", "published", "hypothesis", "internal", "expired")
 STAGES = ("not reached", "opener", "reason", "questions", "ask", "meeting")
-STAGE_WORDS = {"ulaşılamadı": 0, "not reached": 0, "santral": 0, "switchboard": 0, "sesli mesaj": 0, "voicemail": 0, "açılış": 1, "opener": 1, "neden": 2, "reason": 2,
-               "sorular": 3, "questions": 3, "teklif": 4, "ask": 4, "toplantı": 5, "meeting": 5}
+STAGE_WORDS = {"ulaşilamadi": 0, "not reached": 0, "santral": 0, "switchboard": 0, "sesli mesaj": 0, "voicemail": 0, "açiliş": 1, "opener": 1, "neden": 2, "reason": 2,
+               "sorular": 3, "questions": 3, "teklif": 4, "ask": 4, "toplanti": 5, "meeting": 5}
 HEAD = {"date": ("tarih", "date"), "time": ("saat", "time"), "account": ("hesap", "account"), "person": ("kişi (rol)", "kişi", "contact (role)", "contact"),
         "who": ("arayan", "caller"), "persona": ("persona",), "opener": ("açılış", "opener"), "got": ("nereye kadar", "got to"), "outcome": ("sonuç", "outcome"),
-        "objection": ("itiraz", "objection"), "note": ("not", "note")}
-STOP = r"aramayın|listeden çıkar|listenizden çıkar|\bret\b|opt.?out|do not call|don't call|remove me"
-OPEN_TR = r"\b(ne|neyi|neye|neden|niye|nasıl|kim|kimi|kime|kimler|kimin|kiminle|hangi|hangisi|kaç|kaçta|nerede|nereden|nereye|ne zaman|ne kadar|ne sıklıkla)\b"
+        "objection": ("itiraz", "objection"), "version": ("sürüm", "version"), "note": ("not", "note")}
+STOP = r"aramayin|listeden çikar|listenizden çikar|\bret\b|opt.?out|do not call|don't call|remove me"
+OPEN_TR = r"\b(ne|neyi|neye|neden|niye|nasil|kim|kimi|kime|kimler|kimin|kiminle|hangi|hangisi|kaç|kaçta|nerede|nereden|nereye|ne zaman|ne kadar|ne sıklıkla)\b"
 CLOSED_EN = r"^(is|are|do|does|did|have|has|can|could|would|will|was|were|should)\b"
 
 EXAMPLE = {
@@ -65,11 +71,14 @@ EXAMPLE = {
 
 
 def low(s):
-    return str(s or "").replace("İ", "i").replace("I", "ı" if any(c in str(s) for c in "çğışöüİÇĞŞÖÜı") else "i").lower().strip()
+    """For comparing only: all four letters i become one, so that ISO, İSO, Ilgaz and ILGAZ are found in any sentence."""
+    return str(s or "").replace("İ", "i").replace("I", "i").lower().replace("ı", "i").replace("\u0307", "").strip()
 
 
 def syllables(text, lang):
     t = re.sub(r"\[\[.*?\]\]|\{.*?\}", " Ayşe ", text)
+    t = re.sub(r"\b(\d{1,2})[.:]00\b", r"\1", t)                                                    # 10.00 is said "ten"
+    t = re.sub(r"\b[BCÇDFGĞHJKLMNPRSŞTVYZXWQ]{2,4}\b", lambda m: " a" * len(m.group()) + " ", t)      # BT is spelled
     t = re.sub(r"\d+", lambda m: " iki " * len(m.group()) if lang == "tr" else " seven " * len(m.group()), t)
     if lang == "tr":
         return len(re.findall(r"[aeıioöuüâîû]", low(t)))
@@ -81,7 +90,7 @@ def syllables(text, lang):
 
 
 def check(k):
-    lang, rate = k.get("language", "tr"), k.get("syllables_per_second", 4.5)
+    lang, rate = k.get("language", "tr"), k.get("syllables_per_second") or (4.5 if k.get("language", "tr") == "tr" else 4.0)
     errs, flags, notes, facts = [], [], [], {f.get("id"): f for f in k.get("facts", [])}
     for f in facts.values():
         if f.get("status") not in STATUS:
@@ -117,7 +126,7 @@ def check(k):
         if sec > PARTS[part]:
             flags.append(f"{w} ({part}): about {sec} seconds, at most {PARTS[part]}")
         q = text.count("?")
-        if q > 1:
+        if q > (2 if part == "ask" else 1):
             flags.append(f"{w} ({part}): {q} questions in one breath")
         if part in ("question", "follow-up"):
             last = re.split(r"[.!:]\s", text)[-1].strip()
@@ -130,21 +139,23 @@ def check(k):
             f = facts.get(u)
             if not f:
                 flags.append(f"{w}: no fact called {u}")
-            elif f["status"] == "hypothesis" and not (x.get("asks_hypothesis") and q):
+            elif f["status"] == "hypothesis" and not (x.get("asks_hypothesis") and (q or re.search(r"whether|find out|merak ed|öğrenmek ist|acaba", low(text)))):
                 flags.append(f"{w}: {u} is a hypothesis and is said as a fact; ask it")
+            elif f["status"] == "published":
+                notes.append(f"{w}: {u} is published but not confirmed for calls; ask its owner")
             elif f["status"] in ("internal", "expired"):
                 flags.append(f"{w}: {u} is {f['status']} and is not said to anybody outside")
         for n in k.get("never_say", []):
             if low(n) and low(n) in low(text):
                 flags.append(f"{w}: says \"{n}\"")
-        money = re.findall(r"%\s?\d+|\d+\s?%|yüzde \w+|\d+ per ?cent|[€$£₺]\s?\d[\d.,]*|\d[\d.,]*\s?(?:bin |milyon )?(?:TL|TRY|USD|EUR|GBP|lira|dolar|euro|avro)\b|indirim\w*|discount\w*", text, re.I)
+        money = re.findall(r"%\s?\d+|\d+\s?%|yüzde \w+|\w+ per ?cent|half price|yarı fiyat\w*|[€$£₺]\s?\d[\d.,]*|\d[\d.,]*\s?(?:bin |milyon )?(?:TL|TRY|USD|EUR|GBP|lira|dolar|euro|avro)\b|indirim\w*|discount\w*", text, re.I)
         if money:
             flags.append(f"{w}: speaks of {', '.join(money)}; price and discount do not belong in a first call unless the context allows it")
         claims = re.findall(r"certifi\w*|guarante\w*|SOC ?2|ISO ?\d+|sertifika\w*|garanti\w*|en iyi\w*|en hızlı\w*|\bthe best\b|leading|lider\w*", text, re.I)
         if claims:
             flags.append(f"{w}: speaks of {', '.join(claims)}; word for word in the context?")
         t = low(text)
-        if any(p in t for p in ("bad time", "good time to talk", "rahatsız ediyorum", "rahatsız ettim", "müsait miydiniz", "müsait misiniz")):
+        if any(p in t for p in ("bad time", "good time to talk", "rahatsiz ediyorum", "rahatsiz ettim", "müsait miydiniz", "müsait misiniz")):
             notes.append(f"{w}: asks for a no before they know why you are calling")
         if any(p in t for p in ("how have you been", "how've you been", "as we discussed", "following up on our", "görüşmeyeli", "konuştuğumuz gibi", "geçen görüşmemiz")):
             flags.append(f"{w}: sounds as if you had spoken before")
@@ -152,14 +163,27 @@ def check(k):
         if key in seen:
             flags.append(f"{w} and {seen[key]} are the same line")
         seen[key] = w
+    for o in k.get("objections", []):                              # words to say that stand in "let_go"
+        said = " ".join(re.findall(r"[\"“](.+?)[\"”]", o.get("let_go") or ""))
+        flags += [f"{o['id']}, let go: says \"{n}\"" for n in k.get("never_say", []) if low(n) and low(n) in low(said)]
+        if re.search(r"%|indirim|discount|\d+\s?(?:TL|USD|EUR|GBP)", said, re.I):
+            flags.append(f"{o['id']}, let go: speaks of price")
     have = {p: sum(x["part"] == p for x in lines) for p in PARTS}
-    flags += [f"missing: {n - have[p]} {p}" for p, n in NEEDED.items() if have[p] < n]
+    if not k.get("partial"):
+        flags += [f"missing: {n - have[p]} {p}" for p, n in NEEDED.items() if have[p] < n]
     own = [o for o in k.get("objections", []) if o.get("heard")]
     if k.get("objections") and not own:
         notes.append("no objection comes from your own calls yet; say so, and replace them after the first blocks")
     ranked = [o["id"] for o in sorted(k.get("objections", []), key=lambda o: -(o.get("heard") or 0))]
-    body = sum(o["seconds"] for o in out if o["part"] in ("opener", "reason"))
-    return {"lines": out, "you_talk_before_the_first_question": f"{round(body / max(1, len({x.get('variant') for x in lines if x['part'] == 'opener'})), 1)} seconds",
+    sec, talk = {o["id"]: o["seconds"] for o in out}, {}
+    why = [x for x in lines if x["part"] == "reason"]
+    for x in lines:
+        if x["part"] == "opener":
+            mine = [r for r in why if r.get("variant") in (None, "", x.get("variant"))]
+            talk[x["id"]] = round(sec[x["id"]] + (sum(sec[r["id"]] for r in mine) if x.get("reason_follows", True) else 0), 1)
+            if talk[x["id"]] > TALK:
+                flags.append(f"{x['id']}: about {talk[x['id']]} seconds of talking before the first question, at most {TALK}")
+    return {"lines": out, "seconds_before_the_first_question": talk,
             "objections_by_how_often_heard": ranked, "flags": flags, "notes": notes}
 
 
@@ -193,18 +217,26 @@ def share(k, n):
     return {"k": k, "n": n, "rate": None if not n else round(k / n, 3), "range": None if not r else [round(r[0], 3), round(r[1], 3)]}
 
 
-def fisher(a, n1, b, n2):
+def fisher(a, n1, b, n2, digits=3):
     """Two-sided exact test for a of n1 against b of n2."""
     t, N = a + b, n1 + n2
     p = lambda x: math.comb(n1, x) * math.comb(n2, t - x) / math.comb(N, t)
     p0 = p(a)
-    return round(sum(p(x) for x in range(max(0, t - n2), min(n1, t) + 1) if p(x) <= p0 * (1 + 1e-9)), 3)
+    return round(sum(p(x) for x in range(max(0, t - n2), min(n1, t) + 1) if p(x) <= p0 * (1 + 1e-9)), digits)
 
 
 def size(p1, p2):
     """People reached per variant for 80% power at 5% (two-sided)."""
     m = (p1 + p2) / 2
     return math.ceil((1.96 * math.sqrt(2 * m * (1 - m)) + 0.8416 * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2 / (p1 - p2) ** 2)
+
+
+def look(k, n, m):
+    """Of the next m people: from how many on is it more than chance against k of n; up to how many has nothing changed?"""
+    up = next((x for x in range(m + 1) if x / m > k / n and fisher(x, m, k, n, 9) <= 0.05), None)
+    same = max((x for x in range(m + 1) if x / m <= k / n), default=0)
+    return {"before": share(k, n), "next_people": m, "better_from": up, "not_better_up_to": same,
+            "between": "keep the new line and go on counting", "counts": "people who really heard the new line, not dials"}
 
 
 def funnel(rows):
@@ -226,7 +258,7 @@ def stats(rows, by="opener", country="TR", hours=(9, 18)):
             log.append(f"row {i} ({r['account']}): how far it got is {r['got'] or 'empty'}; not counted")
             continue
         good.append({**r, "_s": s, "_d": d, "_row": i})
-        if "toplantı" in low(r.get("outcome")) and "yok" not in low(r.get("outcome")) and s < 5:
+        if "toplanti" in low(r.get("outcome")) and "yok" not in low(r.get("outcome")) and s < 5:
             log.append(f"row {i} ({r['account']}): outcome says meeting, how far says {r['got']}")
     if not good:
         return {"errors": ["no usable rows"], "log": log}
@@ -259,7 +291,7 @@ def stats(rows, by="opener", country="TR", hours=(9, 18)):
         side.append({by: g, "dialled": m[0], "reached": m[1], "past_opener": share(m[2], m[1]), "questions": share(m[3], m[1]), "meetings": share(m[5], m[1])})
     out["by_" + by] = side
     real = [x for x in side if x[by] != "(empty)" and x["reached"]]
-    if by == "opener" and len(real) > 1:
+    if by in ("opener", "version") and len(real) > 1:
         a, b = real[:2]
         t = {f"{a[by]} against {b[by]}": {k: fisher(a[k]["k"], a[k]["n"], b[k]["k"], b[k]["n"]) for k in ("past_opener", "meetings")}}
         out["could_be_chance"] = {"p": t, "reading": "above 0.05 the difference can well be chance" + ("; fewer than 100 people reached per opener: directional only" if min(a["reached"], b["reached"]) < 100 else "")}
@@ -284,6 +316,9 @@ def main(argv):
     elif len(argv) > 1 and argv[0] == "stats":
         h = v("--hours", "9-18").split("-")
         res = stats(read(argv[1]), v("--by", "opener"), v("--country", "TR"), (int(h[0]), int(h[1])))
+    elif argv and argv[0] == "look" and v("--before") and v("--people"):
+        k, n = map(int, v("--before").split("/"))
+        res = look(k, n, int(v("--people")))
     elif argv and argv[0] == "size" and v("--from") and v("--to"):
         a, b = float(v("--from")), float(v("--to"))
         res = {"reached_per_variant": size(a, b), "together": 2 * size(a, b), "meaning": f"to see a change from {a:.0%} to {b:.0%} in four of five tests"}

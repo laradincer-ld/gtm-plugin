@@ -20,7 +20,7 @@ def run(change):
 
 L = lambda d, i: d["lines"][i]
 # syllables: a Turkish word has as many as vowels; "yedekleri iki yerde" = 4 + 2 + 2
-assert c.syllables("Yedekleri iki yerde", "tr") == 8 and c.syllables("İzmir'de 12 TB", "tr") == 3 + 4 and c.syllables("like a table", "en") == 1 + 1 + 2
+assert c.syllables("Yedekleri iki yerde", "tr") == 8 and c.syllables("İzmir'de 12 TB", "tr") == 3 + 4 + 2 and c.syllables("Saat 10.00", "tr") == 2 + 4 and c.syllables("like a table", "en") == 1 + 1 + 2
 assert "O1 (opener): about" in run(lambda d: L(d, 0).update(text="word " * 60))[0]
 assert "2 questions in one breath" in run(lambda d: L(d, 2).update(text="When did you test? And how?"))[0]
 assert "S2: can be answered with yes or no" in run(lambda d: L(d, 3).update(text="Do you test restores?"))[1]
@@ -34,6 +34,17 @@ assert 'N1: says "Example Foods"' in run(lambda d: L(d, 1).update(text="Example 
 assert "speaks of 20%" in run(lambda d: L(d, 5).update(text="There is 20% in it."))[0] and "yüzde 20, indirim" in " | ".join(c.check(dict(tr, lines=[{"id": "A", "part": "ask", "text": "Yüzde 20 indirim yaparız."}]))["flags"]).lower()
 assert "word for word in the context" in run(lambda d: L(d, 1).update(text="We are the best and ISO 27001 certified."))[0]
 assert "as if you had spoken before" in run(lambda d: L(d, 0).update(text="Hi Sam, how have you been?"))[0] and "asks for a no" in run(lambda d: L(d, 0).update(text="Hi, did I catch you at a bad time?"))[1]
+# the same letter in all its forms; a gap in the talking time; a card that is only being changed
+assert 'says "ISO"' in " ".join(c.check(dict(tr, never_say=["ISO", "Ilgaz Enerji"], lines=[{"id": "A", "part": "ask", "text": "Yanımızda ISO belgesi ve ILGAZ ENERJİ var, görüşelim mi?"}]))["flags"]) and 'says "Ilgaz Enerji"' in " ".join(c.check(dict(tr, never_say=["Ilgaz Enerji"], lines=[{"id": "A", "part": "ask", "text": "Yanımızda ılgaz enerji var."}]))["flags"])
+assert x["seconds_before_the_first_question"] == {"O1": 14.2}
+two = lambda d: (d["lines"].append(dict(L(d, 0), id="O2", variant="B")), L(d, 0).update(variant="A"), L(d, 1).update(text="word " * 110))
+assert "seconds of talking before the first question" in run(two)[0]
+assert not [f for f in c.check(dict(tr, partial=True))["flags"] if "missing" in f]
+assert "let go: speaks of price" in run(lambda d: d["objections"][0].update(let_go='say "then 20% off" and stop'))[0]
+assert "E1 is published" in run(lambda d: d["facts"][0].update(status="published"))[1]
+assert not run(lambda d: L(d, 5).update(text="Shall we? Tuesday or Friday?"))[0]
+# after a change: 14 of 38 before; of the next 40, 24 are more than chance (p 0.046), 23 are not (0.075)
+assert (c.look(14, 38, 40)["better_from"], c.look(14, 38, 40)["not_better_up_to"]) == (24, 14) and c.fisher(24, 40, 14, 38, 9) <= 0.05 < c.fisher(23, 40, 14, 38, 9), c.look(14, 38, 40)
 # objections
 o = lambda k, v: run(lambda d: d["objections"][0].update({k: v}))
 assert "when do we let go" in o("let_go", "")[0] and "write the source" in o("source", "")[0] and "begins with 'but'" in o("answer", "But it is quick.")[0] and "without a question" in o("question", "")[1]
