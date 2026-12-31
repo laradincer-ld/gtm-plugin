@@ -37,10 +37,10 @@ The same day or the next morning, 80-130 words:
 
 The day promised for an answer is one that the person who has to give it has agreed to; until then "by the end of next week" or a call. The reason given for a call is its real reason.
 
-Left out: prices, guarantees, a list of features, "do not hesitate", and what was said when it could embarrass the speaker in front of the people in copy. Open questions are "you will have the answer on X by Tuesday". The line about a statement that is taken back is written so that it is true whether or not the call took place; tell the user which version to use.
+Left out: prices, guarantees, a list of features, "do not hesitate", and what was said when it could embarrass the speaker in front of the people in copy. Every question they asked gets a day, if only the day on which they hear how it stands ("on Tuesday you hear from me on the BDDK question"), and the answer goes to the person who asked. The line about a statement that is taken back is written so that it is true whether or not the call took place; tell the user which version to use.
 
 If several people were there, the mail goes to one of them, and says what is in it for the others. The one who was silent gets a question of their own, from the user, separately; when they were the one who heard a wrong answer, the two go in one short message.
 
 ## 4. The next step when none was agreed
 
-It can still be proposed the same day. It is built from a date that is theirs (a licence that ends, a budget that closes) counted back: signature, contract check, decision, the meeting with the person who signs. Show the days, with the durations we assumed marked and a week of slack; the meeting usually turns out to be next week or the one after. It comes after the day on which our open answers are due, not before.
+It can still be proposed the same day. It is built from a date that is theirs (a licence that ends, a budget that closes) counted back: signature, contract check, decision, the meeting with the person who signs. Show the days, with the durations we assumed marked and a week of slack; the meeting usually turns out to be next week or the one after. It comes after the day on which our open answers are due, not before. A figure the meeting depends on (a volume, a count) is asked for now, from the person who has it, in a message of its own.

@@ -19,6 +19,8 @@ No slides about us. When somebody in the room has not met us, the opening has on
 
 **No dead stretch.** A request we cannot meet is answered before the demo, by mail or phone. In the meeting it gets one sentence, not a part of its own, and two refusals never stand next to each other.
 
+**Who is listening.** What one person told us alone (the outage, the backlog) is said in front of their boss or another department only in neutral words, or by them. A date of theirs is taken by what it really needs: a new office has nothing to move, an old one has.
+
 **What we show raises a question.** A replay of a form: what does it record? A phone being wiped: also the private photos? Give the answer in the same part, to the person who would ask it.
 
 ## 2. Each part in the run sheet
@@ -40,7 +42,7 @@ Around it, only where needed: "if they nod: ...", "if they say they have this al
 ## 3. What is shown, what is not
 
 - Confirmed by the context: shown.
-- Said by a colleague or the user, not in the context: verified first. Until then the plan has two versions of that part.
+- Said by a colleague or the user, not in the context: verified first. Until then the plan has two versions of that part. "No" and "not yet known" are different sentences: while nobody has checked, the user says "I said yes too early, I'm having it checked", never "we don't have that".
 - In a higher package: named with its package at the moment it appears, or not shown.
 - Planned: not on screen. If they ask: "it is planned; I don't give a date I can't keep", unless the context allows more.
 - A customer's account, screen, export or name: never, even with their public story. A former customer's test data too. Use invented data that looks like the buyer's world. If a colleague still has access to a customer's account for no reason, that is a point for the internal page.
@@ -56,7 +58,7 @@ On site: adapter, their screen, a printed page if the screen fails.
 
 ## 5. Questions
 
-Prepare the ones they have already asked and the ones their role always asks: price, data, moving over, the rival, "do you have this with …". For each: a spoken answer in two sentences, from the context. When the context has no answer: "I don't know, I'll tell you by Thursday", and it is on the list with an owner. An answer that is better before the demo is found before the demo.
+Prepare the ones they have already asked and the ones their role always asks: price, data, moving over, the rival, "do you have this with …". For each: a spoken answer in two sentences, from the context. When the context has no answer: "I don't know. You'll hear from me by Thursday, with the answer or with the day it comes", and it is on the list with an owner. An answer that is better before the demo is found before the demo.
 
 - **Price:** a range or list price only from a list that is in date and by the context's rules. Otherwise: what it depends on, and when they get it.
 - **The rival:** what we do, with their need as the measure. Not what the other one lacks, unless the context has it from a source that may be used outside. A trial that is running is a chance: "what would it have to show you by the end of January?"
