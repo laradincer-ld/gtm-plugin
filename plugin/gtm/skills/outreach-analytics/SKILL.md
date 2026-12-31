@@ -24,7 +24,7 @@ Read `references/reading-the-numbers.md` before any figure is written down, and 
 
 Goals and benchmarks come from the context or the user, with their source. Without them there is no "good" or "bad", only better or worse than our own earlier weeks. A figure somebody heard somewhere is not used as a yardstick.
 
-**People.** The page is about messages and lists, not about who is the better colleague. When a manager asks for that, show the differences between their lists first; a ranking of named people is not written. What a buyer said is quoted without the name unless the user needs it to answer.
+**People.** The page is about messages and lists, not about who is the better colleague. When somebody asks for that comparison, they get it in a form that cannot be misread: first the sentence that the lists differ and how, right under it one small table with the totals they quote, the same inside each like group, and meetings held and accepted. No order, no verdict, and what a fair comparison would need. What a buyer said is quoted without the name unless the user needs it to answer.
 
 **How context lines are read** (the same in every gtm skill):
 - **Where the context is:** use the first that exists: a company-context file the user attached or named; a company-context.md in this project's files or instructions; an installed company context skill (one named `<company>-context` in this session's skill list), whose SKILL.md explains its markers and whose `references/company-context.md` is the file. Say in one line which one was used. None found: this skill's rule for working without a context applies.
@@ -55,16 +55,18 @@ A question about one step inside one cadence is cadence-designer's review; the t
 
 1. **Get the rows, not a summary.** The tracker with its stop list, or an export with one row per touch. A table of totals can be commented on, not analysed: say which columns are missing.
 2. **Run `check`.** Then, in this order: somebody written to after they said stop is reported first, by name and date, with what to do today; outcomes nobody can read are read by hand or left out, with their number; repeated rows and dates that cannot be right are named. More than a tenth unreadable: say that the figures are provisional.
-3. **Say what was taken as what:** the day of an answer (from the text, from the last change), the roles in a persona, what counts as positive.
+3. **Say what was taken as what:** the day of an answer (from the text, from the last change), the roles in a persona. What counts as positive stands next to the first number that uses it ("three good ones: a meeting, a question, a referral"), not in a footnote. When referrals in or out change the picture, give both.
+4. **The record is not the world.** "No answer from us in the tracker", not "nobody answered": it may have been done by phone. The user checks that first.
 
 ## Job A — The week
 
 1. **Run `week`** and, when there are three weeks or more, `groups`.
-2. **Who is waiting for us** comes first on the page: everybody with a yes, a question or a referral and nothing from us since, with the days. The oldest is today's first task (reply-handler).
+2. **Who is waiting for us** comes first on the page, after somebody written to in spite of a stop: everybody with a yes, a question or a referral and nothing from us since, with the days. In the reply, a draft of two or three sentences for each of them, up to three people; what the context does not answer (a price) becomes a time to talk. More than three: reply-handler. After a stop that was missed: also the one step that keeps it from happening again.
 3. **What came back,** by kind, and from which weeks' people. Then what was done, by channel. No percentage from the two together.
-4. **Is it going better or worse?** Only by `groups`: people of different weeks on the same day of their life. A group that is too young has no rate. When the last weeks are too young, say when the first fair look is possible.
-5. **What stood in the way:** overdue touches, days off, a channel that was not used, bounces. A plan that is missed for three weeks is the wrong plan, not the wrong person.
+4. **Is it going better or worse?** Only by `groups`: people of different weeks on the same day of their life, with the day named. Run it for day 7 and day 14: "the same on day 7; day 14 can be compared on 3 March". That is one statement, the same on the page, in the reply and in the message. A group that is too young has no rate.
+5. **What stood in the way:** overdue touches, days off, calls that reached nobody, a channel that was not used, bounces. Against the plan of the days worked, not kinder than it was. A plan that is missed for three weeks is the wrong plan, not the wrong person.
 6. **At most three things for next week,** each with who and when, each following from something on the page. Usually: answer those waiting; put the overdue ones in order or drop them; one change, or none. "More mails" is not one of them unless the numbers say that people are missing.
+7. **Can next week be done?** `next_week` gives what is due day by day, what is overdue on top, and the busiest day so far. Spread it so that no day goes over that, and put the count per day on the page ("Monday 14, Tuesday 15 ..."); what does not fit is dropped or starts a week later, by name of the group, not by hand for fifty rows. Somebody asks for a number of answers: `size --wanted` says how many new people that takes at our own rate, and what can be expected instead.
 
 Output: one page (a Word file unless the user works otherwise, under about 450 words) by `weekly-page.md`. The reply has the same first lines and does not repeat the page.
 
@@ -75,14 +77,14 @@ Output: one page (a Word file unless the user works otherwise, under about 450 w
 3. **Are the groups alike?** The script lists where they differ. If one message went mostly to one persona, run it `--within` the other field. When the difference goes away or turns round inside, the message was not the reason; show both tables, small.
 4. **Is it more than chance?** Use the corrected figure: with ten groups one looks good by accident. Say the base each time, in people: "4 of 38 people", and the range in words.
 5. **Read what they wrote.** Ten answers say more than the table: why no, what they asked, which sentence they picked up. Quote two or three without names.
-6. **Decide by strength:** clear and alike: do it. Not clear: go on, with the number of people still needed and the week in which that is reached, or a clean test (one thing different, people assigned by turns, end fixed before). No people for that: decide by the answers and call it a judgement.
-7. **Against a claim:** when a wish or a manager's conclusion rests on a number that does not carry it, say so in two sentences they can be sent, with what the number does say.
+6. **Decide by strength:** clear and alike: do it. Not clear: a clean test (one thing different, people assigned by turns inside each group) or a judgement by the answers, called that. For a test run `size`: the rate it starts from, the people and weeks it takes, and the rule for the end, written before the start ("if the other has fewer than 21 of 100, we keep both"). A test that will probably not show anything is said to be one.
+7. **Against a claim:** when a wish or a manager's conclusion rests on a number that does not carry it, write the message to them, up to about 100 words: each of their points by name with yes or no, and the two or three figures that carry it, with their base. An assertion without a figure only brings the question back.
 
-Output: a page and a half at most: the decision first, the table that carries it, the one that could mislead and why, what is not known, the next look.
+Output: a page and a half at most that can be passed on as it is: written to the person who decides, their points in their order, no words about files, the context or this skill. The decision first, the table that carries it, the one that could mislead and why, what is not known, the test or the next look. People found waiting for an answer are named in the reply as today's work, and on the page in one line.
 
 ## Job C — The update
 
-For somebody who has a minute: what came out (meetings, people talking to us), what we learned, what we do next week, what we need from them. 60 to 120 words, no table, at most three figures, each with its base. Bad weeks are said in the first sentence. No opens, no "activity is up", no comparison with a number that has no source.
+For somebody who has a minute: what came out (meetings, people talking to us), what we learned, what we do next week, what we need from them. 60 to 120 words, no table, at most three figures, each with its base. **The first sentence is what they can repeat** in their next meeting: the result, good or bad. A question they asked gets a plain answer after it: yes, no, or "can't be said before [date]", with the reason in one sentence. A figure from a tool that they quote is explained once (what it divides by what, what it counts as an answer) and replaced by ours. How many people are too young to have answered is a number, not "some". Nothing is stated as done or promised that the user has not said: "I answer both today" goes to the user as a task, and into the message only as what is open. No opens, no "activity is up", no comparison with a number that has no source.
 
 ## Check, then deliver
 
@@ -92,5 +94,6 @@ For somebody who has a minute: what came out (meetings, people talking to us), w
 - Automatic answers, bounces and opens are not answers.
 - Small numbers are called small, and nothing is decided on them without saying that it is a judgement.
 - No benchmark without a source; no ranking of colleagues.
-- What to do next week follows from the page and is at most three things.
+- What to do next week follows from the page, is at most three things, and fits into the days.
+- Page, reply and message say the same about the same number and the same date.
 - The reply says the same as the file and stays inside the length rule.

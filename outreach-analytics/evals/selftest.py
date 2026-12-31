@@ -72,4 +72,9 @@ r2, p2, _ = tracker(L[0] + "\n" + L[0] + "\n" + L[1] + "\n")
 assert len(r2) == 2 and len(o.TWICE) == 1, o.TWICE
 ch = o.by(people, "channel", D("2027-02-15"))
 assert ch["positive_answer_came_on"] == {"E-posta": 18} and "against_the_rest" not in ch, ch
+s = o.size(0.05, 2, per_week=25, have=100)
+assert s["people_in_each_group"] == 435 and s["weeks_to_write_to_them"] == 35 and s["with_the_people_there_are"]["if_one_has"] == 5 and o.fisher(s["with_the_people_there_are"]["the_other_needs_at_least"], 100, 5, 100) < 0.05, s
+assert o.size(0.05, 3)["people_in_each_group"] in range(138, 143), o.size(0.05, 3)
+x = o.wanted(12, 5, 40)
+assert x["new_people_needed"] == 96 and x["range"][0] < 96 < x["range"][1], x
 print("outreach self-test OK")

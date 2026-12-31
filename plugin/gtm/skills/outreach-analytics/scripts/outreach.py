@@ -8,7 +8,8 @@ Usage
         already said yes, automatic answers, rows due and not done
   outreach.py week   --steps ... [--stop ...] --from 2027-01-18 --to 2027-01-22
         the week: done by channel, new people, answers that came in (whatever week they were written to), meetings booked,
-        who is waiting for us, what is overdue, what is due next week, the four weeks before
+        who is waiting for us (as far as the record shows), what is overdue, next week day by day against the busiest day and
+        week so far, people never written to, calls that reached nobody, the four weeks before
   outreach.py groups --steps ... --as-of 2027-01-22 [--day 14]
         people by the week in which they were first written to, all looked at on the same day of their life (day 14), so that a
         young group is not called worse than an old one
@@ -16,6 +17,11 @@ Usage
         FIELD: persona, message, channel, cadence, who, size, sector or any column name. Per person (channel: per person
         reached on it): answered, positive, meeting, stop, each with its base and range; against the rest, corrected for the
         number of comparisons; how unevenly the groups are filled with the other fields; with --within the same inside FIELD2
+  outreach.py size --base 0.08 --times 2 [--per-week 28] [--have 110] [--groups 2]
+        how many people a test needs to see a rate of 8% double, in how many weeks; with --have, how far apart two groups of that
+        size must end before it is more than chance (the rule for the decision, written down before the start)
+  outreach.py size --wanted 12 --answered 5 --of 40
+        how many new people that many answers would take at our own rate, with the range
   Every command takes --personas personas.json   {"CISO": "security", "BT Müdürü": "IT"}: role to persona
 
 Tracker (Turkish or English headings): Kadans/Cadence, Hesap/Account, Kişi (rol)/Contact (role), Adım/Step, Tarih/Date, Kanal/Channel,
@@ -246,8 +252,26 @@ def week(rows, people, a, b, country="TR"):
             if not later:
                 waiting.append({"account": p["account"], "person": p["person"], "said": good[-1][2]["outcome"], "since": str(good[-1][0]), "days": (b - good[-1][0]).days})
     n = b + dt.timedelta(days=(7 - b.weekday()))
+    per_day, per_week = {}, {}
+    for x in rows:
+        if x["_done"] and x["_d"] <= b:
+            per_day[x["_d"]] = per_day.get(x["_d"], 0) + 1
+            m = x["_d"] - dt.timedelta(days=x["_d"].weekday())
+            per_week[m] = per_week.get(m, 0) + 1
     due = [x for x in rows if x["_open"] and n <= x["_d"] <= n + dt.timedelta(days=6)]
     over = [x for x in rows if x["_open"] and x["_d"] <= b]
+    by_day = {}
+    for x in due:
+        by_day[str(x["_d"])] = by_day.get(str(x["_d"]), 0) + 1
+    fresh = {x["_k"] for x in rows if x["_open"] and not people[x["_k"]]["first"]}
+    plan = {"due_by_day": dict(sorted(by_day.items())), "due": len(due), "overdue_on_top": len(over), "together": len(due) + len(over),
+            "people_never_written_to": len(fresh)}
+    if per_day:
+        top = max(per_day, key=per_day.get)
+        plan.update({"busiest_day_so_far": {"day": str(top), "done": per_day[top]}, "busiest_week_so_far": max(per_week.values())})
+    phone = lambda c: any(w in low(c) for w in ("telefon", "arama", "call", "phone"))
+    calls = lambda s: {"done": len(s), "reached_nobody": sum(classes(x["outcome"]) in ([], ["nothing"]) for x in s)}
+    called = {"this_week": calls([x for x in rows if x["_done"] and phone(x["channel"]) and a <= x["_d"] <= b]), "so_far": calls([x for x in rows if x["_done"] and phone(x["channel"]) and x["_d"] <= b])}
     before = []
     for i in range(1, 5):
         s, _ = span(a - dt.timedelta(weeks=i), b - dt.timedelta(weeks=i))
@@ -261,7 +285,7 @@ def week(rows, people, a, b, country="TR"):
     hol = pc.holidays(country, {a.year, b.year})[0]
     days = [a + dt.timedelta(days=i) for i in range((b - a).days + 1)]
     return {**now, "working_days": sum(1 for d in days if not pc.not_working(d, hol)), "answers_come_from_people_first_written_to_in_the_week_of": dict(sorted(from_weeks.items())),
-            "waiting_for_us": sorted(waiting, key=lambda w: -w["days"]), "overdue": len(over), "due_next_week": len(due), "weeks_before": before,
+            "waiting_for_us": sorted(waiting, key=lambda w: -w["days"]), "overdue": len(over), "due_next_week": len(due), "next_week": plan, "calls": called, "weeks_before": before,
             "note": "answers of this week divided by touches of this week is not a rate: they belong to different people"}
 
 
@@ -281,6 +305,30 @@ def groups(people, as_of, day=14):
             r["so_far"] = {"answered": sum(has(p, HUMAN) for p in ps2), "positive": sum(has(p, GOOD) for p in ps2)}
         out.append(r)
     return {"as_of": str(as_of), "compared_on_day": day, "groups": out, "note": "only ripe groups are compared"}
+
+
+def size(base, times, per_week=None, have=None, groups=2):
+    p, q = base, min(0.95, base * times)
+    m, z = (p + q) / 2, (1.959964, 0.841621)                  # 5% error, 80% chance of seeing it
+    n = math.ceil((z[0] * math.sqrt(2 * m * (1 - m)) + z[1] * math.sqrt(p * (1 - p) + q * (1 - q))) ** 2 / (q - p) ** 2)
+    out = {"base": p, "to_be_seen": round(q, 3), "people_in_each_group": n, "together": n * groups}
+    if per_week:
+        out["weeks_to_write_to_them"] = math.ceil(n * groups / per_week)
+        out["then_wait_days"] = 14
+    if have:
+        k = round(p * have)
+        need = next((x for x in range(k + 1, have + 1) if fisher(x, have, k, have) < 0.05), None)
+        se = math.sqrt(p * (1 - p) / have + q * (1 - q) / have)
+        out["with_the_people_there_are"] = {"in_each_group": have, "if_one_has": k, "the_other_needs_at_least": need,
+                                            "chance_of_seeing_it": round(0.5 * (1 + math.erf(((q - p) / se - z[0]) / math.sqrt(2))), 2)}
+    return out
+
+
+def wanted(w, k, n):
+    r = share(k, n)
+    return {"wanted": w, "our_rate": r, "new_people_needed": math.ceil(w * n / k) if k else None,
+            "range": [math.ceil(w / r["range"][1]), math.ceil(w / r["range"][0]) if r["range"][0] else None],
+            "note": "they answer over the following two weeks or so, not in the week in which they are written to"}
 
 
 def value(p, field):
@@ -364,12 +412,17 @@ def by(people, field, as_of, within=None, ripe=14, small=30):
 
 
 def main(argv):
-    if not argv or argv[0] not in ("check", "week", "groups", "by"):
+    if not argv or argv[0] not in ("check", "week", "groups", "by", "size"):
         print(__doc__)
         return 0 if argv and argv[0] in ("-h", "--help") else 2
 
     def v(k, d=None):
         return argv[argv.index(k) + 1] if k in argv else d
+    if argv[0] == "size":
+        res = wanted(int(v("--wanted")), int(v("--answered")), int(v("--of"))) if "--wanted" in argv else \
+            size(float(v("--base")), float(v("--times", "2")), float(v("--per-week")) if "--per-week" in argv else None, int(v("--have")) if "--have" in argv else None, int(v("--groups", "2")))
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        return 0
     if "--steps" not in argv:
         print(__doc__)
         return 2

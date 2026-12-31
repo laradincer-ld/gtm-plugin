@@ -42,4 +42,4 @@ Channels are not competitors: the same person had a mail, a call and a request. 
 
 ## 5. How much is needed
 
-For a decision between two messages, at 5% positive against 10%, about 435 people each are needed; at 5% against 15%, about 140. A person who starts 25 people a week needs months. So most decisions in a small team are judgements: read the answers, change one thing, keep it for a while, and do not call it proven.
+`size` works it out. For a decision between two messages, at 5% positive against 10%, about 435 people each are needed; at 5% against 15%, about 140. It depends on the rate you start from, so name it. A person who starts 25 people a week needs months. So most decisions in a small team are judgements: read the answers, change one thing, keep it for a while, and do not call it proven.

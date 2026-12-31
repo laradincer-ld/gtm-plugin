@@ -5,10 +5,10 @@
 1. **First line:** the week in one sentence, with the result, not the effort. "Two meetings, both from people written to in December; three people are waiting for an answer from us."
 2. **Today:** somebody written to after a stop; the ones waiting, by days, with what they want.
 3. **What came back:** a small table by kind (yes and meetings, sent on, later, no, stop; automatic ones apart), and from which weeks' people.
-4. **What was done:** by channel, planned against done, new people. One line on why something was not done, if it is known.
-5. **Better or worse:** the ripe groups side by side on the same day, or the date of the first fair look.
+4. **What was done:** by channel, planned against done on the days worked, new people. One line on why something was not done, if it is known.
+5. **Better or worse:** the ripe groups side by side on the same day (7, then 14), and the date on which the next comparison is possible.
 6. **What they wrote:** two or three short quotes that say something, without names.
-7. **Next week:** at most three things, who, when.
+7. **Next week:** at most three things, who, when; how many touches each day.
 8. **How it was counted:** two lines, small.
 
 Nothing that happened is left out because it is unpleasant. An empty week is a page of five lines.
@@ -24,6 +24,7 @@ Nothing that happened is left out because it is unpleasant. An empty week is a p
 | Answers, mostly no | What do they say? The reason or the persona is wrong | A better subject line |
 | Answers, few meetings | The step from yes to a date: how fast, how easy | More mails |
 | Stops rise | Pause that text and that list, look at the source | Wait a week |
+| Calls reach nobody | Other hours, and the hour in the tracker; is it the direct number? | More calls at the same hour |
 | Undelivered above about 3% | The source of the addresses, before the next batch | Write it off |
 
 ## 3. The update
@@ -32,7 +33,7 @@ Nothing that happened is left out because it is unpleasant. An empty week is a p
 
 Example (another trade, invented): "One meeting this week, with a hotel group we wrote to in October. Four more people answered, two of them asked for the price list for groups. That question comes up often enough that we now answer it in the first mail. Next week I start 20 spa hotels and answer the two who are waiting. I need the group price list from you by Tuesday."
 
-A question from above is answered first ("Do we need a second caller?": "Not on these numbers: ... What they do show is ..."), then the update.
+A question from above is answered right after the result, in one plain sentence ("Do we need a second caller? Not on these numbers: ..."). Notes for the user (what to do today, what to check before sending) stand outside the message.
 
 ## 4. What to write down from now on
 
