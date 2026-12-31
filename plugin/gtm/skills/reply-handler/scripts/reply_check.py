@@ -31,7 +31,7 @@ replies.json     dates are YYYY-MM-DD, times YYYY-MM-DDTHH:MM in our own time zo
   "busy"     {"BDR": [["2027-01-15T14:00", "2027-01-15T15:00"]]}    of everybody of ours who has to be in the talk; offered times are
              compared with all of them
   "free"     the same with the free times, when that is what the notes give
-  "limits"   {"words": 90, "questions": 1}    30 words more for each further thing they asked
+  "limits"   {"words": 90, "questions": 1}    20 words more for each further thing they asked
 
 returns.json
   "as_of", "country", "holidays", "reason_max_age_days": 90, "per_day": 5
@@ -270,7 +270,7 @@ def plan(p, steps=None):
                     flags.append(f"{y['id']}: come back on {n} is not in the future")
         if "referral" in classes:
             if y.get("to"):
-                notes.append(f"{y['id']}: a new row for {y['to']} at {y['account']}, first message today; one follow-up about ten working days later ({named(add(today, 10, hol))})")
+                notes.append(f"{y['id']}: a new row for {y['to']} at {y['account']}, first message today; one follow-up about five working days later ({named(add(today, 5, hol))})")
             if not y.get("to"):
                 flags.append(f"{y['id']}: a referral without the role we were sent to")
             else:
@@ -305,7 +305,7 @@ def plan(p, steps=None):
                 flags.append(f"{y['id']}: {y['person']} at {y['account']} had already asked us to stop on {s.get('date')}; find out what went out after that and why")
         # the draft
         if y.get("draft"):
-            row["draft"], f = draft(y["id"], y["draft"], lim["words"] + 30 * (max(y.get("asked", 1), 1) - 1), lim["questions"], "opt out" in classes or y["class"] == "no")
+            row["draft"], f = draft(y["id"], y["draft"], lim["words"] + 20 * (max(y.get("asked", 1), 1) - 1), lim["questions"], "opt out" in classes or y["class"] == "no")
             flags += f
         out.append(row)
 

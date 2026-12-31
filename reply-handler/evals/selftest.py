@@ -67,7 +67,7 @@ out = run(lambda d: Y(d, 0).update({"class": "aside", "also": [], "slots": [], "
 assert {s["person"]: s["do"] for s in out["steps"] if s["account"] == "Example Foods"} == {"CFO": "hold until IT Manager agrees"} and "others_there" not in out["answer_in_this_order"][1], out
 # drafts
 assert "names %10" in flags(lambda d: Y(d, 0).update(draft="Size %10 indirim yaparız.")) and "asks 2 questions" in flags(lambda d: Y(d, 0).update(draft="When? Where?"))
-assert "has 121 words (limit 90)" in flags(lambda d: Y(d, 0).update(draft="word " * 121)) and "words" not in flags(lambda d: Y(d, 0).update(asked=3, draft="word " * 121))
+assert "has 121 words (limit 90)" in flags(lambda d: Y(d, 0).update(draft="word " * 121)) and "words" not in flags(lambda d: Y(d, 0).update(asked=3, draft="word " * 130))
 assert "speaks of soc 2" in flags(lambda d: Y(d, 0).update(draft="We are SOC 2 ready."))
 # two written messages of one person both count; somebody to be left out is held until they agree
 out = run(lambda d: (d["replies"].append(dict(Y(d, 0), id="Y5", also=[], slots=[], draft="", keep_out=["CFO"], **{"class": "question"})), Y(d, 0).update(slots=["2027-01-09T14:00"])))

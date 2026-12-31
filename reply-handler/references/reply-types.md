@@ -36,7 +36,7 @@ Read twice: "tabii, gönderin bakalım" is send info, not a meeting. "Süper, ta
 
 1. Record: person, account, day, channel, their words. The tracker and the suppression list now; İYS or another register as the context says, by whom.
 2. Every step of every sender stops. Tell the colleague who had one, by name, today.
-3. Confirm only when the context says so or they asked for it or asked something else: "Kaydınızı kapattık, size bir daha yazmayacağız." No question, no offer, no link.
+3. Confirm only when the context says so or they asked for it or asked something else: "Rahatsız ettiysem kusura bakmayın. Kaydınızı kapattık, size bir daha yazmayacağız." No question, no offer, no link.
 4. They asked something in the same breath: answer that, in one or two sentences, with the confirmation.
 5. If something had gone out after an earlier request: say sorry once, no reasons, and find out internally how it happened.
 
@@ -51,6 +51,6 @@ Turkish and English in the sender's voice, following `writing-voice.md`. These a
 - **No:** "Teşekkürler, haber verdiğiniz için sağ olun." Often better: nothing.
 - **After a request to stop and to an annoyed customer** the closing is the formal one, whatever the everyday closing is.
 
-No answer to information we sent, or from a person we were sent to: one more message after about ten working days, with something new in it, then the row is closed.
+No answer to information we sent, or from a person we were sent to: one follow-up after about five working days, a call when the number is known and calls are allowed, otherwise a message with something new in it; then the row is closed. They had asked or been named, so two weeks of silence would be ours.
 
 Do not thank twice, do not repeat their mail back to them, do not praise the question. The subject and the thread stay theirs. When they numbered their questions, the answers carry the same numbers.
