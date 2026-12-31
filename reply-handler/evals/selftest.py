@@ -27,7 +27,9 @@ Y = lambda d, i: d["replies"][i]
 flags = lambda change: " | ".join(run(change)["flags"])
 # a refusal of somebody with a colleague in the plan; for the whole company everybody stops
 both = lambda d: d["steps"].append({"account": "Example Steel", "person": "Plant Manager", "step": 1, "date": "2027-01-12", "channel": "E-mail", "status": "pending", "by": "Colleague"})
-assert "Plant Manager at Example Steel still in the plan; ask the owner" in flags(both)
+assert "Plant Manager at Example Steel in the plan: hold until the owner" in flags(both) and {s["person"]: s["do"] for s in run(both)["steps"]}["Plant Manager"].startswith("hold until the owner")
+busy = {"busy": {"BDR": [["2027-01-08T14:00", "2027-01-08T15:00"]], "AE": [["2027-01-08T16:15", "2027-01-08T18:00"]]}}
+assert [f.split(": ", 1)[1] for f in run(lambda d: d.update(busy))["flags"]] == ["2027-01-08T14:00 clashes with BDR (14:00-15:00)", "2027-01-08T16:00 clashes with AE (16:15-18:00)"]
 out = run(lambda d: (both(d), Y(d, 1).update(whole_company=True)))
 assert {s["person"]: s["do"] for s in out["steps"]}["Plant Manager"] == "stop" and not out["flags"], out
 # a refusal hidden in another class wins; steps of two of ours are named

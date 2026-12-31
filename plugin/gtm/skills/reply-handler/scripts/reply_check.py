@@ -26,6 +26,8 @@ replies.json     dates are YYYY-MM-DD, times YYYY-MM-DDTHH:MM in our own time zo
              tracker's sheet as CSV (Hesap, Kişi (rol), Adım, Tarih, Kanal, Durum; or Account, Contact (role), Step, Date, Channel,
              Status). Open statuses: bekliyor, taslak hazır, pending, draft ready
   "suppression"  [{"account", "person", "date"}]          "days_between_steps": 2
+  "busy"     {"BDR": [["2027-01-15T14:00", "2027-01-15T15:00"]]}    of everybody of ours who has to be in the talk; offered times are
+             compared with all of them
   "limits"   {"words": 100, "questions": 1}    30 words more for each further thing they asked
 
 returns.json
@@ -43,7 +45,7 @@ import plan_check as pc
 
 # class: (rank, what happens to this person's open steps, working days until we should have acted, other people at the company)
 CLASSES = {
-    "opt out": (0, "stop", 0, "ask the owner before anybody else there is written to"),
+    "opt out": (0, "stop", 0, "hold until the owner of the account decides"),
     "complaint": (0, "stop", 0, "pause"),
     "customer": (1, "stop", 0, "stop"),          # an existing customer got a prospecting message
     "meeting": (1, "stop", 0, "pause"),
@@ -273,10 +275,10 @@ def plan(p, steps=None):
         if others and rule:
             row["others_there"] = {"who": others, "do": rule}
             for s in open_:
-                if low(s["account"]) == low(y["account"]) and not same(s, y) and rule in ("stop", "pause"):
+                if low(s["account"]) == low(y["account"]) and not same(s, y):
                     changed.setdefault((low(s["account"]), low(s["person"]), str(s.get("step")), s["channel"]), (s, rule, y["id"], None))
             if rule not in ("stop", "pause"):
-                flags.append(f"{y['id']}: {', '.join(others)} at {y['account']} still in the plan; {rule}")
+                flags.append(f"{y['id']}: {', '.join(others)} at {y['account']} in the plan: {rule}")
         # somebody they asked us to leave out: held until they say otherwise
         for who in y.get("keep_out", []):
             for s in open_:
@@ -333,6 +335,10 @@ def slots(p, replies, hol, today):
                 w = pc.not_working(d, h)
                 if w and not (side == "theirs" and hol2 is hol):
                     flags.append(f"{y['id']}: {s} is not a working day ({w}, {side})")
+            for who, blocks in p.get("busy", {}).items():
+                for u, v in blocks:
+                    if a < dt.datetime.fromisoformat(v).replace(tzinfo=ours) and dt.datetime.fromisoformat(u).replace(tzinfo=ours) < b:
+                        flags.append(f"{y['id']}: {s} clashes with {who} ({u[11:]}-{v[11:]})")
             if a.date() <= today:
                 flags.append(f"{y['id']}: {s} is today or past; offer a later one unless they asked for today")
             for x, z, side in ((a, b, "our"), (t, b.astimezone(theirs), "their")):

@@ -19,6 +19,7 @@ From words to days (`when`):
 | A month | Tuesday of the first week that begins after the 1st: the days before close the last month |
 | A quarter | The same in the quarter's first month |
 | "After the holiday / Ramazan / the summer" | Two working days after it |
+| "It will be finished in April" | The last full week of that month: at its beginning it is not finished |
 | "In three weeks" | Three weeks later |
 | "After the opening / the go-live" | Two working days after its day, when that is known; otherwise find it out |
 | "When the budget is through" | Ask when that usually is; until then their next quarter, marked as our guess |
