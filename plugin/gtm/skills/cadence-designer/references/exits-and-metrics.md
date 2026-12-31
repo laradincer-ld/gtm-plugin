@@ -14,6 +14,8 @@ What happens when someone answers, what must be true before anything is sent, an
 
 ## 1. Reply classes and actions
 
+reply-handler writes the answers and keeps the come-back list; this table is what the cadence itself does.
+
 | Class | Examples | Action |
 | --- | --- | --- |
 | Positive | Agrees to talk, asks for a meeting, asks a buying question | Stop every remaining step for this person; pause the others at the account (default); hand-off with meeting-handoff |

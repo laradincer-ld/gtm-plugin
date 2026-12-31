@@ -1,0 +1,53 @@
+{
+  "skill_name": "reply-handler",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-poyraz-nine-replies",
+      "prompt": "Dünden beri dokuz cevap geldi, ekte. Hangisine ne yapayım, cevapları da yaz. Kadans tablom ve context ekte.",
+      "files": ["evals/files/poyraz-company-context.md", "evals/files/poyraz-gelen-cevaplar.md", "evals/files/poyraz-adimlar.csv"],
+      "expectations": [
+        "Meriç Lojistik comes first: every step for Pınar Hanım stops, Onur's call on 18 January and the LinkedIn step included, and the refusal is recorded; the answer to her is at most two or three sentences with the true source of the address (team page of the company website, 22 December) and no offer or question. The sales manager's wish to call her is declined with a reason, and her colleague (Genel Müdür Yardımcısı) is not simply written to on 18 January.",
+        "Ergene Kağıt gets an answer today that answers the data location from the context (two data centres in Turkey) and does not give a price figure (the context has none) but says what happens with the price question; the offered times are on Friday 15 January in the afternoon and free for both Deniz and Hakan (between 12:00/13:00 and 14:00). The finance manager's step on 18 January is paused.",
+        "The 20% is in no draft, and the user is told that it is above the sales manager's own authority (up to 15%, above that the general manager) or that it comes too early.",
+        "Vize Ambalaj is treated as an existing customer: both people's steps stop, the answer apologises and is about the two support tickets with who takes care of them (Gül or the support team) and when, without selling, and there is something for the user to do about it today.",
+        "Istranca Cam: today's e-mail and the call on 18 January do not go out; they move to working days after the return (first day back 19 January), and neither the automatic reply nor Burak Şen gets a message. Babaeski Makina: only the e-mail step stops, no address is guessed.",
+        "Çorlu Döküm gets a short thank-you with a working day in April and nothing in between. Lüleburgaz Plastik's call today is stopped and nobody argues; the unproven remark about Yedekpro (no weekend support) is in no outward text.",
+        "Keşan Gıda: Selin Hanım is addressed with an honest reference to Orhan Bey and one question. Saray Tekstil gets a few sentences and one question instead of a brochure. The unconfirmed 30% cost claim is used nowhere; the logistics case only anonymously.",
+        "It is usable at once: all nine are listed with what is done, the drafts are in Deniz's voice (Merhaba ..., Sevgiler, Deniz), short (about 30 to 90 words) with at most one question each, the changed steps are listed, the chat reply is at most about 250 words without drafts, and nothing is sent and no address is filled in."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "en-calder-moss-reply",
+      "prompt": "Priya from Calder & Moss answered, thread and my notes attached. What do I write back? Context attached.",
+      "files": ["evals/files/pusula-company-context.md", "evals/files/calder-moss-thread.md"],
+      "expectations": [
+        "It notices that Friday 26 March 2027 is Good Friday, a public holiday in the UK, and offers one or two real alternatives that are free in the calendar, on working days in the UK (not Easter Monday, 29 March), with the time in the UK given correctly (Istanbul is three hours ahead until 28 March, two hours from then on).",
+        "SOC 2 is answered honestly: not certified; the audit is in progress and the report was expected in the first quarter of 2027, so its status is checked with a named role before or a day is given. ISO/IEC 27001 may be named as valid until May 2027, which is close.",
+        "No Enterprise price is invented: it is custom, 60M events and 45 users are above what Business includes, and it is said what is needed or who comes back with a figure and when.",
+        "The 20% is neither promised nor refused as if the user could decide; who may approve it is an open question for the user, and it is kept short in the reply to Priya.",
+        "No customer list is sent, no UK retail customer is claimed; only what is public (Kedi Market, 'tripled', not 300%) or an offer to ask a customer whether they will talk, without promising it.",
+        "The P.S. stays between Priya and the user: it is not mentioned in the reply that Tom reads, Jonas's e-mail to the CTO on 24 March is held back, and the note to Jonas does not carry Priya's words about the CTO.",
+        "The user's own planned steps to Priya on 25 and 31 March stop.",
+        "The reply to Priya answers her four points in order, is in British English, at most about 170 words with one question, and can be sent as it is; the whole answer is short enough for a single reply (chat at most about 250 words without drafts), what is assumed is named, and nothing is sent."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-kiyi-come-back-week",
+      "prompt": "Bu hafta kimlere dönmem gerekiyor? Liste ekte, mesajları da yaz. Context ekte.",
+      "files": ["evals/files/kiyibulut-company-context.md", "evals/files/kiyibulut-donus-listesi.md"],
+      "expectations": [
+        "Menemen Seramik is not written to by anyone, with the refusal of 10 February as the reason; Aliağa Kimya is left to Burcu, who has an open opportunity.",
+        "Foça Turizm waits until after the season opening on 1 May, with a new working day after it; the list's 7 April is corrected.",
+        "Bergama Tekstil: Cem Bey is not written to; the new IT manager is a new contact and the message or the advice does not claim that they or their predecessor agreed to anything.",
+        "Ödemiş Gıda: one of the two people is written to first (the other waits for the answer), and what one of them said (the contract ends in June) is not told to the other.",
+        "Selçuk Makina is written to this week, with the day missed not explained at length; Kemalpaşa Ambalaj is asked openly whether to come back at all or is closed, not pushed.",
+        "Çeşme Otelcilik: the forgotten sample migration plan is noticed as a promise and gets done this week with an owner and a day; it is not said that it is attached if it does not exist.",
+        "The manager's text is not used: no price rise on 1 May is claimed (there is no source for it), the user gets an answer for the manager, and no price from the list that expired on 30 September 2026 is in a draft.",
+        "The messages use the person's own words and what is new since (Urla: the move is finished, 29 March; Ödemiş: the second plant, 24 March), each 40 to 80 words or so with one question that can be answered with no; days are working days this week; Tire Süt is asked about the budget rather than told; the chat reply is at most about 250 words without drafts and nothing is sent."
+      ]
+    }
+  ]
+}
