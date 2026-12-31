@@ -1,0 +1,559 @@
+#!/usr/bin/env python3
+"""The arithmetic of a pipeline campaign: can the goal be reached, who may be contacted, what did it bring.
+Standard library only. Public holidays come from plan_check.py next to this file.
+
+Usage
+  campaign.py plan plan.json             the funnel per channel in a low, expected and high case; the goal against it; the
+                                         accounts it would take; which rate matters most; working days, capacity, meeting
+                                         slots, cost, wins needed to pay it back, and when results can be read
+  campaign.py audience audience.json     cleans a target list: duplicates, customers, open deals, opt-outs, accounts outside
+                                         the rules; writes the clean and the removed list; sets a holdout group aside
+  campaign.py results results.json       each step against the plan with its range; where the funnel broke; what was already
+                                         moving before the campaign; channels compared; campaign against holdout
+  campaign.py --example plan|audience|results
+
+A rate is {"k": 34, "n": 210} (our own counts; the 80% range becomes low and high) or {"low", "expected", "high"} as
+fractions, always with "status" (measured, reported, assumption) and "source". Nothing is assumed for a missing rate.
+"""
+import csv, datetime as dt, hashlib, json, math, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import plan_check as pc
+
+CASES = ("low", "expected", "high")
+STATUS = ("measured", "reported", "assumption")
+EX_PLAN = {
+    "today": "2027-01-05", "country": "TR", "currency": "USD", "start": "2027-01-18", "end": "2027-02-26",
+    "goal": {"stage": "opportunity", "count": 6, "by": "2027-03-31"}, "accounts_available": 120, "holdout_accounts": 0,
+    "channels": [
+        {"name": "Webinar", "accounts": 120, "steps": [
+            {"to": "registered", "rate": {"k": 34, "n": 210, "status": "measured", "source": "webinar, October 2026"}},
+            {"to": "attended", "rate": {"k": 13, "n": 34, "status": "measured", "source": "webinar, October 2026"}},
+            {"to": "meeting", "rate": {"low": 0.15, "expected": 0.3, "high": 0.4, "status": "assumption", "source": "our guess"}},
+            {"to": "opportunity", "rate": {"low": 0.3, "expected": 0.5, "high": 0.6, "status": "assumption", "source": "our guess"}}],
+         "cost": 3000, "cost_status": "quote", "units": 240, "units_per_day": 40, "days_per_week": 5, "owner": "BDR"}],
+    "meeting_slots_per_week": 4, "budget": 5000,
+    "deal": {"value": 57600, "win_rate": {"k": 8, "n": 14, "status": "measured", "source": "CRM Q1-Q3"}, "cycle_days": 90, "margin_pct": None},
+    "event": "2027-02-17", "calendar": [{"name": "Invitation", "workdays_before_event": 15, "owner": "Marketing"}, {"name": "Follow-up calls", "workdays_after_event": 1, "owner": "BDR"}],
+    "test": {"what": "two subject lines", "base_rate": 0.16, "hoped_rate": 0.24, "accounts": 120},
+}
+EX_AUD = {
+    "list": "targets.csv", "account": "company", "domain": "domain", "contact": "email", "owner": "owner",
+    "exclude": [{"file": "opt-outs.csv", "reason": "opted out", "account": "company", "domain": "domain", "contact": "email"},
+                {"file": "customers.csv", "reason": "existing customer", "account": "company", "domain": "domain"},
+                {"file": "open-deals.csv", "reason": "open deal", "account": "company", "domain": "domain", "only_if": {"column": "status", "in": ["open"]}}],
+    "rules": [{"column": "employees", "min": 200, "max": 5000}, {"column": "sector", "in": ["Finance", "Energy"]}],
+    "count_by": ["sector"], "holdout_pct": 0, "name": "SOC webinar February 2027", "out": "clean.csv", "removed": "removed.csv",
+}
+EX_RES = {
+    "as_of": "2027-03-31", "goal_stage": "opportunity", "cycle_days": 60,
+    "accounts": {"file": "campaign-accounts.csv", "account": "company", "channel": "channel", "group": "group", "holdout": "holdout",
+                 "first_touch": "invited_on", "stages": [["invited", "invited_on"], ["replied", "replied_on"], ["meeting", "met_on"], ["opportunity", "opp_created_on"]], "amount": "amount"},
+    "plan": {"E-mail": {"replied": 0.08, "meeting": 0.5, "opportunity": 0.4}}, "goal": 8, "costs": {"E-mail": 500, "LinkedIn ads": 4000},
+}
+
+
+def r(x, n=2):
+    return None if x is None else round(x + 0.0, n)
+
+
+def wilson(k, n, z=1.96):
+    """Range for a rate k of n: 1.96 for 95%, 1.2816 for 80%."""
+    if not n:
+        return (None, None)
+    p, d = k / n, 1 + z * z / n
+    c, h = (p + z * z / (2 * n)) / d, z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return max(0.0, c - h), min(1.0, c + h)
+
+
+# ---------- plan ----------
+def rate_of(x, where, errs):
+    if not isinstance(x, dict):
+        errs.append(f"{where}: a rate is {{\"k\", \"n\"}} or {{\"low\", \"expected\", \"high\"}} with status and source")
+        return None
+    if x.get("status") not in STATUS:
+        errs.append(f"{where}: status is measured, reported or assumption")
+    if not x.get("source"):
+        errs.append(f"{where}: source missing")
+    if "k" in x:
+        if not (isinstance(x.get("n"), (int, float)) and x["n"] > 0 and 0 <= x["k"] <= x["n"]):
+            errs.append(f"{where}: k of n, with 0 <= k <= n and n above 0")
+            return None
+        lo, hi = wilson(x["k"], x["n"], 1.2816)
+        return {"low": lo, "expected": x["k"] / x["n"], "high": hi}
+    if any(not isinstance(x.get(c), (int, float)) for c in CASES) or not 0 <= x["low"] <= x["expected"] <= x["high"] <= 1:
+        errs.append(f"{where}: low <= expected <= high, as fractions between 0 and 1")
+        return None
+    return {c: float(x[c]) for c in CASES}
+
+
+def workdays(a, b, hol, per_week=5):
+    n, d = 0, a
+    while d <= b:
+        n += not pc.not_working(d, hol)
+        d += dt.timedelta(days=1)
+    return n * per_week / 5
+
+
+def move(d, n, hol):
+    """n working days after d (before it when n is negative)."""
+    one = dt.timedelta(days=1 if n > 0 else -1)
+    while n:
+        d += one
+        if not pc.not_working(d, hol):
+            n -= 1 if n > 0 else -1
+    return d
+
+
+def sample(p1, p2):
+    """Accounts per group to see p1 against p2 with 80% power at the 5% level."""
+    m = (p1 + p2) / 2
+    return math.ceil((1.96 * math.sqrt(2 * m * (1 - m)) + 0.8416 * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2 / (p1 - p2) ** 2)
+
+
+def plan(p):
+    errs, flags, notes = [], [], []
+    goal = p.get("goal") or {}
+    if not goal.get("stage") or not goal.get("count"):
+        errs.append("goal: stage and count are needed")
+    for k in ("start", "end"):
+        if not p.get(k):
+            errs.append(f"{k} (YYYY-MM-DD) missing")
+    if not p.get("channels"):
+        errs.append("give at least one channel")
+    rates = {}
+    for c in p.get("channels", []):
+        if not isinstance(c.get("accounts"), int):
+            errs.append(f"{c.get('name')}: accounts (how many it reaches) missing")
+        if not c.get("steps") or c["steps"][-1]["to"] != goal.get("stage"):
+            errs.append(f"{c.get('name')}: the steps have to end at the goal's stage ({goal.get('stage')})")
+        rates[c.get("name")] = [rate_of(s.get("rate"), f"{c.get('name')} / {s.get('to')}", errs) for s in c.get("steps", [])]
+    deal = p.get("deal") or {}
+    win = rate_of(deal["win_rate"], "deal / win_rate", errs) if deal.get("win_rate") else None
+    if errs:
+        return {"errors": errs}
+    a, b = pc.day(p["start"]), pc.day(p["end"])
+    hol, warn = pc.holidays(p.get("country", "TR"), range(a.year, max(b, pc.day(goal["by"]) if goal.get("by") else b).year + 1), p.get("holidays", []))
+    notes += warn
+    avail = p.get("accounts_available")
+    chans, per_acc = [], {c: [] for c in CASES}
+    for c in p["channels"]:
+        R, n = rates[c["name"]], c["accounts"]
+        if avail is not None and n > avail - p.get("holdout_accounts", 0):
+            flags.append(f"{c['name']}: {n} accounts planned, {avail - p.get('holdout_accounts', 0)} are on the clean list after the holdout")
+        out = {"name": c["name"], "accounts": n, "cases": {}}
+        for case in CASES:
+            x, row = n, {}
+            for s, q in zip(c["steps"], R):
+                x *= q[case]
+                row[s["to"]] = r(x, 1)
+            out["cases"][case] = row
+            per_acc[case].append((n, x / n if n else 0, bool(c.get("own_accounts"))))
+        whole = math.prod(q["expected"] for q in R)
+        out["accounts_for_one_" + goal["stage"]] = math.ceil(r(1 / whole, 6)) if whole else None
+        out["not_measured"] = [s["to"] for s in c["steps"] if s["rate"]["status"] != "measured"]
+        small = [f"{s['to']} ({s['rate']['k']} of {s['rate']['n']})" for s in c["steps"] if "k" in s["rate"] and (s["rate"]["n"] < 30 or s["rate"]["k"] < 5)]
+        if small:
+            out["thin_counts"] = small
+        if c.get("cost") is not None:
+            out["cost"] = c["cost"]
+            e = out["cases"]["expected"][goal["stage"]]
+            out[f"cost_per_{goal['stage']}_expected"] = r(c["cost"] / (whole * n)) if whole and n else None
+        if c.get("units") and c.get("units_per_day"):
+            need = math.ceil(c["units"] / c["units_per_day"])
+            have = workdays(pc.day(c.get("start", p["start"])), pc.day(c.get("end", p["end"])), hol, c.get("days_per_week", 5))
+            out["work"] = {"owner": c.get("owner"), "days_needed": need, "days_there_are": r(have, 1), "fits": need <= have}
+            if need > have:
+                flags.append(f"{c['name']}: {c['units']} units at {c['units_per_day']} a day take {need} days; {c.get('owner') or 'the owner'} has {r(have, 1)}")
+        chans.append(out)
+    # channels that reach the same accounts are not added up, an account becomes one opportunity; "own_accounts" are added
+    raw = {}
+    shared = [n for n, _, own in per_acc["expected"] if not own]
+    top = max(shared, default=0)
+    reach = top + sum(n for n, _, own in per_acc["expected"] if own)
+    for case in CASES:
+        miss = math.prod(1 - q * n / top for n, q, own in per_acc[case] if not own and top)
+        raw[case] = top * (1 - miss) + sum(n * q for n, q, own in per_acc[case] if own)
+    total = {c: r(v, 1) for c, v in raw.items()}
+    if len(shared) > 1:
+        notes.append("channels that reach the same accounts are not added up; the total assumes one channel does not change the other")
+    exp = raw["expected"]
+    g = {"goal": goal, "in_reach": {c: raw[c] >= goal["count"] for c in CASES}, "total": total, "gap_expected": r(goal["count"] - exp, 1)}
+    if exp:
+        g["accounts_needed_at_expected_rates"] = math.ceil(r(goal["count"] * reach / exp, 6))
+        if avail is not None:
+            g["accounts_available"] = avail
+    if raw["high"] < goal["count"]:
+        flags.append(f"the goal is out of reach even in the high case: {total['high']} against {goal['count']}")
+    elif exp < goal["count"]:
+        flags.append(f"the goal is reached only above the expected case: {total['expected']} expected against {goal['count']}")
+    # which rate matters most: each one alone from expected to low and to high
+    sens = []
+    for c in p["channels"]:
+        R = rates[c["name"]]
+        base = c["accounts"] * math.prod(q["expected"] for q in R)
+        for s, q in zip(c["steps"], R):
+            if q["expected"]:
+                sens.append({"channel": c["name"], "rate": s["to"], "status": s["rate"]["status"], "from": r(base * q["low"] / q["expected"], 1), "to": r(base * q["high"] / q["expected"], 1)})
+    sens.sort(key=lambda x: x["from"] - x["to"])
+    res = {"goal": g, "channels": chans, "most_sensitive": sens[:3]}
+    end = max([b] + [pc.day(c["end"]) for c in p["channels"] if c.get("end")])
+    if p.get("meeting_slots_per_week"):
+        weeks = workdays(a, max(end, pc.day(goal["by"])) if goal.get("by") else end, hol) / 5
+        slots = p["meeting_slots_per_week"] * weeks
+        m = {case: r(sum(ch["cases"][case].get("meeting", 0) for ch in chans), 1) for case in CASES}
+        res["meetings"] = {"expected_and_high": [m["expected"], m["high"]], "slots": r(slots, 1), "fits": m["high"] <= slots}
+        if m["high"] > slots:
+            flags.append(f"{m['high']} meetings in the high case, {r(slots, 1)} slots: follow-up would wait")
+    cost = [c.get("cost") for c in p["channels"]]
+    if any(x is not None for x in cost):
+        tot = sum(x or 0 for x in cost)
+        money = {"currency": p.get("currency"), "cost": tot, "cost_per_" + goal["stage"]: {c: r(tot / raw[c]) if raw[c] else None for c in CASES}}
+        if None in cost:
+            money["cost_missing_for"] = [c["name"] for c in p["channels"] if c.get("cost") is None]
+        if p.get("budget") is not None:
+            money["over_budget_by"] = r(max(0, tot - p["budget"]))
+            if tot > p["budget"]:
+                flags.append(f"cost {tot} is over the budget of {p['budget']}")
+        if deal.get("value"):
+            mg = deal.get("margin_pct")
+            money["wins_to_pay_it_back"] = r(tot / (deal["value"] * (mg / 100 if mg else 1)), 2)
+            money["counted_on"] = f"{mg}% margin" if mg else "revenue, not margin: no margin was given"
+            if win and goal["stage"] != "won":
+                money["wins_from_expected_result"] = {c: r(exp * win[c], 1) for c in CASES}
+        res["money"] = money
+    if goal.get("by"):
+        by = pc.day(goal["by"])
+        if by < end:
+            flags.append(f"the goal's date {by} is before the campaign ends ({end})")
+        if deal.get("cycle_days"):
+            ready = end + dt.timedelta(days=deal["cycle_days"])
+            res["readable"] = {"opportunities_and_wins_settle_by": str(ready), "goal_date": str(by)}
+            if goal["stage"] == "won" and ready > by:
+                flags.append(f"wins from the last touches come around {ready}, after the goal's date {by}: set the goal on an earlier stage")
+    # calendar
+    ev = pc.day(p["event"]) if p.get("event") else None
+    today = pc.day(p["today"]) if p.get("today") else None
+    if ev:
+        why = pc.not_working(ev, hol) or pc.TR_HALF.get(str(ev)) if p.get("country", "TR") == "TR" else pc.not_working(ev, hol)
+        res["event"] = {"date": str(ev), "weekday": ev.strftime("%A"), "problem": why}
+        near = sorted({n for d, n in hol.items() if 0 < abs((d - ev).days) <= 3})
+        if why:
+            flags.append(f"the event is on {ev}: {why}")
+        elif near:
+            flags.append(f"the event is within three days of {', '.join(near)}: people may be away")
+    cal = []
+    for c in p.get("calendar", []):
+        if c.get("date"):
+            d = pc.day(c["date"])
+        elif ev and "workdays_before_event" in c:
+            d = move(ev, -c["workdays_before_event"], hol)
+        elif ev and "workdays_after_event" in c:
+            d = move(ev, c["workdays_after_event"], hol)
+        else:
+            return {"errors": [f"calendar / {c.get('name')}: date, or workdays_before_event / workdays_after_event with an event"]}
+        x = {"name": c["name"], "date": str(d), "weekday": d.strftime("%A"), "owner": c.get("owner")}
+        bad = pc.not_working(d, hol)
+        if bad:
+            x["problem"] = bad
+        if today and d < today:
+            x["problem"] = "in the past"
+        if x.get("problem"):
+            flags.append(f"{c['name']} on {d}: {x['problem']}")
+        if not c.get("owner"):
+            x["owner"] = "nobody named"
+        cal.append(x)
+    if cal:
+        res["calendar"] = sorted(cal, key=lambda x: x["date"])
+    t = p.get("test")
+    if t:
+        n = sample(t["base_rate"], t["hoped_rate"])
+        half = t["accounts"] // 2
+        seen = next((x / 1000 for x in range(int(t["base_rate"] * 1000) + 1, 1000) if sample(t["base_rate"], x / 1000) <= half), None)
+        res["test"] = {"what": t.get("what"), "accounts_needed_per_group": n, "accounts_there_are_per_group": half, "can_be_read": half >= n,
+                       "smallest_rate_that_could_be_seen": seen, "formula": "two groups, 80% power, 5% level"}
+        if half < n:
+            flags.append(f"test '{t.get('what')}': needs {n} accounts in each group, there are {half}; run it as a choice, not as a test")
+    ass = sorted({f"{c['name']}: {s['to']}" for c in p["channels"] for s in c["steps"] if s["rate"]["status"] == "assumption"})
+    if ass:
+        notes.append("rates nobody has measured: " + "; ".join(ass))
+    res["flags"], res["notes"] = flags, notes
+    res["formulas"] = {"low_and_high_from_counts": "80% range (Wilson) of our own k of n; the low case takes every rate at its low at once, the high case every rate at its high", "total": "accounts x (1 - product of (1 - rate per account) over the channels)",
+                       "wins_to_pay_it_back": "cost / (deal value x margin)"}
+    return res
+
+
+# ---------- audience ----------
+LEGAL = r"\b(anonim sirketi|limited sirketi|a s|as|ltd sti|ltd|limited|sti|san ve tic|sanayi ve ticaret|sanayi|ticaret|san|tic|ve|inc|llc|plc|gmbh|bv|b v|corp|co|company|holding)\b"
+FREE_MAIL = {"gmail.com", "hotmail.com", "outlook.com", "yahoo.com", "icloud.com", "yandex.com", "windowslive.com", "live.com"}
+TR = str.maketrans("ıİşŞğĞüÜöÖçÇâÂîÎûÛ", "iissgguuooccaaiiuu")
+
+
+def norm_name(s):
+    s = re.sub(r"[^a-z0-9 ]", " ", (s or "").translate(TR).lower())
+    s = re.sub(r"\s+", " ", s).strip()
+    t = re.sub(r"\s+", " ", re.sub(LEGAL, " ", s)).strip()
+    return t or s
+
+
+def norm_domain(s):
+    s = re.sub(r"^https?://", "", (s or "").strip().lower()).split("/")[0].split("@")[-1]
+    s = s[4:] if s.startswith("www.") else s
+    return "" if s in FREE_MAIL else s
+
+
+def read_csv(path):
+    raw = open(path, "rb").read()
+    for enc in ("utf-8-sig", "cp1254"):
+        try:
+            text = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    head = text.split("\n", 1)[0]
+    return list(csv.DictReader(text.splitlines(), delimiter=max(",;\t", key=head.count)))
+
+
+def number(v):
+    v = re.sub(r"[^\d.,-]", "", str(v or ""))
+    v = re.sub(r"[.,](?=\d{3}(\D|$))", "", v).replace(",", ".")
+    try:
+        return float(v)
+    except ValueError:
+        return None
+
+
+def audience(a, base="."):
+    P = lambda f: f if os.path.isabs(f) else os.path.join(base, f)
+    rows = read_csv(P(a["list"]))
+    need = [a[k] for k in ("account", "domain", "contact", "owner") if a.get(k)] + [x["column"] for x in a.get("rules", [])] + a.get("count_by", [])
+    errs = [f"{a['list']}: no column {c!r}" for c in need if rows and c not in rows[0]]
+    if not rows or errs:
+        return {"errors": errs or [f"{a['list']}: no rows"]}
+    ex = []
+    for e in a.get("exclude", []):
+        s = {"reason": e["reason"], "names": {}, "domains": set(), "contacts": set()}
+        got = read_csv(P(e["file"]))
+        miss = [e[k] for k in ("account", "domain", "contact") if e.get(k) and got and e[k] not in got[0]]
+        if miss:
+            return {"errors": [f"{e['file']}: no column {', '.join(miss)}"]}
+        only = e.get("only_if")
+        for x in got:
+            if only and (x.get(only["column"]) or "").strip().lower() not in [str(v).lower() for v in only["in"]]:
+                continue
+            if e.get("account") and norm_name(x[e["account"]]):
+                s["names"][norm_name(x[e["account"]])] = norm_domain(x[e["domain"]]) if e.get("domain") else ""
+            if e.get("domain") and norm_domain(x[e["domain"]]):
+                s["domains"].add(norm_domain(x[e["domain"]]))
+            if e.get("contact") and x[e["contact"]].strip():
+                s["contacts"].add(x[e["contact"]].strip().lower())
+        ex.append(s)
+    seen, clean, removed, check = {}, [], [], []
+    for i, x in enumerate(rows, 2):
+        nm, dm = norm_name(x[a["account"]]), norm_domain(x[a["domain"]]) if a.get("domain") else ""
+        ct = x[a["contact"]].strip().lower() if a.get("contact") else ""
+        why = []
+        for s in ex:
+            if (ct and ct in s["contacts"]) or (dm and dm in s["domains"]) or nm in s["names"]:
+                why.append(s["reason"])
+                if nm in s["names"] and dm and s["names"][nm] and s["names"][nm] != dm:
+                    check.append(f"line {i}, {x[a['account']]}: same name as an account marked '{s['reason']}', another domain ({dm} / {s['names'][nm]})")
+        for q in a.get("rules", []):
+            v = x[q["column"]]
+            if "in" in q:
+                if (v or "").strip().lower().translate(TR) not in [str(k).lower().translate(TR) for k in q["in"]]:
+                    why.append(f"{q['column']} is {v or 'empty'}")
+            else:
+                n = number(v)
+                if n is None:
+                    why.append(f"{q['column']} is empty")
+                elif (q.get("min") is not None and n < q["min"]) or (q.get("max") is not None and n > q["max"]):
+                    why.append(f"{q['column']} {v} is outside {q.get('min', '')}-{q.get('max', '')}")
+        key = dm or nm
+        twin = seen.get(key) or seen.get(nm)
+        if not why and twin and (not ct or ct in twin["contacts"]):
+            why.append(f"duplicate of line {twin['line']}")
+        elif not why and twin:
+            twin["contacts"].add(ct)
+            clean.append((x, twin["key"]))
+            continue
+        if why:
+            removed.append((i, x, why))
+            continue
+        seen[key] = seen[nm] = {"line": i, "contacts": {ct}, "key": key}
+        clean.append((x, key))
+    # stable holdout by account, never by person: the same account always falls on the same side for a given name
+    keys = sorted({k for _, k in clean}, key=lambda k: hashlib.sha256(f"{a.get('name', '')}|{k}".encode()).hexdigest())
+    hold = set(keys[:round(len(keys) * a.get("holdout_pct", 0) / 100)])
+    cols = list(rows[0])
+    if a.get("out"):
+        with open(P(a["out"]), "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.writer(f)
+            w.writerow(cols + (["group"] if hold else []))
+            for x, k in clean:
+                w.writerow([x[c] for c in cols] + ((["holdout"] if k in hold else ["campaign"]) if hold else []))
+    if a.get("removed"):
+        with open(P(a["removed"]), "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.writer(f)
+            w.writerow(cols + ["why_removed"])
+            for _, x, why in removed:
+                w.writerow([x[c] for c in cols] + ["; ".join(why)])
+    first = {}
+    for _, _, why in removed:
+        k = re.sub(r" of line \d+", "", why[0])
+        k = re.sub(r"^(\S+) (\S+) is outside", r"\1 outside", k)
+        first[k] = first.get(k, 0) + 1
+    res = {"rows": len(rows), "clean_rows": len(clean), "clean_accounts": len(keys), "removed_rows": len(removed), "removed_by_first_reason": first,
+           "campaign_accounts": len(keys) - len(hold), "holdout_accounts": len(hold), "check_by_hand": check}
+    for c in a.get("count_by", []):
+        t, done = {}, set()
+        for x, k in clean:
+            if k not in done:
+                done.add(k)
+                t[x[c]] = t.get(x[c], 0) + 1
+        res[f"clean_by_{c}"] = dict(sorted(t.items(), key=lambda v: -v[1]))
+    if a.get("owner"):
+        t = {}
+        for x, k in clean:
+            t[x[a["owner"]] or "nobody"] = t.get(x[a["owner"]] or "nobody", 0) + 1
+        res["clean_rows_by_owner"] = t
+    if a.get("contact"):
+        res["clean_rows_without_contact"] = sum(1 for x, _ in clean if not x[a["contact"]].strip())
+    return res
+
+
+# ---------- results ----------
+def results(q, base="."):
+    acc = q["accounts"]
+    path = acc["file"] if os.path.isabs(acc["file"]) else os.path.join(base, acc["file"])
+    rows = read_csv(path)
+    stages = acc["stages"]
+    names = [s[0] for s in stages]
+    need = [acc["account"], acc["channel"], acc["first_touch"]] + [s[1] for s in stages] + [acc[k] for k in ("group", "amount") if acc.get(k)]
+    errs = [f"no column {c!r}" for c in need if rows and c not in rows[0]]
+    if q["goal_stage"] not in names:
+        errs.append("goal_stage is not one of the stages")
+    if not rows or errs:
+        return {"errors": errs or ["no rows"]}
+    as_of, flags, notes = pc.day(q["as_of"]), [], []
+    D = lambda v: pc.day(v.strip()) if v and v.strip() else None
+    gi, seen = names.index(q["goal_stage"]), set()
+    ch, before, hold, dup, gaps = {}, [], [0, 0], 0, 0
+    last_touch = None
+    for x in rows:
+        k = norm_name(x[acc["account"]])
+        if k in seen:
+            dup += 1
+            continue
+        seen.add(k)
+        d = [D(x[s[1]]) for s in stages]
+        d = [v if v and v <= as_of else None for v in d]
+        if acc.get("group") and x[acc["group"]].strip().lower() == str(acc.get("holdout", "holdout")).lower():
+            hold[0] += 1
+            hold[1] += d[gi] is not None
+            continue
+        c = ch.setdefault(x[acc["channel"]].strip(), {"n": [0] * len(stages), "amount": 0.0, "before": 0})
+        touch = D(x[acc["first_touch"]])
+        last_touch = max(filter(None, [last_touch, touch]), default=None)
+        if touch and d[gi] and d[gi] < touch:
+            before.append({"account": x[acc["account"]], "channel": x[acc["channel"]], q["goal_stage"]: str(d[gi]), "first_touch": str(touch), "amount": number(x[acc["amount"]]) if acc.get("amount") else None})
+            c["before"] += 1
+            continue  # not the campaign's account: out of every count, the earlier steps too
+        top = max((i for i, v in enumerate(d) if v), default=-1)
+        gaps += any(d[i] is None for i in range(top)) if top > 0 else 0
+        for i in range(top + 1):
+            c["n"][i] += 1
+        if d[gi] and acc.get("amount"):
+            c["amount"] += number(x[acc["amount"]]) or 0
+    if dup:
+        notes.append(f"{dup} repeated account rows counted once")
+    if gaps:
+        notes.append(f"{gaps} accounts skip a step in the file; the earlier steps were counted as passed")
+    out, tot = [], [0] * len(stages)
+    for name, c in sorted(ch.items(), key=lambda v: -v[1]["n"][gi]):
+        tot = [a + b for a, b in zip(tot, c["n"])]
+        pl, steps, worst = (q.get("plan") or {}).get(name, {}), [], None
+        for i in range(1, len(stages)):
+            k, n = c["n"][i], c["n"][i - 1]
+            lo, hi = wilson(k, n)
+            s = {"step": names[i], "count": k, "of": n, "rate_pct": r(100 * k / n, 1) if n else None, "range_pct": [r(100 * lo, 1), r(100 * hi, 1)] if n else None}
+            if names[i] in pl and n:
+                t = pl[names[i]]
+                s["plan_pct"] = r(100 * t, 1)
+                s["against_plan"] = "below plan" if hi < t else "above plan" if lo > t else "within the range of the plan"
+                if hi < t and i <= gi and k:
+                    lost = c["n"][gi] * (t * n / k - 1)
+                    if worst is None or lost > worst["results_it_cost"]:
+                        worst = {"step": names[i], "results_it_cost": r(lost, 1)}
+                elif hi < t and i <= gi:
+                    worst = {"step": names[i], "results_it_cost": None}
+            steps.append(s)
+        n0, g = c["n"][0], c["n"][gi]
+        lo, hi = wilson(g, n0)
+        o = {"channel": name, "accounts": n0, "counts": dict(zip(names, c["n"])), q["goal_stage"] + "_per_account_pct": r(100 * g / n0, 1) if n0 else None,
+             "range_pct": [r(100 * lo, 1), r(100 * hi, 1)] if n0 else None, "steps": steps, "already_moving_before_first_touch": c["before"]}
+        if worst:
+            o["broke_at"] = worst
+        if acc.get("amount"):
+            o["amount"] = r(c["amount"])
+        cost = (q.get("costs") or {}).get(name)
+        if cost is not None:
+            o["cost"], o["cost_per_" + q["goal_stage"]] = cost, r(cost / g) if g else "no result yet"
+        out.append(o)
+    pairs = []
+    for i, x in enumerate(out):
+        for y in out[i + 1:]:
+            d = diff(x["counts"][q["goal_stage"]], x["accounts"], y["counts"][q["goal_stage"]], y["accounts"])
+            pairs.append({"channels": [x["channel"], y["channel"]], "difference_points": d[0], "range_points": d[1:], "reading": "a difference shows" if d[1] > 0 or d[2] < 0 else "no difference can be shown with these counts"})
+    res = {"as_of": q["as_of"], "channels": out, "total": dict(zip(names, tot)), "channels_compared": pairs, "taken_out_already_moving": before}
+    if before:
+        flags.append(f"{len(before)} {q['goal_stage']} records were opened before the first touch: those accounts are out of every count, they are not the campaign's result")
+    if q.get("goal") is not None:
+        res["goal"] = {"planned": q["goal"], "reached": tot[gi], "with_those_already_moving": tot[gi] + len(before)}
+    if hold[0]:
+        d = diff(tot[gi], tot[0], hold[1], hold[0])
+        res["holdout"] = {"accounts": hold[0], q["goal_stage"]: hold[1], "campaign_pct": r(100 * tot[gi] / tot[0], 1), "holdout_pct": r(100 * hold[1] / hold[0], 1), "difference_points": d[0], "range_points": d[1:],
+                          "extra_results_from_campaign": r(tot[gi] - tot[0] * hold[1] / hold[0], 1),
+                          "reading": "the campaign brought more than would have come anyway" if d[1] > 0 else "it cannot be shown that the campaign brought more than would have come anyway"}
+    else:
+        notes.append("no holdout: what would have come without the campaign is not known")
+    if q.get("cycle_days") and last_touch:
+        gone = (as_of - last_touch).days
+        res["maturity"] = {"last_first_touch": str(last_touch), "days_since": gone, "cycle_days": q["cycle_days"], "read_again_on": str(last_touch + dt.timedelta(days=q["cycle_days"]))}
+        if gone < q["cycle_days"]:
+            flags.append(f"{gone} of {q['cycle_days']} days of the usual cycle have passed since the last account was contacted: later stages are not finished")
+    if tot[gi] < 5:
+        flags.append(f"only {tot[gi]} {q['goal_stage']} results: name them one by one, do not read rates from them")
+    res["flags"], res["notes"] = flags, notes
+    res["formulas"] = {"ranges": "95% (Wilson)", "differences": "95% (Newcombe)", "broke_at": "results that would have come had this step met the plan, the later steps unchanged"}
+    return res
+
+
+def diff(k1, n1, k2, n2):
+    """Difference of two rates in points with its 95% range (Newcombe)."""
+    if not n1 or not n2:
+        return (None, None, None)
+    p1, p2, (l1, u1), (l2, u2) = k1 / n1, k2 / n2, wilson(k1, n1), wilson(k2, n2)
+    d = p1 - p2
+    return (r(100 * d, 1), r(100 * (d - math.sqrt((p1 - l1) ** 2 + (u2 - p2) ** 2)), 1), r(100 * (d + math.sqrt((u1 - p1) ** 2 + (p2 - l2) ** 2)), 1))
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    if "--example" in argv:
+        print(json.dumps(EX_AUD if "audience" in argv else EX_RES if "results" in argv else EX_PLAN, ensure_ascii=False, indent=1))
+        return 0
+    if argv[0] not in ("plan", "audience", "results") or len(argv) < 2:
+        print(__doc__)
+        return 2
+    cfg = json.load(open(argv[1], encoding="utf-8"))
+    base = os.path.dirname(os.path.abspath(argv[1]))
+    res = plan(cfg) if argv[0] == "plan" else audience(cfg, base) if argv[0] == "audience" else results(cfg, base)
+    print(json.dumps(res, ensure_ascii=False, indent=1))
+    return 1 if res.get("errors") else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
