@@ -1,0 +1,39 @@
+# The weekly page
+
+## 1. Order
+
+1. **First line:** the week in one sentence, with the result, not the effort. "Two meetings, both from people written to in December; three people are waiting for an answer from us."
+2. **Today:** somebody written to after a stop; the ones waiting, by days, with what they want.
+3. **What came back:** a small table by kind (yes and meetings, sent on, later, no, stop; automatic ones apart), and from which weeks' people.
+4. **What was done:** by channel, planned against done, new people. One line on why something was not done, if it is known.
+5. **Better or worse:** the ripe groups side by side on the same day, or the date of the first fair look.
+6. **What they wrote:** two or three short quotes that say something, without names.
+7. **Next week:** at most three things, who, when.
+8. **How it was counted:** two lines, small.
+
+Nothing that happened is left out because it is unpleasant. An empty week is a page of five lines.
+
+## 2. From a finding to an action
+
+| On the page | Do | Not |
+| --- | --- | --- |
+| People waiting for us | Answer today, before any new mail | "Follow up next week" |
+| Many overdue touches | Sort: keep those with a fresh reason, move them within the daily limit, drop the rest | Send all on Monday |
+| Few new people started | Research and list; the results come in three weeks | A new text |
+| Many people, few answers, ripe | Read the first mail aloud; the list, then the first two sentences | More steps |
+| Answers, mostly no | What do they say? The reason or the persona is wrong | A better subject line |
+| Answers, few meetings | The step from yes to a date: how fast, how easy | More mails |
+| Stops rise | Pause that text and that list, look at the source | Wait a week |
+| Undelivered above about 3% | The source of the addresses, before the next batch | Write it off |
+
+## 3. The update
+
+"[Result]. [What it comes from]. [What we learned, with its base]. Next week: [one or two things]. I need [one thing] from you by [day]."
+
+Example (another trade, invented): "One meeting this week, with a hotel group we wrote to in October. Four more people answered, two of them asked for the price list for groups. That question comes up often enough that we now answer it in the first mail. Next week I start 20 spa hotels and answer the two who are waiting. I need the group price list from you by Tuesday."
+
+A question from above is answered first ("Do we need a second caller?": "Not on these numbers: ... What they do show is ..."), then the update.
+
+## 4. What to write down from now on
+
+If something could not be told, propose the one or two columns that would tell it next time, not a new system: "Cevap tarihi" when the outcome has no date; "Mesaj" when several texts are in use; "Gönderen" when there are several. In the cadence tracker they can stand at the end.

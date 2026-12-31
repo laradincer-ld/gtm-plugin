@@ -1,0 +1,634 @@
+Kadans,Hesap,Kişi (rol),Adım,Tarih,Kanal,Mesaj,Gönderen,Sektör,Durum,Sonuç
+Güz finans-enerji,Rota Katılım,Bilgi Güvenliği Müdürü,1,2026-10-08,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,olumsuz (2026-10-12): SOC'u içeride kuruyorlar
+Güz finans-enerji,Vadi Faktoring,BT Müdürü,1,2026-10-07,E-posta,denetim hazırlığı,Ece,finans,gönderildi,yönlendirdi (2026-10-07): ilgili kişi
+Güz finans-enerji,Vadi Bank,BT Direktörü,1,2026-10-09,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Vadi Bank,BT Direktörü,2,2026-10-14,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Vadi Bank,BT Direktörü,3,2026-10-20,Telefon,denetim hazırlığı,Ece,finans,yapıldı,olumlu (2026-10-21) · toplantı 2026-10-28 10:00
+Güz finans-enerji,Kuzey Katılım,Bilgi Güvenliği Müdürü,1,2026-10-06,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Kuzey Katılım,Bilgi Güvenliği Müdürü,2,2026-10-09,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Kuzey Katılım,Bilgi Güvenliği Müdürü,3,2026-10-15,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Pınar Faktoring,Bilgi Güvenliği Müdürü,1,2026-10-05,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,olumlu (2026-10-06) · toplantı 2026-10-13 10:00
+Güz finans-enerji,Pınar Elektrik,Bilgi Güvenliği Müdürü,1,2026-10-08,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Pınar Elektrik,Bilgi Güvenliği Müdürü,2,2026-10-13,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Pınar Elektrik,Bilgi Güvenliği Müdürü,3,2026-10-19,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Sahil Katılım,CISO,1,2026-10-06,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,olumsuz (2026-10-07): ihtiyaç yok
+Güz finans-enerji,Irmak Katılım,BT Müdürü,1,2026-10-06,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Irmak Katılım,BT Müdürü,2,2026-10-09,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Irmak Katılım,BT Müdürü,3,2026-10-15,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Sahil Portföy,Bilgi Güvenliği Müdürü,1,2026-10-09,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Sahil Portföy,Bilgi Güvenliği Müdürü,2,2026-10-14,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Sahil Portföy,Bilgi Güvenliği Müdürü,3,2026-10-20,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Irmak Enerji,CISO,1,2026-10-06,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Irmak Enerji,CISO,2,2026-10-09,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Irmak Enerji,CISO,3,2026-10-15,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Derin Sigorta,Bilgi Güvenliği Müdürü,1,2026-10-06,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Derin Sigorta,Bilgi Güvenliği Müdürü,2,2026-10-09,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Derin Sigorta,Bilgi Güvenliği Müdürü,3,2026-10-15,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Efes Leasing,BT Direktörü,1,2026-10-09,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Efes Leasing,BT Direktörü,2,2026-10-14,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Efes Leasing,BT Direktörü,3,2026-10-20,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Sahil Sigorta,BT Müdürü,1,2026-10-05,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Sahil Sigorta,BT Müdürü,2,2026-10-08,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Sahil Sigorta,BT Müdürü,3,2026-10-14,Telefon,denetim hazırlığı,Ece,finans,yapıldı,olumlu (2026-10-15): kapsamı sordu
+Güz finans-enerji,Balkan Faktoring,Bilgi Güvenliği Müdürü,1,2026-10-07,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Balkan Faktoring,Bilgi Güvenliği Müdürü,2,2026-10-12,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Balkan Faktoring,Bilgi Güvenliği Müdürü,3,2026-10-16,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Nilüfer Leasing,Bilgi Güvenliği Müdürü,1,2026-10-07,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Nilüfer Leasing,Bilgi Güvenliği Müdürü,2,2026-10-12,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Nilüfer Leasing,Bilgi Güvenliği Müdürü,3,2026-10-16,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Pınar Portföy,Bilgi Güvenliği Müdürü,1,2026-10-09,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Pınar Portföy,Bilgi Güvenliği Müdürü,2,2026-10-14,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Pınar Portföy,Bilgi Güvenliği Müdürü,3,2026-10-20,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Nilüfer Faktoring,BT Müdürü,1,2026-10-08,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Nilüfer Faktoring,BT Müdürü,2,2026-10-13,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Nilüfer Faktoring,BT Müdürü,3,2026-10-19,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Yamaç Portföy,Bilgi Güvenliği Müdürü,1,2026-10-05,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Yamaç Portföy,Bilgi Güvenliği Müdürü,2,2026-10-08,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Yamaç Portföy,Bilgi Güvenliği Müdürü,3,2026-10-14,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Ova Yatırım,BT Direktörü,1,2026-10-05,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Ova Yatırım,BT Direktörü,2,2026-10-08,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,olumsuz (2026-10-08): SOC'u içeride kuruyorlar
+Güz finans-enerji,Sahil Leasing,CISO,1,2026-10-07,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Sahil Leasing,CISO,2,2026-10-12,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Sahil Leasing,CISO,3,2026-10-16,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Yamaç Doğalgaz,CISO,1,2026-10-08,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Yamaç Doğalgaz,CISO,2,2026-10-13,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Yamaç Doğalgaz,CISO,3,2026-10-19,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Çamlık Bank,Bilgi Güvenliği Müdürü,1,2026-10-06,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Çamlık Bank,Bilgi Güvenliği Müdürü,2,2026-10-09,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Çamlık Bank,Bilgi Güvenliği Müdürü,3,2026-10-15,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Rota Dağıtım,Bilgi Güvenliği Müdürü,1,2026-10-06,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Rota Dağıtım,Bilgi Güvenliği Müdürü,2,2026-10-09,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Rota Dağıtım,Bilgi Güvenliği Müdürü,3,2026-10-15,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Vadi Doğalgaz,CISO,1,2026-10-08,E-posta,denetim hazırlığı,Kaan,enerji,gönderildi,
+Güz finans-enerji,Vadi Doğalgaz,CISO,2,2026-10-13,LinkedIn,denetim hazırlığı,Kaan,enerji,yapıldı,
+Güz finans-enerji,Vadi Doğalgaz,CISO,3,2026-10-19,Telefon,denetim hazırlığı,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Meltem Bank,Bilgi Güvenliği Müdürü,1,2026-10-07,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Meltem Bank,Bilgi Güvenliği Müdürü,2,2026-10-12,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Meltem Bank,Bilgi Güvenliği Müdürü,3,2026-10-16,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,şimdi değil (2026-10-20): bütçe yılbaşında
+Güz finans-enerji,Göksu Sigorta,Bilgi Güvenliği Müdürü,1,2026-10-09,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Göksu Sigorta,Bilgi Güvenliği Müdürü,2,2026-10-14,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Göksu Sigorta,Bilgi Güvenliği Müdürü,3,2026-10-20,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Zirve Elektrik,BT Müdürü,1,2026-10-06,E-posta,alarm yorgunluğu,Ece,enerji,gönderildi,
+Güz finans-enerji,Zirve Elektrik,BT Müdürü,2,2026-10-09,LinkedIn,alarm yorgunluğu,Ece,enerji,yapıldı,
+Güz finans-enerji,Zirve Elektrik,BT Müdürü,3,2026-10-15,Telefon,alarm yorgunluğu,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Çamlık Portföy,Bilgi Güvenliği Müdürü,1,2026-10-09,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Çamlık Portföy,Bilgi Güvenliği Müdürü,2,2026-10-14,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Çamlık Portföy,Bilgi Güvenliği Müdürü,3,2026-10-20,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Fırat Dağıtım,CISO,1,2026-10-05,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Fırat Dağıtım,CISO,2,2026-10-08,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Fırat Dağıtım,CISO,3,2026-10-14,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Çamlık Sigorta,CISO,1,2026-10-16,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Çamlık Sigorta,CISO,2,2026-10-21,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Çamlık Sigorta,CISO,3,2026-10-27,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Göksu Leasing,CISO,1,2026-10-15,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Göksu Leasing,CISO,2,2026-10-20,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Göksu Leasing,CISO,3,2026-10-26,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Pınar Katılım,BT Direktörü,1,2026-10-16,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Pınar Katılım,BT Direktörü,2,2026-10-21,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Pınar Katılım,BT Direktörü,3,2026-10-27,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Yamaç Elektrik,Bilgi Güvenliği Müdürü,1,2026-10-16,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Yamaç Elektrik,Bilgi Güvenliği Müdürü,2,2026-10-21,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Yamaç Elektrik,Bilgi Güvenliği Müdürü,3,2026-10-27,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Nilüfer Yatırım,BT Müdürü,1,2026-10-14,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Nilüfer Yatırım,BT Müdürü,2,2026-10-19,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Nilüfer Yatırım,BT Müdürü,3,2026-10-23,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Yamaç Bank,CISO,1,2026-10-16,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Yamaç Bank,CISO,2,2026-10-21,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,olumlu (2026-10-21): görüşmek istiyor
+Güz finans-enerji,Göksu Enerji,BT Direktörü,1,2026-10-12,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,olumlu (2026-10-13): görüşmek istiyor
+Güz finans-enerji,Fırat Faktoring,BT Müdürü,1,2026-10-14,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Fırat Faktoring,BT Müdürü,2,2026-10-19,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,olumlu (2026-10-21) · toplantı 2026-10-28 10:00
+Güz finans-enerji,Rota Faktoring,BT Direktörü,1,2026-10-15,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Rota Faktoring,BT Direktörü,2,2026-10-20,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Rota Faktoring,BT Direktörü,3,2026-10-26,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Yamaç Enerji,BT Direktörü,1,2026-10-12,E-posta,alarm yorgunluğu,Ece,enerji,gönderildi,
+Güz finans-enerji,Yamaç Enerji,BT Direktörü,2,2026-10-15,LinkedIn,alarm yorgunluğu,Ece,enerji,yapıldı,
+Güz finans-enerji,Yamaç Enerji,BT Direktörü,3,2026-10-21,Telefon,alarm yorgunluğu,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Irmak Doğalgaz,CISO,1,2026-10-16,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Irmak Doğalgaz,CISO,2,2026-10-21,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Irmak Doğalgaz,CISO,3,2026-10-27,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Vadi Finans,CISO,1,2026-10-13,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Vadi Finans,CISO,2,2026-10-16,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Vadi Finans,CISO,3,2026-10-22,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Göksu Bank,CISO,1,2026-10-15,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Göksu Bank,CISO,2,2026-10-20,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Göksu Bank,CISO,3,2026-10-26,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Çamlık Faktoring,BT Direktörü,1,2026-10-16,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Çamlık Faktoring,BT Direktörü,2,2026-10-21,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Çamlık Faktoring,BT Direktörü,3,2026-10-27,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Tepe Doğalgaz,BT Müdürü,1,2026-10-14,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Tepe Doğalgaz,BT Müdürü,2,2026-10-19,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Tepe Doğalgaz,BT Müdürü,3,2026-10-23,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Tepe Finans,Bilgi Güvenliği Müdürü,1,2026-10-15,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Tepe Finans,Bilgi Güvenliği Müdürü,2,2026-10-20,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Tepe Finans,Bilgi Güvenliği Müdürü,3,2026-10-26,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Kuzey Dağıtım,CISO,1,2026-10-13,E-posta,denetim hazırlığı,Kaan,enerji,gönderildi,
+Güz finans-enerji,Kuzey Dağıtım,CISO,2,2026-10-16,LinkedIn,denetim hazırlığı,Kaan,enerji,yapıldı,
+Güz finans-enerji,Kuzey Dağıtım,CISO,3,2026-10-22,Telefon,denetim hazırlığı,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Rota Doğalgaz,Bilgi Güvenliği Müdürü,1,2026-10-14,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,olumlu (2026-10-15): gece vardiyasını sordu
+Güz finans-enerji,Kuzey Sigorta,BT Müdürü,1,2026-10-15,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Kuzey Sigorta,BT Müdürü,2,2026-10-20,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Kuzey Sigorta,BT Müdürü,3,2026-10-26,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Rota Finans,BT Direktörü,1,2026-10-13,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,şimdi değil (2026-10-13): bütçe yılbaşında
+Güz finans-enerji,Uçar Yatırım,CISO,1,2026-10-13,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Uçar Yatırım,CISO,2,2026-10-16,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Uçar Yatırım,CISO,3,2026-10-22,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,olumsuz (2026-10-26): Kalkan ile çalışıyorlar
+Güz finans-enerji,Pınar Leasing,BT Müdürü,1,2026-10-15,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Pınar Leasing,BT Müdürü,2,2026-10-20,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Pınar Leasing,BT Müdürü,3,2026-10-26,Telefon,denetim hazırlığı,Ece,finans,yapıldı,yönlendirdi (2026-10-28): ilgili kişi
+Güz finans-enerji,Vadi Elektrik,BT Müdürü,1,2026-10-13,E-posta,alarm yorgunluğu,Ece,enerji,gönderildi,olumlu (2026-10-13): görüşmek istiyor
+Güz finans-enerji,Çamlık Doğalgaz,BT Direktörü,1,2026-10-16,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Çamlık Doğalgaz,BT Direktörü,2,2026-10-21,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Çamlık Doğalgaz,BT Direktörü,3,2026-10-27,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Ova Enerji,Bilgi Güvenliği Müdürü,1,2026-10-12,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Ova Enerji,Bilgi Güvenliği Müdürü,2,2026-10-15,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Ova Enerji,Bilgi Güvenliği Müdürü,3,2026-10-21,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Akarsu Sigorta,BT Direktörü,1,2026-10-15,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Akarsu Sigorta,BT Direktörü,2,2026-10-20,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Akarsu Sigorta,BT Direktörü,3,2026-10-26,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Yamaç Yatırım,BT Müdürü,1,2026-10-16,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Yamaç Yatırım,BT Müdürü,2,2026-10-21,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Yamaç Yatırım,BT Müdürü,3,2026-10-27,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Çamlık Enerji,BT Direktörü,1,2026-10-14,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Çamlık Enerji,BT Direktörü,2,2026-10-19,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Çamlık Enerji,BT Direktörü,3,2026-10-23,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Derin Enerji,CISO,1,2026-10-23,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Derin Enerji,CISO,2,2026-10-28,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Derin Enerji,CISO,3,2026-11-03,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Uçar Bank,BT Direktörü,1,2026-10-22,E-posta,denetim hazırlığı,Ece,finans,gönderildi,olumlu (2026-10-26): kapsamı sordu
+Güz finans-enerji,Pınar Finans,BT Müdürü,1,2026-10-19,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Pınar Finans,BT Müdürü,2,2026-10-22,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Pınar Finans,BT Müdürü,3,2026-10-28,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Zirve Faktoring,BT Direktörü,1,2026-10-20,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Zirve Faktoring,BT Direktörü,2,2026-10-23,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Zirve Faktoring,BT Direktörü,3,2026-10-30,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Fırat Sigorta,BT Müdürü,1,2026-10-20,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Fırat Sigorta,BT Müdürü,2,2026-10-23,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Fırat Sigorta,BT Müdürü,3,2026-10-30,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Efes Dağıtım,CISO,1,2026-10-23,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Efes Dağıtım,CISO,2,2026-10-28,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Efes Dağıtım,CISO,3,2026-11-03,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Balkan Portföy,Bilgi Güvenliği Müdürü,1,2026-10-20,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Balkan Portföy,Bilgi Güvenliği Müdürü,2,2026-10-23,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Balkan Portföy,Bilgi Güvenliği Müdürü,3,2026-10-30,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Sahil Enerji,CISO,1,2026-10-19,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Sahil Enerji,CISO,2,2026-10-22,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Sahil Enerji,CISO,3,2026-10-28,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Hisar Sigorta,Bilgi Güvenliği Müdürü,1,2026-10-23,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Hisar Sigorta,Bilgi Güvenliği Müdürü,2,2026-10-28,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Hisar Sigorta,Bilgi Güvenliği Müdürü,3,2026-11-03,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Efes Enerji,BT Müdürü,1,2026-10-20,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Efes Enerji,BT Müdürü,2,2026-10-23,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Efes Enerji,BT Müdürü,3,2026-10-30,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,olumlu (2026-11-02): görüşmek istiyor
+Güz finans-enerji,Irmak Faktoring,Bilgi Güvenliği Müdürü,1,2026-10-21,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Irmak Faktoring,Bilgi Güvenliği Müdürü,2,2026-10-26,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Irmak Faktoring,Bilgi Güvenliği Müdürü,3,2026-10-30,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Sahil Finans,BT Müdürü,1,2026-10-23,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Sahil Finans,BT Müdürü,2,2026-10-28,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,olumsuz (2026-10-29): Kalkan ile çalışıyorlar
+Güz finans-enerji,Göksu Finans,BT Direktörü,1,2026-10-19,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Göksu Finans,BT Direktörü,2,2026-10-22,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Göksu Finans,BT Direktörü,3,2026-10-28,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Hisar Bank,BT Direktörü,1,2026-10-21,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Hisar Bank,BT Direktörü,2,2026-10-26,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Hisar Bank,BT Direktörü,3,2026-10-30,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Balkan Sigorta,Bilgi Güvenliği Müdürü,1,2026-10-21,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Balkan Sigorta,Bilgi Güvenliği Müdürü,2,2026-10-26,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Balkan Sigorta,Bilgi Güvenliği Müdürü,3,2026-10-30,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Yamaç Sigorta,Bilgi Güvenliği Müdürü,1,2026-10-21,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Yamaç Sigorta,Bilgi Güvenliği Müdürü,2,2026-10-26,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Yamaç Sigorta,Bilgi Güvenliği Müdürü,3,2026-10-30,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Akarsu Doğalgaz,BT Direktörü,1,2026-10-20,E-posta,alarm yorgunluğu,Ece,enerji,gönderildi,
+Güz finans-enerji,Akarsu Doğalgaz,BT Direktörü,2,2026-10-23,LinkedIn,alarm yorgunluğu,Ece,enerji,yapıldı,
+Güz finans-enerji,Akarsu Doğalgaz,BT Direktörü,3,2026-10-30,Telefon,alarm yorgunluğu,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Çamlık Leasing,Bilgi Güvenliği Müdürü,1,2026-10-21,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Çamlık Leasing,Bilgi Güvenliği Müdürü,2,2026-10-26,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Çamlık Leasing,Bilgi Güvenliği Müdürü,3,2026-10-30,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Vadi Katılım,Bilgi Güvenliği Müdürü,1,2026-10-19,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Vadi Katılım,Bilgi Güvenliği Müdürü,2,2026-10-22,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Vadi Katılım,Bilgi Güvenliği Müdürü,3,2026-10-28,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Irmak Dağıtım,BT Müdürü,1,2026-10-23,E-posta,alarm yorgunluğu,Ece,enerji,gönderildi,
+Güz finans-enerji,Irmak Dağıtım,BT Müdürü,2,2026-10-28,LinkedIn,alarm yorgunluğu,Ece,enerji,yapıldı,
+Güz finans-enerji,Irmak Dağıtım,BT Müdürü,3,2026-11-03,Telefon,alarm yorgunluğu,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Efes Elektrik,BT Direktörü,1,2026-10-19,E-posta,alarm yorgunluğu,Ece,enerji,gönderildi,
+Güz finans-enerji,Efes Elektrik,BT Direktörü,2,2026-10-22,LinkedIn,alarm yorgunluğu,Ece,enerji,yapıldı,
+Güz finans-enerji,Efes Elektrik,BT Direktörü,3,2026-10-28,Telefon,alarm yorgunluğu,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Çamlık Katılım,BT Müdürü,1,2026-10-23,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Çamlık Katılım,BT Müdürü,2,2026-10-28,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Çamlık Katılım,BT Müdürü,3,2026-11-03,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Irmak Bank,BT Direktörü,1,2026-10-22,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Irmak Bank,BT Direktörü,2,2026-10-27,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Irmak Bank,BT Direktörü,3,2026-11-02,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Yamaç Faktoring,BT Müdürü,1,2026-10-20,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Yamaç Faktoring,BT Müdürü,2,2026-10-23,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Yamaç Faktoring,BT Müdürü,3,2026-10-30,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Fırat Finans,Bilgi Güvenliği Müdürü,1,2026-10-20,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Fırat Finans,Bilgi Güvenliği Müdürü,2,2026-10-23,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Fırat Finans,Bilgi Güvenliği Müdürü,3,2026-10-30,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Efes Katılım,BT Direktörü,1,2026-10-19,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Efes Katılım,BT Direktörü,2,2026-10-22,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Efes Katılım,BT Direktörü,3,2026-10-28,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Derin Elektrik,BT Direktörü,1,2026-10-21,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Derin Elektrik,BT Direktörü,2,2026-10-26,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Derin Elektrik,BT Direktörü,3,2026-10-30,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Kuzey Leasing,CISO,1,2026-10-21,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Kuzey Leasing,CISO,2,2026-10-26,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Kuzey Leasing,CISO,3,2026-10-30,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Tepe Faktoring,CISO,1,2026-10-19,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Tepe Faktoring,CISO,2,2026-10-22,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Tepe Faktoring,CISO,3,2026-10-28,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Zirve Katılım,BT Direktörü,1,2026-10-30,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Zirve Katılım,BT Direktörü,2,2026-11-04,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Zirve Katılım,BT Direktörü,3,2026-11-10,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Derin Bank,Bilgi Güvenliği Müdürü,1,2026-10-27,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Derin Bank,Bilgi Güvenliği Müdürü,2,2026-10-30,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Derin Bank,Bilgi Güvenliği Müdürü,3,2026-11-05,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Meltem Portföy,BT Müdürü,1,2026-10-28,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Meltem Portföy,BT Müdürü,2,2026-11-02,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Meltem Portföy,BT Müdürü,3,2026-11-06,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Göksu Yatırım,BT Müdürü,1,2026-10-30,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Göksu Yatırım,BT Müdürü,2,2026-11-04,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Göksu Yatırım,BT Müdürü,3,2026-11-10,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Yamaç Katılım,Bilgi Güvenliği Müdürü,1,2026-10-27,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Yamaç Katılım,Bilgi Güvenliği Müdürü,2,2026-10-30,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Yamaç Katılım,Bilgi Güvenliği Müdürü,3,2026-11-05,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Tepe Yatırım,BT Direktörü,1,2026-10-27,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Tepe Yatırım,BT Direktörü,2,2026-10-30,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Tepe Yatırım,BT Direktörü,3,2026-11-05,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Irmak Elektrik,CISO,1,2026-10-30,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Irmak Elektrik,CISO,2,2026-11-04,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Irmak Elektrik,CISO,3,2026-11-10,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Meltem Elektrik,Bilgi Güvenliği Müdürü,1,2026-10-28,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Meltem Elektrik,Bilgi Güvenliği Müdürü,2,2026-11-02,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Meltem Elektrik,Bilgi Güvenliği Müdürü,3,2026-11-06,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Ova Katılım,CISO,1,2026-10-27,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Ova Katılım,CISO,2,2026-10-30,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Ova Katılım,CISO,3,2026-11-05,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Rota Bank,BT Müdürü,1,2026-10-30,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Rota Bank,BT Müdürü,2,2026-11-04,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Rota Bank,BT Müdürü,3,2026-11-10,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Kuzey Elektrik,BT Direktörü,1,2026-10-30,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Kuzey Elektrik,BT Direktörü,2,2026-11-04,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Kuzey Elektrik,BT Direktörü,3,2026-11-10,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Göksu Elektrik,CISO,1,2026-10-27,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Göksu Elektrik,CISO,2,2026-10-30,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Göksu Elektrik,CISO,3,2026-11-05,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Efes Sigorta,CISO,1,2026-10-27,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Efes Sigorta,CISO,2,2026-10-30,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Efes Sigorta,CISO,3,2026-11-05,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Akarsu Bank,BT Müdürü,1,2026-10-28,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Akarsu Bank,BT Müdürü,2,2026-11-02,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Akarsu Bank,BT Müdürü,3,2026-11-06,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Hisar Leasing,BT Direktörü,1,2026-10-30,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,yönlendirdi (2026-11-03): ilgili kişi
+Güz finans-enerji,Fırat Portföy,BT Müdürü,1,2026-10-30,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Fırat Portföy,BT Müdürü,2,2026-11-04,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Fırat Portföy,BT Müdürü,3,2026-11-10,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Zirve Portföy,CISO,1,2026-10-30,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Zirve Portföy,CISO,2,2026-11-04,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Zirve Portföy,CISO,3,2026-11-10,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Hisar Finans,Bilgi Güvenliği Müdürü,1,2026-10-28,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Hisar Finans,Bilgi Güvenliği Müdürü,2,2026-11-02,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Hisar Finans,Bilgi Güvenliği Müdürü,3,2026-11-06,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Balkan Yatırım,CISO,1,2026-10-28,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Balkan Yatırım,CISO,2,2026-11-02,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Balkan Yatırım,CISO,3,2026-11-06,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Ova Faktoring,Bilgi Güvenliği Müdürü,1,2026-10-27,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Ova Faktoring,Bilgi Güvenliği Müdürü,2,2026-10-30,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Ova Faktoring,Bilgi Güvenliği Müdürü,3,2026-11-05,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Balkan Leasing,BT Direktörü,1,2026-10-30,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Balkan Leasing,BT Direktörü,2,2026-11-04,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Balkan Leasing,BT Direktörü,3,2026-11-10,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Çamlık Yatırım,BT Müdürü,1,2026-10-30,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Çamlık Yatırım,BT Müdürü,2,2026-11-04,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Çamlık Yatırım,BT Müdürü,3,2026-11-10,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Derin Doğalgaz,BT Müdürü,1,2026-10-27,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Derin Doğalgaz,BT Müdürü,2,2026-10-30,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Derin Doğalgaz,BT Müdürü,3,2026-11-05,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Nilüfer Katılım,Bilgi Güvenliği Müdürü,1,2026-10-28,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Nilüfer Katılım,Bilgi Güvenliği Müdürü,2,2026-11-02,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Nilüfer Katılım,Bilgi Güvenliği Müdürü,3,2026-11-06,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Ova Bank,BT Direktörü,1,2026-10-28,E-posta,denetim hazırlığı,Ece,finans,gönderildi,ret (2026-10-30)
+Güz finans-enerji,Akarsu Faktoring,BT Direktörü,1,2026-10-26,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Akarsu Faktoring,BT Direktörü,2,2026-10-30,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Akarsu Faktoring,BT Direktörü,3,2026-11-04,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Pınar Yatırım,CISO,1,2026-10-26,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Pınar Yatırım,CISO,2,2026-10-30,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Pınar Yatırım,CISO,3,2026-11-04,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,olumlu (2026-11-05) · toplantı 2026-11-12 10:00
+Güz finans-enerji,Akarsu Yatırım,CISO,1,2026-10-27,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Akarsu Yatırım,CISO,2,2026-10-30,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Akarsu Yatırım,CISO,3,2026-11-05,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Zirve Dağıtım,BT Müdürü,1,2026-11-05,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Zirve Dağıtım,BT Müdürü,2,2026-11-10,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Zirve Dağıtım,BT Müdürü,3,2026-11-16,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Akarsu Finans,CISO,1,2026-11-06,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Akarsu Finans,CISO,2,2026-11-11,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Akarsu Finans,CISO,3,2026-11-17,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Akarsu Elektrik,BT Direktörü,1,2026-11-03,E-posta,alarm yorgunluğu,Ece,enerji,gönderildi,
+Güz finans-enerji,Akarsu Elektrik,BT Direktörü,2,2026-11-06,LinkedIn,alarm yorgunluğu,Ece,enerji,yapıldı,
+Güz finans-enerji,Akarsu Elektrik,BT Direktörü,3,2026-11-12,Telefon,alarm yorgunluğu,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Hisar Enerji,BT Müdürü,1,2026-11-06,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Hisar Enerji,BT Müdürü,2,2026-11-11,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Hisar Enerji,BT Müdürü,3,2026-11-17,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Çamlık Dağıtım,CISO,1,2026-11-04,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Çamlık Dağıtım,CISO,2,2026-11-09,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Çamlık Dağıtım,CISO,3,2026-11-13,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Balkan Finans,Bilgi Güvenliği Müdürü,1,2026-11-04,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Balkan Finans,Bilgi Güvenliği Müdürü,2,2026-11-09,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Balkan Finans,Bilgi Güvenliği Müdürü,3,2026-11-13,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Meltem Sigorta,BT Müdürü,1,2026-11-06,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Meltem Sigorta,BT Müdürü,2,2026-11-11,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Meltem Sigorta,BT Müdürü,3,2026-11-17,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Tepe Bank,Bilgi Güvenliği Müdürü,1,2026-11-03,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Tepe Bank,Bilgi Güvenliği Müdürü,2,2026-11-06,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Tepe Bank,Bilgi Güvenliği Müdürü,3,2026-11-12,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Uçar Doğalgaz,CISO,1,2026-11-05,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Uçar Doğalgaz,CISO,2,2026-11-10,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Uçar Doğalgaz,CISO,3,2026-11-16,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Akarsu Leasing,BT Müdürü,1,2026-11-06,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Akarsu Leasing,BT Müdürü,2,2026-11-11,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Akarsu Leasing,BT Müdürü,3,2026-11-17,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Uçar Dağıtım,Bilgi Güvenliği Müdürü,1,2026-11-06,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Uçar Dağıtım,Bilgi Güvenliği Müdürü,2,2026-11-11,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Uçar Dağıtım,Bilgi Güvenliği Müdürü,3,2026-11-17,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Hisar Dağıtım,Bilgi Güvenliği Müdürü,1,2026-11-05,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Hisar Dağıtım,Bilgi Güvenliği Müdürü,2,2026-11-10,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Hisar Dağıtım,Bilgi Güvenliği Müdürü,3,2026-11-16,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Sahil Elektrik,Bilgi Güvenliği Müdürü,1,2026-11-04,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Sahil Elektrik,Bilgi Güvenliği Müdürü,2,2026-11-09,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Sahil Elektrik,Bilgi Güvenliği Müdürü,3,2026-11-13,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Uçar Portföy,BT Direktörü,1,2026-11-06,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Uçar Portföy,BT Direktörü,2,2026-11-11,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Uçar Portföy,BT Direktörü,3,2026-11-17,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Nilüfer Portföy,BT Direktörü,1,2026-11-03,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Nilüfer Portföy,BT Direktörü,2,2026-11-06,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Nilüfer Portföy,BT Direktörü,3,2026-11-12,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Ova Elektrik,BT Müdürü,1,2026-11-03,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Ova Elektrik,BT Müdürü,2,2026-11-06,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Ova Elektrik,BT Müdürü,3,2026-11-12,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Fırat Enerji,BT Müdürü,1,2026-11-05,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Fırat Enerji,BT Müdürü,2,2026-11-10,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Fırat Enerji,BT Müdürü,3,2026-11-16,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Pınar Enerji,CISO,1,2026-11-03,E-posta,denetim hazırlığı,Kaan,enerji,gönderildi,
+Güz finans-enerji,Pınar Enerji,CISO,2,2026-11-06,LinkedIn,denetim hazırlığı,Kaan,enerji,yapıldı,
+Güz finans-enerji,Pınar Enerji,CISO,3,2026-11-12,Telefon,denetim hazırlığı,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Tepe Dağıtım,CISO,1,2026-11-04,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Tepe Dağıtım,CISO,2,2026-11-09,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Tepe Dağıtım,CISO,3,2026-11-13,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Nilüfer Sigorta,Bilgi Güvenliği Müdürü,1,2026-11-05,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Nilüfer Sigorta,Bilgi Güvenliği Müdürü,2,2026-11-10,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Nilüfer Sigorta,Bilgi Güvenliği Müdürü,3,2026-11-16,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Vadi Dağıtım,CISO,1,2026-11-04,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Vadi Dağıtım,CISO,2,2026-11-09,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Vadi Dağıtım,CISO,3,2026-11-13,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Efes Finans,CISO,1,2026-11-02,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Efes Finans,CISO,2,2026-11-05,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Efes Finans,CISO,3,2026-11-11,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Fırat Katılım,BT Direktörü,1,2026-11-02,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Fırat Katılım,BT Direktörü,2,2026-11-05,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Fırat Katılım,BT Direktörü,3,2026-11-11,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Balkan Bank,CISO,1,2026-11-02,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Balkan Bank,CISO,2,2026-11-05,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Balkan Bank,CISO,3,2026-11-11,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Balkan Elektrik,BT Müdürü,1,2026-11-04,E-posta,denetim hazırlığı,Kaan,enerji,gönderildi,
+Güz finans-enerji,Balkan Elektrik,BT Müdürü,2,2026-11-09,LinkedIn,denetim hazırlığı,Kaan,enerji,yapıldı,
+Güz finans-enerji,Balkan Elektrik,BT Müdürü,3,2026-11-13,Telefon,denetim hazırlığı,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Çamlık Elektrik,BT Müdürü,1,2026-11-04,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Çamlık Elektrik,BT Müdürü,2,2026-11-09,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Çamlık Elektrik,BT Müdürü,3,2026-11-13,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Efes Bank,BT Müdürü,1,2026-11-03,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Efes Bank,BT Müdürü,2,2026-11-06,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Efes Bank,BT Müdürü,3,2026-11-12,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Akarsu Enerji,BT Müdürü,1,2026-11-04,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,olumsuz (2026-11-06): ihtiyaç yok
+Güz finans-enerji,Hisar Elektrik,BT Direktörü,1,2026-11-03,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Hisar Elektrik,BT Direktörü,2,2026-11-06,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Hisar Elektrik,BT Direktörü,3,2026-11-12,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,olumlu (2026-11-12) · toplantı 2026-11-19 10:00
+Güz finans-enerji,Balkan Dağıtım,Bilgi Güvenliği Müdürü,1,2026-11-11,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Balkan Dağıtım,Bilgi Güvenliği Müdürü,2,2026-11-16,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Balkan Dağıtım,Bilgi Güvenliği Müdürü,3,2026-11-20,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Sahil Dağıtım,BT Direktörü,1,2026-11-12,E-posta,denetim hazırlığı,Kaan,enerji,gönderildi,
+Güz finans-enerji,Sahil Dağıtım,BT Direktörü,2,2026-11-17,LinkedIn,denetim hazırlığı,Kaan,enerji,yapıldı,
+Güz finans-enerji,Sahil Dağıtım,BT Direktörü,3,2026-11-23,Telefon,denetim hazırlığı,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Tepe Enerji,Bilgi Güvenliği Müdürü,1,2026-11-09,E-posta,alarm yorgunluğu,Ece,enerji,gönderildi,
+Güz finans-enerji,Tepe Enerji,Bilgi Güvenliği Müdürü,2,2026-11-12,LinkedIn,alarm yorgunluğu,Ece,enerji,yapıldı,
+Güz finans-enerji,Tepe Enerji,Bilgi Güvenliği Müdürü,3,2026-11-18,Telefon,alarm yorgunluğu,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Rota Yatırım,BT Müdürü,1,2026-11-12,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Rota Yatırım,BT Müdürü,2,2026-11-17,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Rota Yatırım,BT Müdürü,3,2026-11-23,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Efes Faktoring,BT Müdürü,1,2026-11-13,E-posta,denetim hazırlığı,Ece,finans,gönderildi,olumsuz (2026-11-17): SOC'u içeride kuruyorlar
+Güz finans-enerji,Pınar Bank,Bilgi Güvenliği Müdürü,1,2026-11-13,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Pınar Bank,Bilgi Güvenliği Müdürü,2,2026-11-18,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Pınar Bank,Bilgi Güvenliği Müdürü,3,2026-11-24,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Irmak Yatırım,BT Müdürü,1,2026-11-11,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Irmak Yatırım,BT Müdürü,2,2026-11-16,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Irmak Yatırım,BT Müdürü,3,2026-11-20,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Ova Portföy,Bilgi Güvenliği Müdürü,1,2026-11-12,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Ova Portföy,Bilgi Güvenliği Müdürü,2,2026-11-17,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Ova Portföy,Bilgi Güvenliği Müdürü,3,2026-11-23,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Ova Finans,BT Direktörü,1,2026-11-12,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Ova Finans,BT Direktörü,2,2026-11-17,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Ova Finans,BT Direktörü,3,2026-11-23,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Nilüfer Bank,CISO,1,2026-11-11,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Nilüfer Bank,CISO,2,2026-11-16,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Nilüfer Bank,CISO,3,2026-11-20,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Tepe Sigorta,Bilgi Güvenliği Müdürü,1,2026-11-10,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Tepe Sigorta,Bilgi Güvenliği Müdürü,2,2026-11-13,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Tepe Sigorta,Bilgi Güvenliği Müdürü,3,2026-11-19,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Meltem Katılım,CISO,1,2026-11-10,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Meltem Katılım,CISO,2,2026-11-13,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Meltem Katılım,CISO,3,2026-11-19,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Göksu Faktoring,BT Müdürü,1,2026-11-11,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,olumlu (2026-11-12): kapsamı sordu
+Güz finans-enerji,Göksu Dağıtım,BT Müdürü,1,2026-11-12,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Göksu Dağıtım,BT Müdürü,2,2026-11-17,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Göksu Dağıtım,BT Müdürü,3,2026-11-23,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Meltem Enerji,BT Müdürü,1,2026-11-11,E-posta,alarm yorgunluğu,Ece,enerji,gönderildi,
+Güz finans-enerji,Meltem Enerji,BT Müdürü,2,2026-11-16,LinkedIn,alarm yorgunluğu,Ece,enerji,yapıldı,
+Güz finans-enerji,Meltem Enerji,BT Müdürü,3,2026-11-20,Telefon,alarm yorgunluğu,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Zirve Yatırım,CISO,1,2026-11-13,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Zirve Yatırım,CISO,2,2026-11-18,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Zirve Yatırım,CISO,3,2026-11-24,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Pınar Sigorta,BT Müdürü,1,2026-11-09,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Pınar Sigorta,BT Müdürü,2,2026-11-12,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Pınar Sigorta,BT Müdürü,3,2026-11-18,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Uçar Leasing,BT Direktörü,1,2026-11-12,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Uçar Leasing,BT Direktörü,2,2026-11-17,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Uçar Leasing,BT Direktörü,3,2026-11-23,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Tepe Katılım,BT Direktörü,1,2026-11-10,E-posta,denetim hazırlığı,Ece,finans,gönderildi,yönlendirdi (2026-11-11): ilgili kişi
+Güz finans-enerji,Efes Yatırım,BT Müdürü,1,2026-11-10,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Efes Yatırım,BT Müdürü,2,2026-11-13,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Efes Yatırım,BT Müdürü,3,2026-11-19,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Meltem Leasing,BT Müdürü,1,2026-11-10,E-posta,denetim hazırlığı,Ece,finans,gönderildi,yönlendirdi (2026-11-10): ilgili kişi
+Güz finans-enerji,Rota Enerji,BT Direktörü,1,2026-11-10,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Rota Enerji,BT Direktörü,2,2026-11-13,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Rota Enerji,BT Direktörü,3,2026-11-19,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Nilüfer Finans,BT Müdürü,1,2026-11-11,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Nilüfer Finans,BT Müdürü,2,2026-11-16,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Nilüfer Finans,BT Müdürü,3,2026-11-20,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Ova Sigorta,Bilgi Güvenliği Müdürü,1,2026-11-09,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Ova Sigorta,Bilgi Güvenliği Müdürü,2,2026-11-12,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Ova Sigorta,Bilgi Güvenliği Müdürü,3,2026-11-18,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Hisar Faktoring,BT Müdürü,1,2026-11-09,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Hisar Faktoring,BT Müdürü,2,2026-11-12,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,olumlu (2026-11-12) · toplantı 2026-11-19 10:00
+Güz finans-enerji,Sahil Bank,Bilgi Güvenliği Müdürü,1,2026-11-12,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Sahil Bank,Bilgi Güvenliği Müdürü,2,2026-11-17,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Sahil Bank,Bilgi Güvenliği Müdürü,3,2026-11-23,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,olumsuz (2026-11-23): Kalkan ile çalışıyorlar
+Güz finans-enerji,Kuzey Yatırım,CISO,1,2026-11-10,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,olumlu (2026-11-12) · toplantı 2026-11-19 10:00
+Güz finans-enerji,Rota Sigorta,BT Direktörü,1,2026-11-09,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Rota Sigorta,BT Direktörü,2,2026-11-12,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Rota Sigorta,BT Direktörü,3,2026-11-18,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Vadi Yatırım,BT Müdürü,1,2026-11-19,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Vadi Yatırım,BT Müdürü,2,2026-11-24,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Vadi Yatırım,BT Müdürü,3,2026-11-30,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Tepe Elektrik,BT Direktörü,1,2026-11-20,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Tepe Elektrik,BT Direktörü,2,2026-11-25,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Tepe Elektrik,BT Direktörü,3,2026-12-01,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Yamaç Finans,Bilgi Güvenliği Müdürü,1,2026-11-18,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Yamaç Finans,Bilgi Güvenliği Müdürü,2,2026-11-23,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,ret (2026-11-23)
+Güz finans-enerji,Meltem Dağıtım,BT Müdürü,1,2026-11-20,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Meltem Dağıtım,BT Müdürü,2,2026-11-25,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Meltem Dağıtım,BT Müdürü,3,2026-12-01,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Fırat Doğalgaz,BT Müdürü,1,2026-11-19,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Fırat Doğalgaz,BT Müdürü,2,2026-11-24,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Fırat Doğalgaz,BT Müdürü,3,2026-11-30,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Meltem Faktoring,BT Direktörü,1,2026-11-17,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Meltem Faktoring,BT Direktörü,2,2026-11-20,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Meltem Faktoring,BT Direktörü,3,2026-11-26,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Fırat Elektrik,BT Müdürü,1,2026-11-19,E-posta,alarm yorgunluğu,Ece,enerji,gönderildi,
+Güz finans-enerji,Fırat Elektrik,BT Müdürü,2,2026-11-24,LinkedIn,alarm yorgunluğu,Ece,enerji,yapıldı,
+Güz finans-enerji,Fırat Elektrik,BT Müdürü,3,2026-11-30,Telefon,alarm yorgunluğu,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Nilüfer Elektrik,CISO,1,2026-11-16,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Nilüfer Elektrik,CISO,2,2026-11-19,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Nilüfer Elektrik,CISO,3,2026-11-25,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Pınar Doğalgaz,Bilgi Güvenliği Müdürü,1,2026-11-19,E-posta,denetim hazırlığı,Kaan,enerji,gönderildi,
+Güz finans-enerji,Pınar Doğalgaz,Bilgi Güvenliği Müdürü,2,2026-11-24,LinkedIn,denetim hazırlığı,Kaan,enerji,yapıldı,
+Güz finans-enerji,Pınar Doğalgaz,Bilgi Güvenliği Müdürü,3,2026-11-30,Telefon,denetim hazırlığı,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Kuzey Finans,Bilgi Güvenliği Müdürü,1,2026-11-17,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Kuzey Finans,Bilgi Güvenliği Müdürü,2,2026-11-20,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Kuzey Finans,Bilgi Güvenliği Müdürü,3,2026-11-26,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Irmak Portföy,Bilgi Güvenliği Müdürü,1,2026-11-20,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Irmak Portföy,Bilgi Güvenliği Müdürü,2,2026-11-25,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Irmak Portföy,Bilgi Güvenliği Müdürü,3,2026-12-01,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Derin Faktoring,Bilgi Güvenliği Müdürü,1,2026-11-18,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Derin Faktoring,Bilgi Güvenliği Müdürü,2,2026-11-23,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Derin Faktoring,Bilgi Güvenliği Müdürü,3,2026-11-27,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Sahil Doğalgaz,CISO,1,2026-11-16,E-posta,denetim hazırlığı,Kaan,enerji,gönderildi,
+Güz finans-enerji,Sahil Doğalgaz,CISO,2,2026-11-19,LinkedIn,denetim hazırlığı,Kaan,enerji,yapıldı,
+Güz finans-enerji,Sahil Doğalgaz,CISO,3,2026-11-25,Telefon,denetim hazırlığı,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Tepe Leasing,Bilgi Güvenliği Müdürü,1,2026-11-17,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Tepe Leasing,Bilgi Güvenliği Müdürü,2,2026-11-20,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Tepe Leasing,Bilgi Güvenliği Müdürü,3,2026-11-26,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Hisar Portföy,Bilgi Güvenliği Müdürü,1,2026-11-17,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Hisar Portföy,Bilgi Güvenliği Müdürü,2,2026-11-20,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Hisar Portföy,Bilgi Güvenliği Müdürü,3,2026-11-26,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Ova Dağıtım,CISO,1,2026-11-16,E-posta,alarm yorgunluğu,Ece,enerji,gönderildi,
+Güz finans-enerji,Ova Dağıtım,CISO,2,2026-11-19,LinkedIn,alarm yorgunluğu,Ece,enerji,yapıldı,
+Güz finans-enerji,Ova Dağıtım,CISO,3,2026-11-25,Telefon,alarm yorgunluğu,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Uçar Finans,Bilgi Güvenliği Müdürü,1,2026-11-18,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Uçar Finans,Bilgi Güvenliği Müdürü,2,2026-11-23,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Uçar Finans,Bilgi Güvenliği Müdürü,3,2026-11-27,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Uçar Faktoring,BT Direktörü,1,2026-11-20,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Uçar Faktoring,BT Direktörü,2,2026-11-25,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Uçar Faktoring,BT Direktörü,3,2026-12-01,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Zirve Sigorta,CISO,1,2026-11-20,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Zirve Sigorta,CISO,2,2026-11-25,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Zirve Sigorta,CISO,3,2026-12-01,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Irmak Finans,CISO,1,2026-11-17,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Irmak Finans,CISO,2,2026-11-20,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Irmak Finans,CISO,3,2026-11-26,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Kuzey Portföy,CISO,1,2026-11-17,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Kuzey Portföy,CISO,2,2026-11-20,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Kuzey Portföy,CISO,3,2026-11-26,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Derin Finans,CISO,1,2026-11-16,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Derin Finans,CISO,2,2026-11-19,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Derin Finans,CISO,3,2026-11-25,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Zirve Bank,Bilgi Güvenliği Müdürü,1,2026-11-18,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Zirve Bank,Bilgi Güvenliği Müdürü,2,2026-11-23,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Zirve Bank,Bilgi Güvenliği Müdürü,3,2026-11-27,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Rota Leasing,Bilgi Güvenliği Müdürü,1,2026-11-16,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Rota Leasing,Bilgi Güvenliği Müdürü,2,2026-11-19,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Rota Leasing,Bilgi Güvenliği Müdürü,3,2026-11-25,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Meltem Doğalgaz,BT Müdürü,1,2026-11-16,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Meltem Doğalgaz,BT Müdürü,2,2026-11-19,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Meltem Doğalgaz,BT Müdürü,3,2026-11-25,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Zirve Doğalgaz,BT Müdürü,1,2026-11-19,E-posta,denetim hazırlığı,Kaan,enerji,gönderildi,
+Güz finans-enerji,Zirve Doğalgaz,BT Müdürü,2,2026-11-24,LinkedIn,denetim hazırlığı,Kaan,enerji,yapıldı,
+Güz finans-enerji,Zirve Doğalgaz,BT Müdürü,3,2026-11-30,Telefon,denetim hazırlığı,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Tepe Portföy,Bilgi Güvenliği Müdürü,1,2026-11-18,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Tepe Portföy,Bilgi Güvenliği Müdürü,2,2026-11-23,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Tepe Portföy,Bilgi Güvenliği Müdürü,3,2026-11-27,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Vadi Portföy,BT Direktörü,1,2026-11-18,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Vadi Portföy,BT Direktörü,2,2026-11-23,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Vadi Portföy,BT Direktörü,3,2026-11-27,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Çamlık Finans,BT Müdürü,1,2026-11-17,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Çamlık Finans,BT Müdürü,2,2026-11-20,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Çamlık Finans,BT Müdürü,3,2026-11-26,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Derin Yatırım,CISO,1,2026-11-23,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Derin Yatırım,CISO,2,2026-11-26,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Derin Yatırım,CISO,3,2026-12-02,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Göksu Doğalgaz,Bilgi Güvenliği Müdürü,1,2026-11-23,E-posta,alarm yorgunluğu,Ece,enerji,gönderildi,
+Güz finans-enerji,Göksu Doğalgaz,Bilgi Güvenliği Müdürü,2,2026-11-26,LinkedIn,alarm yorgunluğu,Ece,enerji,yapıldı,
+Güz finans-enerji,Göksu Doğalgaz,Bilgi Güvenliği Müdürü,3,2026-12-02,Telefon,alarm yorgunluğu,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Uçar Enerji,BT Müdürü,1,2026-11-25,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Uçar Enerji,BT Müdürü,2,2026-11-30,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Uçar Enerji,BT Müdürü,3,2026-12-04,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Akarsu Portföy,BT Direktörü,1,2026-11-24,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Akarsu Portföy,BT Direktörü,2,2026-11-27,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Akarsu Portföy,BT Direktörü,3,2026-12-03,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Efes Doğalgaz,Bilgi Güvenliği Müdürü,1,2026-11-27,E-posta,denetim hazırlığı,Kaan,enerji,gönderildi,
+Güz finans-enerji,Efes Doğalgaz,Bilgi Güvenliği Müdürü,2,2026-12-02,LinkedIn,denetim hazırlığı,Kaan,enerji,yapıldı,
+Güz finans-enerji,Efes Doğalgaz,Bilgi Güvenliği Müdürü,3,2026-12-08,Telefon,denetim hazırlığı,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Fırat Bank,CISO,1,2026-11-27,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Fırat Bank,CISO,2,2026-12-02,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Fırat Bank,CISO,3,2026-12-08,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Derin Katılım,BT Direktörü,1,2026-11-24,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,olumlu (2026-11-25): görüşmek istiyor
+Güz finans-enerji,Nilüfer Doğalgaz,BT Direktörü,1,2026-11-26,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Nilüfer Doğalgaz,BT Direktörü,2,2026-12-01,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Nilüfer Doğalgaz,BT Direktörü,3,2026-12-07,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Derin Portföy,BT Müdürü,1,2026-11-23,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Derin Portföy,BT Müdürü,2,2026-11-26,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Derin Portföy,BT Müdürü,3,2026-12-02,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Nilüfer Enerji,BT Müdürü,1,2026-11-25,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Nilüfer Enerji,BT Müdürü,2,2026-11-30,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Nilüfer Enerji,BT Müdürü,3,2026-12-04,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Kuzey Bank,Bilgi Güvenliği Müdürü,1,2026-11-26,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Kuzey Bank,Bilgi Güvenliği Müdürü,2,2026-12-01,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Kuzey Bank,Bilgi Güvenliği Müdürü,3,2026-12-07,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Irmak Sigorta,Bilgi Güvenliği Müdürü,1,2026-11-25,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Irmak Sigorta,Bilgi Güvenliği Müdürü,2,2026-11-30,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Irmak Sigorta,Bilgi Güvenliği Müdürü,3,2026-12-04,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Göksu Katılım,BT Direktörü,1,2026-11-27,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Göksu Katılım,BT Direktörü,2,2026-12-02,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Göksu Katılım,BT Direktörü,3,2026-12-08,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Kuzey Doğalgaz,Bilgi Güvenliği Müdürü,1,2026-11-23,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,olumsuz (2026-11-25): SOC'u içeride kuruyorlar
+Güz finans-enerji,Hisar Katılım,BT Direktörü,1,2026-11-24,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Hisar Katılım,BT Direktörü,2,2026-11-27,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Hisar Katılım,BT Direktörü,3,2026-12-03,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Akarsu Dağıtım,BT Müdürü,1,2026-11-27,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,olumlu (2026-11-27) · toplantı 2026-12-04 10:00
+Güz finans-enerji,Yamaç Leasing,BT Direktörü,1,2026-11-27,E-posta,denetim hazırlığı,Ece,finans,gönderildi,olumsuz (2026-11-30): Kalkan ile çalışıyorlar
+Güz finans-enerji,Fırat Yatırım,BT Direktörü,1,2026-11-25,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Fırat Yatırım,BT Direktörü,2,2026-11-30,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Fırat Yatırım,BT Direktörü,3,2026-12-04,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Meltem Yatırım,BT Müdürü,1,2026-11-24,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Meltem Yatırım,BT Müdürü,2,2026-11-27,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Meltem Yatırım,BT Müdürü,3,2026-12-03,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Kuzey Faktoring,BT Direktörü,1,2026-11-26,E-posta,denetim hazırlığı,Ece,finans,gönderildi,
+Güz finans-enerji,Kuzey Faktoring,BT Direktörü,2,2026-12-01,LinkedIn,denetim hazırlığı,Ece,finans,yapıldı,
+Güz finans-enerji,Kuzey Faktoring,BT Direktörü,3,2026-12-07,Telefon,denetim hazırlığı,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Nilüfer Dağıtım,Bilgi Güvenliği Müdürü,1,2026-11-26,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Nilüfer Dağıtım,Bilgi Güvenliği Müdürü,2,2026-12-01,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,
+Güz finans-enerji,Nilüfer Dağıtım,Bilgi Güvenliği Müdürü,3,2026-12-07,Telefon,alarm yorgunluğu,Kaan,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Hisar Doğalgaz,Bilgi Güvenliği Müdürü,1,2026-11-24,E-posta,denetim hazırlığı,Ece,enerji,gönderildi,
+Güz finans-enerji,Hisar Doğalgaz,Bilgi Güvenliği Müdürü,2,2026-11-27,LinkedIn,denetim hazırlığı,Ece,enerji,yapıldı,
+Güz finans-enerji,Hisar Doğalgaz,Bilgi Güvenliği Müdürü,3,2026-12-03,Telefon,denetim hazırlığı,Ece,enerji,yapıldı,ulaşılamadı
+Güz finans-enerji,Meltem Finans,Bilgi Güvenliği Müdürü,1,2026-11-23,E-posta,alarm yorgunluğu,Ece,finans,gönderildi,
+Güz finans-enerji,Meltem Finans,Bilgi Güvenliği Müdürü,2,2026-11-26,LinkedIn,alarm yorgunluğu,Ece,finans,yapıldı,
+Güz finans-enerji,Meltem Finans,Bilgi Güvenliği Müdürü,3,2026-12-02,Telefon,alarm yorgunluğu,Ece,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Zirve Finans,BT Direktörü,1,2026-11-27,E-posta,denetim hazırlığı,Ece,finans,gönderildi,olumlu (2026-11-30): gece vardiyasını sordu
+Güz finans-enerji,Sahil Faktoring,Bilgi Güvenliği Müdürü,1,2026-11-25,E-posta,alarm yorgunluğu,Kaan,finans,gönderildi,
+Güz finans-enerji,Sahil Faktoring,Bilgi Güvenliği Müdürü,2,2026-11-30,LinkedIn,alarm yorgunluğu,Kaan,finans,yapıldı,
+Güz finans-enerji,Sahil Faktoring,Bilgi Güvenliği Müdürü,3,2026-12-04,Telefon,alarm yorgunluğu,Kaan,finans,yapıldı,olumsuz (2026-12-07): Kalkan ile çalışıyorlar
+Güz finans-enerji,Uçar Sigorta,BT Müdürü,1,2026-11-24,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Uçar Sigorta,BT Müdürü,2,2026-11-27,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Uçar Sigorta,BT Müdürü,3,2026-12-03,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Irmak Leasing,CISO,1,2026-11-24,E-posta,denetim hazırlığı,Kaan,finans,gönderildi,
+Güz finans-enerji,Irmak Leasing,CISO,2,2026-11-27,LinkedIn,denetim hazırlığı,Kaan,finans,yapıldı,
+Güz finans-enerji,Irmak Leasing,CISO,3,2026-12-03,Telefon,denetim hazırlığı,Kaan,finans,yapıldı,ulaşılamadı
+Güz finans-enerji,Pınar Dağıtım,Bilgi Güvenliği Müdürü,1,2026-11-23,E-posta,alarm yorgunluğu,Kaan,enerji,gönderildi,
+Güz finans-enerji,Pınar Dağıtım,Bilgi Güvenliği Müdürü,2,2026-11-26,LinkedIn,alarm yorgunluğu,Kaan,enerji,yapıldı,olumlu (2026-11-30) · toplantı 2026-12-07 10:00

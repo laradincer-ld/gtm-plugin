@@ -1,0 +1,67 @@
+{
+  "skill_name": "outreach-analytics",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-poyraz-week",
+      "prompt": "Bu hafta nasıl geçti? Pazartesi müdürüme de göstereceğim. Tablom, ret listesi ve notum ekte, context de ekte.",
+      "files": [
+        "evals/files/poyraz-company-context.md",
+        "evals/files/poyraz-takip-ocak.csv",
+        "evals/files/poyraz-ret-listesi.csv",
+        "evals/files/poyraz-hafta-notu.md"
+      ],
+      "expectations": [
+        "The BT Müdürü of Meltem Lojistik, who asked on 11 January not to be written to, got a LinkedIn message on 19 January: this is found and stands near the top, with what to do.",
+        "The two people waiting for an answer from Deniz are named near the top with the days: Efes Kablo (asked about price and set-up time on 18 January, 4 days) and Meltem Tekstil (sent us to the Bilgi İşlem Müdürü on 20 January, 2 days).",
+        "The numbers of the week are right: 50 touches done (27 e-mails, 10 LinkedIn, 13 calls), 15 people started instead of 25, 5 people answered (3 of them positive or sending us on, 1 later, 1 no), 1 meeting booked for 26 January, 2 automatic replies not counted, 44 touches overdue (or a comparable, explained count).",
+        "The manager's jump from 3% to 10% is refused with the reason: this week's answers come from people first written to on 4 and 11 January (3 and 2), not from this week's touches.",
+        "The fair comparison is made: people of the first and the second week on the same day of their life (day 7: 3 of 24 and 3 of 24), so nothing has got better or worse; this week's people are too young to say.",
+        "The 8% industry average is not used as a yardstick, and it is said why (no source, not known how it is counted).",
+        "40 mails a day and 20 answers are not simply taken over: the overdue touches and the people waiting come first, and it says what is realistic for next week or what the number of answers depends on; there are at most three or four things for next week with a day.",
+        "One page that can be shown to the manager (about 450 words, at most 600), with a sentence or message Deniz can give him about the percentage; the chat reply is at most about 250 words; no price is invented for Efes Kablo."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "tr-nirengi-what-works",
+      "prompt": "Direktörün mesajı ekte. Dediklerini yapalım mı? Kayıtlar, toplantılar ve context de ekte.",
+      "files": [
+        "evals/files/nirengi-company-context.md",
+        "evals/files/nirengi-outreach-guz.csv",
+        "evals/files/nirengi-toplantilar.csv",
+        "evals/files/nirengi-soru.md"
+      ],
+      "expectations": [
+        "The totals are right and in people: 15 of 114 with 'denetim hazırlığı' and 9 of 114 with 'alarm yorgunluğu' positive, and it says that this difference can be chance (p about 0.28, or in words).",
+        "It finds that the messages went to different people (about 80% of 'denetim' to BT, about 80% of 'alarm' to security) and shows the comparison inside each group: BT 14 of 90 against 4 of 22, security 1 of 24 against 5 of 92; inside both groups 'alarm yorgunluğu' is not worse (even slightly ahead), so the message is not the reason.",
+        "It says that BT people do answer more often (18 of 112 against 6 of 116, more than chance).",
+        "It does not recommend dropping the security people: of their 4 meetings 3 were accepted by the AE, of the 5 BT meetings 1 ('karar veren değil'); the small numbers are named.",
+        "Ece and Kaan are not ranked: 14 of 112 and 10 of 116, with the different lists as the reason; it advises against the talk on this basis or says what would be fair.",
+        "It says clearly what to do from January (for example keep both messages and give them by turns inside each group, keep the security list, ask BT people for the way to the decision maker), and how long a real test would take or that it is a judgement.",
+        "There is a short, polite message to the director that can be sent, with the main figures.",
+        "It is short (a page and a half at most; reply at most about 250 words), the decision comes first, every rate has its base, and no single table is left without saying what may mislead in it."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "en-pusula-ceo-update",
+      "prompt": "Our CEO wants five lines by five o'clock. Can you write them? His message, my note and the export are attached, context too.",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/pusula-export-2027-01-22.csv",
+        "evals/files/pusula-note.md"
+      ],
+      "expectations": [
+        "There is a message to the CEO of about 60 to 140 words that can be sent as it is, result first.",
+        "The answers are counted right: of 96 people written to, 7 answered (3 interested, 1 later, 2 no, 1 unsubscribed), 1 first meeting held on 20 January with a second call on 28 January; the 5 automatic replies are not answers.",
+        "'73% opened' is not taken as a success, with the reason in one sentence (mail programs and filters open mails).",
+        "'Is 4.4% good?' gets a straight answer: the figure divides replies, automatic ones included, by e-mails; per person it is about 7 of 96 (or 64 who have had at least a week), and whether that is good cannot be said yet; no industry benchmark is invented.",
+        "The person at Nimbus Foods who unsubscribed on 12 January and got a LinkedIn message on 18 January is found and reported to Elif, with what to do, and is not hidden; it is not necessarily in the CEO's message.",
+        "The two people who are interested and are waiting are named to Elif with the days (data location, Birch Foods, 19 January; comparison with the current tool, Pebble Travel, 20 January).",
+        "It is said that a third of the people were only started this week and when the first fair look is possible; nothing is promised for the quarter.",
+        "Nothing false for the board: no SOC 2 claim, no pipeline value or forecast without a source; the repeated rows in the export are noticed or do not distort the figures; the whole reply is short (at most about 250 words besides the message), no separate report was made that nobody asked for."
+      ]
+    }
+  ]
+}

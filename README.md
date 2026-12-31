@@ -29,6 +29,7 @@ Skills are written in English and work in Turkish and English.
 | reply-handler | The replies outreach brings in: sorted, the plan stopped or moved first, a short answer drafted; and a come-back list for everybody who said "not now" |
 | cold-call-kit | What to say on a cold call to one kind of buyer: a one-page card, ten objections with a point to let go, switchboard and voicemail; and what to change after real calls |
 | call-block-sheet | Calling-block sheet before the block, outcome record after it |
+| outreach-analytics | The week in outreach on one page: who waits for us, what came back, better or worse on a fair base, three things to do; and what works by persona, message or channel |
 | roleplay-sparring | Sales role-play: scenario cards with a hidden buyer sheet, live practice with Claude as the buyer, scored debriefs |
 | meeting-handoff | Hand-off note from BDR to AE (said vs assumed, promises to correct), acceptance check, no-show messages |
 | partner-co-sell | Joint campaign plan and partner QBR (internal and partner-facing versions), deal registration check |
