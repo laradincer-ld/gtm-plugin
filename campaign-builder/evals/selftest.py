@@ -17,6 +17,10 @@ assert x["channels"][0]["accounts_for_one_opp"] == 50 and x["money"]["cost_per_o
 wk = x["channels"][0]["work"]
 assert (wk["days_needed"], wk["days_there_are"], wk["fits"]) == (11, 10, False), wk   # 1-12 February: ten working days
 assert wk["accounts_reachable_in_its_days"] == 181 and wk["accounts_reachable_from_today_to_the_goal_date"] == 381 and "unused_days_before_it_starts" not in wk, wk   # 10 x 20 / 1.1; 1 February - 1 March is 21 days: 21 x 20 / 1.1
+late = c.plan(dict(copy.deepcopy(P), days_to_goal=14, lang="tr", calendar=[{"name": "x", "date": "2027-02-02", "owner": "B"}]))
+assert late["channels"][0]["work"]["last_useful_day"] == "2027-02-15" and late["channels"][0]["work"]["accounts_reachable_from_today_to_the_goal_date"] == 200 and late["calendar"][0]["weekday"] == "Salı", late   # 11 days x 20 / 1.1
+assert x["goal"]["per_100_accounts"]["expected"] == 2 and x["readable"]["wins_settle_by"] == "2027-03-14"
+assert c.plan(dict(copy.deepcopy(P), deal=dict(P["deal"], cycle_from="opportunity")))["readable"]["wins_settle_by"] == "2027-03-31"
 assert c.plan(dict(copy.deepcopy(P), today="2027-01-25"))["channels"][0]["work"]["unused_days_before_it_starts"] == 5
 assert x["meetings"]["expected_and_high"] == [10, 10] and not x["meetings"]["fits"], x["meetings"]
 assert any("A: opp" in n for n in x["notes"]) and any("over the budget" in f for f in x["flags"]) and any("out of reach" in f for f in x["flags"])
@@ -68,9 +72,11 @@ with tempfile.TemporaryDirectory() as d:
         assert (y["rows"], y["clean_accounts"], y["removed_rows"], y["holdout_accounts"], y["campaign_accounts"]) == (148, 96, 52, 10, 86), y
         assert (why["opted out"], why["customer"], why["open deal"], why["calisan: outside (250-)"], why["duplicate"]) == (6, 10, 7, 12, 6) and sum(v for k, v in why.items() if k.startswith("sektor")) == 11, why
         assert y["clean_rows_with_a_general_mailbox"] == 96 and not any(r["firma"].isupper() for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))), y   # the duplicate written properly is kept
-        A2 = dict(A, lang="tr", mark=[{"file": f + "acik-firsatlar.csv", "label": "kaybedilmiş fırsat", "account": "firma", "domain": "alan_adi", "only_if": {"column": "durum", "in": ["kaybedildi"]}}])
+        assert y["same_first_word_as_opted_out"]["count"] == 19 and "group" in y["same_first_word_as_opted_out"]["note"], y["same_first_word_as_opted_out"]
+        A2 = dict(A, lang="tr", add_columns=["kanal", "ilk_temas"], mark=[{"file": f + "acik-firsatlar.csv", "label": "kaybedilmiş fırsat", "account": "firma", "domain": "alan_adi", "only_if": {"column": "durum", "in": ["kaybedildi"]}}])
         y2 = c.audience(A2)
         assert y2["marked"] == {"kaybedilmiş fırsat": 4} and y2["clean_accounts"] == 96 and y2["removed_by_first_reason"]["tekrar"] == 6, y2
+        assert list(csv.DictReader(open(A["out"], encoding="utf-8-sig")))[0]["ilk_temas"] == ""
         assert sum(r["not"] == "kaybedilmiş fırsat" for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))) == 4
         c.audience(dict(A, order_by=[{"column": "sektor", "first": ["Enerji", "Finans"]}, {"column": "calisan", "desc": True}]))
         L = [(r["sektor"], int(r["calisan"])) for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))]

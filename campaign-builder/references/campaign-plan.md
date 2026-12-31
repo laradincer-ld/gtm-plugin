@@ -10,7 +10,7 @@
 - **A rate that does not exist** (a channel never used) is not entered. Leave the channel out of the forecast and plan it as a test: how much money at most, what would be learned, when to stop.
 - `total` is not the sum of the channels when they reach the same accounts. A channel with accounts of its own gets `"own_accounts": true`.
 - `low` takes every rate at its low at once. It is a floor for planning, not a prediction; `high` likewise. A range in the plan is one of these or has its own calculation.
-- `accounts_reachable_in_its_days` holds for the days you gave the channel; `..._from_today_to_the_goal_date` is the person's real limit. Say which one you quote.
+- `accounts_reachable_in_its_days` holds for the days you gave the channel; `..._from_today_to_the_goal_date` is the person's real limit, shorter with `days_to_goal`, because a call in the last week brings no opportunity by the date. Say which one you quote. `per_100_accounts` answers "and with 150?" without another run.
 - `most_sensitive` shows where one hour of work changes the result most. That is where the plan puts its effort, usually the follow-up and not the invitation.
 - `wins_to_pay_it_back` on revenue is not the same as on margin: say which.
 

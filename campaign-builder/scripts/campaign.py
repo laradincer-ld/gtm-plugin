@@ -13,12 +13,14 @@ Usage
   campaign.py size 0.033 0.066           accounts needed in each of two groups to see the first rate against the second
   campaign.py --example plan|audience|results
 
-plan.json: channels share the same accounts unless "own_accounts": true is set on a channel; then its results are added.
+plan.json: "days_to_goal" is the usual time from first touch to the goal's stage: touches after the goal's date minus these days
+come too late. deal.cycle_days runs from the end of the campaign, or from the goal's date with "cycle_from": "opportunity".
+"lang": "tr" writes weekdays in Turkish. Channels share the same accounts unless "own_accounts": true is set on a channel; then its results are added.
 "meeting_step" names the step that takes a meeting slot (default "meeting"). A test needs "base_rate" and "accounts"; "hoped_rate"
 only when there is one.
 audience.json: "lang": "tr" writes the reasons in Turkish; "mark": [{"file", "label", "account", "domain", "only_if"}] keeps an account
 and writes the label next to it (a deal lost before, a past customer); "order_by": [{"column", "first": ["Energy", "Finance"]},
-{"column", "desc": true}] puts the list in calling order.
+{"column", "desc": true}] puts the list in calling order; "add_columns": ["first_touch", "channel"] adds empty columns to fill in later.
 results.json: "plan" holds the planned rate of each step per channel; "changes": [{"date", "what"}] cuts each channel into
 accounts first touched before and after that day; "balance_by": ["sector"] shows whether the groups are alike.
 
@@ -183,6 +185,9 @@ def plan(p):
                 out["work"]["accounts_reachable_in_its_days"] = int(have * c["units_per_day"] / each)
                 a0 = pc.day(p["today"]) if p.get("today") else a
                 last = pc.day(goal["by"]) if goal.get("by") else end_of(p)
+                if p.get("days_to_goal"):
+                    last -= dt.timedelta(days=p["days_to_goal"])
+                    out["work"]["last_useful_day"] = str(last)
                 out["work"]["accounts_reachable_from_today_to_the_goal_date"] = int(workdays(a0, last, hol, c.get("days_per_week", 5)) * c["units_per_day"] / each)
                 idle = workdays(a0, pc.day(c.get("start", p["start"])) - dt.timedelta(days=1), hol, c.get("days_per_week", 5))
                 if idle >= 3:
@@ -204,6 +209,8 @@ def plan(p):
     exp = raw["expected"]
     aim = goal.get("count")
     g = {"goal": goal, "total": total}
+    if reach:
+        g["per_100_accounts"] = {c: r(100 * raw[c] / reach, 2) for c in CASES}
     if aim:
         g.update({"in_reach": {c: raw[c] >= aim for c in CASES}, "gap_expected": r(aim - exp, 1)})
     if exp and aim:
@@ -257,16 +264,17 @@ def plan(p):
         if by < end:
             flags.append(f"the goal's date {by} is before the campaign ends ({end})")
         if deal.get("cycle_days"):
-            ready = end + dt.timedelta(days=deal["cycle_days"])
-            res["readable"] = {"opportunities_and_wins_settle_by": str(ready), "goal_date": str(by)}
+            ready = (max(by, end) if deal.get("cycle_from") == "opportunity" else end) + dt.timedelta(days=deal["cycle_days"])
+            res["readable"] = {"wins_settle_by": str(ready), "goal_date": str(by)}
             if goal["stage"] == "won" and ready > by:
                 flags.append(f"wins from the last touches come around {ready}, after the goal's date {by}: set the goal on an earlier stage")
     # calendar
+    wd = lambda d: ("Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar")[d.weekday()] if p.get("lang") == "tr" else d.strftime("%A")
     ev = pc.day(p["event"]) if p.get("event") else None
     today = pc.day(p["today"]) if p.get("today") else None
     if ev:
         why = pc.not_working(ev, hol) or pc.TR_HALF.get(str(ev)) if p.get("country", "TR") == "TR" else pc.not_working(ev, hol)
-        res["event"] = {"date": str(ev), "weekday": ev.strftime("%A"), "problem": why}
+        res["event"] = {"date": str(ev), "weekday": wd(ev), "problem": why}
         near = sorted({n for d, n in hol.items() if 0 < abs((d - ev).days) <= 3})
         if why:
             flags.append(f"the event is on {ev}: {why}")
@@ -285,7 +293,7 @@ def plan(p):
             d = move(ev, c["workdays_after_event"], hol)
         else:
             return {"errors": [f"calendar / {c.get('name')}: date, or workdays_before_event / workdays_after_event with an event"]}
-        x = {"name": c["name"], "date": str(d), "weekday": d.strftime("%A"), "owner": c.get("owner")}
+        x = {"name": c["name"], "date": str(d), "weekday": wd(d), "owner": c.get("owner")}
         bad = pc.not_working(d, hol)
         if bad:
             x["problem"] = bad
@@ -425,7 +433,7 @@ def audience(a, base="."):
     # stable holdout by account, never by person: the same account always falls on the same side for a given name
     keys = sorted({k for _, k, _ in clean}, key=lambda k: hashlib.sha256(f"{a.get('name', '')}|{k}".encode()).hexdigest())
     hold = set(keys[:round(len(keys) * a.get("holdout_pct", 0) / 100)])
-    cols = list(rows[0])
+    cols, more = list(rows[0]), a.get("add_columns", [])
     for o in reversed(a.get("order_by", [])):      # who comes first in the list: a value list, or a number from high to low
         if "first" in o:
             f = [str(v).lower().translate(TR) for v in o["first"]]
@@ -435,9 +443,9 @@ def audience(a, base="."):
     if a.get("out"):
         with open(P(a["out"]), "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)
-            w.writerow(cols + ([T("note", "not")] if a.get("mark") else []) + (["group"] if hold else []))
+            w.writerow(cols + ([T("note", "not")] if a.get("mark") else []) + (["group"] if hold else []) + more)
             for x, k, g in clean:
-                w.writerow([x[c] for c in cols] + (["; ".join(g)] if a.get("mark") else []) + ((["holdout"] if k in hold else ["campaign"]) if hold else []))
+                w.writerow([x[c] for c in cols] + (["; ".join(g)] if a.get("mark") else []) + ((["holdout"] if k in hold else ["campaign"]) if hold else []) + [""] * len(more))
     if a.get("removed"):
         with open(P(a["removed"]), "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)
@@ -451,6 +459,12 @@ def audience(a, base="."):
         first[k] = first.get(k, 0) + 1
     res = {"rows": len(rows), "clean_rows": len(clean), "clean_accounts": len(keys), "removed_rows": len(removed), "removed_by_first_reason": first,
            "campaign_accounts": len(keys) - len(hold), "holdout_accounts": len(hold), "check_by_hand": check}
+    if ex and not ex[0]["mark"]:      # a sister company of one that opted out: same first word, another name
+        w1 = lambda s: s.split(" ")[0]
+        said = {w1(n) for n in ex[0]["names"] if len(w1(n)) > 3}
+        kin = sorted({x[a["account"]] for x, _, _ in clean if w1(norm_name(x[a["account"]])) in said})
+        if kin:
+            res["same_first_word_as_" + re.sub(r"\W+", "_", ex[0]["reason"])] = {"count": len(kin), "accounts": kin[:30], "note": "may belong to the same group: look before writing"}
     for c in a.get("count_by", []):
         t, done = {}, set()
         for x, k, _ in clean:
