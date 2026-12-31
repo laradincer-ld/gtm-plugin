@@ -37,7 +37,8 @@ SHARED_EXEMPT = {"company-context-builder"}
 # one script, several skills: the source lives in the first skill and the build copies it into the others
 SHARED_SCRIPTS = {"qbr-ebr-builder/scripts/qbr_metrics.py": ["value-ledger", "renewal-negotiation"],
                   "proposal-builder/scripts/price_engine.py": ["deal-desk"],
-                  "joint-business-plan/scripts/plan_check.py": ["campaign-builder", "abm-account-play", "reply-handler", "cold-call-kit", "outreach-analytics"]}  # it writes the context rather than reading it for buyer-facing work
+                  "joint-business-plan/scripts/plan_check.py": ["campaign-builder", "abm-account-play", "reply-handler", "cold-call-kit", "outreach-analytics", "deliverability-guard"],
+                  "outreach-analytics/scripts/outreach.py": ["deliverability-guard"]}  # it writes the context rather than reading it for buyer-facing work
 
 
 LENGTH_HEAD = "**Length** (the same in every gtm skill):"  # in every skill, no exemption

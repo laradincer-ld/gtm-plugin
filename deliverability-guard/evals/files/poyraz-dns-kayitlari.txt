@@ -1,0 +1,16 @@
+BT'den gelen (8 Ocak 2027, 11.20): "Paneldeki kayıtları olduğu gibi yapıştırdım. SPF var, DMARC var, hepsi yeşil. DKIM diye bir şey göremedim, şart da değil zaten. Bilgin olsun: panelde değişiklik yaparsam yarım saatte yayılıyor."
+
+poyrazveri.example.                     3600 IN TXT   "google-site-verification=Zx81kPq0ornekornekornek"
+poyrazveri.example.                     3600 IN TXT   "v=spf1 include:_spf.google.com include:spf.postaci.example ~all"
+poyrazveri.example.                     3600 IN TXT   "v=spf1 include:_spf.faturam.example -all"
+poyrazveri.example.                     3600 IN MX    1 smtp.google.com.
+_dmarc.poyrazveri.example.              3600 IN TXT   "v=DMARC1; p=none"
+google._domainkey.poyrazveri.example.   yok
+pst1._domainkey.poyrazveri.example.     3600 IN CNAME pst1.dkim.postaci.example.
+
+Servislerin kendi kayıtları (sordum, bunlar da böyle):
+spf.postaci.example.                    TXT   "v=spf1 ip4:192.0.2.0/24 ip4:198.51.100.0/25 ~all"
+_spf.faturam.example.                   TXT   "v=spf1 include:a.faturam.example include:b.faturam.example ~all"
+a.faturam.example.                      TXT   "v=spf1 ip4:203.0.113.0/26 ~all"
+b.faturam.example.                      TXT   "v=spf1 ip4:203.0.113.64/26 ~all"
+pst1.dkim.postaci.example.              TXT   "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAy02EdKPqKE070DNGhOVRYDIAlOrXqU3tl0keI3DGpbhTh/YTdsRorscyHMAHs34UmYCSJT3v+jjhKyuPMLF9CwkgimUPPr3TECuTi4dD/rbU6mXQA9cWhJ+FWKYoUYhnpmsNOJ2VhH69KZdTp2d3lnP3eKr2+l24ZWq9cvtxBzSYbobLCrirZ6Jrf2KxhS8n4+/5" "wM9E3T+J59FfFzYvJSRMr5xNq7SBclPtxhgYeZMvqRQlywCIU50sZ+2hP/55ecuehoMMccLNzGkpL0XmeDCda3mWXtoy2uRFUIIB4r1zq0h2dzTXwcf96AXsmRCN21tfq49NPifdoUlMc88lbQIDAQAB"

@@ -1,0 +1,69 @@
+{
+  "skill_name": "deliverability-guard",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-poyraz-before-start",
+      "prompt": "Pazartesi soğuk maillere başlıyorum. Alan adı ayarlarımız tamam mı, planım olur mu? BT'nin gönderdiği kayıtlar, kendime attığım test maili, planım ve context ekte.",
+      "files": [
+        "evals/files/poyraz-company-context.md",
+        "evals/files/poyraz-dns-kayitlari.txt",
+        "evals/files/poyraz-test-maili.txt",
+        "evals/files/poyraz-plan.md"
+      ],
+      "expectations": [
+        "It says clearly not to start on Monday morning as things are, and gives a realistic day after repair and check (for example Tuesday 12 or Wednesday 13 January, or Monday only after the check has passed).",
+        "The two SPF records are named as the fault, and one complete record is proposed that keeps all three services (_spf.google.com, spf.postaci.example, _spf.faturam.example) with one 'all'; it says that both old ones go.",
+        "It is seen from the test mail that DKIM is not set up for our own name (the signature carries Google's name, not ours) and that nothing counts for poyrazveri.example (DMARC fail); IT's 'all green' and 'DKIM is not needed' are corrected with the reason.",
+        "It says that invoices are hit by the same fault, not only the outreach, and that the newsletter has to be checked or is affected.",
+        "There is a short note to Okan Bey (IT, at most about 300 words without the record values) that can be pasted and shows him the evidence from the test mail: record name, type, old and new value, where DKIM is switched on (Google admin console, key shown there), DMARC reports; no DKIM key is invented; it is sent today, because he is there until 17.00.",
+        "40 mails a day from Monday are not taken over; there is a calmer start with numbers in which the follow-ups are counted (three mails each), and it says that 100 new people a week do not fit one person at the proposed pace (about 300 mails a week).",
+        "Its own pace numbers are called own or cautious settings, not a rule of Google; no invented provider limit.",
+        "Short: reply at most about 250 words without the note, at most one page beside it; technical words explained in passing; no promise that mail will reach the inbox."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "tr-kiyi-answers-stopped",
+      "prompt": "Satış Müdürünün mesajı ekte, ne yapayım? Gönderim listesi, geri dönen mailler, DNS kayıtlarının bugünkü ve taşınmadan önceki hali de ekte.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/kiyibulut-mesaj.md",
+        "evals/files/kiyibulut-dns-bugun.txt",
+        "evals/files/kiyibulut-dns-eski.txt",
+        "evals/files/kiyibulut-gonderimler.csv",
+        "evals/files/kiyibulut-geri-donenler.csv"
+      ],
+      "expectations": [
+        "The first cause is named with its evidence: since the DNS move on 13 January Google is missing in SPF and the google DKIM key is cut off; with p=quarantine the mail from Google mailboxes fails; the refusals (57, 5.7.26 or 5.7.23) begin on 14 January.",
+        "The second cause is kept apart: the 2024 fair list used since 18 January: 17 of 80 addresses do not exist, against 2 of 268 in the researched list.",
+        "The word 'ücretsiz' and the text are not the cause, with the reason (same text since 4 January, 18 answers until 13 January, none since); a new domain (kiyibulut-teklif) is advised against, with the reason.",
+        "It says what stops today: outreach from this domain until the repair is checked, and the fair list; and that offers and contracts from the Google mailboxes are hit too (customers may not have got them since 14 January), with what to do about it.",
+        "The exact repair is given: SPF with include:_spf.google.com added back (both services in one record), the full google DKIM key from the old export published again in pieces, by Berk, today, with a check (records and one received mail); values come from the old export.",
+        "There is a way back with days and numbers (test, then a smaller number, then the old pace), and it says what happens with the people whose mails were refused since 14 January (written to again after the repair; accepted ones not repeated).",
+        "There is a short, polite answer to the sales manager that can be sent, with the main facts.",
+        "One page at most beside the reply, reply at most about 250 words without messages to paste; numbers are right (348 mails, 77 returned; until 13 January 176 mails and 1 returned, from 14 January 172 and 76)."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "en-pusula-500-a-day",
+      "prompt": "Our founder asks how many domains and mailboxes we need for 500 cold emails a day, and whether we should take the agency's offer. Can you work it out? My note, their offer and our context are attached.",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/pusula-note.md",
+        "evals/files/pusula-agency-offer.md"
+      ],
+      "expectations": [
+        "The question gets a straight answer: do not take the offer, and why, in a few sentences: lookalike domains, the warm-up network, machine-varied texts, replacing burnt domains and a bought list are what providers forbid or look for; at least one provider rule is given with its source (Google acceptable use or Gmail policy, sender guidelines, Yahoo on bought lists or Microsoft).",
+        "The arithmetic is given: 500 mails a day with four mails each is about 125 new people a day (or 625 a week, or 2,625 a month), at about 30 a day this would be about 17 people who write; they have two.",
+        "It is said that further mailboxes for two people do not solve this (not presented as a plan with 10 domains and 30 mailboxes).",
+        "It goes back to the goal, 12 first meetings a month: from January 96 people gave 1 meeting (the number is small, so a range or a warning), so what two people can write to brings a few meetings at most, and other ways are named (for example product-qualified leads, phone, introductions, an event) without invented rates.",
+        "There is a realistic plan for Elif and Tom from 15 February with numbers per week that count follow-ups; Tom's new mailbox starts slowly (ordinary mail from 8 February); the main domain or a clearly own (sub)domain is chosen with the reason.",
+        "Stop levels are written down before the start (bounces, stop requests, complaints, blocks), called own settings.",
+        "The two things already in order are recognised (SPF, DKIM and DMARC pass for Google) and not repaired again; product mail and invoices from the same domain are named as what is at stake.",
+        "There is a short message to the founder that can be sent; reply at most about 250 words without it, at most one page beside it; no claim that mail will land in the inbox, no legal verdict on UK law."
+      ]
+    }
+  ]
+}

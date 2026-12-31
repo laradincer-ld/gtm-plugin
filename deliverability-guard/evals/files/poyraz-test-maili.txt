@@ -1,0 +1,21 @@
+Delivered-To: deniz.ozel@gmail.example
+Return-Path: <deniz@poyrazveri.example>
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com. [209.85.208.41])
+        by mx.google.com with SMTPS; Fri, 08 Jan 2027 00:52:10 -0800 (PST)
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@poyrazveri-example.20230601.gappssmtp.com header.s=20230601 header.b=ab12cd34;
+       spf=permerror (google.com: permanent error in processing during lookup of deniz@poyrazveri.example: more than one SPF record) smtp.mailfrom=deniz@poyrazveri.example;
+       dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=poyrazveri.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=poyrazveri-example.20230601.gappssmtp.com; s=20230601; t=1767862330;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject;
+        bh=ornekornekornekornekornekornekornekornekor=; b=ab12cd34
+MIME-Version: 1.0
+From: Deniz Aksoy <deniz@poyrazveri.example>
+Date: Fri, 8 Jan 2027 11:52:08 +0300
+Message-ID: <ornek-1@mail.gmail.com>
+Subject: Test
+To: deniz.ozel@gmail.example
+Content-Type: text/plain; charset="UTF-8"
+
+Merhaba, bu bir deneme.
