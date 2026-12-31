@@ -89,6 +89,7 @@ assert c.verify(E, E["steps"], new)["ok"], c.verify(E, E["steps"], new)
 new.append({"account": "Example Steel", "person": "CIO", "step": 9, "date": "2027-01-30", "channel": "E-mail", "status": "pending"})
 b = c.verify(E, E["steps"], new[1:])["problems"]
 assert len(b) == 3 and b[0].startswith("row lost: Example Foods, IT Manager") and "who asked us to stop" in b[1] and b[2].endswith("Saturday"), b
+assert c.low("KIRIKKALE Isı") == c.low("Kırıkkale ISI") == "kirikkale isi" and c.low("Taslak hazır") in c.OPEN and c.low("BEKLİYOR") in c.OPEN
 # the tracker's sheet as CSV, semicolons and Turkish capitals
 with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as f:
     f.write("Kadans;Hesap;Kişi (rol);Adım;Tarih;Kanal;Durum\nK1;EXAMPLE STEEL;CIO;2;2027-01-07;Telefon;Bekliyor\nK1;Example Steel;CIO;1;2027-01-04;E-posta;gönderildi\n")

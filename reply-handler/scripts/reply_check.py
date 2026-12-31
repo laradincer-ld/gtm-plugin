@@ -62,7 +62,7 @@ CLASSES = {
     "away": (5, "move", 2, None),
     "bounced": (5, "stop e-mail", 2, None),
 }
-OPEN = ("bekliyor", "taslak hazır", "pending", "draft ready")
+OPEN = ("bekliyor", "taslak hazir", "pending", "draft ready")
 MAIL = ("e-posta", "eposta", "e-mail", "email")
 HEAD = {"account": ("hesap", "account"), "person": ("kişi (rol)", "kişi", "contact (role)", "contact", "person"), "step": ("adım", "step"),
         "date": ("tarih", "date"), "channel": ("kanal", "channel"), "status": ("durum", "status"), "by": ("gönderen", "sahibi", "by", "owner", "rep")}
@@ -87,7 +87,8 @@ EXAMPLE = {
 
 
 def low(s):
-    return str(s or "").replace("İ", "i").replace("I", "ı" if any(c in str(s) for c in "çğışöüİÇĞŞÖÜı") else "i").lower().strip()
+    """For comparing only: all four letters i become one, so that KIRIKKALE, Kırıkkale and kirikkale are the same company."""
+    return str(s or "").replace("İ", "i").replace("I", "i").lower().replace("ı", "i").replace("\u0307", "").strip()
 
 
 def cal(p, *dates):
