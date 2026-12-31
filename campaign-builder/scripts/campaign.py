@@ -14,6 +14,10 @@ Usage
   campaign.py --example plan|audience|results
 
 plan.json: channels share the same accounts unless "own_accounts": true is set on a channel; then its results are added.
+"meeting_step" names the step that takes a meeting slot (default "meeting"). A test needs "base_rate" and "accounts"; "hoped_rate"
+only when there is one.
+audience.json: "lang": "tr" writes the reasons in Turkish; "mark": [{"file", "label", "account", "domain", "only_if"}] keeps an account
+and writes the label next to it (a deal lost before, a past customer).
 results.json: "plan" holds the planned rate of each step per channel; "changes": [{"date", "what"}] cuts each channel into
 accounts first touched before and after that day; "balance_by": ["sector"] shows whether the groups are alike.
 
@@ -207,7 +211,10 @@ def plan(p):
     if p.get("meeting_slots_per_week"):
         weeks = workdays(a, max(end, pc.day(goal["by"])) if goal.get("by") else end, hol) / 5
         slots = p["meeting_slots_per_week"] * weeks
-        m = {case: r(sum(ch["cases"][case].get("meeting", 0) for ch in chans), 1) for case in CASES}
+        ms = p.get("meeting_step", "meeting")
+        if not any(ms in ch["cases"]["expected"] for ch in chans):
+            notes.append(f"meeting slots not checked: no step is called {ms!r}; name it in \"meeting_step\"")
+        m = {case: r(sum(ch["cases"][case].get(ms, 0) for ch in chans), 1) for case in CASES}
         res["meetings"] = {"expected_and_high": [m["expected"], m["high"]], "slots": r(slots, 1), "fits": m["high"] <= slots}
         if m["high"] > slots:
             flags.append(f"{m['high']} meetings in the high case, {r(slots, 1)} slots: follow-up would wait")
@@ -246,7 +253,10 @@ def plan(p):
         near = sorted({n for d, n in hol.items() if 0 < abs((d - ev).days) <= 3})
         if why:
             flags.append(f"the event is on {ev}: {why}")
-        elif near:
+        fast = [pc.day(v[0][0]) for v in pc.TR_MOVING.values()] if p.get("country", "TR") == "TR" else []
+        if any(0 < (d - ev).days <= 29 for d in fast):
+            res["event"]["note"] = "in Ramazan: not at lunch time, not late in the afternoon"
+        if near and not why:
             flags.append(f"the event is within three days of {', '.join(near)}: people may be away")
     cal = []
     for c in p.get("calendar", []):
@@ -273,12 +283,12 @@ def plan(p):
         res["calendar"] = sorted(cal, key=lambda x: x["date"])
     t = p.get("test")
     if t:
-        n = sample(t["base_rate"], t["hoped_rate"])
+        n = sample(t["base_rate"], t["hoped_rate"]) if t.get("hoped_rate") else None
         half = t["accounts"] // 2
         seen = next((x / 1000 for x in range(int(t["base_rate"] * 1000) + 1, 1000) if sample(t["base_rate"], x / 1000) <= half), None)
-        res["test"] = {"what": t.get("what"), "accounts_needed_per_group": n, "accounts_there_are_per_group": half, "can_be_read": half >= n,
+        res["test"] = {"what": t.get("what"), "accounts_needed_per_group": n, "accounts_there_are_per_group": half, "can_be_read": half >= n if n else None,
                        "smallest_rate_that_could_be_seen": seen, "formula": "two groups, 80% power, 5% level"}
-        if half < n:
+        if n and half < n:
             flags.append(f"test '{t.get('what')}': needs {n} accounts in each group, there are {half}; run it as a choice, not as a test")
     ass = sorted({f"{c['name']}: {s['to']}" for c in p["channels"] for s in c["steps"] if s["rate"]["status"] == "assumption"})
     if ass:
@@ -292,6 +302,7 @@ def plan(p):
 # ---------- audience ----------
 LEGAL = r"\b(anonim sirketi|limited sirketi|a s|as|ltd sti|ltd|limited|sti|san ve tic|sanayi ve ticaret|sanayi|ticaret|san|tic|ve|inc|llc|plc|gmbh|bv|b v|corp|co|company|holding)\b"
 FREE_MAIL = {"gmail.com", "hotmail.com", "outlook.com", "yahoo.com", "icloud.com", "yandex.com", "windowslive.com", "live.com"}
+GENERIC = {"info", "bilgi", "iletisim", "contact", "hello", "office", "sales", "satis", "destek", "support", "admin", "mail", "muhasebe", "ik", "hr"}
 TR = str.maketrans("ıİşŞğĞüÜöÖçÇâÂîÎûÛ", "iissgguuooccaaiiuu")
 
 
@@ -336,9 +347,10 @@ def audience(a, base="."):
     errs = [f"{a['list']}: no column {c!r}" for c in need if rows and c not in rows[0]]
     if not rows or errs:
         return {"errors": errs or [f"{a['list']}: no rows"]}
-    ex = []
-    for e in a.get("exclude", []):
-        s = {"reason": e["reason"], "names": {}, "domains": set(), "contacts": set()}
+    ex, tr = [], a.get("lang") == "tr"
+    T = lambda en, t: t if tr else en
+    for e in a.get("exclude", []) + [dict(m, reason=m["label"], mark=True) for m in a.get("mark", [])]:
+        s = {"reason": e["reason"], "mark": e.get("mark", False), "names": {}, "domains": set(), "contacts": set()}
         got = read_csv(P(e["file"]))
         miss = [e[k] for k in ("account", "domain", "contact") if e.get(k) and got and e[k] not in got[0]]
         if miss:
@@ -358,73 +370,83 @@ def audience(a, base="."):
     for i, x in enumerate(rows, 2):
         nm, dm = norm_name(x[a["account"]]), norm_domain(x[a["domain"]]) if a.get("domain") else ""
         ct = x[a["contact"]].strip().lower() if a.get("contact") else ""
-        why = []
+        why, tags = [], []
         for s in ex:
             if (ct and ct in s["contacts"]) or (dm and dm in s["domains"]) or nm in s["names"]:
-                why.append(s["reason"])
+                (tags if s["mark"] else why).append(s["reason"])
                 if nm in s["names"] and dm and s["names"][nm] and s["names"][nm] != dm:
                     check.append(f"line {i}, {x[a['account']]}: same name as an account marked '{s['reason']}', another domain ({dm} / {s['names'][nm]})")
         for q in a.get("rules", []):
             v = x[q["column"]]
             if "in" in q:
                 if (v or "").strip().lower().translate(TR) not in [str(k).lower().translate(TR) for k in q["in"]]:
-                    why.append(f"{q['column']} is {v or 'empty'}")
+                    why.append(f"{q['column']}: {v or T('empty', 'boş')}" + T(", not in the target", ", hedefte değil"))
             else:
                 n = number(v)
                 if n is None:
-                    why.append(f"{q['column']} is empty")
+                    why.append(f"{q['column']}: " + T("empty", "boş"))
                 elif (q.get("min") is not None and n < q["min"]) or (q.get("max") is not None and n > q["max"]):
-                    why.append(f"{q['column']} {v} is outside {q.get('min', '')}-{q.get('max', '')}")
+                    why.append(f"{q['column']}: {v}, " + T("outside", "sınır dışı") + f" ({q.get('min', '')}-{q.get('max', '')})")
         key = dm or nm
         twin = seen.get(key) or seen.get(nm)
         if not why and twin and (not ct or ct in twin["contacts"]):
-            why.append(f"duplicate of line {twin['line']}")
+            if clean[twin["at"]][0][a["account"]].isupper() and not x[a["account"]].isupper():   # keep the row that is written properly
+                old, clean[twin["at"]] = clean[twin["at"]][0], (x, twin["key"], tags)
+                removed.append((twin["line"], old, [T(f"duplicate of line {i}", f"tekrar: {i}. satır")]))
+                twin["line"] = i
+                continue
+            why.append(T(f"duplicate of line {twin['line']}", f"tekrar: {twin['line']}. satır"))
         elif not why and twin:
             twin["contacts"].add(ct)
-            clean.append((x, twin["key"]))
+            clean.append((x, twin["key"], tags))
             continue
         if why:
             removed.append((i, x, why))
             continue
-        seen[key] = seen[nm] = {"line": i, "contacts": {ct}, "key": key}
-        clean.append((x, key))
+        seen[key] = seen[nm] = {"line": i, "contacts": {ct}, "key": key, "at": len(clean)}
+        clean.append((x, key, tags))
     # stable holdout by account, never by person: the same account always falls on the same side for a given name
-    keys = sorted({k for _, k in clean}, key=lambda k: hashlib.sha256(f"{a.get('name', '')}|{k}".encode()).hexdigest())
+    keys = sorted({k for _, k, _ in clean}, key=lambda k: hashlib.sha256(f"{a.get('name', '')}|{k}".encode()).hexdigest())
     hold = set(keys[:round(len(keys) * a.get("holdout_pct", 0) / 100)])
     cols = list(rows[0])
     if a.get("out"):
         with open(P(a["out"]), "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)
-            w.writerow(cols + (["group"] if hold else []))
-            for x, k in clean:
-                w.writerow([x[c] for c in cols] + ((["holdout"] if k in hold else ["campaign"]) if hold else []))
+            w.writerow(cols + ([T("note", "not")] if a.get("mark") else []) + (["group"] if hold else []))
+            for x, k, g in clean:
+                w.writerow([x[c] for c in cols] + (["; ".join(g)] if a.get("mark") else []) + ((["holdout"] if k in hold else ["campaign"]) if hold else []))
     if a.get("removed"):
         with open(P(a["removed"]), "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)
-            w.writerow(cols + ["why_removed"])
+            w.writerow(cols + [T("why_removed", "cikarma_nedeni")])
             for _, x, why in removed:
                 w.writerow([x[c] for c in cols] + ["; ".join(why)])
     first = {}
     for _, _, why in removed:
-        k = re.sub(r" of line \d+", "", why[0])
-        k = re.sub(r"^(\S+) (\S+) is outside", r"\1 outside", k)
+        k = re.sub(r" of line \d+|: \d+\. satır", "", why[0])
+        k = re.sub(r"^([^:]+): [^,]*, (outside|sınır dışı)", r"\1: \2", k)
         first[k] = first.get(k, 0) + 1
     res = {"rows": len(rows), "clean_rows": len(clean), "clean_accounts": len(keys), "removed_rows": len(removed), "removed_by_first_reason": first,
            "campaign_accounts": len(keys) - len(hold), "holdout_accounts": len(hold), "check_by_hand": check}
     for c in a.get("count_by", []):
         t, done = {}, set()
-        for x, k in clean:
+        for x, k, _ in clean:
             if k not in done:
                 done.add(k)
                 t[x[c]] = t.get(x[c], 0) + 1
         res[f"clean_by_{c}"] = dict(sorted(t.items(), key=lambda v: -v[1]))
     if a.get("owner"):
         t = {}
-        for x, k in clean:
+        for x, k, _ in clean:
             t[x[a["owner"]] or "nobody"] = t.get(x[a["owner"]] or "nobody", 0) + 1
         res["clean_rows_by_owner"] = t
     if a.get("contact"):
-        res["clean_rows_without_contact"] = sum(1 for x, _ in clean if not x[a["contact"]].strip())
+        res["clean_rows_without_contact"] = sum(1 for x, _, _ in clean if not x[a["contact"]].strip())
+        gen = sum(1 for x, _, _ in clean if x[a["contact"]].strip().lower().split("@")[0] in GENERIC)
+        if gen:
+            res["clean_rows_with_a_general_mailbox"] = gen
+    if a.get("mark"):
+        res["marked"] = {m["label"]: sum(m["label"] in g for _, _, g in clean) for m in a["mark"]}
     return res
 
 

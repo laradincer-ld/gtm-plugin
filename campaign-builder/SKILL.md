@@ -55,14 +55,14 @@ A campaign run together with a partner is planned with partner-co-sell; this ski
 ## Job A — Campaign plan
 
 1. **The goal, as one number.** Which stage (meetings, opportunities), how many, by when, and who asked for it. When the goal is a wish, treat it as the figure to test, not as a given. Wins are the goal only if the sales cycle fits before the date.
-2. **The list first.** With a list, run `audience` against customers, open deals, opt-outs and the ICP's limits: the clean list, a file of removed rows with the reason, and what to check by hand. Opt-outs come first in the order. Accounts owned by someone else or by nobody are a decision, not the BDR's by default. Lost deals are not removed; they are named, because they need another first sentence. Without a list, say how many accounts the plan needs and where they would come from.
+2. **The list first.** With a list, run `audience` against customers, open deals, opt-outs and the ICP's limits: the clean list, a file of removed rows with the reason, and what to check by hand. Opt-outs come first in the order. Accounts owned by someone else or by nobody are a decision, not the BDR's by default. Lost deals are not removed; they are marked (`mark`), because they need another first sentence. An address like info@ is not a contact: say how many there are. Without a list, say how many accounts the plan needs and where they would come from.
 3. **The arithmetic.** Run `plan` with the user's own counts (`k` of `n`). It shows low, expected and high results, the accounts the goal would take, the rate that matters most, working days, meeting slots, cost and pay-back. Then say one of three things at the top of the plan: the goal fits; it fits only if a named rate improves; it does not fit, and here is the goal that does and what the original one would take. Rates from three meetings are called thin.
 4. **The offer.** What the reader has after thirty minutes that they did not have before: an answer, a comparison, a filled-in form, a plan. Three candidates at most, one chosen, by `campaign-plan.md`. Only what the company can deliver by the context; a new deliverable is a decision with an owner and hours.
 5. **Channels, each with one role.** Who starts, who reminds, who follows up. A channel nobody has run gets a small, capped test, not a forecast. Two channels that reach the same accounts are not added up.
 6. **Calendar.** Counted back from the event in working days; public holidays, the week around them and other campaigns to the same accounts are checked. Follow-up has a named owner and starts the next working day, or the event is not worth holding.
 7. **Before the start:** what is recorded for every account (channel, first touch date, group), a holdout when the list is large enough to spare one, the rule for stopping or changing, and the date on which results can be read.
 
-Output: the plan (internal, at most four pages, summary first), the clean list and the removed list when there was a list, and the script's input as JSON.
+Output: the plan (internal, at most four pages, summary first; a Word file when it will be forwarded, otherwise markdown), the clean list and the removed list when there was a list, and the script's input as JSON. Columns for tracking (channel, first touch, each stage) are added to the clean list, empty.
 
 ## Job B — Campaign texts
 

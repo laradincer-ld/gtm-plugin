@@ -40,6 +40,9 @@ k = {v["name"]: v for v in c.plan(ev)["calendar"]}
 assert (k["Invitation"]["date"], k["Calls"]["date"], k["Calls"]["owner"], k["Old"]["problem"]) == ("2027-03-05", "2027-03-25", "nobody named", "in the past"), k
 # a test: 10% against 15% needs 686 in each group (80% power, 5%)
 assert c.sample(0.10, 0.15) == 686
+assert "Ramazan" in c.plan(dict(copy.deepcopy(P), event="2027-02-17"))["event"]["note"] and "note" not in c.plan(dict(copy.deepcopy(P), event="2027-02-03"))["event"]   # Ramazan 8 February - 8 March 2027
+assert any("meeting slots not checked" in n for n in c.plan(dict(copy.deepcopy(P), meeting_step="görüşme"))["notes"])
+assert c.plan(dict(copy.deepcopy(P), test={"what": "x", "base_rate": 0.1, "accounts": 200}))["test"]["smallest_rate_that_could_be_seen"] > 0.2
 t = c.plan(dict(copy.deepcopy(P), test={"what": "subject", "base_rate": 0.10, "hoped_rate": 0.15, "accounts": 200}))["test"]
 assert not t["can_be_read"] and c.sample(0.10, t["smallest_rate_that_could_be_seen"]) <= 100
 
@@ -58,7 +61,13 @@ with tempfile.TemporaryDirectory() as d:
         y = c.audience(A)
         why = y["removed_by_first_reason"]
         assert (y["rows"], y["clean_accounts"], y["removed_rows"], y["holdout_accounts"], y["campaign_accounts"]) == (148, 96, 52, 10, 86), y
-        assert (why["opted out"], why["customer"], why["open deal"], why["calisan outside 250-"], why["duplicate"]) == (6, 10, 7, 12, 6) and sum(v for k, v in why.items() if k.startswith("sektor")) == 11, why
+        assert (why["opted out"], why["customer"], why["open deal"], why["calisan: outside (250-)"], why["duplicate"]) == (6, 10, 7, 12, 6) and sum(v for k, v in why.items() if k.startswith("sektor")) == 11, why
+        assert y["clean_rows_with_a_general_mailbox"] == 96 and not any(r["firma"].isupper() for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))), y   # the duplicate written properly is kept
+        A2 = dict(A, lang="tr", mark=[{"file": f + "acik-firsatlar.csv", "label": "kaybedilmiş fırsat", "account": "firma", "domain": "alan_adi", "only_if": {"column": "durum", "in": ["kaybedildi"]}}])
+        y2 = c.audience(A2)
+        assert y2["marked"] == {"kaybedilmiş fırsat": 4} and y2["clean_accounts"] == 96 and y2["removed_by_first_reason"]["tekrar"] == 6, y2
+        assert sum(r["not"] == "kaybedilmiş fırsat" for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))) == 4
+        c.audience(A)
         g = [r["group"] for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))]
         assert g.count("holdout") == 10 and c.audience(A) == y and g == [r["group"] for r in csv.DictReader(open(A["out"], encoding="utf-8-sig"))]   # the same accounts every time
         assert "errors" in c.audience(dict(A, account="nope"))

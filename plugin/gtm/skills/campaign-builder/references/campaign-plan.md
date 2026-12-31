@@ -47,6 +47,8 @@ Who may be written to, and on what basis, is the context's call (Gönderim altya
 
 - Count back in working days: texts approved, list final, invitation (10-15 before), reminder (2 before), event, follow-up (the next working day), last follow-up (within 10).
 - Tuesday to Thursday, not the day before or after a public holiday, and not in the week a religious holiday begins. In Ramazan, no lunch event and nothing late in the afternoon.
+- School holidays and local events in the weeks around it: look them up for the readers' city and year.
+- When the follow-up after the event needs more days than there are, start calling with the invitation as the reason and go on after the event. Say so; do not plan a queue nobody can work through.
 - Leave time after the event: meetings are booked for the week after next, and an opportunity takes another one or two. An event in the last three weeks before the goal's date does not serve the goal.
 - Two campaigns to the same accounts in the same month: one waits.
 - A follow-up nobody has hours for is planned as fewer invitations, not as hope.
