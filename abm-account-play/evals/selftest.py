@@ -68,6 +68,16 @@ assert any("2 people, no answer from any" in f for f in r["flags"]) and [t["id"]
 s["happened"] = [{"touch": "T1", "date": "2027-01-20", "result": "reply", "what": "tell me more"}]
 r = c.status(s, "2027-01-21")
 assert "rewrite it" in next(t for t in r["still_stands"] if t["id"] == "T2")["check"], r
+# "write to finance": the call to the one who said it falls away; five working days without a word to finance are too many
+s["happened"] = [{"touch": "T3", "date": "2027-01-21", "result": "referred", "to": "Finance Manager", "what": "write to finance"}]
+s["touches"].append({"id": "T7", "date": "2027-02-04", "to": "R2", "by": "Senior rep", "channel": "call", "reason": "again", "gives": "y"})
+r = c.status(s, "2027-01-28")
+assert "T7" in [t["id"] for t in r["falls_away"]] and r["referred"][0]["working_days_since"] == 5 and any("this comes first" in f for f in r["flags"]), r
+# the thank-you after "not now" stands; the day in April is outside the play and does not move the decision
+s["happened"] = [{"touch": "T1", "date": "2027-01-20", "result": "not now", "until": "2027-04-05"}]
+s["touches"] += [{"id": "T8", "date": "2027-01-29", "to": "R1", "by": "Senior rep", "channel": "e-mail", "reason": "thanks", "gives": "a day in April", "answers": True}]
+assert "T8" in [t["id"] for t in c.status(s, "2027-01-28")["still_stands"]]
+assert not flags(lambda d: d["touches"].append({"id": "T9", "date": "2027-04-06", "to": "R1", "by": "Senior rep", "channel": "e-mail", "reason": "April", "gives": "x", "later": True}))
 # refusals
 bad = copy.deepcopy(E); bad["signals"][0].pop("source"); bad["touches"][0]["to"] = "R9"; bad["people"][1]["cares_about"]["status"] = "said"
 e = " | ".join(c.check(bad)["errors"])

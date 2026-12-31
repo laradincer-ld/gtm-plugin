@@ -20,6 +20,7 @@ play.json
   "things"     what we bring: [{"id": "A1", "what", "owner", "hours", "ready_by"}]
   "touches"    [{"id": "T1", "date", "to": "R1", "by": "BDR", "channel", "reason": "W1" (or a sentence), "gives": "what the reader
                 has from it", "uses": ["A1"], "after": ["T0"], "only_if": "R2 agreed to introduce us", "hours": 0.5}]
+               "answers": true for a short reply to what they said; "later": true for a day agreed after the play ends
   "limits"     {"touches_per_person": 5, "workdays_between": 3, "people_per_week": 3, "last_contact_days": 90}
   "happened"   [{"touch": "T1", "date", "result": "reply", "meeting", "not now", "referred", "no", "opted out", "bounced" or "nothing",
                 "what": "their words", "until": "2027-04-01" for not now, "to": "R3" for referred, "whole_company": true}]
@@ -148,6 +149,8 @@ def check(p):
             flags.append(f"{t['id']} on {t['date']}: {why}")
         if today and d < today:
             flags.append(f"{t['id']} on {t['date']}: in the past")
+        if t.get("later"):
+            continue      # a day agreed after the play ends ("write in April")
         if d < a or d > b:
             flags.append(f"{t['id']} on {t['date']}: outside the play ({p['start']} to {p['end']})")
         if x.get("status", "open") != "open":
@@ -199,7 +202,7 @@ def check(p):
         if not any(x["id"] in t.get("uses", []) for t in T):
             flags.append(f"{x['id']} {x['what']}: made and never used")
     if p.get("decide_on"):
-        last = max((D(t["date"]) for t in T), default=b)
+        last = max((D(t["date"]) for t in T if not t.get("later")), default=b)
         n = gap(last, D(p["decide_on"]), hol)
         if n < 5:
             flags.append(f"the decision to go on or stop is on {p['decide_on']}, {n} working days after the last touch: leave five")
@@ -221,7 +224,8 @@ def status(p, as_of):
     T = {t["id"]: t for t in p["touches"]}
     name = lambda i: f"{i} {people[i]['role']}"
     done = {h["touch"]: h for h in p.get("happened", [])}
-    closed, paused, stop_all, moved, last_by = {}, {}, None, [], {}
+    closed, paused, stop_all, moved, last_by, sent_on = {}, {}, None, [], {}, {}
+    hol, _ = pc.holidays(p.get("country", "TR"), {now.year - 1, now.year}, p.get("holidays", []))
     for h in sorted(p.get("happened", []), key=lambda h: h["date"]):
         who = T[h["touch"]]["to"]
         last_by[who] = h
@@ -236,7 +240,9 @@ def status(p, as_of):
             if not h.get("until"):
                 notes.append(f"{name(who)} said not now without a date: ask for one, or set one and say so")
         elif h["result"] == "referred":
-            moved.append({"from": name(who), "to": name(h["to"]) if h.get("to") in people else (h.get("to") or "nobody named"), "words": h.get("what")})
+            waited = gap(D(h["date"]), now, hol)
+            moved.append({"from": name(who), "to": name(h["to"]) if h.get("to") in people else (h.get("to") or "nobody named"), "words": h.get("what"), "working_days_since": waited})
+            sent_on[who] = moved[-1]["to"]
         elif h["result"] in ("reply", "meeting"):
             paused.pop(who, None)
     for x in people.values():
@@ -252,6 +258,10 @@ def status(p, as_of):
             why = "the company asked us to stop"
         elif t["to"] in closed:
             why = f"{name(t['to'])} {closed[t['to']]}"
+        elif t["to"] in sent_on:
+            why = f"{name(t['to'])} sent us to {sent_on[t['to']]}: that person is written to instead"
+        elif t.get("answers"):
+            why = None      # the short reply to "not now" is not a new touch
         elif t["to"] in paused and (not paused[t["to"]] or D(t["date"]) < D(paused[t["to"]])):
             why = f"{name(t['to'])} said not now" + (f", until {paused[t['to']]}" if paused[t["to"]] else "")
         row = {"id": t["id"], "date": t["date"], "to": name(t["to"]), "by": t["by"], "channel": t["channel"], "reason": t["reason"]}
@@ -278,6 +288,9 @@ def status(p, as_of):
     flags = []
     if stop_all:
         flags.append(stop_all + ": the play ends today, for every sender and channel, and the opt-out is recorded")
+    for m in moved:
+        if m["working_days_since"] > 2 and not any(T[h["touch"]]["to"] == m["to"].split(" ")[0] for h in done.values()):
+            flags.append(f"{m['from']} sent us to {m['to']} {m['working_days_since']} working days ago and nobody has written yet: this comes first")
     if met and stands:
         flags.append("a meeting is booked: the other touches wait until it has taken place, unless they prepare it")
     if any(h["result"] == "opted out" for h in done.values()) and not stop_all:

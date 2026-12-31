@@ -21,7 +21,9 @@
 3. Another way in, when the first is used up: the reserve from the plan.
 4. Stop, with the day and the sign on which we come back. Stopping in time keeps the account.
 
-When one person said "in April" and another one is written to now, the second message does not pretend the first conversation did not happen: "Your IT manager told us that the budget is discussed in April; my question to you is a different one." Only if that can be said without putting anybody in a bad light; otherwise leave it out and tell the user.
+When one person said "in April" and another one is written to now: what the first one said (budget, timing) is not passed on in the message. The one who said April hears from us, in the thank-you, that we were also sent to a colleague, if that is so: they will meet in the corridor. The user gets one sentence for the case that the second person asks "have you talked to our IT?".
+
+The name of a person we were sent to: ask the office that sent us, by phone; until then the message goes to the role ("to the finance manager, for whom I got the address from ...").
 
 ## 3. The page
 

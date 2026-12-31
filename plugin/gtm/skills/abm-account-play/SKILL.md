@@ -62,7 +62,7 @@ Several accounts at once: hook-research and cadence-designer. An existing custom
 7. **Run `check`.** Then the messages: every touch that does not depend on an answer is written out, the others as one line with their reason.
 8. **The end is set now:** the day to decide, what counts as going on, what as stopping, and when we may come back.
 
-Output: the play (a Word file unless the user works otherwise; at most three pages, about 1,200 words): verdict and next step, why now, people, way in, calendar, what we bring, stop rule, open questions. The first messages are in the reply, or in a second file when there are more than three. The script's input stays next to it as an internal file. In the reply also the answer to anything the user or their manager proposed and the play does not do.
+Output: the play (a Word file unless the user works otherwise; at most three pages, about 1,200 words): verdict and next step, why now, people, way in, calendar, what we bring, stop rule, open questions. The first messages are in the reply, or in a second file when there are more than three. The script's input stays next to it as an internal file. In the reply also the answer to anything the user or their manager proposed and the play does not do, as a message they can forward when it is the manager who has to be told.
 
 ## Job B — Next move
 
@@ -71,9 +71,9 @@ Output: the play (a Word file unless the user works otherwise; at most three pag
 3. **Honour what was said.** "Don't write to me": every sender and channel stops for that person, and it is recorded. "In April": a short thank-you with a day in April and nothing in between. "Write to X": X is written to with an honest sentence about who gave the name, no more than that.
 4. **One next move,** by `next-move.md`: follow the open door; a new dated reason; another route; or stop. More touches of the same kind are not a move.
 5. **The rest of the calendar** is rewritten, with what falls away and why, and the decision day kept or moved with a reason.
-6. **The messages** for the next week, ready to send.
+6. **The messages** for the next week, ready to send; also the short internal ones, when a colleague has to stop something, take somebody off a list or write in their own name.
 
-Output: one page and a half at most, with the messages in the reply. A wish of a colleague that would hurt (three people at once, a free period to get attention) is answered in one or two sentences with what is done instead.
+Output: one page and a half at most, with the messages in the reply, and the updated input file next to it for the next time. A wish of a colleague that would hurt (three people at once, a free period to get attention) is answered in one or two sentences with what is done instead.
 
 ## Check, then deliver
 
