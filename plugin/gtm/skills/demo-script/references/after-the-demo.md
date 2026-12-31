@@ -21,9 +21,11 @@ Our own sentences are the risk that is easiest to remove today and hardest in th
 | Said | What the source says | Checked by, until | What the user tells the customer |
 | --- | --- | --- | --- |
 
-The last column is one spoken sentence, for a call and not for the follow-up mail: "I said yes too quickly to the Slack question; I've checked, and it works like this." It is said once the answer is known, within two or three working days, and before anything in writing builds on it. If the answer will take longer, the user says that it is being checked.
+The last column is one plain sentence in the user's words: "I said yes too quickly to the Slack question. I'm checking, you'll have it on Tuesday."
 
-A wrong statement about data location, security or a guarantee comes first: the customer may repeat it to an auditor.
+**When.** Statements about data location, security, compliance or a guarantee are taken back the same day, before the answer is known: the customer may repeat them to an auditor tomorrow. The others within two working days, best together with the right answer.
+
+**How.** A short call first, then one line in the mail that keeps to what was said on the call ("as I said on the phone: where your logs are kept, I'll confirm in writing by Tuesday"). If nobody can be reached the same day, the mail says it itself, plainly and without a list of confessions. Give the user both: the sentence for the call and the line for the mail. What is only our own internal contradiction (a brochure against a website) is not explained to the customer.
 
 ## 3. The follow-up mail
 
@@ -33,7 +35,7 @@ The same day or the next morning, 80-130 words:
 2. What they asked for: attached, or by which day.
 3. The next step as a question with a day.
 
-Left out: everything that is being checked, prices, guarantees, a list of features, "do not hesitate". Questions that are still open are named only as "you will have the answer on X by Tuesday" when the customer asked them; a claim we made and doubt is not announced in the mail, the user calls about it.
+Left out: prices, guarantees, a list of features, "do not hesitate", and what was said when it could embarrass the speaker in front of the people in copy. Open questions are "you will have the answer on X by Tuesday". The line about a statement that is taken back is written so that it is true whether or not the call took place; tell the user which version to use.
 
 If several people were there, the mail goes to one of them, and says what is in it for the others. The one who was silent gets a question of their own, from the user, separately.
 

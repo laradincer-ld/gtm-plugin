@@ -53,6 +53,17 @@ assert "CFO: nothing in the demo is for them" in flags(lambda d: d["people"].app
 assert "built on an assumption" in flags(lambda d: d["needs"][0].update(status="assumed"))
 assert "is not shown" in flags(lambda d: part(d, 1).update(needs=["N2"]))
 assert "leaves out what matters most" in flags(lambda d: part(d, 1).update(minutes=14, questions=["a", "b"]), 20)
+# somebody who comes at half past: the part for them starts at minute 16
+f = flags(lambda d: d["people"][1].update(arrives=30))
+assert "S3 Where the data lives is for IT security and starts at minute 16.0; they come at 30" in f, f
+assert "they leave at 20" in flags(lambda d: d["people"][1].update(leaves=20))
+# stage directions are not spoken; a part told shorter; an open plan; things they may ask about
+d = copy.deepcopy(E); d["parts"][1]["say"] = "[wait until the replay has loaded] One two three."; d["parts"][1]["short_minutes"] = 8; d.pop("offer_plan")
+d["features"].append({"name": "GA import", "status": "to verify"})
+y = c.check(d, 20)
+assert y["run_sheet"][1]["words"] == 3 and y["short_version"]["minutes_left"] == 4 and y["short_version"]["parts"][1]["minutes"] == 8, y["short_version"]
+n = " | ".join(y["notes"])
+assert "needs at least Free" in n and "GA import (to verify)" in n and "leaves 0.0 minutes for their questions" in " | ".join(x["notes"]), n
 # the end
 assert "keep five" in flags(lambda d: part(d, 4).update(minutes=3)) and "not the next step" in flags(lambda d: d["parts"].pop())
 assert "not asked for" in flags(lambda d: part(d, 4).pop("questions"))

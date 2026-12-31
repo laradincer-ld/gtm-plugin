@@ -55,23 +55,23 @@ Discovery questions and qualification are discovery-kit; practising the demo wit
 2. **What we can show.** For each need: which feature, in which package, confirmed by what. Something the user or a colleague said is in the product, and the context does not have, is "to verify": who checks, by when, and what the demo is without it. When the main scene rests on such a thing, that is the first line of the reply. Planned features are not on the screen. A feature above the package they would buy is shown only with that said aloud.
 3. **Two or three moments.** For each: the sentence they should repeat to a colleague afterwards. The strongest comes first. Everything nobody asked for goes to a list called "only if they ask".
 4. **The run sheet** by `demo-flow.md`: opening with their problem and a check that it still holds, the moments, room for questions, the next step. Each part has the time, what is on screen, what is said, what is asked, who it is for. Words are written to be spoken by this user, short enough to leave silence.
-5. **People and time.** Somebody joining late or leaving early moves the parts that are for them. Somebody who may not come: what falls out. A version for when only twenty minutes are left.
+5. **People and time.** Somebody joining late or leaving early (`arrives`, `leaves`) moves the parts that are for them. Somebody who may not come: what falls out. A version for when only twenty minutes are left.
 6. **Readiness.** Demo account and data (invented, never a customer's, also not a former one's), connection, sound, second device, who clicks and who talks; for every shown part a fallback that works without the thing that fails. Each with an owner and a date before the demo, and one full run-through.
 7. **Questions they will ask,** with the answer the context supports or "I'll find out by Thursday". Price, the rival they named, their open questions from before: each gets a line.
 8. **Run `check`** and read it before writing the final version. A flag is fixed or explained.
 
-Output: one document to present from (at most three pages): first the run sheet, then the short version, the questions, the readiness list; the internal points (what is not shown and why, promises to correct) on a last page of their own, since the sheet may be open while the screen is shared. The script's input is kept as JSON. In the reply, a two-line message the user can send to confirm who comes and what they want to see, when that is still open.
+Output: one document to present from (a Word file unless the user works otherwise; at most three pages and about 1,800 words, the internal page not counted): at the top the demo at a glance (what the hour is for, a line per part with its time, which times are fixed, what goes first when it runs late, the step to ask for), then the run sheet, the short version, the questions, the readiness list. The internal points (what is not shown and why, promises to correct) are on a last page of their own, since the sheet may be open while the screen is shared. The script's input is kept as JSON. In the reply, a short message the user can send to confirm who comes, what they want to see, and what will not be there on the day.
 
 ## Job B — After
 
 1. **What happened, in their words.** Each reaction with its quote or what was seen. Silence, politeness and "send us something" are written as what they are.
-2. **What we said that may not be true.** Go through our own statements first: package contents, integrations, data location, response times, dates. Compare with the context and with what a colleague signalled. Each doubtful one: what was said, what the source says, who checks by when. The user corrects it with the customer, before the customer builds on it; the follow-up mail does not repeat it.
+2. **What we said that may not be true.** Go through our own statements first: package contents, integrations, data location, response times, dates. Compare with the context and with what a colleague signalled. Each doubtful one: what was said, what the source says, who checks by when. A doubtful statement about data location, security, compliance or a guarantee is taken back the same day, even without the answer yet; the others within two working days. Write the message to the colleague who has to check, too.
 3. **Questions left open,** each with the role that can answer, a date, and when the customer hears.
 4. **Where the deal stands:** what the demo confirmed, what is still missing (the person who signs, a measurement, a date), by discovery-kit's elements when the context has a framework. No score is invented here.
 5. **The next step.** One thing with a day, the people it needs and a reason that is theirs. "They will come back to us" is replaced by a proposal the user can still make today.
-6. **The follow-up draft** by `after-the-demo.md`: short, their problem in their words, what was asked for, the next step. The user's own wish for it (tone, attachment) is followed.
+6. **The follow-up draft** by `after-the-demo.md`: short, their problem in their words, what was asked for, the line on what is taken back, the next step. The user's own wish for it (tone, attachment) is followed.
 
-Output: one page and a half at most, the mail as a separate block in the reply or a file of its own when the user asked for one, and a CRM note draft of three lines when the context has CRM rules.
+Output: one page and a half at most (a Word file, or markdown when the user works that way), the mail as a block in the reply, and a CRM note draft of three lines when the context has CRM rules. `check` is only for Job A. A rule or law from outside the context is named with its source and date, and marked for the person who has to confirm it.
 
 ## Check, then deliver
 

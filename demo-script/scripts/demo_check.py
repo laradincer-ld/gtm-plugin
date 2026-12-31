@@ -12,16 +12,19 @@ demo.json
   "today", "demo_on"                          YYYY-MM-DD
   "language"     tr or en: speaking pace used for the talk track (120 and 135 words a minute, clicking included)
   "needs"        [{"id": "N1", "text", "status": "said" or "assumed", "said_by", "source", "rank": 1}]  rank 1 matters most
-  "people"       [{"role", "needs": ["N1"], "coming": "yes", "invited" or "unknown"}]
+  "people"       [{"role", "needs": ["N1"], "coming": "yes", "invited" or "unknown", "arrives": 30, "leaves": 45}]
+                  arrives and leaves in minutes from the start, when somebody is not there all the time
   "parts"        in order: [{"id": "S1", "name", "minutes", "kind": "open", "show", "ask", "answer" or "close",
                   "needs": ["N1"], "for": ["role"], "features": ["Funnel"], "moment": true when this is what they should remember,
                   "say": "the words to be spoken", "questions": ["to the buyer"], "keep": 1}]
                   keep: 1 stays in the shortest version, 2 next, 3 goes first; open and close always stay
+                  "short_minutes": how long the part is in the short version, when it can be told shorter
+                  stage directions in [brackets] inside "say" are not counted as spoken
   "features"     [{"name", "status": "confirmed", "to verify", "roadmap" or "not offered", "plan", "source"}]
-  "offer_plan"   the plan or package they would buy    "plans": from smallest to largest
+  "offer_plan"   the plan or package they would buy, left out while it is open    "plans": from smallest to largest
   "environment"  [{"item", "needed_for": ["S2"], "status": "ready", "to do" or "unknown", "owner", "by", "fallback"}]
 """
-import datetime as dt, json, sys
+import datetime as dt, json, re, sys
 
 KINDS = ("open", "show", "ask", "answer", "close")
 FEATURE = ("confirmed", "to verify", "roadmap", "not offered")
@@ -93,7 +96,7 @@ def check(d, short=None):
         if clock:
             f = lambda m: (clock + dt.timedelta(minutes=m)).strftime("%H:%M")
             row["clock"] = f"{f(at)}-{f(at + p['minutes'])}"
-        words = len(p.get("say", "").split())
+        words = len(re.sub(r"\[[^\]]*\]", " ", p.get("say", "")).split())
         if words:
             row["words"], row["speaking_minutes"] = words, r(words / pace)
             if words / pace > 0.7 * p["minutes"]:
@@ -149,6 +152,13 @@ def check(d, short=None):
         mine = [p["id"] for p in parts if role in p.get("for", []) or set(x.get("needs", [])) & set(p.get("needs", []))]
         if not mine:
             flags.append(f"{role}: nothing in the demo is for them; ask them something, or do not take their hour")
+        for p in parts:
+            if role in p.get("for", []):
+                a, b = start_of[p["id"]], start_of[p["id"]] + p["minutes"]
+                if x.get("arrives") and a < x["arrives"]:
+                    flags.append(f"{p['id']} {p['name']} is for {role} and starts at minute {r(a)}; they come at {x['arrives']}")
+                if x.get("leaves") and b > x["leaves"]:
+                    flags.append(f"{p['id']} {p['name']} is for {role} and ends at minute {r(b)}; they leave at {x['leaves']}")
         if x.get("coming") != "yes":
             notes.append(f"{role}: not confirmed ({x.get('coming', 'unknown')}); part of the plan if they do not come: " + (", ".join(p["id"] for p in parts if p.get("for") == [role]) or "nothing changes"))
 
@@ -165,6 +175,13 @@ def check(d, short=None):
                               "not offered": f"{p['id']}: {n} is not something we offer; take it out"}[f["status"]])
             if f.get("plan") in order and d.get("offer_plan") in order and order.index(f["plan"]) > order.index(d["offer_plan"]):
                 flags.append(f"{p['id']}: {n} is in {f['plan']}, they are looking at {d['offer_plan']}: say so while showing it, or leave it out")
+    if order and not d.get("offer_plan"):
+        have = [order.index(feats[n]["plan"]) for n in used if feats[n].get("plan") in order]
+        if have:
+            notes.append(f"the plan is still open: everything shown needs at least {order[max(have)]}")
+    ask = [f"{f['name']} ({f['status']})" for f in feats.values() if f["name"] not in used and f.get("status") in ("to verify", "roadmap")]
+    if ask:
+        notes.append("not shown, but they may ask; have the answer ready: " + "; ".join(ask))
     if len(used) > 7:
         flags.append(f"{len(used)} features in {slot} minutes: a tour, not a demo")
 
@@ -198,14 +215,17 @@ def check(d, short=None):
         keep = [p for p in parts if p["kind"] in ("open", "close")]
         left = short - sum(min(p["minutes"], 3 if p["kind"] == "open" else 5) for p in keep)
         for p in sorted((p for p in parts if p["kind"] not in ("open", "close")), key=lambda p: (p.get("keep", 3), parts.index(p))):
-            if p.get("keep", 3) < 3 and p["minutes"] <= left:
+            m = p.get("short_minutes", p["minutes"])
+            if p.get("keep", 3) < 3 and m <= left:
                 keep.append(p)
-                left -= p["minutes"]
+                left -= m
         keep.sort(key=parts.index)
-        res["short_version"] = {"minutes": short, "parts": [{"id": p["id"], "name": p["name"], "minutes": min(p["minutes"], 3) if p["kind"] == "open" else min(p["minutes"], 5) if p["kind"] == "close" else p["minutes"]} for p in keep],
+        res["short_version"] = {"minutes": short, "parts": [{"id": p["id"], "name": p["name"], "minutes": min(p["minutes"], 3) if p["kind"] == "open" else min(p["minutes"], 5) if p["kind"] == "close" else p.get("short_minutes", p["minutes"])} for p in keep],
                                 "minutes_left": r(left), "dropped": [f"{p['id']} {p['name']}" for p in parts if p not in keep]}
+        if left < 3 and not any(p["kind"] in ("ask", "answer") for p in keep):
+            notes.append(f"the {short:g}-minute version leaves {r(left)} minutes for their questions: give the first moment \"short_minutes\"")
         if ranked and not any(ranked[0]["id"] in p.get("needs", []) for p in keep):
-            flags.append(f"the {short}-minute version leaves out what matters most to them ({ranked[0]['id']}): make that part shorter")
+            flags.append(f"the {short:g}-minute version leaves out what matters most to them ({ranked[0]['id']}): make that part shorter")
     return res
 
 

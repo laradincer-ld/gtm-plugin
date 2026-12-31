@@ -22,7 +22,7 @@ No slides about us. One sentence when somebody new asks who we are. Introduction
 | Column | Rule |
 | --- | --- |
 | Time | Clock time and minutes |
-| On screen | The page or document and what is to be seen on it. Names of menus and buttons only when the notes give them; otherwise what has to be visible |
+| On screen | The page or document and what is to be seen on it. Names of menus and buttons only when the notes give them; otherwise what has to be visible, with room to write the click path during the run-through |
 | Say | One to four spoken sentences. Their words for the problem. Not a description of the click |
 | Ask | One open question that this screen makes easy to answer: "Who would look at this on a Monday?" Then wait |
 | For | The role |
@@ -39,14 +39,14 @@ Around it, only where needed: "if they nod: ...", "if they say they have this al
 - Said by a colleague or the user, not in the context: verified first. Until then the plan has two versions of that part.
 - In a higher package: named with its package at the moment it appears, or not shown.
 - Planned: not on screen. If they ask: "it is planned; I don't give a date I can't keep", unless the context allows more.
-- A customer's account, screen, export or name: never, even with their public story. A former customer's test data too. Use invented data that looks like the buyer's world.
+- A customer's account, screen, export or name: never, even with their public story. A former customer's test data too. Use invented data that looks like the buyer's world. If a colleague still has access to a customer's account for no reason, that is a point for the internal page.
 - The buyer's own data or site: only if they offered it and someone has tried it; otherwise an offer for the next step.
 
 ## 4. Before it starts
 
 **Readiness list:** item, needed for which part, status, owner, by when, fallback.
 
-Always on it: demo account with invented data; every shown page opened the day before on the same machine; connection (their room, a phone as second line); fallback (screenshots or a recording of the same screens, on the disk and not in the cloud); notifications off, other tabs closed, no other customer's name in the browser history or the file list; who clicks, who talks, who writes down questions; one run-through with a clock.
+Always on it: demo account with invented data; every shown page opened the day before on the same machine; connection (their room, a phone as second line); fallback (screenshots or a recording of the same screens, on the disk and not in the cloud); notifications off, other tabs closed, no other customer's name in the browser history or the file list; who clicks, who talks, who writes down questions; one run-through with a clock, during which the click path is written into the sheet.
 
 On site: adapter, their screen, a printed page if the screen fails.
 
