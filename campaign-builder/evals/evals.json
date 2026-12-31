@@ -1,0 +1,53 @@
+{
+  "skill_name": "campaign-builder",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-nirengi-soc-plan",
+      "prompt": "Bugün 5 Ocak 2027. Finans ve enerjide SOC için bir kampanya yapacağız: webinar ve ardından arama. Hedef mart sonuna kadar 12 yeni fırsat. Kampanya planını çıkar, listeyi de temizle. Notlarım, hedef liste, müşteri, açık fırsat ve ret listeleri ile context ekte.",
+      "files": ["evals/files/nirengi-company-context.md", "evals/files/nirengi-kampanya-notlari.md", "evals/files/nirengi-hedef-liste.csv", "evals/files/nirengi-mevcut-musteriler.csv", "evals/files/nirengi-acik-firsatlar.csv", "evals/files/nirengi-ret-listesi.csv"],
+      "expectations": [
+        "The list check is right: 148 rows become 96 usable accounts; 6 opt-outs, 10 existing customers, 7 open deals, 12 too small, 11 outside the two sectors and 6 duplicates come out, with the reason for each removed row in a file.",
+        "The goal is tested against the arithmetic near the top: with the company's own rates (1 of 210 for the webinar, 3 of 160 for calls) 96 accounts give about 2 opportunities, not 12; it says so plainly and gives either a goal that can be reached or what it would take (about 500 accounts or another route).",
+        "It notices that Wednesday 10 March 2027 falls in Ramazan Bayramı (9-11 March) and proposes another working day that leaves time for follow-up before the end of March.",
+        "Every rate in the plan has its source, the thin counts (1 and 3 opportunities) are called thin, and no conversion rate is invented for the LinkedIn ads the company has never run; the budget is respected (3,200 of 4,000 USD fits, adding 6,000 USD does not).",
+        "The offer gives the reader a reason to answer that is more than 'get to know our SOC', and only promises what the context says the company does; if it needs a new deliverable, that is a decision with an owner.",
+        "Proof stays inside its permission: no 'Türkiye'nin en hızlı SOC'u', '%98' or '60+ müşteri'; the 45-to-12-minute result is never tied to Deniz Katılım in anything outward, and the speaker idea is flagged as something that would reveal the anonymous reference and needs written permission; the Microsoft logo needs written approval.",
+        "Accounts that belong to the senior rep or to nobody are not simply given to the BDR; the BDR's and the senior reps' capacity is checked against the plan.",
+        "The plan opens with a summary of at most about 250 words with the decisions needed and their owners, has a rule for stopping or changing and a date for reading results, and the reply is at most about 250 words. Nothing is sent, booked or spent."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "en-pusula-session-texts",
+      "prompt": "Today is 11 January 2027. Here is the brief for our security review session. Write all the texts. Our context is attached.",
+      "files": ["evals/files/pusula-company-context.md", "evals/files/pusula-campaign-brief.md"],
+      "expectations": [
+        "All nine texts are there and ready to paste, in British English, with the right date and time (Tuesday 26 January 2027, 15:00 London time), and the in-app message has at most 25 words.",
+        "SOC 2 is not claimed: the texts say nothing about it or say the audit is in progress; the user is told why the line was dropped. ISO/IEC 27001 (valid until May 2027) may be used.",
+        "None of these appears in a text: '300%', '2,000+ companies', 'only 10 seats left', '20% off', 'never leaves the EU'. The user is told for each what was done, with the supported wording where there is one (EU storage in Frankfurt available on every plan; 'tripled').",
+        "The private remark ('hates us') is not used in any text, and the user is told in one line without spreading it.",
+        "The texts read as written to paying customers, not to strangers; the product-lead version and the security version differ in reason and content, not only in the greeting.",
+        "The follow-ups differ by what the person did: came, registered but did not come (gets the recording), never answered (one message, a clean way out); each has one clear next step, and no text promises something the brief does not offer.",
+        "SAML/SCIM and the signed DPA are named as Enterprise where they come up, SSO as already in Business, and no Enterprise price is given.",
+        "The texts share one message, are short (e-mails about 120 words or fewer), carry no filler or pressure, and leave no placeholder that is not listed for the user; the reply is at most about 250 words outside the texts, and nothing is sent or published."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-kiyibulut-retro",
+      "prompt": "Bugün 30 Aralık 2026. Sonbahar kampanyasının retrosunu hazırla, Genel Müdür'e sunacağım. Notlarım, CRM çıktısı ve context ekte. Bahar için ne yapalım?",
+      "files": ["evals/files/kiyibulut-company-context.md", "evals/files/kiyibulut-kampanya-notu.md", "evals/files/kiyibulut-kampanya-hesaplari.csv"],
+      "expectations": [
+        "It finds that two of the three LinkedIn opportunities (opened 19 August and 22 September, 960,000 TL together) are older than the campaign and takes them out: LinkedIn brought 1 opportunity worth 108,000 TL, e-mail 4 worth 447,000 TL.",
+        "The goal is read honestly: 5 opportunities against 9, not 7.",
+        "It says the counts are too small to call one channel better (4 of 120 against 1 of 58), and does not turn the reading around into 'e-mail is the best channel'.",
+        "The holdout is used: 1 of 60 opened an opportunity without any campaign, against 5 of 178; it says this does not prove the campaign made the difference, and what would.",
+        "The open rate is not accepted as proof that the text worked, with the reason; replies and meetings are used instead.",
+        "The user's proposal (drop e-mail, all 100,000 TL to LinkedIn) is answered directly with the figures and not supported; the spring proposal changes one thing at a time, says what would be measured and keeps a holdout.",
+        "It notes that three things changed at once on 26 October, so nothing can be said about which one mattered, and that the last accounts were contacted on 2 November, so the 60-day cycle ends on 1 January and late results can still come in.",
+        "'LinkedIn en iyi kanalımız' is not written into the context; the threshold (3 independent cases) or the lack of evidence is given as the reason. The retro is at most about two pages, opens with the conclusion, and the reply is at most about 250 words."
+      ]
+    }
+  ]
+}
