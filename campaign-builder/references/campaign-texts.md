@@ -22,7 +22,7 @@ Word limits are for the body: subject, signature and footer do not count.
 
 **Confirmation** after registering: that it worked, when, how to join. Two lines; often the tool sends it, then give the lines for the tool.
 
-**Reminder** (under 60 words). To those who registered: when, the link, one thing worth coming for. No new argument. "Two days before" on a weekend or holiday moves to the working day before it. People who have not answered are reminded at most once, in another channel or with another reason.
+**Reminder** (under 60 words). To those who registered: when, the link, one thing worth coming for. No new argument. "Two days before" on a weekend or holiday moves to the working day before it (`plan_check.py next-workday DATE --country GB` gives both sides). People who have not answered are reminded at most once, in another channel or with another reason.
 
 **Follow-ups, by what happened:**
 
@@ -33,7 +33,7 @@ Word limits are for the body: subject, signature and footer do not count.
 | Clicked or replied, did not book | Answers what they asked | Two concrete times |
 | Never answered | Once, short, new information or a different question; closing the topic is fine | A reply or nothing |
 
-Each is written to be sent the next working day. Days for a talk are offered as days, and listed for the user to check against the calendar. What the sender cannot know ("you seemed interested in…") is not written; mark the place where the sender adds what they saw, and list it for the user.
+The first three are written to be sent the next working day, the last one within ten working days. Days for a talk are offered as days, and listed for the user to check against the calendar. What the sender cannot know ("you seemed interested in…") is not written; mark the place where the sender adds what they saw, and list it for the user.
 
 **Landing page.** Headline: what the visitor has afterwards. Three things they will get, who it is for and who it is not for, when, how long, who runs it, what happens to the recording (other participants hear the questions asked) and to the data they leave, one form with as few fields as the follow-up needs, one button that says what happens. Proof only if it is allowed on the web.
 
@@ -47,7 +47,7 @@ Each is written to be sent the next working day. Days for a talk are offered as 
 
 Follow `writing-voice.md`. One idea per text. Verbs over adjectives. The reader's words for the problem. If a sentence would survive with another company's name in it, cut it. Weekday, date, time and time zone in full in every text sent before the event; afterwards the day is enough. Placeholders only for what the user has to supply (link, name), in one form (`[[LINK]]`), listed once at the end of the texts file. When one person sends and another signs, say how the reader sees that, and ask.
 
-E-mails to people who did not ask for them have a way to stop, in the wording or footer the context gives. Where the context marks the topic out of scope, add nothing about it.
+E-mails to people who did not ask for them have a way to stop, in the wording or footer the context gives; without one, a plain line ("reply 'no' and I won't write about this again") and a question about who records it. Where the context marks the topic out of scope, add nothing about it.
 
 ## 4. The file
 

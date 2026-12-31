@@ -11,7 +11,7 @@ Usage
         each goal's share of the way from baseline to target against the share of time gone, and the initiatives that
         are done, due in the next 30 days or overdue
   plan_check.py next-workday 2027-03-09 [--country TR]
-        the date itself if it is a working day, otherwise the next one
+        the date itself if it is a working day, otherwise the next one and the one before
   plan_check.py --example
         print an example plan.json
 
@@ -401,8 +401,9 @@ def main(argv):
     if cmd == "next-workday":
         c = opt(args, "--country", "TR")
         d = day(args[0])
-        hol, w = holidays(c, (d.year, d.year + 1))
-        print(json.dumps({"date": args[0], "not_working": not_working(d, hol), "next_workday": str(next_workday(d, hol)),
+        hol, w = holidays(c, (d.year - 1, d.year, d.year + 1))
+        print(json.dumps({"date": args[0], "not_working": not_working(d, hol), "weekday": d.strftime("%A"), "next_workday": str(next_workday(d, hol)),
+                          "workday_before": str(last_workday(d, hol)),
                           "warnings": [x for x in w if x.startswith(str(d.year)) or "no public" in x]}, ensure_ascii=False))
         return 0
     if cmd == "check":
