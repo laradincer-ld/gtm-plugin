@@ -299,7 +299,7 @@ def check(p):
     else:
         flags.append("no day on which it is decided to go on or stop")
     days = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-    return {"account": p["account"], "people_reached": len(reached), "people_on_the_map": len(people), "touches": len(T),
+    return {"account": p["account"], "start": p["start"], "end": p["end"], "decide_on": p.get("decide_on"), "people_reached": len(reached), "people_on_the_map": len(people), "touches": len(T),
             "hours": {"total": round(sum(hours.values()), 1), "by": {k: round(v, 1) for k, v in hours.items()}},
             "weeks": [{"week_of": str(dt.date.fromisocalendar(*k, 1)), "touches": [f"{t['date']} {days[D(t['date']).weekday()]} · {t['id']} · {people[t['to']]['role']} · {t['channel']} · {t['by']}" + (f" · only if: {t['only_if']}" if t.get("only_if") else "") for t in v]} for k, v in sorted(week.items())],
             "flags": flags, "notes": notes}

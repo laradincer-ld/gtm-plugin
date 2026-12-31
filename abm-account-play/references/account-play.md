@@ -8,6 +8,8 @@
 | Wait | Fits, but an open incident, layoffs, a contact last week, a decision just taken | The gate: what has to be true, who looks on which day, the latest day on which the plan still works; what is prepared meanwhile, on our side only; the messages ready, with a note to read them again on the day |
 | Not now | No reason, or outside the ICP | One paragraph, what would change it, a date to look again |
 
+After it is over: about a week when the cause was ordinary, two when it touches what we sell. The gate says which of the two it is.
+
 While waiting, no "thinking of you", no offer of help unless they asked, no question to an insider about it. When it is over, it is still not the opening line. If they raise it, listen.
 
 A sales leader who wants everybody to push is answered with the number: how many people of one company hear from us in one week, and what each would say to the other.
@@ -36,7 +38,7 @@ Three to six roles. A role nobody knows (who signs?) is a row of its own with "n
 | The person from the last attempt | Knows us | The old reason for the no still stands | Something new since then |
 | Cold, with a good reason | Independent | Slow | A fact about them, not about us |
 
-One is used, one is in reserve. Two at once look like a campaign from the inside.
+One is used, one is in reserve. Two at once look like a campaign from the inside. The reserve is used once, when the first way has brought nothing and before the stop rule counts; it is on the calendar with that condition.
 
 ## 5. Touches
 
