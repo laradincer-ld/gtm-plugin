@@ -21,6 +21,10 @@ Usage
   guard.py watch   --steps tracker.csv [--stop stop.csv] --as-of 2027-01-22 [--days 14] [--per-day 30]
   guard.py watch   --sent 240 [--bounced 9] [--stops 4] [--complaints 1] [--blocked 0] [--answers 6]
         the stop levels: go on, look, pause or stop, with the count behind each. Levels: --bounce 3 --refuse 2 (percent)
+  guard.py resend  --sends sends.csv --bounces bounces.csv [--out list.csv]
+        after a fault: who is written to again (refused because of our set-up; first those whose company got nothing at all), who
+        gets the next step, whose address is taken out, whose company has answered and gets no cold mail. Columns by heading:
+        date, company, address, status, answer, list
   guard.py text    --file mail.txt [--html]
         the mail itself: links, pictures, false Re:, who writes, how to say no, length. No list of "spam words"
 """
@@ -551,6 +555,61 @@ def watch(rows, people, as_of, days=14, per_day=30, bounce=3.0, refuse=2.0):
             "planned_by_day": dict(sorted(nxt.items())[:15]), "planned_over_the_limit": [d for d, n in sorted(nxt.items()) if n > per_day]}
 
 
+def table_of(path):
+    raw = open(path, encoding="utf-8-sig", newline="").read()
+    f = raw.split("\n")[0]
+    return list(csv.DictReader(io.StringIO(raw), delimiter=";" if f.count(";") > f.count(",") else ","))
+
+
+def resend(sends, bounced):
+    def col(r, rx, but=()):
+        return next((k for k in r if re.search(rx, low(k)) and k not in but), None)
+    if not sends:
+        return {"errors": ["no rows"]}
+    r = sends[0]
+    c = {"date": col(r, r"date|tarih"), "address": col(r, r"address|adres|e-?mail|e-?posta|alici|recipient"), "company": col(r, r"company|account|hesap|firma|sirket|şirket"), "status": col(r, r"status|durum"), "answer": col(r, r"answer|repl|cevap|yanit"), "list": col(r, r"list|kaynak|source")}
+    miss = [k for k in ("date", "address", "company") if not c[k]]
+    if miss:
+        return {"errors": [f"no column for {k}" for k in miss]}
+    b = {}
+    if bounced:
+        x = bounced[0]
+        bd, ba, bm = col(x, r"date|tarih"), col(x, r"address|adres|e-?mail|e-?posta|alici|recipient"), col(x, r"message|error|reason|mesaj|hata|neden")
+        for q in bounced:
+            b[(q[bd][:10], low(q[ba]))] = next((n for n, rx in CAUSES if re.search(rx, low(q[bm]))), "unclear")
+    yes = lambda s: low(s) not in ("", "-", "no", "hayir", "yok", "0")
+    firms = {}
+    for q in sorted(sends, key=lambda q: q[c["date"]]):
+        cause = b.get((q[c["date"]][:10], low(q[c["address"]])))
+        if not cause and c["status"] and re.search(r"geri|bounce|ulaşmadi|failed|return", low(q[c["status"]])):
+            cause = "unclear"
+        firms.setdefault(q[c["company"]], []).append({"date": q[c["date"]][:10], "to": q[c["address"]], "cause": cause, "list": q[c["list"]] if c["list"] else "", "answered": bool(c["answer"] and yes(q[c["answer"]]))})
+    out = []
+    for f, ms in firms.items():
+        got = [m for m in ms if not m["cause"] or m["cause"] == "away"]
+        ans = any(m["answered"] for m in ms)
+        for m in ms:
+            if m["cause"] == "address":
+                what = "take the address out"
+            elif ans:
+                what = "company has answered: no cold mail, read the answer first"
+            elif m["cause"] in ("set-up", "blocked", "pace"):
+                what = "write again, first" if not got else "write again, later (the company has had another mail)"
+            elif m["cause"] == "full":
+                what = "try once more in a week"
+            elif m["cause"]:
+                what = "read the message by hand"
+            else:
+                what = "nothing again; next step as planned"
+            out.append({"company": f, "address": m["to"], "date": m["date"], "list": m["list"], "cause": m["cause"] or "", "what": what})
+    n = {}
+    for o in out:
+        n[o["what"]] = n.get(o["what"], 0) + 1
+    many = sorted((f for f, ms in firms.items() if len(ms) > 1), key=lambda f: -len(firms[f]))
+    again = sorted({f for f, ms in firms.items() for i, m in enumerate(ms) if any(p["answered"] for p in ms[:i])})
+    return {"mails": len(out), "companies": len(firms), "what": dict(sorted(n.items(), key=lambda x: -x[1])), "companies_written_to_more_than_once": len(many), "written_to_again_after_an_answer": again, "list": out}
+
+
 # --- the text --------------------------------------------------------------------------------------------------------------
 def text(t, html=False):
     subject = (re.findall(r"^(?:subject|konu)\s*:\s*(.*)$", t, re.I | re.M) or [""])[0]
@@ -588,7 +647,7 @@ def text(t, html=False):
 
 
 def main(argv):
-    cmds = ("names", "records", "headers", "bounces", "ramp", "watch", "text")
+    cmds = ("names", "records", "headers", "bounces", "ramp", "watch", "resend", "text")
     if not argv or argv[0] not in cmds:
         print(__doc__)
         return 0 if argv and argv[0] in ("-h", "--help") else 2
@@ -610,6 +669,14 @@ def main(argv):
     elif c == "ramp":
         res = ramp(D(v("--start")), num("--begin", 5), num("--add", 5), num("--per-day", 30), tuple(int(x) for x in v("--steps", "0,3,7,12").split(",")), num("--weeks", 6), num("--senders", 1), num("--usual", 0),
                    int(v("--wanted-new")) if "--wanted-new" in argv else None, v("--country", "TR"), lst("--off"))
+    elif c == "resend":
+        res = resend(table_of(v("--sends")), table_of(v("--bounces")) if "--bounces" in argv else [])
+        if "--out" in argv and "list" in res:
+            with open(v("--out"), "w", newline="", encoding="utf-8-sig") as f:
+                w = csv.DictWriter(f, ["company", "address", "date", "list", "cause", "what"])
+                w.writeheader()
+                w.writerows(sorted(res.pop("list"), key=lambda o: (o["what"], o["date"])))
+            res["written"] = v("--out")
     elif c == "watch" and "--steps" in argv:
         import outreach as o
         rows, people, _ = o.load([v("--steps")], v("--stop"), None)

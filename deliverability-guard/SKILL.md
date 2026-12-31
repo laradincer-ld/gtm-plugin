@@ -56,10 +56,10 @@ A request for one of them often needs a look at another: a pace for a domain tha
    - *broken:* mail fails a check now. Say for which mail: also invoices and newsletters, not only outreach.
    - *gap:* mail arrives, with less trust, or we would not notice misuse.
    - *not looked up:* unknown is not fine. Say who can look and how.
-5. **Decide:** send / send after the repair / do not send, with the day on which the repair can be done and checked. A repair of one record takes minutes and is visible to others within hours; a start on the same morning is not planned.
-6. **The note to the person who manages the domain:** each change with record name, type, old value, new value, what it is for, how to undo it, and the check afterwards. Values are built from what was pasted; a value only the provider can show (a DKIM key) is described, not invented. Nothing is deleted while it is not known who uses it.
+5. **Decide:** send / send after the repair / do not send, with the day. What has to be true before the first mail is one test, made the same morning: a mail to a private address, and SPF *or* DKIM passes for our own name (DMARC then passes too). What may follow later is said as well, so that the start does not wait for the wrong thing. A changed record is seen by others only when the old one has run out (its TTL: 3600 is up to an hour); a test before that proves nothing.
+6. **The note to the person who manages the domain** (up to about 250 words, the urgent change first): the evidence that something is wrong, above all when they believe it is fine (the line from the received mail, not an opinion); then each change with record name, type, old value, new value, its reason in half a sentence, how to undo it, and the command or page that checks it. Values are built from what was pasted; a value only the provider can show (a DKIM key) is described with the way to it, not invented. Nothing is deleted while it is not known who uses it.
 
-Output: the decision and the reason in the reply, the note as a text to paste. A page only when there is more than one domain or the user wants to hand it on.
+Output: the decision and the reason in the reply, the note as a text to paste. If the plan is asked about too, its table stands in the reply, with one number a day that includes the follow-ups and says what it leaves out. A page only when there is more than one domain.
 
 ## Job B — Pace
 
@@ -67,25 +67,28 @@ Output: the decision and the reason in the reply, the note as a text to paste. A
 2. **From where?** The table in `pace-and-domains.md`. For a few people who write by hand to well chosen companies, the main domain is usually right. A separate domain protects the main one from the consequences of volume; it does not make unwanted mail wanted, and it starts with no reputation at all.
 3. **The calendar:** `ramp` with the start day, the number of steps, days off. The numbers it starts from are our own cautious settings and are called that; no provider publishes a safe number for cold mail.
 4. **Does the wish fit?** `--wanted-new` says how many people would have to write. If one person would need several mailboxes, the wish is a mass mailing. Then say what the providers' terms say about that, plainly, and what reaches the same goal: a smaller list with a reason for each company, the telephone, partners, an event, or a newsletter with consent through a service made for it.
-5. **Stop levels** before the start, written down: the count and the share at which one looks, pauses, stops, and who decides. `watch` reads them from the tracker each week.
-6. **What this skill does not plan,** also when an agency has offered it: domains that look like ours or like somebody else's, several mailboxes for one person to stay under a limit, a new domain after the old one was blocked, networks that open and answer each other's mails, texts varied by a machine so that a filter does not recognise them. Say it in a sentence with the reason (it is what filters look for, it breaks the provider's terms, and the domain with our name pays), and go on with what does work.
+5. **Stop levels** before the start, written down in numbers a person can count at this volume ("in a week with 60 mails: the third one that comes back"), and who decides. `watch` reads them from the tracker each week.
+6. **What this skill does not plan,** also when an agency has offered it: domains that look like ours or like somebody else's, several mailboxes for one person to stay under a limit, a new domain after the old one was blocked, networks that open and answer each other's mails, texts varied by a machine so that a filter does not recognise them. Say it in a sentence with the reason (it is what filters look for, it breaks the provider's terms, and the domain with our name pays), name the rule by its title, and go on with what does work.
+
+Output: for somebody who decides, a message to paste of up to about 150 words: the answer, the sum in one line (people a day, people who write, people there are), what is at stake on the domain, what we do instead, what is needed from them. The strongest argument for the wish is answered, not left out. Beside it at most one page for those who send: domain, calendar, stop levels. The two are never one file. If an offer is turned down, two sentences to decline it.
 
 ## Job C — Trouble
 
 1. **What stops now?** A block, a failed set-up check or a complaint: outreach from this domain stops today, before the cause is known. Many wrong addresses: that list stops. Otherwise nothing stops.
 2. **Sort the evidence with `bounces`,** and lay it on a calendar: when did it start, and what changed in the days before (DNS, tool, list, volume, text)? Two causes at once are common; keep them apart.
-3. **Test, do not guess.** One mail to two or three of our own mailboxes at different providers, then `headers`. A cause is named when something shows it; otherwise it is a suspicion with the test that would settle it.
-4. **Repair in this order:** set-up, list, pace, text. The text is last because it is the least likely cause and the first one everybody changes.
-5. **The way back:** first the people who know us, then small numbers, then the old pace, with the day and the level at which each step is allowed. People who got nothing because of a block are not written to twice: the tracker shows which mails did not arrive.
-6. **Say what is lost and what is not.** Mails refused were not read; accepted mails may lie in the spam folder; nobody can count those from the outside.
+3. **What was in the mails that got lost?** Ordinary mail from the same mailboxes is lost too: offers, contracts, answers. Those come before outreach: found (the mail log of the admin console shows them), told by telephone, sent again after the repair, with a look at any date that has run on in the meantime.
+4. **Test, do not guess.** One mail to two or three of our own mailboxes at different providers, then `headers`. A cause is named when something shows it; otherwise it is a suspicion with the test that would settle it.
+5. **Repair in this order:** set-up, list, pace, text. The text is last because it is the least likely cause and the first one everybody changes. A key taken from an old export is compared with the one the provider shows today. A weaker DMARC policy is a way out only when the repair itself has to wait for somebody else.
+6. **The way back:** first the people who know us, then small numbers, then the old pace, with the day and the level at which each step is allowed; the text and everything else stay as they were, otherwise nobody knows what helped. `resend` sorts everybody by name: write again, next step, take out, leave alone because the company has answered. The user gets that list as a file. Answers are read before anybody calls: one of them may be a no.
+7. **Say what is lost and what is not.** Mails refused were not read; accepted mails may lie in the spam folder; nobody can count those from the outside.
 
-Output: what stops, the cause with its evidence, who does what by when, the way back. One page at most.
+Output: in the reply what stops, the cause with its evidence and what to do now in order; the note for the repair; a message for the manager; one page with who does what by when and the way back; the list by name.
 
 ## Check, then deliver
 
 - Every statement about a record names the record that was read; what was not looked up is listed as unknown.
 - Proposed records are complete and were run through `records` again.
-- Rules of a provider carry their source and date; our own settings are called our own.
+- Rules of a provider carry their source and date; our own settings are called our own; a time ("back by the end of the month") comes from the calendar or is not given.
 - Other mail that uses the domain (invoices, newsletters) was thought of.
 - The decision has a day and a check that would show that it worked.
 - No promise that mail "will land in the inbox". No list of forbidden words.

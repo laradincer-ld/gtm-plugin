@@ -85,4 +85,10 @@ assert L(sent=40, bounced=2) == "look" and L(sent=200, bounced=7) == "pause" and
 # text
 t = g.text("Konu: Ynt: TEKLİF\nMerhaba https://bit.ly/x")
 assert len(t["findings"]) == 4 and not g.text("Konu: Depo raporu\nMerhaba, kısa bir soru. Uygun değilse yazın, bir daha yazmam.")["findings"], t
+s = [dict(zip(("Tarih", "Hesap", "Adres", "Durum", "Cevap"), x)) for x in (("2027-01-04", "A", "a@a.example", "gönderildi", "evet"), ("2027-01-14", "A", "b@a.example", "geri döndü", ""), ("2027-01-14", "B", "a@b.example", "geri döndü", ""),
+     ("2027-01-05", "C", "a@c.example", "gönderildi", ""), ("2027-01-15", "C", "b@c.example", "geri döndü", ""), ("2027-01-15", "D", "x@d.example", "geri döndü", ""))]
+bb = [dict(zip(("Tarih", "Adres", "Hata mesajı"), x)) for x in (("2027-01-14", "b@a.example", "550 5.7.26 unauthenticated"), ("2027-01-14", "a@b.example", "550 5.7.26 unauthenticated"), ("2027-01-15", "b@c.example", "550 5.7.26 unauthenticated"), ("2027-01-15", "x@d.example", "550 5.1.1 User unknown"))]
+r = g.resend(s, bb)
+W = {o["address"]: o["what"].split(",")[0].split(":")[0] for o in r["list"]}
+assert W == {"a@a.example": "company has answered", "b@a.example": "company has answered", "a@b.example": "write again", "a@c.example": "nothing again; next step as planned", "b@c.example": "write again", "x@d.example": "take the address out"} and r["written_to_again_after_an_answer"] == ["A"], r
 print("guard self-test OK")

@@ -17,12 +17,18 @@
 - **A service is missing in SPF:** add its include. If it uses its own return address, SPF cannot help; it needs a DKIM key on our domain.
 - **More than ten lookups:** take out services nobody uses (after asking), or give a service its own subdomain. No "flattening" by hand: the addresses change and nobody notices.
 - **`~all` or `-all`:** both are fine. Changing from one to the other solves no delivery problem.
-- **DKIM missing:** switched on in the admin console of the mailbox provider; it shows the value to publish; after that, signing is started there. Both steps, in this order. The value can be long: it is cut into pieces of 255 characters by the DNS page, or not at all, which breaks it.
+- **DKIM missing:** switched on in the admin console of the mailbox provider; it shows the value to publish; after that, signing is started there. Both steps, in this order. Google Workspace: Admin console, Apps, Google Workspace, Gmail, "Authenticate email"; new record with 2,048 bits, prefix google; publish it; "Start authentication"; it can take up to 48 hours. Microsoft 365: the Defender portal, email authentication settings, DKIM; two CNAME records. The value can be long: some DNS pages cut it into pieces of 255 characters by themselves, others want the pieces, others cut it off in silence. Read it back after saving.
 - **DMARC missing:** `v=DMARC1; p=none; rua=mailto:<mailbox somebody reads>`. Then read reports for a few weeks, find every service that sends for us, repair it, and only then go to quarantine and reject. Whoever starts with reject finds out about the invoice tool from customers.
 - **DMARC is strict and SPF or DKIM is broken:** repair first. If that takes longer than a day, `p=none` until then, with a date to go back.
 - **Reports to another domain** need that domain's agreement in DNS.
 
 Proposed records are run through `records` once more before they are handed over. A change is written with the old value beside it, so that it can be undone.
+
+**Checking a change:** `dig +short TXT example.com`, `dig +short TXT _dmarc.example.com`, `dig +short TXT google._domainkey.example.com` (Windows: `nslookup -type=TXT name`), or a public DNS lookup page. Others see the old value until its TTL has run out.
+
+**"Everything is green":** panels and many checkers test each record for itself. Two SPF records are each valid and fail together; a signature can pass for a foreign name. The answer is the received mail.
+
+**"DKIM is not required":** true for a small sender as long as SPF passes for our name. It is the second leg: SPF breaks when a mail is forwarded, DKIM does not.
 
 ## 3. One received mail
 
