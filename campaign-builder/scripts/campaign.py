@@ -13,7 +13,8 @@ Usage
   campaign.py size 0.033 0.066           accounts needed in each of two groups to see the first rate against the second
   campaign.py --example plan|audience|results
 
-plan.json: "days_to_goal" is the usual time from first touch to the goal's stage: touches after the goal's date minus these days
+plan.json: "past_pace": {"accounts": 160, "weeks": 13} on a channel sets what was really done last time against what this plan
+asks for. "days_to_goal" is the usual time from first touch to the goal's stage: touches after the goal's date minus these days
 come too late. deal.cycle_days runs from the end of the campaign, or from the goal's date with "cycle_from": "opportunity".
 "lang": "tr" writes weekdays in Turkish. Channels share the same accounts unless "own_accounts": true is set on a channel; then its results are added.
 "meeting_step" names the step that takes a meeting slot (default "meeting"). A test needs "base_rate" and "accounts"; "hoped_rate"
@@ -192,6 +193,12 @@ def plan(p):
                 idle = workdays(a0, pc.day(c.get("start", p["start"])) - dt.timedelta(days=1), hol, c.get("days_per_week", 5))
                 if idle >= 3:
                     out["work"]["unused_days_before_it_starts"] = r(idle, 1)
+            pp = c.get("past_pace")
+            if pp and have and n:
+                asked, was = n / (have / c.get("days_per_week", 5)), pp["accounts"] / pp["weeks"]
+                out["work"]["accounts_a_week"] = {"this_plan": r(asked, 1), "last_time": r(was, 1), "accounts_at_last_time_s_pace": math.floor(was * have / c.get("days_per_week", 5) + 1e-9)}
+                if asked > was * 1.1:
+                    flags.append(f"{c['name']}: {r(asked, 1)} accounts a week, last time it was {r(was, 1)}; at that pace {out['work']['accounts_a_week']['accounts_at_last_time_s_pace']} of the {n} are reached. Plan with the old pace, or say what makes it faster")
             if need > have:
                 flags.append(f"{c['name']}: {c['units']} units at {c['units_per_day']} a day take {need} days; {c.get('owner') or 'the owner'} has {r(have, 1)}")
         chans.append(out)
@@ -528,6 +535,8 @@ def results(q, base="."):
         if touch and d[gi] and d[gi] < touch:
             before.append({"account": x[acc["account"]], "channel": x[acc["channel"]], q["goal_stage"]: str(d[gi]), "first_touch": str(touch), "amount": number(x[acc["amount"]]) if acc.get("amount") else None})
             c["before"] += 1
+            for i in range(gi):
+                c.setdefault("old", [0] * len(stages))[i] += any(v for v in d[i:gi])
             continue  # not the campaign's account: out of every count, the earlier steps too
         top = max((i for i, v in enumerate(d) if v), default=-1)
         gaps += any(d[i] is None for i in range(top)) if top > 0 else 0
@@ -572,6 +581,14 @@ def results(q, base="."):
                         worst = {"step": names[i], "results_it_cost": r(lost, 1)}
                 elif hi < t and i <= gi:
                     worst = {"step": names[i], "results_it_cost": None}
+            old = c.get("old")
+            if old and i < gi and (old[i] or old[i - 1]) and n:
+                k2, n2 = k + old[i], n + old[i - 1]
+                s["if_the_old_deals_accounts_are_counted"] = {"count": k2, "of": n2, "rate_pct": r(100 * k2 / n2, 1)}
+                if names[i] in pl:
+                    lo2, hi2 = wilson(k2, n2)
+                    if ("below plan" if hi2 < t else "above plan" if lo2 > t else "within the range of the plan") != s["against_plan"]:
+                        s["fragile"] = "the accounts with old deals did take this step; counting them changes the reading"
             steps.append(s)
         n0, g = c["n"][0], c["n"][gi]
         lo, hi = wilson(g, n0)

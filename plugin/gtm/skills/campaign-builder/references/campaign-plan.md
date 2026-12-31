@@ -5,6 +5,7 @@
 `campaign.py plan` works from accounts to the goal's stage. Rules for what goes in:
 
 - **Use your own counts.** `{"k": 34, "n": 210}` with the event and date as source. The script turns them into a range. "About 15%" from someone's memory is `reported`; a guess is `assumption` and is listed as such in the plan.
+- **Same accounts again?** If last time's list and this one overlap, last time's rate is too good for a second round. Ask, and say it next to the rate.
 - **Same unit all the way.** If the last campaign counted invited people and this one counts accounts, convert or say that the rates do not carry over.
 - **Same step names.** What counted as a meeting last time has to count as one now.
 - **A rate that does not exist** (a channel never used) is not entered. Leave the channel out of the forecast and plan it as a test: how much money at most, what would be learned, when to stop.
@@ -65,9 +66,9 @@ Who may be written to, and on what basis, is the context's call (Gönderim altya
 
 ## 6. The plan's shape
 
-At most four pages, internal.
+At most three pages and about 1,300 words, internal. The reader has to act on it on Monday: short rows, one idea each; reasoning that changes nothing goes.
 
-1. **Summary** (at most 250 words): what the campaign is, whether the goal fits, what we recommend, decisions needed with owner and date.
+1. **Summary** (at most 250 words): what the campaign is, whether the goal fits, what we recommend, then the decisions as a small table (what, owner, by when).
 2. **Goal and arithmetic:** one table with low, expected and high; the rates with their counts and source; what the goal would take.
 3. **Audience:** usable accounts by segment and owner; what was removed and why; who is left to decide on.
 4. **Offer and message:** the offer, why this one, the one-sentence message, what may be used as proof.

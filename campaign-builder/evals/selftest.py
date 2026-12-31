@@ -17,6 +17,9 @@ assert x["channels"][0]["accounts_for_one_opp"] == 50 and x["money"]["cost_per_o
 wk = x["channels"][0]["work"]
 assert (wk["days_needed"], wk["days_there_are"], wk["fits"]) == (11, 10, False), wk   # 1-12 February: ten working days
 assert wk["accounts_reachable_in_its_days"] == 181 and wk["accounts_reachable_from_today_to_the_goal_date"] == 381 and "unused_days_before_it_starts" not in wk, wk   # 10 x 20 / 1.1; 1 February - 1 March is 21 days: 21 x 20 / 1.1
+pace = copy.deepcopy(P); pace["channels"][0]["past_pace"] = {"accounts": 130, "weeks": 13}
+pw = c.plan(pace)
+assert pw["channels"][0]["work"]["accounts_a_week"] == {"this_plan": 100, "last_time": 10, "accounts_at_last_time_s_pace": 20} and any("last time it was 10" in f for f in pw["flags"]), pw["channels"][0]["work"]   # 200 accounts in two weeks
 late = c.plan(dict(copy.deepcopy(P), days_to_goal=14, lang="tr", calendar=[{"name": "x", "date": "2027-02-02", "owner": "B"}]))
 assert late["channels"][0]["work"]["last_useful_day"] == "2027-02-15" and late["channels"][0]["work"]["accounts_reachable_from_today_to_the_goal_date"] == 200 and late["calendar"][0]["weekday"] == "Salı", late   # 11 days x 20 / 1.1
 assert x["goal"]["per_100_accounts"]["expected"] == 2 and x["readable"]["wins_settle_by"] == "2027-03-14"
@@ -117,6 +120,7 @@ with tempfile.TemporaryDirectory() as d:
         # 3 of 58 against 15%: the 95% range ends at 14.1%, one more reply and it would not
         li = next(v for v in z2["channels"] if v["channel"] == "LinkedIn reklamı")["steps"][0]
         assert li["against_plan"] == "below plan" and "fragile" in li, li
+        assert li["if_the_old_deals_accounts_are_counted"] == {"count": 5, "of": 60, "rate_pct": 8.3} and "counting them changes" in li["fragile"], li
         assert z2["groups_alike"]["kanal"]["holdout"] == {"": 60}
         # broke at: 14 of 120 replied where the plan said 30% (36): 4 x (36 / 14 - 1) = 6.3 results
         assert w["E-posta"]["broke_at"] == {"step": "reply", "results_it_cost": 6.3}, w["E-posta"]["broke_at"]
