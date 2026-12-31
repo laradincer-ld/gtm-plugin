@@ -1,14 +1,15 @@
 {
   "gtm": {
-    "version": "0.20.0",
+    "version": "0.21.0",
     "author": "Lara",
-    "description": "Portable skills for GTM, BDR and KAM work: company context, strategy reports, campaigns, win/loss and pipeline analytics, discovery prep and scoring, business cases, discount scenarios, proposals, business writing, signal radar, outreach research, cadences, calling blocks, role-play, meeting hand-offs, partner co-sell, customer strategy maps, value ledgers, joint business plans, QBR/EBR, champion changes and renewals. Company facts live in a separate company-context file, never in the plugin.",
+    "description": "Portable skills for GTM, BDR and KAM work: company context, strategy reports, campaigns, win/loss and pipeline analytics, discovery, demo scripts, business cases, discount scenarios, proposals, business writing, signal radar, outreach research, cadences, calling blocks, role-play, meeting hand-offs, partner co-sell, customer strategy maps, value ledgers, joint business plans, QBR/EBR, champion changes and renewals. Company facts live in a separate company-context file, never in the plugin.",
     "skills": [
       "company-context-builder",
       "gtm-strategy-report",
       "campaign-builder",
       "gtm-analytics",
       "discovery-kit",
+      "demo-script",
       "business-case-roi",
       "deal-desk",
       "proposal-builder",
