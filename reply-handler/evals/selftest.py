@@ -54,13 +54,18 @@ assert "one thread, not two" in flags(lambda d: Y(d, 0).update({"class": "referr
 # times: Good Friday 2027 is 26 March; Istanbul is three hours ahead of London until 28 March, then two
 uk = lambda s: (lambda d: (d.update(as_of="2027-03-22"), Y(d, 0).update(slots=[s], tz_theirs="Europe/London", country_theirs="GB", received="2027-03-22")))
 assert "2027-03-26T16:00 is not a working day (Good Friday, theirs)" in flags(uk("2027-03-26T16:00"))
-assert "08:30-09:00 in theirs time" in flags(uk("2027-03-30T10:30")) and "07:30-08:00 in theirs time" in flags(uk("2027-03-25T10:30"))
+assert "08:30-09:00 in their time" in flags(uk("2027-03-30T10:30")) and "07:30-08:00 in their time" in flags(uk("2027-03-25T10:30"))
 d = copy.deepcopy(E); uk("2027-03-25T15:00")(d); c.plan(d); assert Y(d, 0)["_shown"] == ["Thursday 25 March 12:00 their time (15:00 ours)"], Y(d, 0)
 assert "offered the same time" in flags(lambda d: Y(d, 2).update({"class": "meeting", "slots": ["2027-01-08T14:15"]}))
 assert "today or past" in flags(lambda d: Y(d, 0).update(slots=["2027-01-06T14:00"]))
 # drafts
 assert "names %10" in flags(lambda d: Y(d, 0).update(draft="Size %10 indirim yaparız.")) and "asks 2 questions" in flags(lambda d: Y(d, 0).update(draft="When? Where?"))
-assert "has 121 words" in flags(lambda d: Y(d, 0).update(draft="word " * 121))
+assert "has 121 words (limit 100)" in flags(lambda d: Y(d, 0).update(draft="word " * 121)) and "words" not in flags(lambda d: Y(d, 0).update(asked=2, draft="word " * 121))
+assert "speaks of soc 2" in flags(lambda d: Y(d, 0).update(draft="We are SOC 2 ready."))
+# two written messages of one person both count; somebody to be left out is held until they agree
+out = run(lambda d: (d["replies"].append(dict(Y(d, 0), id="Y5", also=[], slots=[], draft="", keep_out=["CFO"], **{"class": "question"})), Y(d, 0).update(slots=["2027-01-09T14:00"])))
+assert not out["same_person_twice"] and "Y1 and Y5 are from the same person" in " | ".join(out["notes"]) and "not a working day (Saturday" in " | ".join(out["flags"]), out
+assert [s["do"] for s in out["steps"] if s["person"] == "CFO"] == ["hold until IT Manager agrees"] and "tell BDR to hold the E-mail to CFO, without IT Manager's reason" in " | ".join(out["notes"]), out
 # words to days: April 2027 begins on a Thursday, so the second week starts on the 5th; 9-11 March is a holiday
 w = lambda *a: c.when(["when", *a])["day"]
 assert w("--month", "2027-04") == "2027-04-06 Tuesday" and w("--quarter", "2027-Q2") == "2027-04-06 Tuesday" and w("--month", "2027-02") == "2027-02-09 Tuesday"

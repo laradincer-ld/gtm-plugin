@@ -15,6 +15,7 @@
 | Automatic: away until ... | away | Steps move behind their first day back plus one | None | A message to the deputy, who is there for urgent matters |
 | Automatic: no longer here | left | Stops | None. The role is a new contact, found by research | Asking the machine for the successor |
 | Undeliverable | bounced | E-mail stops, other channels stay | None; the address is checked, never guessed | first.name@ |
+| "Between us: keep X out of this" | goes with another type | Everything for X is held until they say otherwise, not only until the talk | One line to them alone: understood | A word of it to X, in copy, or to a colleague |
 | "We are your customer already" | customer | Everything at the company stops | Short, embarrassed, helpful: who takes care of it and when. If they have an open problem, that comes first | Going on as if nothing happened |
 
 Read twice: "tabii, gönderin bakalım" is send info, not a meeting. "Süper, tam ihtiyacımız olan şey 🙄" is a no. "Takip edelim" is a not now without a day. "Olabilir" with a time is a meeting. When in doubt, the reading that gives them less to do.
@@ -25,9 +26,9 @@ Read twice: "tabii, gönderin bakalım" is send info, not a meeting. "Süper, ta
 
 ## 2. Questions that need care
 
-- **Price.** With a valid list and a price the sender may name: the figure, per what, what is not in it. With an expired list, a price that depends on scope, or no rule: what it depends on and the one fact we need, and when the figure comes. Never "it depends" alone. A discount asked for in the first reply is noted, not answered.
-- **"Who else uses it?"** Names only with permission for this channel and market. Otherwise what kind of company, unless this reader would recognise it; or that we ask one of them whether they will talk.
-- **Security, data location, certificates, guarantees.** Only what the context states, word for word. Everything else gets a name and a day.
+- **Price.** With a valid list and a price the sender may name: the figure, per what, what is not in it. With an expired list, a price that depends on scope, or no rule: what it depends on and the one fact we need, and when the figure comes. Never "it depends" alone. A discount asked for in the first reply gets one sentence: that it is talked about once the scope is clear, or who decides and when. Not yes, not no, no figure.
+- **"Who else uses it?"** Names only with permission for this channel and market. A story the company has published may be named as that, without its figures as long as its use in sales is an open question. Otherwise what kind of company, unless this reader would recognise it; or that we ask one of them whether they will talk. A customer list goes to nobody.
+- **Security, data location, certificates, guarantees.** Only what the context states, word for word. Everything else gets a name and a day. When the context gives a date that is near or past ("report expected in the first quarter", "valid until May"), the state is asked for before the mail goes out; until then the mail says what was true when.
 - **"We use X."** We know X, one sentence at most about what we do differently only if they asked. A date they mention (contract until ...) goes on the come-back list.
 - **"How did you get my details?"** The true source, from the research note. If nobody knows it, say that you are finding out, and the person responsible for data protection answers. It is a question about their rights, not small talk: in Turkey an application under KVKK md. 13 has to be answered within thirty days at the latest, free of charge (dış kaynak: kvkk.gov.tr); under UK GDPR an objection to direct marketing has to be followed in every case and answered within one month (outside source: ico.org.uk). The company's own rule decides how; where the context marks it out of scope, hand it to the person named there.
 

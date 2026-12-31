@@ -16,6 +16,8 @@ replies.json     dates are YYYY-MM-DD, times YYYY-MM-DDTHH:MM in our own time zo
   "as_of", "country" (ours, TR or GB), "tz" (ours, "Europe/Istanbul"), "holidays" [{"date", "name"}]
   "replies"  [{"id": "Y1", "account", "person": role or name as in the steps, "received", "said": their words,
       "class": one of CLASSES below, "also": [other classes in the same message, e.g. "question"],
+      "asked": how many things they asked, when more than one;   "keep_out": [roles] they asked us not to write to for now;
+      "replaced_by": id of a later message of the same person that says something else;
       "whole_company": true when they spoke for the company ("nobody from you, please"),
       "back_on": first day back, for away;  "come_back": day, for not now;  "to": role, for referral;
       "tz_theirs", "country_theirs" when they sit elsewhere;
@@ -24,7 +26,7 @@ replies.json     dates are YYYY-MM-DD, times YYYY-MM-DDTHH:MM in our own time zo
              tracker's sheet as CSV (Hesap, Kişi (rol), Adım, Tarih, Kanal, Durum; or Account, Contact (role), Step, Date, Channel,
              Status). Open statuses: bekliyor, taslak hazır, pending, draft ready
   "suppression"  [{"account", "person", "date"}]          "days_between_steps": 2
-  "limits"   {"words": 120, "questions": 1}
+  "limits"   {"words": 100, "questions": 1}    30 words more for each further thing they asked
 
 returns.json
   "as_of", "country", "holidays", "reason_max_age_days": 90, "per_day": 5
@@ -172,27 +174,23 @@ def plan(p, steps=None):
         return {"errors": errs}
     today = D(p["as_of"])
     hol, warn = cal(p, today)
-    lim = {"words": 120, "questions": 1, **p.get("limits", {})}
+    lim = {"words": 100, "questions": 1, **p.get("limits", {})}
     gap = p.get("days_between_steps", 2)
     same = lambda a, b: low(a["account"]) == low(b["account"]) and low(a["person"]) == low(b["person"])
     open_ = [s for s in steps if low(s.get("status")) in OPEN]
     flags, notes, out, changed = [], list(warn), [], {}
 
-    # two messages of one person: the later one counts, unless the earlier one was a refusal
+    # several messages of one person: an automatic one falls away beside something they wrote; written ones are read together
     use, dropped = [], []
     for y in p.get("replies", []):
-        twin = next((z for z in use if same(y, z)), None)
-        if not twin:
-            use.append(y)
+        others = [z for z in p["replies"] if z is not y and same(y, z)]
+        if y.get("replaced_by") or (y["class"] == "away" and any(z["class"] != "away" for z in others)):
+            dropped.append(y["id"])
             continue
-        old, new = sorted((twin, y), key=lambda z: z["received"])
-        keep = old if "opt out" in [old["class"]] + old.get("also", []) else new
-        if keep["class"] == "away" and (new if keep is old else old)["class"] != "away":
-            keep = new if keep is old else old         # the automatic answer never outranks what they wrote themselves
-        gone = new if keep is old else old
-        use[use.index(twin)] = keep
-        dropped.append(gone["id"])
-        notes.append(f"{gone['id']} and {keep['id']} are from the same person; {keep['id']} counts")
+        use.append(y)
+        later = [z["id"] for z in others if z["class"] != "away" and z["id"] > y["id"]]
+        if y["class"] != "away" and later:
+            notes.append(f"{y['id']} and {', '.join(later)} are from the same person: read them together; where they contradict each other the later one counts (\"replaced_by\")")
 
     def rank(y):
         return min(CLASSES[c][0] for c in [y["class"]] + y.get("also", []))
@@ -257,6 +255,13 @@ def plan(p, steps=None):
                     changed.setdefault((low(s["account"]), low(s["person"]), str(s.get("step")), s["channel"]), (s, rule, y["id"], None))
             if rule not in ("stop", "pause"):
                 flags.append(f"{y['id']}: {', '.join(others)} at {y['account']} still in the plan; {rule}")
+        # somebody they asked us to leave out: held until they say otherwise
+        for who in y.get("keep_out", []):
+            for s in open_:
+                if low(s["account"]) == low(y["account"]) and low(s["person"]) == low(who):
+                    changed[(low(s["account"]), low(s["person"]), str(s.get("step")), s["channel"])] = (s, f"hold until {y['person']} agrees", y["id"], None)
+                    if s.get("by"):
+                        notes.append(f"{y['id']}: tell {s['by']} to hold the {s['channel']} to {who}, without {y['person']}'s reason")
         # steps already sent after a refusal
         if "opt out" in classes:
             row["suppression"] = {"account": y["account"], "person": y["person"], "date": y["received"], "channels": "all"}
@@ -271,8 +276,12 @@ def plan(p, steps=None):
         if text:
             words, asks = len(text.split()), len(re.findall(r"\?+", text))
             row["draft"] = {"words": words, "questions": asks}
-            if words > lim["words"]:
-                flags.append(f"{y['id']}: the draft has {words} words (limit {lim['words']})")
+            most = lim["words"] + 30 * (max(y.get("asked", 1), 1) - 1)
+            if words > most:
+                flags.append(f"{y['id']}: the draft has {words} words (limit {most})")
+            claims = sorted({m.lower() for m in re.findall(r"certifi\w*|guarante\w*|SOC ?2|ISO ?\d+|sertifika\w*|garanti\w*|belgeli", text, re.I)})
+            if claims:
+                flags.append(f"{y['id']}: the draft speaks of {', '.join(claims)}; compare it word for word with the context, its date too")
             if asks > lim["questions"]:
                 flags.append(f"{y['id']}: the draft asks {asks} questions (limit {lim['questions']})")
             if asks and ("opt out" in classes or y["class"] == "no"):
@@ -318,7 +327,7 @@ def slots(p, replies, hol, today):
                     flags.append(f"{y['id']}: {s} is not a working day ({w}, {side})")
             if a.date() <= today:
                 flags.append(f"{y['id']}: {s} is today or past; offer a later one unless they asked for today")
-            for x, z, side in ((a, b, "ours"), (t, b.astimezone(theirs), "theirs")):
+            for x, z, side in ((a, b, "our"), (t, b.astimezone(theirs), "their")):
                 if x.hour < 9 or z.hour > 18 or (z.hour == 18 and z.minute):
                     flags.append(f"{y['id']}: {s} is {x.strftime('%H:%M')}-{z.strftime('%H:%M')} in {side} time, outside 9-18")
                     if theirs.key == ours.key:

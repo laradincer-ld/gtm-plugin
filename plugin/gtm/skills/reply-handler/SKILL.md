@@ -49,17 +49,17 @@ The replies come from what the user pastes, a file, or a connected mailbox (read
 - **Replies** when one or more answers are in: pasted, in a file, or "bugünkü cevaplara bak".
 - **Come back** when the user asks who is due, keeps a list of "not now", or a day named earlier has come.
 
-One person's wish, two lines: answer in the chat with the draft and what stops. No file.
+One person's reply: in the chat, no file. The draft first, then what stops, what only the user can decide, and the two-line CRM note.
 
 ## Job A — Replies
 
-1. **Read to the end,** the signature, the last line and the copied people too. Write down their words, then what they mean. One message can be two things: "yes, but what does it cost?", "stop, and where did you get my number?". Both parts are handled.
+1. **Read to the end,** the signature, the last line and the copied people too. Write down their words, then what they mean. One message can be two things: "yes, but what does it cost?", "stop, and where did you get my number?". Both parts are handled. Two mails from one person are read together and get one answer, except for what they wrote to you alone.
 2. **Sort** by `reply-types.md`. When it can be read in two ways, take the reading that costs them less, and say so. An automatic answer is never interest. Opens and clicks are not replies.
 3. **Work out the days.** "In April", "after the holidays", "next quarter", "end of the budget round": use `when`, and keep their words next to the day. "Until the 15th" means back on the next working day.
 4. **Run `plan`** with the planned steps. It gives the order to answer in, what stops, pauses or moves, for this person and for colleagues at the same company, and who else on our side has a step there.
 5. **Stop first.** Somebody asked not to be written to: every channel and every sender, recorded at once, before any draft. No goodbye mail, no last argument. An answer only if they asked something, or the context says that stops are confirmed; then one or two sentences and no offer.
-6. **Answer,** in this order: what they asked, then what we need from them. Their language, their length plus a little: 30 to 90 words, one question, no attachment they did not ask for. What we cannot answer today gets a name and a day, not a paragraph. Two offered times are real: from a connected calendar, or marked `[[SAAT]]` for the user to fill; in their time zone when it differs, never a holiday of either side.
-7. **What the reply must not do:** give a price, a discount, a customer's name, a date or a security statement the context does not cover; argue with a no; pass on what a colleague of theirs told us; say that the other person has not answered. What somebody told us about their own company stays in the notes.
+6. **Answer,** in this order: what they asked, then what we need from them. Their language; 30 to 90 words, about 30 more for each further thing they asked, in the order they asked it; one question; no attachment they did not ask for. What we cannot answer today gets a name and a day, not a paragraph. Two offered times are real: from a connected calendar, or marked `[[SAAT]]` for the user to fill; in their time zone when it differs, never a holiday of either side. When the day they propose is one, ask kindly whether they mean it and offer two others.
+7. **What the reply must not do:** give a price, a discount, a customer's name, a date or a security statement the context does not cover; argue with a no; pass on what a colleague of theirs told us; say that the other person has not answered. What somebody told us in confidence stays with them: it is not in a mail that others read, and a colleague who has to hold something back hears "please hold it, I'll tell you when", not why.
 8. **Hand over** what is not ours to answer: a meeting they accepted (meeting-handoff), a request for a discount (deal-desk) or an offer (proposal-builder), a customer's complaint (the owner, today, by phone if there is one).
 9. **Record:** the changes for the tracker, one CRM note per reply in two lines (their words, what was agreed, next day), and the new rows of the come-back list. Written after the user's yes, the stops excepted.
 
