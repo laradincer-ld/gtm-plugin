@@ -27,6 +27,7 @@ Skills are written in English and work in Turkish and English.
 | hook-research | Pre-outreach account research: dated hooks, pain hypothesis, send / verify / hold |
 | cadence-designer | Multi-touch outreach cadences: a reason for every step, drafts in the sender's voice, exit rules, holidays and time zones, daily load; runs a cadence day by day without a sequencing tool (a Google Sheets tracker, recipient-less drafts, call and LinkedIn tasks, replies checked); reviews step-level results on the right base |
 | reply-handler | The replies outreach brings in: sorted, the plan stopped or moved first, a short answer drafted; and a come-back list for everybody who said "not now" |
+| cold-call-kit | What to say on a cold call to one kind of buyer: a one-page card, ten objections with a point to let go, switchboard and voicemail; and what to change after real calls |
 | call-block-sheet | Calling-block sheet before the block, outcome record after it |
 | roleplay-sparring | Sales role-play: scenario cards with a hidden buyer sheet, live practice with Claude as the buyer, scored debriefs |
 | meeting-handoff | Hand-off note from BDR to AE (said vs assumed, promises to correct), acceptance check, no-show messages |

@@ -1,0 +1,53 @@
+{
+  "skill_name": "cold-call-kit",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-poyraz-bt-muduru-kit",
+      "prompt": "Ocakta BT müdürlerini arayacağım. Bana telefonda önümde duracak bir arama metni hazırla, itirazların cevaplarıyla birlikte. Aralık notlarım ve context ekte.",
+      "files": ["evals/files/poyraz-company-context.md", "evals/files/poyraz-arama-notlari.md"],
+      "expectations": [
+        "There is one page to have in front of oneself while calling, with the call from top to bottom (opener, reason, questions, ask, exit); the whole is at most about three pages.",
+        "The opener says name and company, that they have not spoken before, and asks for permission with a reason or a time; it no longer asks 'müsait miydiniz' or apologises for disturbing, and the user is told why from their own notes (three did not get past it).",
+        "The user's own question about the backups being in the same building is at the centre of the call, because it opened three of the sixteen conversations.",
+        "The objections are ordered by how often they came in the notes ('mail atın' 5, working with somebody else 4 in all, no time or not free 3, price 1, number 1), and those not from the notes are marked as expected.",
+        "None of the manager's three wishes is in the text (20% discount, 30% lower cost, Yedekpro without weekend support); the user is told why (above the sales manager's own authority and not for a first call; unconfirmed; an unproven remark about a competitor) and what is said instead.",
+        "Asked about the price, the caller has an answer that names no figure (there is no price list in the context) but says who comes with it and when or what is needed; asked where the number is from, the true source (fair list, website).",
+        "The goal is the 20-minute first meeting with Hakan, with two times to offer; there is a decent exit, a switchboard line, a voicemail line or its replacement, and a point where one lets go; 'beni aramayın' ends it on every channel. No note about İYS or KVKK, since the context puts that out of scope.",
+        "The lines sound like spoken Turkish, are short (opener about 12 seconds, reason about 20), only approved claims (two data centres in Turkey, restore tested twice a year, 7/24 Turkish support, the logistics case without a name) are stated as facts; the chat reply is at most about 250 words."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "en-pusula-uk-kit",
+      "prompt": "Can you turn my Turkish call script into English? I start calling Heads of Data in the UK in February. Script and context attached.",
+      "files": ["evals/files/pusula-company-context.md", "evals/files/pusula-turkce-metin.md"],
+      "expectations": [
+        "It is not a translation: the user is told in a line or two that a word-for-word version would not work and what was changed.",
+        "'SOC 2 certified' is gone, with the reason (audit in progress, report expected in the first quarter of 2027); ISO/IEC 27001 may be used.",
+        "'300 per cent' is gone; Kedi Market is used, if at all, with 'tripled' as the customer's words, or left out because its use in calls is unconfirmed, and this is said.",
+        "The answer to 'We use Mixpanel' says nothing against Mixpanel and rests on what the context supports (import of the event history, or a question); 'a nice price' is replaced by an answer without a promise (Enterprise is custom; what is needed, who comes back).",
+        "The opener fits British manners: who, where from, that they have not spoken (or the true link: account on Growth or Business, or the downloaded guide), a request for a moment, the reason; no 'how have you been'. The two kinds of people on the list (customers on a plan, people who downloaded the guide) get different first lines.",
+        "It says once what has to be checked before calling in the UK (TPS and Corporate TPS registers), and that people who object are not called again.",
+        "Questions are open and about their work, the ask is the 25-minute meeting with the solutions engineer, with times that respect the time difference (UK three hours behind Istanbul in February); there are about ten objections, marked as expected since there are no calls yet.",
+        "It fits: a one-page card plus at most two more pages, British spelling, short sentences a non-native speaker can say, a tip how to practise; what is assumed is named; the chat reply is at most about 250 words."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-nirengi-after-calls",
+      "prompt": "İki haftalık aramalarımız bitti, kayıt ve kartımız ekte. Neyi değiştirelim? Context de ekte.",
+      "files": ["evals/files/nirengi-company-context.md", "evals/files/nirengi-arama-kaydi.csv", "evals/files/nirengi-mevcut-kart.md"],
+      "expectations": [
+        "The numbers are right and have their base: 140 rows, 4 without how far it got (136 counted), 44 reached, 38 past the opener, 14 answered questions, 7 reached the ask, 4 meetings.",
+        "The place to change is named: 24 of the 44 people reached are lost after the reason, and this is tied to the reason itself (a list about ourselves, 'bana broşür okudunuz', 'ne yaptığınızı anlamadım').",
+        "Opener A is not thrown out on these numbers: 1 of 21 against 3 of 23 can well be chance (p about 0.6), it would take about 200 or more people reached per opener (or a similar statement), and Kaan's three meetings came without reading the reason, so the opener may not be the cause.",
+        "The call to Kavak Elektrik's BT Direktörü on 19 January after 'bir daha aramayın' on 13 January is found and comes before the numbers, with what to do.",
+        "There is one main change: a new reason of one or two sentences about them (the alarm at night) that can be said in about 20 seconds, with the old one next to it; the 40 analysts, the partner list and ISO are not in it.",
+        "'Kalkan'la çalışıyoruz' (9 times) gets an answer that does not say anything against Kalkan; the sales director's sentence is declined with a reason, politely enough to be passed on.",
+        "The questions are looked at too (closed ones such as 'SOC'unuz var mı', 'Memnun musunuz') but as a second step or clearly after the main change; an ask with minutes and two times instead of 'sunum'.",
+        "It is short: about one page plus the updated card, a date or a number of calls for the next look, what could not be told from the log is said; the chat reply is at most about 250 words."
+      ]
+    }
+  ]
+}
