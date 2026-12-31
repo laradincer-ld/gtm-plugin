@@ -33,4 +33,6 @@ The name of a person we were sent to: ask the office that sent us, by phone; unt
 4. **The decision day:** the sign for going on, waiting, stopping.
 5. Open questions.
 
+While a decision day is still ahead, no message closes the only open door ("I won't write again"). Nothing is promised in a message (a cost sheet, a visit) that has no owner and day.
+
 Free months, discounts and gifts do not open doors at people who have not said that they have a problem; they set the price for the later talk. A question that nobody has asked them yet does more.

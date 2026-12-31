@@ -59,6 +59,10 @@ def twins(d):
 assert "T1 and T3 say the same thing to two people on the same day" in flags(twins)
 assert "4 working days after the last touch: leave five" in flags(lambda d: d.update(decide_on="2027-02-15")) and "no day on which" in flags(lambda d: d.pop("decide_on"))
 
+# a contract that ends on 3 April: 30 days back is 4 March, 60 is 2 February, 90 is 3 January, which is before the first touch
+o = c.check(dict(copy.deepcopy(E), contract_end={"date": "2027-04-03", "source": "a phone call"}))
+assert any("2027-03-04 at 30 days, 2027-02-02 at 60 days, 2027-01-03 at 90 days" in n for n in o["notes"]) and "at 90 days' notice the last day is before our first touch (2027-01-19)" in o["flags"][0], o
+assert any(n.startswith("in Ramazan: T4;") for n in x["notes"]), x["notes"]      # 9 February; Ramazan began on the 8th
 # told in confidence: only for the one who said it; hours in one week; a person with two parts; a month is not a day
 assert "T4 to R3 Deputy General Manager rests on W1, which is only for R1 CISO" in flags(lambda d: d["signals"][0].update(only_for=["R1"]))
 assert "SOC manager: 4 hours in the week of 2027-01-18, there are 3" in flags(lambda d: d.update(hours_per_week={"SOC manager": 3, "Senior rep": 1}))

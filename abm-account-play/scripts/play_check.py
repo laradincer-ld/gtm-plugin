@@ -27,6 +27,7 @@ play.json
   "touches"    [{"id": "T1", "date", "to": "R1", "by": "BDR", "channel", "reason": "W1" (or a sentence), "gives": "what the reader
                 has from it", "uses": ["A1"], "after": ["T0"], "only_if": "R2 agreed to introduce us", "hours": 0.5}]
                "answers": true for a short reply to what they said; "later": true for a day agreed after the play ends
+  "contract_end" {"date": "2027-04-03", "source", "notice_days": 60 when known}    of the one who is in there now
   "hours_per_week" {"Senior rep": 3}    what each of ours has for this account
   "limits"     {"touches_per_person": 5, "workdays_between": 3, "people_per_week": 3, "last_contact_days": 90}
   "happened"   [{"touch": "T1", "date", "result": "reply", "meeting", "not now", "referred", "no", "opted out", "bounced" or "nothing",
@@ -189,6 +190,11 @@ def check(p):
             notes.append(f"{name(i)} is not reached in this play: say how they come in later")
         if not (x.get("cares_about") or {}).get("text"):
             notes.append(f"{name(i)}: nothing known about what they care about; the first contact asks")
+    fast = [pc.day(v[0][0]) for v in pc.TR_MOVING.values()] if p.get("country", "TR") == "TR" else []
+    ram = [t["id"] for t in T if any(0 < (d - D(t["date"])).days <= 29 for d in fast)]
+    if ram:
+        notes.append("in Ramazan: " + ", ".join(ram) + "; no lunch, no late afternoon")
+    notes.append("school holidays are not built in: look them up for these weeks")
     # touches
     by_person, week, week_people = {}, {}, {}
     for t in T:
@@ -263,6 +269,14 @@ def check(p):
         for k, h in sorted(load.items()):
             if h > most:
                 flags.append(f"{who}: {round(h, 1)} hours in the week of {dt.date.fromisocalendar(*k, 1)}, there are {most}")
+    c = p.get("contract_end")
+    if c:
+        res_days = {n: str(D(c["date"]) - dt.timedelta(days=n)) for n in ([c["notice_days"]] if c.get("notice_days") else [30, 60, 90])}
+        first = min((t["date"] for t in T), default=p["start"])
+        notes.append(f"their contract ends about {c['date']} ({c.get('source', 'no source')}); last day to give notice: " + ", ".join(f"{v} at {n} days" for n, v in res_days.items()) + ("" if c.get("notice_days") else "; the notice period is not known: ask in the first conversation"))
+        gone = [str(n) for n, v in res_days.items() if v < first]
+        if gone:
+            flags.append(f"at {' or '.join(gone)} days' notice the last day is before our first touch ({first}): say what the play is worth then")
     if p.get("decide_on"):
         last = max((D(t["date"]) for t in T if not t.get("later")), default=b)
         n = gap(last, D(p["decide_on"]), hol)

@@ -44,6 +44,8 @@ One is used, one is in reserve. Two at once look like a campaign from the inside
 - Each has: the reason (new each time), what the reader has from it, who sends it, what it waits for.
 - First to the person who can say "yes, that is a problem here", then to the one who can say "then let us look at it".
 - The sender fits the reader: a specialist to a specialist, a director to a director.
+- Look up school holidays and, in Turkey, Ramazan for the weeks of the play; a first message in a holiday week is wasted, silence in it means nothing.
+- Nobody is written to with "your CISO has not answered". A higher role hears a question that is theirs; that others were contacted is said only if they agreed.
 - A call follows something; a letter or a visit is for one person who matters, not for the list.
 - Paid ads aimed at the whole company do not belong in the first weeks: they tell everybody, also those we have not asked yet.
 
@@ -56,9 +58,9 @@ One is used, one is in reserve. Two at once look like a campaign from the inside
 3. One thing we can add: experience from a similar place, within its permission; or the small thing we made.
 4. One question that is easy to answer, also with no.
 
-Not in it: the company's trouble, what we know from inside, "your colleague X also got a mail", three questions, a calendar link in the first line, praise.
+Not in it: a sum about their own staff or costs that they can do better themselves, the company's trouble, what we know from inside, "your colleague X also got a mail", three questions, a calendar link in the first line, praise.
 
-**Asking for an introduction:** to the person who offers it, with two sentences they can forward and the reason why the other should care. **To somebody who knows us from another company:** the old relation in half a sentence, nothing about the old company, then the question. **To a user inside:** help with their own next step first.
+**Asking for an introduction:** to the person who offers it, with two sentences they can forward and the reason why the other should care. **To somebody who knows us from another company:** their old employer is public, so "we worked together for two years" in a mail with our signature already says who our customer was. In writing: "we know each other", no years, no place, no result; or the colleague rings. Tell the user why. **To a user inside:** help with their own next step first.
 
 ## 7. End
 
