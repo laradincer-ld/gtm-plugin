@@ -25,15 +25,17 @@ The last column is one plain sentence in the user's words: "I said yes too quick
 
 **When.** Statements about data location, security, compliance or a guarantee are taken back the same day, before the answer is known: the customer may repeat them to an auditor tomorrow. The others within two working days, best together with the right answer.
 
-**How.** A short call first, then one line in the mail that keeps to what was said on the call ("as I said on the phone: where your logs are kept, I'll confirm in writing by Tuesday"). If nobody can be reached the same day, the mail says it itself, plainly and without a list of confessions. Give the user both: the sentence for the call and the line for the mail. What is only our own internal contradiction (a brochure against a website) is not explained to the customer.
+**How.** A short call first, then one line in the mail that keeps to what was said on the call ("as I said on the phone: where your logs are kept, I'll confirm in writing by Tuesday"). If nobody can be reached the same day, the mail says it itself, plainly, in one or two sentences, to the person who heard it and not in the subject line. Give the user both: the sentence for the call and the line for the mail. What is only our own internal contradiction (a brochure against a website) is not explained to the customer.
 
 ## 3. The follow-up mail
 
 The same day or the next morning, 80-130 words:
 
-1. One sentence with their problem in their words, not thanks for their time in three.
+1. One sentence with their problem, not thanks for their time in three. Words that could embarrass the speaker inside ("nobody looks at night") are put neutrally in anything others will read, or used only after asking.
 2. What they asked for: attached, or by which day.
-3. The next step as a question with a day.
+3. The next step as a question with a day. One question: whoever else should come, and what they should bring, belongs to the call or to the answer.
+
+The day promised for an answer is one that the person who has to give it has agreed to; until then "by the end of next week" or a call. The reason given for a call is its real reason.
 
 Left out: prices, guarantees, a list of features, "do not hesitate", and what was said when it could embarrass the speaker in front of the people in copy. Open questions are "you will have the answer on X by Tuesday". The line about a statement that is taken back is written so that it is true whether or not the call took place; tell the user which version to use.
 

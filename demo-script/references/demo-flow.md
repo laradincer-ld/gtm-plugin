@@ -11,11 +11,15 @@
 | Their questions | at least a fifth of the meeting, also in between | |
 | Next step | 5 | Asked for, with a day |
 
-No slides about us. One sentence when somebody new asks who we are. Introductions of more than four people cost five minutes: ask for them in the invitation.
+No slides about us. When somebody in the room has not met us, the opening has one sentence on who we are and what they are about to see, by its name. Introductions of more than four people cost five minutes: ask for them in the invitation.
 
 **Result first.** Show the finished picture (the report on the board's table, the funnel with the hole in it), let them look, then go back and show how one gets there in three clicks. A demo that builds up to the end is lost when somebody leaves at half past.
 
 **One story.** A person like them, a day like theirs, invented and called so ("this is a made-up shop with your kind of checkout"). The same person from the first screen to the last.
+
+**No dead stretch.** A request we cannot meet is answered before the demo, by mail or phone. In the meeting it gets one sentence, not a part of its own, and two refusals never stand next to each other.
+
+**What we show raises a question.** A replay of a form: what does it record? A phone being wiped: also the private photos? Give the answer in the same part, to the person who would ask it.
 
 ## 2. Each part in the run sheet
 
@@ -60,4 +64,4 @@ Prepare the ones they have already asked and the ones their role always asks: pr
 
 ## 6. The next step
 
-Decided before the demo, by what is missing for the decision: the person who signs, a test with their data, the security form, a measurement, a price. Asked for in the last five minutes as a sentence with a day in it: "Can we sit down with your finance director on the 28th, with this one page?" A second-best step is ready.
+Decided before the demo, by what is missing for the decision: the person who signs, a test with their data, the security form, a measurement, a price. When a trial or a test is the step, agree what it has to show. Asked for in the last five minutes as a sentence with a day in it: "Can we sit down with your finance director on the 28th, with this one page?" A second-best step is ready.
