@@ -1,0 +1,200 @@
+{
+ "records": 194,
+ "new_duplicates": [
+  {
+   "ids": [
+    "70587",
+    "70589"
+   ],
+   "source": "Website form",
+   "names": [
+    "Tidewell Finance Ltd",
+    "tidewell finance"
+   ]
+  },
+  {
+   "ids": [
+    "70590",
+    "70595"
+   ],
+   "source": "Website form",
+   "names": [
+    "Yarrow Media Ltd",
+    "Yarrow Media"
+   ]
+  },
+  {
+   "ids": [
+    "70599",
+    "70602"
+   ],
+   "source": "Website form",
+   "names": [
+    "Ashby Media Ltd",
+    "AshbyMedia"
+   ]
+  },
+  {
+   "ids": [
+    "70606",
+    "70611"
+   ],
+   "source": "Website form",
+   "names": [
+    "Kestrel Software Ltd",
+    "KESTREL SOFTWARE"
+   ]
+  },
+  {
+   "ids": [
+    "70613",
+    "70618"
+   ],
+   "source": "Website form",
+   "names": [
+    "Underhill Energy Ltd",
+    "underhill energy"
+   ]
+  },
+  {
+   "ids": [
+    "70621",
+    "70622"
+   ],
+   "source": "Website form",
+   "names": [
+    "Kingsmead Insurance Ltd",
+    "Kingsmead Insurance"
+   ]
+  },
+  {
+   "ids": [
+    "70627",
+    "70632"
+   ],
+   "source": "Website form",
+   "names": [
+    "Bramley Travel Ltd",
+    "BramleyTravel"
+   ]
+  },
+  {
+   "ids": [
+    "70637",
+    "70642"
+   ],
+   "source": "Website form",
+   "names": [
+    "Ashby Travel Ltd",
+    "ASHBY TRAVEL"
+   ]
+  },
+  {
+   "ids": [
+    "70643",
+    "70648"
+   ],
+   "source": "Website form",
+   "names": [
+    "Northgate Travel Ltd",
+    "northgate travel"
+   ]
+  },
+  {
+   "ids": [
+    "70652",
+    "70656"
+   ],
+   "source": "Product sign-up",
+   "names": [
+    "Glenholt Finance Ltd",
+    "Glenholt Finance"
+   ]
+  },
+  {
+   "ids": [
+    "70659",
+    "70660"
+   ],
+   "source": "Product sign-up",
+   "names": [
+    "Penrose Foods Ltd",
+    "PenroseFoods"
+   ]
+  },
+  {
+   "ids": [
+    "70662",
+    "70666"
+   ],
+   "source": "Manual",
+   "names": [
+    "Ivybridge Foods Ltd",
+    "IVYBRIDGE FOODS"
+   ]
+  },
+  {
+   "ids": [
+    "70671",
+    "70676"
+   ],
+   "source": "Manual",
+   "names": [
+    "Larkhill Finance Ltd",
+    "larkhill finance"
+   ]
+  }
+ ],
+ "decided_in_december": [
+  [
+   "70547",
+   "70549"
+  ],
+  [
+   "70551",
+   "70555"
+  ],
+  [
+   "70557",
+   "70562"
+  ],
+  [
+   "70567",
+   "70571"
+  ],
+  [
+   "70574",
+   "70576"
+  ],
+  [
+   "70580",
+   "70584"
+  ]
+ ],
+ "to_look_at": [
+  [
+   "70679",
+   "70681",
+   "perhaps a sister company"
+  ],
+  [
+   "70682",
+   "70684",
+   "same name, other domain and city"
+  ]
+ ],
+ "overlooked_in_december": [
+  "70689",
+  "70690"
+ ],
+ "by_source": {
+  "Website form": 9,
+  "Product sign-up": 2,
+  "Manual": 2
+ },
+ "opt_out_on_the_new_one": [
+  "70613",
+  "70618"
+ ],
+ "records_created_since": {}
+}

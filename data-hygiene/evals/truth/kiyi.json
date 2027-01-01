@@ -1,0 +1,1077 @@
+{
+ "count": {
+  "new": 36,
+  "not usable": 1,
+  "asked to be left alone": 6,
+  "new (perhaps moved)": 1,
+  "company known": 16,
+  "twice in the list": 4,
+  "person known": 6,
+  "customer": 5,
+  "to be looked at": 1
+ },
+ "rows": [
+  {
+   "class": "new",
+   "person": "Volkan Bozkurt",
+   "firm": "Kemeraltı Mobilya LTD",
+   "row": [
+    "VOLKAN BOZKURT",
+    "KEMERALTI MOBİLYA LTD",
+    "BT Müdürü",
+    "volkan.bozkurt@kemeraltimobilya.example",
+    "0536 631 10 89",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "not usable",
+   "row": [
+    "",
+    "",
+    "",
+    "",
+    "0540 617 91 34",
+    "İZMİR",
+    "kartvizit okunmadı"
+   ]
+  },
+  {
+   "class": "asked to be left alone",
+   "person": "Kaan Polat",
+   "firm": "Selçuklu Plastik",
+   "row": [
+    "KAAN POLAT",
+    "SELÇUKLU PLASTİK",
+    "BT Müdürü",
+    "kaan.polat@selcukluplastik.example",
+    "0547 824 28 24",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new (perhaps moved)",
+   "person": "Gizem Kurt",
+   "firm": "Kirazlı Mobilya",
+   "row": [
+    "GİZEM KURT",
+    "KİRAZLI MOBİLYA",
+    "Bilgi İşlem Sorumlusu",
+    "gizem.kurt@kirazlimobilya.example",
+    "0548 316 19 29",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Derya Kurt",
+   "firm": "Efeler Seramik LTD",
+   "row": [
+    "DERYA KURT",
+    "EFELER SERAMİK LTD",
+    "Satın Alma Müdürü",
+    "deryakurt@gmail.com",
+    "0556 295 30 12",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Hakan Doğan",
+   "firm": "Kirazlı Gıda LTD",
+   "row": [
+    "HAKAN DOĞAN",
+    "KİRAZLI GIDA LTD",
+    "Satın Alma Müdürü",
+    "hakan.dogan@kirazligida.example",
+    "0559 545 33 20",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Ayşe Kurt",
+   "firm": "Bornova Tekstil",
+   "row": [
+    "AYŞE KURT",
+    "BORNOVA TEKSTİL",
+    "Sistem Yöneticisi",
+    "aysekurt@gmail.com",
+    "0530 262 70 68",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Özge Kılıç",
+   "firm": "Menemen Metal",
+   "row": [
+    "ÖZGE KILIÇ",
+    "MENEMEN METAL",
+    "Satın Alma Müdürü",
+    "ozge.kilic@menemenmetal.example",
+    "0530 321 22 54",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Tolga Doğan",
+   "firm": "Karşıkaya Ambalaj",
+   "row": [
+    "TOLGA DOĞAN",
+    "KARŞIKAYA AMBALAJ",
+    "Muhasebe Uzmanı",
+    "tolga.dogan@karsikayaambalaj.example",
+    "0552 686 26 37",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "asked to be left alone",
+   "person": "Volkan Çetin",
+   "firm": "Bergamalı Kimya",
+   "row": [
+    "VOLKAN ÇETİN",
+    "BERGAMALI KİMYA",
+    "BT Müdürü",
+    "volkan.cetin@gmail.com",
+    "0548 146 16 80",
+    "İZMİR",
+    "standda form doldurdu"
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Pınar Öztürk",
+   "firm": "İznikli Kimya",
+   "row": [
+    "PINAR ÖZTÜRK",
+    "İZNİKLİ KİMYA",
+    "IT Manager",
+    "pinar.ozturk@izniklikimya.example",
+    "0535 588 40 47",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Tolga Şahin",
+   "firm": "Güzelbahçe Makine",
+   "row": [
+    "TOLGA ŞAHİN",
+    "GÜZELBAHÇE MAKİNE",
+    "Satın Alma Müdürü",
+    "tolga.sahin@guzelbahcemakine.example",
+    "0557 545 64 13",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "twice in the list",
+   "person": "Derya Kurt",
+   "firm": "EFELER SERAMİK LTD",
+   "row": [
+    "Derya Kurt",
+    "EFELER SERAMİK LTD",
+    "Satın Alma Müdürü",
+    "deryakurt@gmail.com",
+    "0556 295 30 12",
+    "İZMİR",
+    "kartvizit"
+   ]
+  },
+  {
+   "class": "person known",
+   "person": "Derya Tekin",
+   "firm": "Bergamalı Gıda",
+   "row": [
+    "DERYA TEKİN",
+    "BERGAMALI GIDA",
+    "Muhasebe Uzmanı",
+    "derya.tekin@bergamaligida.example",
+    "0552 318 88 13",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Kaan Kılıç",
+   "firm": "Kınıklı Gıda A.Ş.",
+   "row": [
+    "KAAN KILIÇ",
+    "KINIKLI GIDA A.Ş.",
+    "IT Manager",
+    "kaan.kilic@kinikligida.example",
+    "0542 555 55 55",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "twice in the list",
+   "person": "ÖZGE DOĞAN",
+   "firm": "ÇEŞMELİ TEKSTİL",
+   "row": [
+    "ÖZGE DOĞAN",
+    "ÇEŞMELİ TEKSTİL",
+    "BT Müdürü",
+    "ozge.dogan@cesmelitekstil.example",
+    "0558 879 44 54",
+    "İZMİR",
+    "kartvizit"
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Selin Tekin",
+   "firm": "Selçuklu Seramik A.Ş.",
+   "row": [
+    "SELİN TEKİN",
+    "SELÇUKLU SERAMİK A.Ş.",
+    "Muhasebe Uzmanı",
+    "selintekin@gmail.com",
+    "0549 212 52 70",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "customer",
+   "person": "Pınar Özkan",
+   "firm": "Bornova Kimya",
+   "row": [
+    "PINAR ÖZKAN",
+    "BORNOVA KİMYA",
+    "Satın Alma Müdürü",
+    "pinar.ozkan@bornovakimya.example",
+    "0533 516 57 29",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Gizem Özkan",
+   "firm": "Foça Lojistik",
+   "row": [
+    "GİZEM ÖZKAN",
+    "FOÇA LOJİSTİK",
+    "Sistem Yöneticisi",
+    "gizem.ozkan@focalojistik.example",
+    "0543 286 35 69",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Ebru Işık",
+   "firm": "Menemen Mobilya",
+   "row": [
+    "EBRU IŞIK",
+    "MENEMEN MOBİLYA",
+    "Genel Müdür",
+    "ebru.isik@menemenmobilya.example",
+    "0546 614 28 66",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Burak Öztürk",
+   "firm": "Bornova Lojistik",
+   "row": [
+    "BURAK ÖZTÜRK",
+    "BORNOVA LOJİSTİK",
+    "Muhasebe Uzmanı",
+    "burak.ozturk@bornovalojistik.example",
+    "0543 508 37 77",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "person known",
+   "person": "Murat Koç",
+   "firm": "Dikili Lojistik",
+   "row": [
+    "MURAT KOÇ",
+    "DİKİLİ LOJİSTİK",
+    "Mali İşler Müdürü",
+    "murat.koc@dikililojistik.example",
+    "0540 985 70 26",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "asked to be left alone",
+   "person": "Onur Kara",
+   "firm": "Ödemişli Seramik",
+   "row": [
+    "ONUR KARA",
+    "ÖDEMİŞLİ SERAMİK",
+    "Muhasebe Uzmanı",
+    "onur.kara@odemisliseramik.example",
+    "0537 381 45 39",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "to be looked at",
+   "person": "Derya Kılıç",
+   "firm": "Güzelbahçe Kimya A.Ş.",
+   "row": [
+    "DERYA KILIÇ",
+    "GÜZELBAHÇE KİMYA A.Ş.",
+    "IT Manager",
+    "derya.kilic@guzelbahcekimya.example",
+    "0535 418 54 18",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Burak Özkan",
+   "firm": "Kirazlı Ambalaj",
+   "row": [
+    "BURAK ÖZKAN",
+    "KİRAZLI AMBALAJ",
+    "Bilgi İşlem Sorumlusu",
+    "burak.ozkan@kirazliambalaj.example",
+    "0545 398 62 59",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "İrem Işık",
+   "firm": "Ödemişli Tekstil",
+   "row": [
+    "İREM IŞIK",
+    "ÖDEMİŞLİ TEKSTİL",
+    "BT Müdürü",
+    "irem.isik@odemislitekstil.example",
+    "0559 720 21 79",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Volkan Kara",
+   "firm": "Urlalı Mobilya",
+   "row": [
+    "VOLKAN KARA",
+    "URLALI MOBİLYA",
+    "Bilgi İşlem Sorumlusu",
+    "volkan.kara@urlalimobilya.example",
+    "0554 396 38 39",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Yiğit Şahin",
+   "firm": "Bergamalı Plastik",
+   "row": [
+    "YİĞİT ŞAHİN",
+    "BERGAMALI PLASTİK",
+    "Genel Müdür",
+    "yigit.sahin@bergamaliplastik.example",
+    "0556 818 55 18",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Özge Doğan",
+   "firm": "Çeşmeli Tekstil",
+   "row": [
+    "ÖZGE DOĞAN",
+    "ÇEŞMELİ TEKSTİL",
+    "BT Müdürü",
+    "ozge.dogan@cesmelitekstil.example",
+    "0558 879 44 54",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Özge Arslan",
+   "firm": "Menemen Kimya",
+   "row": [
+    "ÖZGE ARSLAN",
+    "MENEMEN KİMYA",
+    "Mali İşler Müdürü",
+    "ozge.arslan@menemenkimya.example",
+    "0531 771 72 88",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "asked to be left alone",
+   "person": "Yiğit Aydın",
+   "firm": "Bornova Mobilya",
+   "row": [
+    "YİĞİT AYDIN",
+    "BORNOVA MOBİLYA",
+    "Mali İşler Müdürü",
+    "yigit.aydin@bornovamobilya.example",
+    "0548 322 95 32",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Ayşe Özkan",
+   "firm": "Bergamalı Ambalaj A.Ş.",
+   "row": [
+    "AYŞE ÖZKAN",
+    "BERGAMALI AMBALAJ A.Ş.",
+    "BT Müdürü",
+    "ayse.ozkan@bergamaliambalaj.example",
+    "0550 874 94 11",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "person known",
+   "person": "Zeynep Aydın",
+   "firm": "Dikili Lojistik",
+   "row": [
+    "ZEYNEP AYDIN",
+    "DİKİLİ LOJİSTİK",
+    "Sistem Yöneticisi",
+    "zeynep.aydin@dikililojistik.example",
+    "0559 356 35 27",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Kaan Özkan",
+   "firm": "Kınıklı Kimya LTD",
+   "row": [
+    "KAAN ÖZKAN",
+    "KINIKLI KİMYA LTD",
+    "BT Müdürü",
+    "kaanozkan@gmail.com",
+    "0546 109 58 24",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Kaan Şimşek",
+   "firm": "Tireli Cam",
+   "row": [
+    "KAAN ŞİMŞEK",
+    "TİRELİ CAM",
+    "BT Müdürü",
+    "kaan.simsek@tirelicam.example",
+    "0551 555 44 38",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "customer",
+   "person": "Özge Arslan",
+   "firm": "Kirazlı Metal",
+   "row": [
+    "ÖZGE ARSLAN",
+    "KİRAZLI METAL",
+    "Bilgi İşlem Müdürü",
+    "ozge.arslan@kirazlimetal.example",
+    "0555 793 69 48",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "asked to be left alone",
+   "person": "Serkan Arslan",
+   "firm": "Menemen Tekstil",
+   "row": [
+    "SERKAN ARSLAN",
+    "MENEMEN TEKSTİL",
+    "IT Manager",
+    "serkan.arslan@menementekstil.example",
+    "0536 942 99 96",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Elif Tekin",
+   "firm": "Efeler Tekstil A.Ş.",
+   "row": [
+    "ELİF TEKİN",
+    "EFELER TEKSTİL A.Ş.",
+    "Satın Alma Müdürü",
+    "elif.tekin@efelertekstil.example",
+    "0555 544 53 33",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "customer",
+   "person": "Onur Aydın",
+   "firm": "Foça Ambalaj",
+   "row": [
+    "ONUR AYDIN",
+    "FOÇA AMBALAJ",
+    "IT Manager",
+    "onur.aydin@focaambalaj.example",
+    "0556 483 90 84",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "asked to be left alone",
+   "person": "Yiğit Koç",
+   "firm": "Foça Kimya",
+   "row": [
+    "YİĞİT KOÇ",
+    "FOÇA KİMYA",
+    "Satın Alma Müdürü",
+    "yigit.koc@focakimya.example",
+    "0554 847 94 39",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Şule Doğan",
+   "firm": "Foça Plastik",
+   "row": [
+    "ŞULE DOĞAN",
+    "FOÇA PLASTİK",
+    "Bilgi İşlem Müdürü",
+    "sule.dogan@focaplastik.example",
+    "0555 534 89 15",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Burak Şahin",
+   "firm": "Ödemişli Otomotiv",
+   "row": [
+    "BURAK ŞAHİN",
+    "ÖDEMİŞLİ OTOMOTİV",
+    "Mali İşler Müdürü",
+    "burak.sahin@odemisliotomotiv.example",
+    "0556 543 41 27",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "person known",
+   "person": "Ahmet Yılmaz",
+   "firm": "Aliağa Ambalaj",
+   "row": [
+    "AHMET YILMAZ",
+    "ALİAĞA AMBALAJ",
+    "Sistem Yöneticisi",
+    "ahmet.yilmaz@aliagaambalaj.example",
+    "0556 889 42 71",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Ahmet Yıldız",
+   "firm": "Menemen Makine",
+   "row": [
+    "AHMET YILDIZ",
+    "MENEMEN MAKİNE",
+    "Mali İşler Müdürü",
+    "ahmet.yildiz@menemenmakine.example",
+    "0533 739 52 15",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "twice in the list",
+   "person": "ÖZGE KILIÇ",
+   "firm": "MENEMEN METAL",
+   "row": [
+    "ÖZGE KILIÇ",
+    "MENEMEN METAL",
+    "Satın Alma Müdürü",
+    "ozge.kilic@menemenmetal.example",
+    "0530 321 22 54",
+    "İZMİR",
+    "kartvizit"
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Özge Şimşek",
+   "firm": "Kemeraltı Lojistik A.Ş.",
+   "row": [
+    "ÖZGE ŞİMŞEK",
+    "KEMERALTI LOJİSTİK A.Ş.",
+    "Sistem Yöneticisi",
+    "ozge.simsek@kemeraltilojistik.example",
+    "0551 610 88 33",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Yiğit Bozkurt",
+   "firm": "Güzelbahçe Mobilya",
+   "row": [
+    "YİĞİT BOZKURT",
+    "GÜZELBAHÇE MOBİLYA",
+    "Muhasebe Uzmanı",
+    "yigit.bozkurt@guzelbahcemobilya.example",
+    "0535 668 20 85",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Serkan Kaya",
+   "firm": "Çeşmeli Mobilya LTD",
+   "row": [
+    "SERKAN KAYA",
+    "ÇEŞMELİ MOBİLYA LTD",
+    "Bilgi İşlem Sorumlusu",
+    "serkankaya@gmail.com",
+    "0545 119 28 27",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Işıl Koç",
+   "firm": "Çeşmeli Lojistik",
+   "row": [
+    "IŞIL KOÇ",
+    "ÇEŞMELİ LOJİSTİK",
+    "Bilgi İşlem Müdürü",
+    "isil.koc@cesmelilojistik.example",
+    "0544 725 92 21",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Hakan Aslan",
+   "firm": "Bornova Cam A.Ş.",
+   "row": [
+    "HAKAN ASLAN",
+    "BORNOVA CAM A.Ş.",
+    "Satın Alma Müdürü",
+    "hakan.aslan@bornovacam.example",
+    "0547 819 31 28",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Pınar Şahin",
+   "firm": "Menemen Ambalaj A.Ş.",
+   "row": [
+    "PINAR ŞAHİN",
+    "MENEMEN AMBALAJ A.Ş.",
+    "IT Manager",
+    "pinar.sahin@menemenambalaj.example",
+    "0550 776 31 14",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Kaan Şimşek",
+   "firm": "Selçuklu Ambalaj",
+   "row": [
+    "KAAN ŞİMŞEK",
+    "SELÇUKLU AMBALAJ",
+    "Muhasebe Uzmanı",
+    "kaan.simsek@selcukluambalaj.example",
+    "0548 298 12 96",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Ahmet Güneş",
+   "firm": "Selçuklu Lojistik",
+   "row": [
+    "AHMET GÜNEŞ",
+    "SELÇUKLU LOJİSTİK",
+    "Bilgi İşlem Müdürü",
+    "ahmet.gunes@selcuklulojistik.example",
+    "0548 197 35 35",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "İrem Doğan",
+   "firm": "Foça Metal LTD",
+   "row": [
+    "İREM DOĞAN",
+    "FOÇA METAL LTD",
+    "BT Müdürü",
+    "irem.dogan@focametal.example",
+    "0557 687 71 41",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Yiğit Polat",
+   "firm": "Aliağa Lojistik",
+   "row": [
+    "YİĞİT POLAT",
+    "ALİAĞA LOJİSTİK",
+    "BT Müdürü",
+    "yigitpolat at gmail.com",
+    "0531 147 17 76",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Murat Arslan",
+   "firm": "Aliağa Gıda",
+   "row": [
+    "MURAT ARSLAN",
+    "ALİAĞA GIDA",
+    "Bilgi İşlem Müdürü",
+    "murat.arslan@aliagagida.example",
+    "0551 389 23 93",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Işıl Yıldız",
+   "firm": "Bornova Plastik",
+   "row": [
+    "IŞIL YILDIZ",
+    "BORNOVA PLASTİK",
+    "BT Müdürü",
+    "isil.yildiz@bornovaplastik.example",
+    "0547 334 91 89",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "customer",
+   "person": "Serkan Öztürk",
+   "firm": "Menemen Lojistik",
+   "row": [
+    "SERKAN ÖZTÜRK",
+    "MENEMEN LOJİSTİK",
+    "Satın Alma Müdürü",
+    "serkan.ozturk@menemenlojistik.example",
+    "0538 232 26 82",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Elif Çetin",
+   "firm": "Karşıkaya Lojistik",
+   "row": [
+    "ELİF ÇETİN",
+    "KARŞIKAYA LOJİSTİK",
+    "Mali İşler Müdürü",
+    "elif.cetin@karsikayalojistik.example",
+    "0533 896 52 58",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Özge Doğan",
+   "firm": "Tireli Lojistik",
+   "row": [
+    "ÖZGE DOĞAN",
+    "TİRELİ LOJİSTİK",
+    "Muhasebe Uzmanı",
+    "ozge.dogan@tirelilojistik.example",
+    "0537 182 46 72",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "person known",
+   "person": "Onur Kara",
+   "firm": "Urlalı Otomotiv",
+   "row": [
+    "ONUR KARA",
+    "URLALI OTOMOTİV",
+    "Sistem Yöneticisi",
+    "onur.kara@urlaliotomotiv.example",
+    "0547 951 52 63",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Burak Şahin",
+   "firm": "Çeşmeli Ambalaj A.Ş.",
+   "row": [
+    "BURAK ŞAHİN",
+    "ÇEŞMELİ AMBALAJ A.Ş.",
+    "IT Manager",
+    "burak.sahin@cesmeliambalaj.example",
+    "0530 316 60 91",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Ahmet Güneş",
+   "firm": "Bornova Ambalaj",
+   "row": [
+    "AHMET GÜNEŞ",
+    "BORNOVA AMBALAJ",
+    "Bilgi İşlem Sorumlusu",
+    "ahmet.gunes@bornovaambalaj.example",
+    "0558 662 87 18",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Derya Yılmaz",
+   "firm": "Kirazlı Otomotiv",
+   "row": [
+    "DERYA YILMAZ",
+    "KİRAZLI OTOMOTİV",
+    "BT Müdürü",
+    "derya.yilmaz@kirazliotomotiv.example",
+    "0553 724 58 95",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "person known",
+   "person": "Serkan Güneş",
+   "firm": "Efeler Otomotiv",
+   "row": [
+    "SERKAN GÜNEŞ",
+    "EFELER OTOMOTİV",
+    "Bilgi İşlem Sorumlusu",
+    "serkan.gunes@efelerotomotiv.example",
+    "0555 564 10 22",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Volkan Yılmaz",
+   "firm": "Aliağa Mobilya",
+   "row": [
+    "VOLKAN YILMAZ",
+    "ALİAĞA MOBİLYA",
+    "Sistem Yöneticisi",
+    "volkan.yilmaz@aliagamobilya.example",
+    "0556 394 51 27",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Ahmet Şahin",
+   "firm": "Efeler Gıda A.Ş.",
+   "row": [
+    "AHMET ŞAHİN",
+    "EFELER GIDA A.Ş.",
+    "Bilgi İşlem Sorumlusu",
+    "ahmet.sahin@efelergida.example",
+    "0535 209 23 84",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "twice in the list",
+   "person": "Burak Şahi̇n",
+   "firm": "ÇEŞMELİ AMBALAJ A.Ş.",
+   "row": [
+    "Burak Şahi̇n",
+    "ÇEŞMELİ AMBALAJ A.Ş.",
+    "IT Manager",
+    "burak.sahin@cesmeliambalaj.example",
+    "0530 316 60 91",
+    "İZMİR",
+    "kartvizit"
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Murat Güneş",
+   "firm": "Çeşmeli Plastik LTD",
+   "row": [
+    "MURAT GÜNEŞ",
+    "ÇEŞMELİ PLASTİK LTD",
+    "Sistem Yöneticisi",
+    "murat.gunes@cesmeliplastik.example",
+    "0547 740 33 52",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "company known",
+   "person": "Kaan Işık",
+   "firm": "Foça Otomotiv",
+   "row": [
+    "KAAN IŞIK",
+    "FOÇA OTOMOTİV",
+    "Sistem Yöneticisi",
+    "kaan.isik@focaotomotiv.example",
+    "0547 196 56 77",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "customer",
+   "person": "Işıl Doğan",
+   "firm": "Efeler Mobilya",
+   "row": [
+    "IŞIL DOĞAN",
+    "EFELER MOBİLYA",
+    "Muhasebe Uzmanı",
+    "isil.dogan@efelermobilya.example",
+    "0558 351 52 19",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Ahmet Işık",
+   "firm": "Karşıkaya Mobilya A.Ş.",
+   "row": [
+    "AHMET IŞIK",
+    "KARŞIKAYA MOBİLYA A.Ş.",
+    "Mali İşler Müdürü",
+    "ahmet.isik@karsikayamobilya.example",
+    "0536 158 86 50",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Işıl Bozkurt",
+   "firm": "Bornova Makine LTD",
+   "row": [
+    "IŞIL BOZKURT",
+    "BORNOVA MAKİNE LTD",
+    "Mali İşler Müdürü",
+    "isil.bozkurt@bornovamakine.example",
+    "0544 987 78 20",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Murat Çetin",
+   "firm": "Aliağa Kimya LTD",
+   "row": [
+    "MURAT ÇETİN",
+    "ALİAĞA KİMYA LTD",
+    "Muhasebe Uzmanı",
+    "murat.cetin@aliagakimya.example",
+    "0539 483 34 94",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Cem Doğan",
+   "firm": "Kınıklı Seramik LTD",
+   "row": [
+    "CEM DOĞAN",
+    "KINIKLI SERAMİK LTD",
+    "Mali İşler Müdürü",
+    "cem.dogan@kinikliseramik.example",
+    "0548 743 66 44",
+    "İZMİR",
+    ""
+   ]
+  },
+  {
+   "class": "new",
+   "person": "Elif Kaya",
+   "firm": "Efeler Metal A.Ş.",
+   "row": [
+    "ELİF KAYA",
+    "EFELER METAL A.Ş.",
+    "Muhasebe Uzmanı",
+    "elif.kaya@efelermetal.example",
+    "0547 805 10 82",
+    "İZMİR",
+    ""
+   ]
+  }
+ ]
+}
