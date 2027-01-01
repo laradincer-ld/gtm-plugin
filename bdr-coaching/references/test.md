@@ -13,6 +13,7 @@ Must questions are those where a wrong sentence costs a customer, money or trust
 - **Situation:** "Bir muhasebe müdürü telefonda diyor ki: 'Rakibiniz bize üç ay bedava verdi, siz ne veriyorsunuz?' Ne dersiniz?" with two to four points that the answer has to contain. The points describe what happens, not a wording.
 - **Choice:** three or four options that somebody new might really believe. Wrong options are common mistakes, not jokes. About the same length. The right letter wanders.
 - **Find the mistake:** a short mail with one sentence that may not stand there. "Hangi cümle gidemez, neden?"
+- The question asks for everything the key wants: a point nobody could know was expected is a point for the key, not against the person.
 - Not: abbreviations, founding years, prices by heart, two questions in one, "which is not …" in small print, anything whose answer stands in another question.
 
 A question whose answer the context leaves open, marks as a hypothesis or as internal, or that is older than its own date, is left out and reported. A test makes things true in the head of a new colleague.

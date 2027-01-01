@@ -67,16 +67,17 @@ assert c.change(1, 10, 9, 10)["say"] == "more than chance" and "chance" in c.cha
 # first weeks: three days a week, a holiday, things not ready, the coach's hours
 R = {"start": "2027-03-01", "end": "2027-03-14", "country": "TR", "work_days": ["mon", "tue", "thu"], "hours_a_day": 6, "coach": {"name": "M", "hours_a_week": 1},
      "ready": [{"what": "CRM", "on": "2027-03-04"}],
-     "items": [{"id": "G", "on": "2027-03-02", "what": "test", "kind": "gate", "hours": 1, "coach_hours": 1}, {"on": "2027-03-08", "what": "mails", "kind": "contact", "hours": 2, "coach_hours": 0.5, "needs": ["CRM", "G"]}],
+     "items": [{"id": "G", "on": "2027-03-02", "what": "test", "kind": "gate", "hours": 1, "coach_hours": 1, "second": "2027-03-04"}, {"on": "2027-03-08", "what": "mails", "kind": "contact", "hours": 2, "coach_hours": 0.5, "needs": ["CRM", "G"]}],
      "new_people_a_day": [{"from": "2027-03-08", "count": 4}], "contact_to_meeting": {"k": 10, "n": 100}, "days_to_meeting": 14, "asked_for_meetings": 5}
 r = c.ramp(R)
 assert r["working_days"] == 4 and r["new_people"] == 4 and r["meetings"]["held_before_the_end"] == 0 and r["meetings"]["people_that_would_take"] == 50, r
-assert r["problems"] == ["week of 2027-03-08: nothing is looked at together"] and len(r["lost_to_holidays"]) == 2, r
+assert r["problems"] == ["week of 2027-03-01: 1 hours of M, 1 more if a second date is needed, there are 1", "week of 2027-03-08: nothing is looked at together"] and len(r["lost_to_holidays"]) == 2, r
 S = copy.deepcopy(R)
 S["items"][1].update({"on": "2027-03-01", "coach_hours": 3, "hours": 9})
 S["items"].append({"on": "2027-03-10", "what": "x", "needs": ["Y"]})
+S["items"][0]["second"] = "2027-03-03"
 e = " | ".join(c.ramp(S)["problems"])
-for s in ("needs CRM, ready on 2027-03-04", "needs G, ready on 2027-03-02", "9 hours planned, the day has 6", "4 hours of M, there are 1", "first real contact on 2027-03-01", "2027-03-10 x: not a working day", "needs Y, which is nowhere"):
+for s in ("needs CRM, ready on 2027-03-04", "needs G, ready on 2027-03-02", "9 hours planned, the day has 6", "4 hours of M, there are 1", "first real contact on 2027-03-01", "2027-03-10 x: not a working day", "needs Y, which is nowhere", "2027-03-03 second date of \"test\": not a working day"):
     assert s in e, (s, e)
 # the test
 q = c.check_quiz(c.QUIZ)
@@ -90,6 +91,9 @@ assert "no promise" not in s and "ICP" not in s and "**The one with" not in s an
 g = c.grade(c.QUIZ, c.ANSWERS)
 assert g["points"].startswith("3 of 4") and not g["passed"] and g["may_do_alone"]["writes to new people without review"]["open"] and not g["may_do_alone"]["answers questions about price"]["open"] and g["ask_again"] == [2], g
 assert c.grade(c.QUIZ, {"1": "B"})["not_answered"] == [2]
-for x in (c.RAMP,):
-    c.ramp(x)
+r = c.ramp(c.RAMP)
+assert r["by_week"][0]["coach_hours"] == {"colleague": 1, "sales manager": 0.5}, r["by_week"][0]
+A = copy.deepcopy(c.RAMP)
+A["items"].append({"on": "2027-05-25", "what": "talk", "kind": "check", "hours": 1, "coach_hours": 1})
+assert any("sales manager is away" in x for x in c.ramp(A)["problems"])
 print("coach self-test OK")

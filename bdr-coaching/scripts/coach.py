@@ -15,7 +15,7 @@ Usage
         before and after, for the one thing that was practised: more than chance, or not yet to be seen
   coach.py ramp   ramp.json
         a start plan day by day: working days of this person, hours a day, the coach's hours a week, things used before they are
-        ready, real contacts before the gate; and how many meetings the first weeks can bring
+        ready, a coach who is away, second dates, real contacts before the gate; and how many meetings the first weeks can bring
   coach.py quiz   quiz.json [--sheet | --key]
         checks a test; --sheet prints it without answers, --key with answers, sources and what each part opens
   coach.py grade  quiz.json answers.json
@@ -200,11 +200,11 @@ def change(k1, n1, k2, n2):
 RAMP = {
     "person": "new BDR", "start": "2027-05-03", "end": "2027-06-01", "country": "TR", "holidays": [],
     "work_days": ["mon", "tue", "wed", "thu", "fri"], "hours_a_day": 7,
-    "coach": {"name": "sales manager", "hours_a_week": 4},
+    "coaches": [{"name": "sales manager", "hours_a_week": 4, "away": [["2027-05-24", "2027-05-26"]]}, {"name": "colleague", "hours_a_week": 2}],
     "ready": [{"what": "mailbox", "on": "2027-05-03"}, {"what": "CRM", "on": "2027-05-06"}],
     "items": [
-        {"id": "T1", "on": "2027-05-04", "what": "test: what may be said, who decides on price, opt-outs", "kind": "gate", "hours": 1, "coach_hours": 0.5},
-        {"on": "2027-05-07", "what": "first ten mails, read by the coach before they go", "kind": "contact", "hours": 3, "coach_hours": 1, "needs": ["mailbox", "CRM", "T1"]}],
+        {"id": "T1", "on": "2027-05-04", "what": "test: what may be said, who decides on price, opt-outs", "kind": "gate", "hours": 1, "coach_hours": 0.5, "second": "2027-05-06"},
+        {"on": "2027-05-07", "what": "first ten mails, read by the coach before they go", "kind": "contact", "hours": 3, "coach_hours": 1, "by": "colleague", "needs": ["mailbox", "CRM", "T1"]}],
     "new_people_a_day": [{"from": "2027-05-07", "count": 3}, {"from": "2027-05-17", "count": 6}, {"from": "2027-05-24", "count": 9}],
     "full_pace": 12, "contact_to_meeting": {"k": 21, "n": 420}, "days_to_meeting": 14, "asked_for_meetings": 10,
 }
@@ -218,6 +218,8 @@ def ramp(p):
     days = [d for d in (a + dt.timedelta(days=i) for i in range((b - a).days + 1)) if not off(d)]
     lost = [f"{d} {hol[d] if isinstance(hol, dict) and d in hol else ''}".strip() for d in (a + dt.timedelta(days=i) for i in range((b - a).days + 1)) if DAYS[d.weekday()] in wd and d not in days]
     E, per, coach = [], {}, {}
+    C = {c["name"]: c for c in ([p["coach"]] if "coach" in p else []) + p.get("coaches", [])} or {"the coach": {"name": "the coach"}}
+    main = next(iter(C.values()))
     ready = {x["what"]: D(x["on"]) for x in p.get("ready", [])}
     ids = {x["id"]: x for x in p["items"] if x.get("id")}
     gates = [D(x["on"]) for x in p["items"] if x.get("kind") == "gate"]
@@ -230,20 +232,42 @@ def ramp(p):
             E.append(f"{d} {x['what']}: not a working day of this person")
         per[d] = per.get(d, 0) + x.get("hours", 0)
         w = d - dt.timedelta(days=d.weekday())
-        coach[w] = coach.get(w, 0) + x.get("coach_hours", 0)
+        who = x.get("by", main["name"])
+        coach[(w, who)] = coach.get((w, who), 0) + x.get("coach_hours", 0)
+        if x.get("coach_hours") and who not in C:
+            E.append(f"{d} {x['what']}: {who} is not among the coaches")
+        elif x.get("coach_hours") and any(D(f) <= d <= D(t) for f, t in C[who].get("away", [])):
+            E.append(f"{d} {x['what']}: {who} is away")
         for n in x.get("needs", []):
             r = ready.get(n) or (D(ids[n]["on"]) if n in ids else None)
             if r is None:
                 E.append(f"{d} {x['what']}: needs {n}, which is nowhere in the plan")
             elif r > d:
                 E.append(f"{d} {x['what']}: needs {n}, ready on {r}")
+    maybe = {}
+    for x in p["items"]:
+        if x.get("kind") == "gate" and not x.get("second"):
+            E.append(f"{x['on']} {x['what']}: no second date")
+        elif x.get("second"):
+            d = D(x["second"])
+            if d not in days:
+                E.append(f"{d} second date of \"{x['what']}\": not a working day of this person")
+            elif d <= D(x["on"]):
+                E.append(f"{d} second date of \"{x['what']}\": not after the first")
+            w = d - dt.timedelta(days=d.weekday())
+            who = x.get("second_by", x.get("by", main["name"]))
+            maybe[(w, who)] = maybe.get((w, who), 0) + x.get("coach_hours", 0)
+            if x.get("coach_hours") and any(D(f) <= d <= D(t) for f, t in C.get(who, {}).get("away", [])):
+                E.append(f"{d} second date of \"{x['what']}\": {who} is away")
     for d, h in sorted(per.items()):
         if h > p.get("hours_a_day", 8):
             E.append(f"{d}: {h:g} hours planned, the day has {p.get('hours_a_day', 8)}")
-    c = p.get("coach", {})
-    for w, h in sorted(coach.items()):
-        if c.get("hours_a_week") is not None and h > c["hours_a_week"]:
-            E.append(f"week of {w}: {h:g} hours of {c.get('name', 'the coach')}, there are {c['hours_a_week']}")
+    for w, who in sorted(set(coach) | set(maybe)):
+        h, m, have = coach.get((w, who), 0), maybe.get((w, who), 0), C.get(who, {}).get("hours_a_week")
+        if have is not None and h > have:
+            E.append(f"week of {w}: {h:g} hours of {who}, there are {have}")
+        elif have is not None and h + m > have:
+            E.append(f"week of {w}: {h:g} hours of {who}, {m:g} more if a second date is needed, there are {have}")
     if contacts and not gates:
         E.append("real contacts, but no gate before them")
     elif contacts and min(contacts) < min(gates):
@@ -254,7 +278,7 @@ def ramp(p):
         if w not in chk:
             E.append(f"week of {w}: nothing is looked at together")
     out = {"working_days": len(days), "first_and_last": [str(days[0]), str(days[-1])], "lost_to_holidays": lost,
-           "by_week": [{"week_of": str(w), "days": sum(1 for d in days if d - dt.timedelta(days=d.weekday()) == w), "planned_hours": round(sum(h for d, h in per.items() if d - dt.timedelta(days=d.weekday()) == w), 1), "coach_hours": round(coach.get(w, 0), 1)} for w in weeks]}
+           "by_week": [{"week_of": str(w), "days": sum(1 for d in days if d - dt.timedelta(days=d.weekday()) == w), "planned_hours": round(sum(h for d, h in per.items() if d - dt.timedelta(days=d.weekday()) == w), 1), "coach_hours": {who: round(h, 2) for (v, who), h in sorted(coach.items()) if v == w and h}} for w in weeks]}
     N = sorted(p.get("new_people_a_day", []), key=lambda x: x["from"])
     if N:
         by = {d: next((x["count"] for x in reversed(N) if D(x["from"]) <= d), 0) for d in days}
