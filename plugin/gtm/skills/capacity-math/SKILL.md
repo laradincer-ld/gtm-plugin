@@ -51,8 +51,9 @@ The first two run on the same plan file; most requests need the first and end wi
 
 1. **One goal, one unit:** signed contracts, recurring revenue, opportunities or meetings; new business or all; period; currency. If the request mixes them, say which was taken.
 2. **Each number with its base.** Counted from our own records as k of n, or an assumption with a range and its author. `deals` and `rate` count them from a list. A number somebody says ("half of them sign") is checked against the records if there are any; the difference is often the whole answer.
-3. **Same kind of people:** the rate of warm requests is not the rate of cold contacts, and a partner's deals are not ours. Each source is its own channel with its own rates.
-4. **Nothing is missing silently.** An input nobody has becomes an assumption with a range, is named at the top of what is uncertain, and gets a way to find it out.
+3. **Same kind of people:** the rate of warm requests is not the rate of cold contacts, and a partner's deals are not ours. Each source is its own channel with its own rates. The number of people needed is worked out with the rate of the source they will work on, and given once, for one starting day.
+4. **One large deal** far above the others (`deals` and `plan` show it; look at all sources together, as the person who calculated did): the reader gets both averages and the number of deals the goal needs with each, in the message too. Do not agree with a number of deals that rests on that one contract.
+5. **Nothing is missing silently.** An input nobody has becomes an assumption with a range, is named at the top of what is uncertain, and gets a way to find it out.
 
 ## Job A — From the goal back
 
@@ -69,8 +70,8 @@ The first two run on the same plan file; most requests need the first and end wi
 1. Plan file with the people as they are: start dates, a slow start for new ones, leave, other duties as a share of the week.
 2. **The range before the middle.** "Between 3 and 9 deals, most likely about 6." A single number is given only with it.
 3. **A hire:** `hire` shows what one person brings inside the period by starting month. Count back from there: notice, search, first weeks. Say the last month in which a hire still changes this period, and that later ones work for the next.
-4. **Options side by side:** under `options` in the plan file, two to four, one of them without spending money. Result, chance, cost for each unit gained, what has to be true, the day on which it has to be decided. Then one recommendation.
-5. **When the base is too thin** to decide on (a rate from a few cases decides everything), the recommendation is the smallest test that would tell: what, how many people, until when, and the two outcomes with the decision each leads to. The day is right only if enough cases are old enough by then at the pace of these people (`by_month`, less the days between the steps); otherwise a later day, or what can be seen on the early one.
+4. **Options side by side:** under `options` in the plan file, two to four, one of them without spending money. Result, chance, cost for each unit gained, what has to be true, the day on which it has to be decided. Then one recommendation, and whether it fits the sellers at its fullest (`sellers` under each option: meetings a week, deals open at once, against their limits), said in the text. What the requester proposed is always one of the options.
+5. **When the base is too thin** to decide on (a rate from a few cases decides everything), the recommendation is the smallest test that would tell: what, how many people, until when, and the outcomes with the decision each leads to, without a hole between them. Run `plan` once with the rate at the threshold: the decision has to fit the result that comes out. The day is right only if enough cases are old enough by then at the pace of these people (`by_month`, less the days between the steps); otherwise a later day, or what can be seen on the early one.
 
 ## Job C — Along the way
 
@@ -84,6 +85,8 @@ The first two run on the same plan file; most requests need the first and end wi
 
 - The calculation in the text can be followed: each step with its rate and base, each source with its amount so that a reader can add it up; one input has one value in reply, page and message.
 - Somebody else's calculation is repeated step by step before it is corrected, with the place where it goes wrong and what their own numbers give once that is put right ("so it is 40 visits a week, not 15" is what they remember).
+- A result that stands on fewer than about ten closed deals goes to a superior as the number to plan on, the one that still holds if the rate turns out weaker, with the better one as possible and what it depends on. The condition stands in the same message, not only on the page.
+- A step has one number in the plan: to date, with time counted. What the plan's rate would have made of the actual meetings is another figure and is called that. Where a row cannot be multiplied through because late work is signed in the next period, the row says so.
 - One kind of range in the whole text (8 of 10 cases), explained where it first appears, also in the reply; no second probability in small print. Ranges in words and numbers; no result with more digits than its inputs deserve (about 600,000, not 612,480).
 - Assumptions are marked where they are used and listed once, each with who could confirm it.
 - Time, sellers, market and other sources were looked at, and said if they do not matter.
@@ -91,4 +94,4 @@ The first two run on the same plan file; most requests need the first and end wi
 - Nobody is ranked or blamed; a person's numbers appear only to that person or when the user asks, with the differences in their lists.
 - No outside benchmark as our rate. If one helps to judge an assumption, with source and year.
 
-Output: the answer in the reply; one page beside it when somebody else has to decide, written to that person: the answer, the sum, what does not fit, options, the decision and its day; at most two tables, nothing in footnotes, no notes meant for the user. The messages to be sent stand in the reply, ready to paste; they give a weak rate together with the one it is compared to. A spreadsheet only when asked for; then the average case with visible formulas and the inputs on top, and the range as figures from the script.
+Output: the answer in the reply; one page beside it when somebody else has to decide, written to that person: the answer, the sum, what does not fit, options, the decision and its day; at most two tables, nothing in footnotes, no notes meant for the user. The messages to be sent stand in the reply, ready to paste; they give a weak rate together with the one it is compared to. A message to the people who do the work says what changes from which day, and what happens with the meetings already booked and the answers still coming in. A spreadsheet only when asked for; then the average case with visible formulas and the inputs on top, and the range as figures from the script.

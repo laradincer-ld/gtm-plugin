@@ -64,6 +64,9 @@ for k, v in (("meetings", 40), ("opps", 20)):
     assert near(c.plan(G)["with_this_team"]["average"], v, 0.05), (k, c.plan(G)["with_this_team"])
 r = c.plan(E)
 assert r["options"][0]["more_than_now_on_average"] > 0 and any("one deal of 90,000" in x for x in r["careful"]) and r["with_this_team"]["low"] < r["with_this_team"]["middle"] < r["with_this_team"]["high"]
+assert all("first_meetings_a_week_at_most" in o["sellers"] and "open_deals_at_once" in o["sellers"] for o in r["options"]), r["options"]
+b = r["what_the_goal_takes"]["one_large_deal"]
+assert b["average_without_it"] == 31200 and b["deals_for_the_whole_goal"] == {"with_it": 22, "without_it": 29}, b
 h = c.hire(E, [0.2, 0.5, 0.8, 1])["one_person"]
 assert h[0]["amount_inside_the_period"] > h[5]["amount_inside_the_period"] and h[0]["such_people_needed_for_what_is_missing"] < h[5]["such_people_needed_for_what_is_missing"]
 # along the way: a weak step is found, a weak start by time is not blamed

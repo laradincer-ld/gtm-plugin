@@ -177,8 +177,8 @@ class Plan:
         if self.sizes:
             self.size.warn, top = None, max(self.sizes)
             self.size.text = f"average of {len(self.sizes)} deals"
-            if self.kind == "amount" and len(self.sizes) >= 3 and top > 0.3 * sum(self.sizes):
-                rest = (sum(self.sizes) - top) / (len(self.sizes) - 1)
+            rest = one_large(self.sizes)
+            if self.kind == "amount" and rest:
                 self.warn.append(f"deal size: one deal of {top:,.0f} makes {top / sum(self.sizes):.0%} of the total; without it the average is {rest:,.0f} instead of {self.size.mid:,.0f}")
             if self.kind == "amount" and len(self.sizes) < 8:
                 self.warn.append(f"deal size: only {len(self.sizes)} deals")
@@ -357,6 +357,14 @@ class Plan:
         return next((c for c in self.ch if c.get("team")), None)
 
 
+def one_large(l):
+    """The average without the largest deal, if that deal is a large part of all and far above the others."""
+    if len(l) < 3:
+        return None
+    rest = (sum(l) - max(l)) / (len(l) - 1)
+    return rest if rest > 0 and max(l) > 0.3 * sum(l) and max(l) > 2 * rest else None
+
+
 def pct(l, q):
     return l[min(len(l) - 1, int(q * len(l)))]
 
@@ -364,6 +372,22 @@ def pct(l, q):
 def outcome(P, draws, scale=1.0):
     l = P.simulate(draws, scale)
     return {"low": rnd(pct(l, 0.1)), "middle": rnd(pct(l, 0.5)), "high": rnd(pct(l, 0.9)), "average": rnd(sum(l) / len(l)), "chance_of_goal": round(sum(x >= P.goal for x in l) / len(l), 2)}
+
+
+def seller_load(P, T):
+    """The fullest week and the most deals open at once against what the sellers can carry."""
+    s = P.p["sellers"]
+    cap = s["people"] * s["first_meetings_per_week"]
+    wk = {m: T["meetings"][m] / (sum(1 for d in P.days if month(d) == m) / 5 or 1) for m in P.months}
+    top = max(wk, key=wk.get)
+    row = {"first_meetings_a_week_at_most": f"{wk[top]:.1f} of {cap} in {top}", "fits": wk[top] <= cap}
+    if s.get("open_deals"):
+        n = max(1, round(median_of(P.lag.get("opp_to_won", [(0, 1)])) / 30.4))
+        load = {m: sum(T["opps"][x] for x in P.months[max(0, i - n + 1):i + 1]) + (len(P.pipe) + len(P.late) if i < n else 0) for i, m in enumerate(P.months)}
+        lt = max(load, key=load.get)
+        row["open_deals_at_once"] = f"{load[lt]:.0f} of {s['open_deals'] * s['people']} in {lt}"
+        row["fits"] = row["fits"] and load[lt] <= s["open_deals"] * s["people"]
+    return row
 
 
 def scale_for(P, chance, draws):
@@ -414,25 +438,17 @@ def plan(p, draws=4000, options=True):
             take[name] = {"times_the_planned_contacts": round(f, 2), "people_contacted": round(con), "a_working_day": rnd(con / len(P.days)), "people_at_full_pace_from_the_first_day": round(con / len(P.days) / full, 1)}
     elif team:
         take["note"] = "the goal is covered by what comes without new contacts" if gap <= 0 else "the team's contacts bring nothing inside the period"
+    rest = one_large(P.sizes) if P.kind == "amount" and P.sizes else None
+    if rest:
+        take["one_large_deal"] = {"amount": rnd(max(P.sizes)), "share_of_all": f"{max(P.sizes) / sum(P.sizes):.0%}", "average_with_it": rnd(P.size.mid), "average_without_it": rnd(rest),
+                                  "deals_for_the_whole_goal": {"with_it": round(P.goal / P.size.mid), "without_it": round(P.goal / rest)}}
     out["what_the_goal_takes"] = take
     out["by_month"] = [{"month": m, **{k: rnd(T[k][m]) for k in T}} for m in P.months]
 
     fit = []
-    s = p.get("sellers")
-    if s:
-        cap = s["people"] * s["first_meetings_per_week"]
-        cyc = median_of(P.lag.get("opp_to_won", [(0, 1)]))
+    if p.get("sellers"):
         for label, t in (("with this team", T),) + ((("at the pace the goal takes", P.table(gap / P.mean_of(team))),) if team and gap > 0 and P.mean_of(team) > 0 else ()):
-            wk = {m: t["meetings"][m] / (sum(1 for d in P.days if month(d) == m) / 5 or 1) for m in P.months}
-            top = max(wk, key=wk.get)
-            row = {"who": "sellers", "case": label, "first_meetings_a_week_at_most": f"{wk[top]:.1f} of {cap} in {top}", "fits": wk[top] <= cap}
-            if s.get("open_deals"):
-                n = max(1, round(cyc / 30.4))
-                load = {m: sum(t["opps"][x] for x in P.months[max(0, i - n + 1):i + 1]) + (len(P.pipe) + len(P.late) if i < n else 0) for i, m in enumerate(P.months)}
-                lt = max(load, key=load.get)
-                row["open_deals_at_once"] = f"{load[lt]:.0f} of {s['open_deals'] * s['people']} in {lt}"
-                row["fits"] = row["fits"] and load[lt] <= s["open_deals"] * s["people"]
-            fit.append(row)
+            fit.append({"who": "sellers", "case": label, **seller_load(P, t)})
     m = p.get("market")
     if m and team:
         have = m["accounts"] * m.get("people_per_account", 1) - m.get("already_contacted", 0)
@@ -499,7 +515,8 @@ def plan(p, draws=4000, options=True):
             X = Plan(q)
             r = outcome(X, draws)
             more = (X.mean_others() + sum(X.mean_of(c) for c in X.ch if c.get("team"))) - (others + (P.mean_of(team) if team else 0))
-            O.append({"option": o["name"], **r, "more_than_now_on_average": rnd(more), **({"cost": o["cost"], "cost_per_unit_gained": round(o["cost"] / more, 2) if more > 0 else None} if "cost" in o else {})})
+            O.append({"option": o["name"], **r, "more_than_now_on_average": rnd(more), **({"cost": o["cost"], "cost_per_unit_gained": round(o["cost"] / more, 2) if more > 0 else None} if "cost" in o else {}),
+                      **({"sellers": seller_load(X, X.table())} if q.get("sellers") else {})})
         out["options"] = O
     if P.late:
         out["open_deals_that_close_after_the_period"] = [q["name"] for q in P.late]
