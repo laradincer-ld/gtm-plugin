@@ -15,13 +15,13 @@ One sign is a question. Three in two months are a pattern. A short or formal mai
 
 ## 2. The talk
 
-Half an hour; the one who has the authority to change something is there, not five people. Opening: "We have read everything you wrote since September. Before we suggest anything, I would like to hear it from you." Questions: What has it meant for your work? What did we say we would do and did not? What would have to be different on (day before the notice) so that you say: we stay? How would you see it? Who else decides? End: repeat it, one thing by Friday, next talk with a day.
+Half an hour; the one who has the authority to change something is there, not five people. Opening: "We have read everything you wrote since spring. Before we suggest anything, I would like to hear it from you." Questions: What has it meant for your work? What did we say we would do and did not? What would have to be different on (day before the notice) so that you say: we stay? How would you see it? Who else decides? End: repeat it, one thing by Friday, next talk with a day.
 
 Not: explain how it came to it, mention the contract, a discount, "other customers are satisfied".
 
 ## 3. Measures
 
-What they count, in their words: "orders that had to be typed twice", not "availability". Today's value from their or our list, target, day, who looks. At least one that is seen in two weeks. If today's value is unknown, the first step is to count for a week, together.
+What they count, in their words: "invoices that had to be typed twice", not "quality of service". Today's value from their or our list, target, day, who looks. At least one that is seen in two weeks. If today's value is unknown, the first step is to count for a week, together.
 
 ## 4. Steps
 

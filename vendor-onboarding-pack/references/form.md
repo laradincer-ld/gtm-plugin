@@ -22,10 +22,10 @@ Ticking "I accept the general conditions" is a contract. Put beside each other: 
 
 ## 4. The message
 
-> **Konu:** Tedarikçi kaydı: Defne Ahşap A.Ş., 7 belgeden 6'sı ekte
-> Merhaba Okan Bey,
-> Tedarikçi kaydımız için istediğiniz belgeler, listenizdeki sırayla ekte. Yedincisi (SGK yazısı) 21 Ocak'ta hazır olacak; o gün gönderiyorum.
-> Bir sorum var: yönetici kimliği yerine güncel sicil kaydı yeterli olur mu?
+> **Konu:** Tedarikçi kaydı: Meşe Ahşap A.Ş., 9 belgeden 8'i ekte
+> Merhaba Tuncay Bey,
+> Tedarikçi kaydımız için istediğiniz belgeler, listenizdeki sırayla ekte. Dokuzuncusu (sigorta poliçesi) 4 Mart'ta hazır olacak; o gün gönderiyorum.
+> Bir sorum var: kapasite raporu istemişsiniz, atölyemiz küçük; onun yerine oda kaydımız yeterli olur mu?
 > Banka bilgimiz formda. Bir gün hesabımızın değiştiğini söyleyen bir mesaj alırsanız, lütfen önce sizde kayıtlı numaradan bizi arayın.
 > Kaydın tamamlandığını kim bildirecek?
 
@@ -35,7 +35,7 @@ Short, in their order, one question. Attachments named and numbered like their l
 
 One message for each person: which paper, in which state (age, original), by when, why it matters ("without it the first invoice waits"), where to put it. To whoever has to say yes: what is asked for, by whom, what there is with less in it, until when an answer is needed.
 
-Example, from a joiner's shop: "Nihal, the hotel group wants an activity certificate not older than three months on 2 February. Ours is from 14 October. Could you get a new one by the 27th? It takes ten minutes on the chamber's page."
+Example, from a joiner's shop: "Sevda, the hotel group wants our insurance certificate with the higher sum by 2 March. Ours ends on 20 February. Could you ask the broker for the new one by the 24th? Without it the first invoice waits."
 
 ## 6. Change of account
 

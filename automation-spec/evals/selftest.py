@@ -7,7 +7,7 @@ F = lambda n: os.path.join(HERE, "files", n)
 r = h.check(json.loads(json.dumps(h.EXAMPLE)))
 assert r["ready"] and not r["blocks_it"], r
 S = json.loads(json.dumps(h.EXAMPLE))
-S["steps"][3].pop("approval"); S["steps"][1]["writes"] = ["entry"]; S["leave_out"] = S["leave_out"][:1]; S.pop("off")
+S["steps"][3].pop("approval"); S["steps"][1]["writes"] = ["end date"]; S["leave_out"] = S["leave_out"][:2]; S.pop("off")
 S["steps"].append({"do": "offer 10% discount", "app": "Mailbox", "kind": "write", "on_failure": "x"})
 b = " ".join(h.check(S)["blocks_it"])
 assert all(w in b for w in ("without a person looking", "start itself again", "not left out", "switched off", "money or terms")), b

@@ -5,7 +5,7 @@ They sell many things; ours is one of forty. They will remember one sentence and
 ## 1. The partner's page
 
 1. **Which of your customers:** three signs from what the partner knows anyway (number of users, the server they look after, a contract that ends).
-2. **What you notice:** five sentences a customer says. "Nobody has tried the backup." "The only one who knows it is retiring."
+2. **What you notice:** five sentences a customer says. "We print it out and type it in again." "The only one who knows how it works retires in June."
 3. **What you say:** two sentences.
 4. **What you ask:** two questions.
 5. **Then:** call or write to (role, company address), what we need to know (company, person, what was said, by when), and that we answer within the time the context names.

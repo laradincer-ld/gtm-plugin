@@ -13,7 +13,7 @@ Usage
   spec.py effect --base 0.08 --hoped 0.12 --per-month 120 [--share 0.5]
         how many records each group needs before a difference of that size can be told from chance, and how many months that is
   spec.py --example
-        an example specification (a garden centre)
+        an example specification (a firm that hires out machines)
 
 Rules (leave_out, and "if" in routing): {"field": "...", "op": "...", "value": ...}
   op: empty, filled, equals, not_equals, contains, not_contains, in, not_in, free_mail, older_than_days, within_days, over, under
@@ -28,20 +28,20 @@ OUTSIDE = {"message_outside", "money"}
 KINDS = {"read", "write", "message_inside", "message_outside", "draft", "decide", "ai", "wait", "money"}
 NEVER = r"(fiyat|indirim|iskonto|sözleşme|taahhüt|iade|kredi tanı|price|discount|contract|refund|credit)"
 EXAMPLE = {
-    "name": "Answer to requests for a garden plan", "purpose": "Every request is answered within one working day", "tool": "zapier",
-    "owner": "Shop manager", "stand_in": "Head gardener", "runs_as": "shared account of the shop",
-    "trigger": {"what": "a new entry in the form for garden plans", "how": "instant", "key": "entry number", "watches": ["entry"]},
-    "leave_out": [{"field": "Mail", "op": "empty", "why": "nobody to answer"}, {"field": "Mail", "op": "in", "value": "@stop", "why": "asked not to be written to"}, {"field": "Town", "op": "not_in", "value": ["Northam", "Westlea"], "why": "outside our area"}],
+    "name": "Word before a hired machine is due back", "purpose": "Fewer machines come back late", "tool": "zapier",
+    "owner": "Head of hire", "stand_in": "Workshop", "runs_as": "shared account of the hire desk",
+    "trigger": {"what": "every morning at 8, contracts that end tomorrow", "how": "by the clock", "key": "contract number and end date", "watches": ["end date"]},
+    "leave_out": [{"field": "Returned", "op": "filled", "why": "already back"}, {"field": "Mobile", "op": "empty", "why": "no number: the desk calls"}, {"field": "Mobile", "op": "in", "value": "@stop", "why": "asked not to be written to"}],
     "steps": [
-        {"do": "look for the address in the customer list", "app": "Customer list", "kind": "read", "on_failure": "stop, tell the shop manager"},
-        {"do": "write the request into the list", "app": "Customer list", "kind": "write", "writes": ["last request"], "on_failure": "try twice, then tell the shop manager"},
-        {"do": "prepare the answer with three free days", "app": "Mailbox", "kind": "draft", "on_failure": "tell the gardener"},
-        {"do": "send the answer", "app": "Mailbox", "kind": "message_outside", "approval": "Head gardener", "on_failure": "stays a draft"}],
-    "routing": [{"if": [{"field": "Town", "op": "equals", "value": "Westlea"}], "to": "Gardener West"}, {"to": "Gardener North"}],
-    "pause": {"per": "Mail", "days": 14}, "limits": {"per_day": 20, "stop_if": "more than 20 in a day"}, "log": "sheet 'Requests', one line each",
-    "measure": {"what": "requests answered within one working day", "now": 0.45, "target": 0.9, "compare_with": "the six weeks before", "look_on": "2026-06-15", "who": "Shop manager"},
-    "off": {"how": "switch in the tool", "who": "Shop manager, Head gardener", "undo": "delete the lines of that day from the sheet; what was sent stays sent"},
-    "tests": [{"case": "a normal request", "expect": "one line, one draft"}, {"case": "the same request twice", "expect": "still one line"}, {"case": "an address on the stop list", "expect": "nothing"}]}
+        {"do": "read tomorrow's contracts", "app": "Hire list", "kind": "read", "on_failure": "tell the head of hire at 8:15"},
+        {"do": "note 'reminded on' beside the contract", "app": "Hire list", "kind": "write", "writes": ["reminded on"], "on_failure": "try twice, then tell the desk"},
+        {"do": "prepare the message with machine, place and hour", "app": "Messages", "kind": "draft", "on_failure": "tell the desk"},
+        {"do": "send the message", "app": "Messages", "kind": "message_outside", "approval": "Hire desk, one look at the list at 8:30", "on_failure": "stays a draft, the desk calls"}],
+    "routing": [{"if": [{"field": "Yard", "op": "equals", "value": "Westlea"}], "to": "Desk West"}, {"to": "Desk North"}],
+    "pause": {"per": "Mobile", "days": 1}, "limits": {"per_day": 20, "stop_if": "more than 20 in a day"}, "log": "sheet 'Reminders', one line each",
+    "measure": {"what": "machines back on the day agreed", "now": 0.71, "target": 0.85, "compare_with": "the six weeks before", "look_on": "2026-06-15", "who": "Head of hire"},
+    "off": {"how": "switch in the tool", "who": "Head of hire, Workshop", "undo": "delete the lines of that day from the sheet; what was sent stays sent"},
+    "tests": [{"case": "a normal contract", "expect": "one line, one draft"}, {"case": "the same contract twice", "expect": "still one line"}, {"case": "a number on the stop list", "expect": "nothing"}]}
 
 
 def fold(s):

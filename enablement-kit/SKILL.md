@@ -43,7 +43,7 @@ Read `references/talk-track.md` for Job 1, `references/start.md` for Job 2, `ref
 
 ## Before every job
 
-1. **What should they do differently on Monday?** One sentence with a verb one can hear or see: "ask in every first meeting who restores the files today". "Know the product" is not one. If the answer is a whole list, take the first.
+1. **What should they do differently on Monday?** One sentence with a verb one can hear or see: "ask in every first meeting who repairs the machines today". "Know the product" is not one. If the answer is a whole list, take the first.
 2. **Who are they, and how much time do they have?** Eight sellers with half an hour on Tuesday get another kit than a partner with forty people.
 3. **What exists already** and is used? Ask for it; change it rather than adding a second one.
 4. **Every sentence for a customer** has a source in the context and may be used in this market and channel. What is planned, internal, a guess or without permission is left out and listed for the user.
