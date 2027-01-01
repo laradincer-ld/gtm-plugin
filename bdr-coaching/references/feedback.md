@@ -65,7 +65,7 @@ To them, in the register of the team, at most one page (about 300 words):
 1. What I read, and what was good: two sentences of theirs, each with what happened then.
 2. Last time's subject, if there was one: then and now, in numbers, and "well done" in plain words when it moved.
 3. What had to be put right, if the gate found something: fact, rule, what was or has to be done. They read clearly that it was wrong; without drama, without "but you were great".
-4. The one thing: the moment (their sentence, the answer to it), why it matters, the new line after "Bunun yerine:" / "Instead:".
+4. The one thing: the moment (their sentence, the answer to it), in which of the examples it happened, why it matters, the new line after "Bunun yerine:" / "Instead:".
 5. Ten minutes of practice, what we count, when we look.
 
 No scores, no list of further points, no praise sandwich. Written so that they could show it to somebody without being ashamed.
@@ -77,7 +77,7 @@ No scores, no list of further points, no praise sandwich. Written so that they c
 - **To be repaired today,** who does it: a customer gets a correction, a record is closed.
 - **Not theirs:** card, list, template, and who changes it by when; the new lines themselves when they are few.
 - **Seen, kept for later:** one line each, at most three.
-- **The talk, about 20 minutes:** (0) the coach's own share, in one sentence: "Numaraları geç yeniledim, o benim payım." (1) they begin: "Hangi anı bir daha yaşasan farklı yapardın?" Often they name it themselves; then theirs counts. (2) One moment, heard or read together, half a minute. (3) The new line, aloud, twice, the coach plays the other side. (4) What stands in the way? (5) Agreed: what, in which calls, when we look.
+- **The talk, about 20 minutes:** (1) they begin: "Hangi anı bir daha yaşasan farklı yapardın?" Often they name it themselves; then theirs counts. Then the coach's own share, in one sentence: "Numaraları geç yeniledim, o benim payım." (2) One moment, heard or read together, half a minute. (3) The new line, aloud, twice, the coach plays the other side and does not give in at once. A sentence that may never be said again (a promise, a claim) is practised here as well, once. (4) What stands in the way? (5) Agreed: what, in which calls, when we look.
 - **Hard sentences, ready to say.** For a serious point: what happened, which rule, what now. "Bir müşterimizin adını izni yokken söyledik. Adı ancak listede 'izinli' yazıyorsa söylüyoruz. Bugün ben müşteriyi arıyorum; sen de diğer maillerinde adın geçip geçmediğine bakıyorsun."
 
 Asked for a rating for the personnel file: these examples were chosen, they are few, and somebody who knows that their practice ends up in a file shows only their good calls. What can be said: what was agreed and whether it was done.

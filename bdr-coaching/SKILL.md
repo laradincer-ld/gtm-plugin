@@ -52,13 +52,13 @@ One request can need two of them (a plan with its test). The reader of each outp
 1. **Read everything to the end,** then count: `talk` for calls, `mail` for mails. Numbers are a reading aid: a good call can have a rep who talks most of the time.
 2. **Last time first.** Is there an earlier note, a practised change? Count it in the new material ("in 6 of 9 calls"), `change` when somebody wants to conclude from it. If it did not change, that is today's subject: what stood in the way? No new subject on top.
 3. **The gate, apart from coaching.** Wrong claims, promises beyond authority, a wish to be left alone that was not followed (`references/rubric.md`, Accuracy and compliance gate). Each with its turn, what the context says, what is to be repaired with the customer today; it is told to the person plainly and once. The correction is signed by the one whose sentence it was: when it came from a template, by the owner of the template. Ready to paste in the reply. It is not the one thing to practise, unless it is a habit.
-4. **Whose is it?** For each weak moment: the person, the text they were given, the list, the offer, or chance. A card that has no question in it, a list with the wrong role, a mail template sent as written: these go to the coach as a job for the coach. When the repair is a few lines (two sentences of a text, with a version for the case that something is missing), write them, ready to use.
+4. **Whose is it?** For each weak moment: the person, the text they were given, the list, the offer, or chance. A card that has no question in it, a list with the wrong role, a mail template sent as written: these go to the coach as a job for the coach. When the repair is a few lines (two sentences of a text, with a version for the case that something is missing), write them, ready to use; a text the BDR will use goes on a sheet of its own, not only on the coach's page.
 5. **Go through the rubric** to see everything, for yourself. Numbers go on the coach's page only if the coach asked for them or there are earlier ones to compare with; then each with its sentence, empty where nothing can be seen, and never a low number for what the card or template did. Otherwise a line in words: what is there, what is open.
 6. **Choose one thing** (`references/feedback.md`, section 2): early in the conversation, visible in the other side's reaction, in the person's hands, and practicable in ten minutes. Say why this one and not the others; the others stand in one line for the coach, for later.
 7. **Two strengths, as exact as the criticism:** the sentence, and what it did to the other side. A strength is what they should do again, not comfort.
 8. **Rewrite their line,** in their words and at their length, from what the context allows. One version, at most two.
 9. **The exercise and the sign:** ten minutes, aloud or in writing, with whom; then what is counted in which next calls or mails, from which number to which, and the day on which it is looked at. One count, not two.
-10. **The talk** (for the coach): twenty minutes, they speak first, one moment heard or read together, practised twice, agreed. With a sentence to say for every step, the coach's own share before the other's mistake, and an answer ready for the question the talk will raise (pay, a colleague who does better, "am I doing badly?").
+10. **The talk** (for the coach): twenty minutes, they speak first, one moment heard or read together, practised twice, agreed. By the minute, with a sentence to say for every step, the coach's own share before the other's mistake, and an answer ready for the question the talk will raise (pay, a colleague who does better, "am I doing badly?").
 
 Run `quotes` over every note before it is delivered. A sentence that is not in the material is corrected or loses its quotation marks.
 
@@ -82,15 +82,15 @@ Output: for the BDR the plan, first week by day, then by week, with the rules on
 2. **Questions from the context only,** each with its line. What is open there, out of date, marked as a hypothesis or internal is not asked; it goes to the coach as a list: "these could not be asked, because …".
 3. **What somebody would do, rather than what they remember:** at least a third are situations in the words of a customer. What can be looked up (a price) is asked as "where do you look, and what may you say".
 4. Check with `quiz`, then make the two files with `--sheet` and `--key`. The answers stand only in the key.
-5. **Grading:** open answers by the points in the key, generous in wording, strict in substance; a promise that may not be made is no point, however well it is said. Before grading somebody else's test, hold its key against the context as it is today: an old price in the key makes a right answer wrong. Then `grade`.
-6. **The result says what is open now,** what stays closed and until when, and repeats only what was not right, as a talk or a new situation, not as the same question again.
+5. **Grading:** open answers by the points in the key, generous in wording, strict in substance; a promise that may not be made is no point, however well it is said. Before grading somebody else's test, hold its key against the context as it is today: an old price in the key makes a right answer wrong. Then `grade`. When the key was wrong, both totals are given, with the old key and with the corrected one; an answer that is still open is named apart from that.
+6. **The result says what is open now,** what stays closed, why, and until when (the person hears it too), and repeats only what was not right, as a talk or a new situation, not as the same question again.
 
 ## Check, then deliver
 
 - Every quote is real (`quotes`), every rewritten line passes the gate, every claim is in the context.
 - Speak to the user as they speak to you (sen or siz). In the files no word from this skill or the context file ("gate", "hypothesis", "evidence 0"): say "teyit edilmedi, söylemiyoruz".
 - Each page is written for the day on which it is read: what is done by then stands there as done.
-- A message to somebody above gives the main reason, not only the decision.
+- A message to somebody above gives the main reason, not only the decision, what went well and, in a sentence, what has to be corrected: nothing they would be annoyed to hear later from somebody else.
 - About work, never about the person: not "unsicher", "shy", "has no feeling for customers", no guesses about motives, no remark on accent or voice unless they asked for it.
 - The size of the base is said: one call shows a moment, three to five the same thing in most of them show a habit.
 - No comparison between people, no mark out of ten for a file. If one is asked for, say in a sentence what this material can carry and give that.
