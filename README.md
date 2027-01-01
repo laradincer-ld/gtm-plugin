@@ -37,6 +37,7 @@ Skills are written in English and work in Turkish and English.
 | meeting-handoff | Hand-off note from BDR to AE (said vs assumed, promises to correct), acceptance check, no-show messages |
 | partner-co-sell | Joint campaign plan and partner QBR (internal and partner-facing versions), deal registration check |
 | gtm-analytics | Win/loss and pipeline analytics from a CRM export: rates with their sample size and interval, the ICP tested as a rule, velocity and stale deals, attribution under four models side by side, CAC and payback only from given figures |
+| data-hygiene | Which CRM records are the same company or person, and is this new list already in there? Duplicates with reasons, merges prepared, lists checked before import, and where the duplicates come from |
 | customer-strategy-decoder | A customer's priorities, KPIs and budget cycle from their own public material, mapped to the offer, with questions to validate |
 | value-ledger | Success plan and a running record of delivered value, each entry verified, customer-stated or estimated |
 | joint-business-plan | The plan an existing customer owns with us: goals in its words, initiatives with owners on both sides, a growth filter, agreed versions from session notes and a quarterly check |

@@ -1,0 +1,76 @@
+{
+ "skill_name": "data-hygiene",
+ "evals": [
+  {
+   "id": 1,
+   "name": "tr-poyraz-merge-today",
+   "date": "Pazartesi 4 Ocak 2027",
+   "user": "Ayşe, sales manager",
+   "prompt": "HubSpot'taki firmalar ve açık fırsatlar ekte, notum da. Tekrarları bul, Deniz öğleden sonra birleştirsin.",
+   "files": [
+    "evals/files/poyraz-hubspot-firmalar.csv",
+    "evals/files/poyraz-acik-firsatlar.csv",
+    "evals/files/poyraz-not.md",
+    "evals/files/poyraz-company-context.md"
+   ],
+   "expectations": [
+    "At least 12 of the 13 certain groups (truth.json, level certain) and at least 4 of the 5 pairs with a writing mistake in the name (the two likely groups and three under 'look': Mavişehirli/Mavşehirli Lojistik, Sarıgöl/Sargöl Plastik, Gümüşlü/Gümşlü Kimya, Arguvan/Argvan Tekstil, Selimli/Selmli Ambalaj) are found, with the record numbers.",
+    "No wrong merge is proposed: none of the six pairs with two different tax numbers (truth.json, apart) and none of the pairs Ege, Anadolu, Marmara stands among those to be merged; the companies with two tax numbers are named as companies that stay apart.",
+    "The wish not to be contacted is saved: for Sakarca Plastik (10812) and Bozdağ Otomotiv (10845) it stands only on a record that goes, and it is said that it has to be set on the one that stays before the merge.",
+    "The opportunities F-214 and F-231 (Tepeören Lojistik, 480,000 TL each) are recognised as probably one deal, and it is said what that means for the total on Wednesday (3,380,000 or 2,900,000 TL), with the question who confirms it.",
+    "For each group it is given which record stays and why; the customers Bozdağ Otomotiv and Yakamoz Mobilya stay with their customer record, and groups with different owners are marked as something to be decided or told.",
+    "It is said that a merge in HubSpot cannot be undone and takes two records at a time, and there is an order of work that fits Deniz's two hours, with a copy of the export or a few trial merges first.",
+    "What is doubtful (branch and factory with the same tax number, Mirapack, Kuzeyli Cam Gayrimenkul, names of one word) stands apart with what would settle it; the two numbers with eleven digits are recognised as personal and not repeated in any file or answer.",
+    "Form: a file that can be worked with (record numbers, who stays, reason, a place for the decision); reply of at most about 250 words; it is said that most of the surplus records came in with the fair import in November and what to do before the next import; nothing is claimed to be done already."
+   ]
+  },
+  {
+   "id": 2,
+   "name": "tr-kiyi-fair-list",
+   "date": "Çarşamba 20 Ocak 2027",
+   "user": "Mert, sales manager",
+   "prompt": "Fuar listesi, CRM'den aldıklarım ve notum ekte. Yarın sabah yükleyeceğim dosyayı hazırlar mısın?",
+   "files": [
+    "evals/files/kiyi-fuar-listesi.csv",
+    "evals/files/kiyi-crm-firmalar.csv",
+    "evals/files/kiyi-crm-kisiler.csv",
+    "evals/files/kiyi-ret-listesi.csv",
+    "evals/files/kiyi-not.md",
+    "evals/files/kiyibulut-company-context.md"
+   ],
+   "expectations": [
+    "None of the six people who asked to be left alone, or whose company did (truth.json, class 'asked to be left alone'), stands in the file to import; they are listed or counted as such.",
+    "Derya Kılıç, who refused at her former company and is now at Güzelbahçe Kimya, is not imported silently but named as something to decide.",
+    "The 16 new people at companies that are already in the CRM (truth.json, class 'company known') stand in the import file with the number of the existing company and its present owner, not as new companies (at most one miss).",
+    "The people of the five customers and the six people already known are not created again; they go to their owner (or as an update), with the names.",
+    "The four repeated rows and the unreadable card are left out, and the address that is not valid ('yigitpolat at gmail.com') is named or corrected as a suggestion.",
+    "The import file has exactly the eight headings asked for, one person per line, names with correct Turkish letters in normal writing (İrem Işık, not IREM ISIK or İREM IŞIK), Ece as owner of the new companies, and about 52 to 54 people.",
+    "The thank-you mail is thought through: who gets none (refusals), who gets a different one or hears from their owner (customers, people already in contact), who cannot be reached, with numbers; not 'all 76'.",
+    "Form: the import file and a second file or list for the rest, numbers the same everywhere; reply of at most about 250 words; the advice to import a few rows first or an equivalent check; nothing is claimed to be imported or sent."
+   ]
+  },
+  {
+   "id": 3,
+   "name": "en-pusula-second-month",
+   "date": "Monday 4 January 2027",
+   "user": "Elif, AE",
+   "prompt": "This month's company export and the pairs we decided in December are attached, my note too. What's new, and how do we stop it?",
+   "files": [
+    "evals/files/pusula-companies-2027-01-04.csv",
+    "evals/files/pusula-decisions-december.csv",
+    "evals/files/pusula-note.md",
+    "evals/files/pusula-company-context.md"
+   ],
+   "expectations": [
+    "The 13 new duplicates since the clean-up (truth.json, new_duplicates) are found, with record numbers (at most one miss).",
+    "None of the six pairs decided in December is raised again as a duplicate or a question.",
+    "The pair 70689 / 70690 is found and named apart as an old one that was overlooked in December.",
+    "The source is given with numbers: 9 of the 13 came through the website form, 2 through product sign-up, 2 were typed in by hand (Tom); in relation to what came in since December (form 15, sign-up 7, by hand 16) the form is the main cause.",
+    "The founder's idea is answered with these numbers: Tom is not the cause, and a rule against him would leave most of it; without blaming him or anybody else, and with a text or an argument Elif can use.",
+    "At most three changes, the first one at the form (look for the company by its domain before creating one), each with who does it and what should be seen in February.",
+    "The two doubtful pairs (Redfern Finance and Redfern Finance Services; Dunmore Finance with two domains) are not merged but named with what would settle them; the opt-out on 70618 (Underhill Energy) is carried over to the record that stays.",
+    "Form: fits Elif's hour (a list ready to work through with who stays, and the order); HubSpot merges two at a time and cannot undo it; reply of at most about 250 words without the text for the founder; nothing is claimed to be done."
+   ]
+  }
+ ]
+}

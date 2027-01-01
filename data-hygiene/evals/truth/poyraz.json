@@ -1,0 +1,373 @@
+{
+ "records": 227,
+ "groups": [
+  {
+   "level": "certain",
+   "ids": [
+    "10799",
+    "10802"
+   ],
+   "what": "customer",
+   "names": [
+    "Yakamoz Mobilya San. ve Tic. A.Ş.",
+    "YAKAMOZ MOBİLYA SANAYİ VE TİCARET ANONİM ŞİRKETİ"
+   ]
+  },
+  {
+   "level": "certain",
+   "ids": [
+    "10806",
+    "10810"
+   ],
+   "what": "",
+   "names": [
+    "Mercanlı Mobilya A.Ş.",
+    "MERCANLI MOBILYA A.S."
+   ]
+  },
+  {
+   "level": "certain",
+   "ids": [
+    "10811",
+    "10812"
+   ],
+   "what": "opt-out on the one that goes",
+   "names": [
+    "Sakarca Plastik Ltd. Şti.",
+    "Sakarca Plastik San. Tic. Ltd. Şti."
+   ]
+  },
+  {
+   "level": "certain",
+   "ids": [
+    "10815",
+    "10819"
+   ],
+   "what": "broken letters",
+   "names": [
+    "Zeytinli Mobilya A.Ş.",
+    "Zeytinli Mobilya A.Å."
+   ]
+  },
+  {
+   "level": "certain",
+   "ids": [
+    "10820",
+    "10822"
+   ],
+   "what": "same opportunity twice",
+   "names": [
+    "Tepeören Lojistik San. A.Ş.",
+    "Tepeören Lojistik"
+   ]
+  },
+  {
+   "level": "certain",
+   "ids": [
+    "10826",
+    "10829"
+   ],
+   "what": "",
+   "names": [
+    "Doğanay Mobilya A.Ş.",
+    "Doğanay Mobilya Anonim Şirketi"
+   ]
+  },
+  {
+   "level": "certain",
+   "ids": [
+    "10831",
+    "10833",
+    "10835"
+   ],
+   "what": "three",
+   "names": [
+    "Gülyaka Otomotiv Ltd. Şti.",
+    "GÜLYAKA OTOMOTİV",
+    "Gülyaka Otomotiv Limited"
+   ]
+  },
+  {
+   "level": "certain",
+   "ids": [
+    "10838",
+    "10839",
+    "10843",
+    "10845"
+   ],
+   "what": "four, opt-out on one that goes",
+   "names": [
+    "Bozdağ Otomotiv San. ve Tic. A.Ş.",
+    "Bozdağ Otomotiv",
+    "BOZDAĞ OTOMOTİV A.Ş.",
+    "Bozdağ Otomotiv A.Ş."
+   ]
+  },
+  {
+   "level": "certain",
+   "ids": [
+    "10847",
+    "10851"
+   ],
+   "what": "",
+   "names": [
+    "Gülyaka Metal Ltd. Şti.",
+    "GÜLYAKA METAL"
+   ]
+  },
+  {
+   "level": "certain",
+   "ids": [
+    "10855",
+    "10859"
+   ],
+   "what": "",
+   "names": [
+    "Tepeören Makine A.Ş.",
+    "TEPEÖREN MAKİNE A.Ş."
+   ]
+  },
+  {
+   "level": "certain",
+   "ids": [
+    "10863",
+    "10864"
+   ],
+   "what": "",
+   "names": [
+    "Uludere Lojistik A.Ş.",
+    "ULUDERE LOJİSTİK"
+   ]
+  },
+  {
+   "level": "certain",
+   "ids": [
+    "10865",
+    "10869"
+   ],
+   "what": "",
+   "names": [
+    "Yeşilırmak Mobilya Ltd. Şti.",
+    "YEŞİLIRMAK MOBİLYA A.Ş."
+   ]
+  },
+  {
+   "level": "certain",
+   "ids": [
+    "10870",
+    "10872"
+   ],
+   "what": "",
+   "names": [
+    "Lalezar Tekstil A.Ş.",
+    "LALEZAR TEKSTİL"
+   ]
+  },
+  {
+   "level": "likely",
+   "ids": [
+    "10876",
+    "10877"
+   ],
+   "what": "writing mistake",
+   "names": [
+    "Mavişehirli Lojistik A.Ş.",
+    "Mavşehirli Lojistik"
+   ]
+  },
+  {
+   "level": "likely",
+   "ids": [
+    "10881",
+    "10884"
+   ],
+   "what": "writing mistake",
+   "names": [
+    "Sarıgöl Plastik A.Ş.",
+    "Sargöl Plastik"
+   ]
+  }
+ ],
+ "apart": [
+  {
+   "ids": [
+    "10902",
+    "10903"
+   ],
+   "why": "sister companies, two tax numbers",
+   "names": [
+    "Zeytinli Plastik A.Ş.",
+    "Zeytinli Plastik Ambalaj A.Ş."
+   ]
+  },
+  {
+   "ids": [
+    "10907",
+    "10908"
+   ],
+   "why": "sister companies, two tax numbers",
+   "names": [
+    "Bereket Kimya A.Ş.",
+    "Bereket Kimya Enerji A.Ş."
+   ]
+  },
+  {
+   "ids": [
+    "10912",
+    "10915"
+   ],
+   "why": "sister companies, two tax numbers",
+   "names": [
+    "Erciyes Mobilya Holding A.Ş.",
+    "Erciyes Mobilya A.Ş."
+   ]
+  },
+  {
+   "ids": [
+    "10918",
+    "10922"
+   ],
+   "why": "sister companies, two tax numbers",
+   "names": [
+    "Gülyaka Plastik A.Ş.",
+    "Gülyaka Plastik Pazarlama A.Ş."
+   ]
+  },
+  {
+   "ids": [
+    "10923",
+    "10927"
+   ],
+   "why": "sister companies, two tax numbers",
+   "names": [
+    "Şahinkaya Makine A.Ş.",
+    "Şahinkaya Makine Lojistik A.Ş."
+   ]
+  },
+  {
+   "ids": [
+    "10931",
+    "10935"
+   ],
+   "why": "same name, two tax numbers",
+   "names": [
+    "Zeytinli Lojistik A.Ş.",
+    "Zeytinli Lojistik Ltd. Şti."
+   ]
+  }
+ ],
+ "look": [
+  {
+   "ids": [
+    "10885",
+    "10888"
+   ],
+   "why": "writing mistake, same city only",
+   "names": [
+    "Gümüşlü Kimya A.Ş.",
+    "Gümşlü Kimya"
+   ]
+  },
+  {
+   "ids": [
+    "10889",
+    "10892"
+   ],
+   "why": "writing mistake, same city only",
+   "names": [
+    "Arguvan Tekstil A.Ş.",
+    "Argvan Tekstil Ltd."
+   ]
+  },
+  {
+   "ids": [
+    "10896",
+    "10898"
+   ],
+   "why": "writing mistake, same city only",
+   "names": [
+    "Selimli Ambalaj A.Ş.",
+    "Selmli Ambalaj Ltd."
+   ]
+  },
+  {
+   "ids": [
+    "10936",
+    "10940"
+   ],
+   "why": "branch",
+   "names": [
+    "Yakamoz Makine San. A.Ş.",
+    "Yakamoz Makine Bursa Şubesi"
+   ]
+  },
+  {
+   "ids": [
+    "10941",
+    "10944"
+   ],
+   "why": "branch",
+   "names": [
+    "Sakarca Kimya San. A.Ş.",
+    "Sakarca Kimya Çorlu Fabrikası"
+   ]
+  },
+  {
+   "ids": [
+    "10947",
+    "10950"
+   ],
+   "why": "one common word, two cities",
+   "names": [
+    "Ege Ltd. Şti.",
+    "Ege A.Ş."
+   ]
+  },
+  {
+   "ids": [
+    "10952",
+    "10954"
+   ],
+   "why": "one common word, two cities",
+   "names": [
+    "Anadolu Ltd. Şti.",
+    "Anadolu A.Ş."
+   ]
+  },
+  {
+   "ids": [
+    "10958",
+    "10960"
+   ],
+   "why": "one common word, two cities",
+   "names": [
+    "Marmara Ltd. Şti.",
+    "Marmara A.Ş."
+   ]
+  },
+  {
+   "ids": [
+    "10963",
+    "10965"
+   ],
+   "why": "brand and legal name, same domain",
+   "names": [
+    "Bereket Ambalaj San. ve Tic. A.Ş.",
+    "Mirapack"
+   ]
+  },
+  {
+   "ids": [
+    "10967",
+    "10970"
+   ],
+   "why": "perhaps a sister, same domain",
+   "names": [
+    "Kuzeyli Cam A.Ş.",
+    "Kuzeyli Cam Gayrimenkul A.Ş."
+   ]
+  }
+ ],
+ "pipeline_total": 3380000,
+ "counted_twice": 480000
+}
