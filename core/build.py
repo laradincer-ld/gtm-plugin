@@ -34,11 +34,12 @@ MARKETPLACE = "lara-gtm"
 DESC_LIMIT = 980
 SHARED_HEAD = "**How context lines are read** (the same in every gtm skill):"
 SHARED_EXEMPT = {"company-context-builder"}
-# one script, several skills: the source lives in the first skill and the build copies it into the others
+# one script (or reference), several skills: the source lives in the first skill and the build copies it into the others
 SHARED_SCRIPTS = {"qbr-ebr-builder/scripts/qbr_metrics.py": ["value-ledger", "renewal-negotiation"],
                   "proposal-builder/scripts/price_engine.py": ["deal-desk"],
-                  "joint-business-plan/scripts/plan_check.py": ["campaign-builder", "abm-account-play", "reply-handler", "cold-call-kit", "outreach-analytics", "deliverability-guard", "capacity-math"],
-                  "outreach-analytics/scripts/outreach.py": ["deliverability-guard"]}  # it writes the context rather than reading it for buyer-facing work
+                  "joint-business-plan/scripts/plan_check.py": ["campaign-builder", "abm-account-play", "reply-handler", "cold-call-kit", "outreach-analytics", "deliverability-guard", "capacity-math", "bdr-coaching"],
+                  "outreach-analytics/scripts/outreach.py": ["deliverability-guard"],
+                  "roleplay-sparring/references/rubric.md": ["bdr-coaching"]}  # it writes the context rather than reading it for buyer-facing work
 
 
 LENGTH_HEAD = "**Length** (the same in every gtm skill):"  # in every skill, no exemption
@@ -218,10 +219,10 @@ def build(check_only):
             for script, users in SHARED_SCRIPTS.items():
                 if skill in users:
                     master = os.path.join(ROOT, script)
-                    scopy = os.path.join(src, "scripts", os.path.basename(script))
+                    scopy = os.path.join(src, *script.split("/")[1:])
                     if not os.path.exists(scopy) or open(scopy, encoding="utf8").read() != open(master, encoding="utf8").read():
                         if check_only:
-                            fail(f"{skill}: scripts/{os.path.basename(script)} missing or differs from {script} (run without --check to sync)")
+                            fail(f"{skill}: {os.path.relpath(scopy, src)} missing or differs from {script} (run without --check to sync)")
                         os.makedirs(os.path.dirname(scopy), exist_ok=True)
                         shutil.copy(master, scopy)
                         print(f"  {skill}: {os.path.basename(script)} synced")

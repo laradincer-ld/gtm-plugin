@@ -38,4 +38,4 @@ The change itself is judged with `look`: for example, 12 of 45 got past the reas
 
 Only when the user may use them. Quote the moment, not the person. From about ten calls: what was the last sentence of ours before they ended it? how long did we talk before their first real sentence? which question made them talk? Those three answers change more than any table.
 
-Coaching a person belongs to their manager and is not written into the kit: "the card", not "Deniz".
+Coaching a person (bdr-coaching) belongs to them and their manager and is not written into the kit: "the card", not "Deniz".

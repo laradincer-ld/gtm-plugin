@@ -33,6 +33,7 @@ Skills are written in English and work in Turkish and English.
 | outreach-analytics | The week in outreach on one page: who waits for us, what came back, better or worse on a fair base, three things to do; and what works by persona, message or channel |
 | capacity-math | What does this goal take, and what can this team bring? People, meetings and time from a goal backwards, hires by starting month, and after some months where the gap comes from |
 | roleplay-sparring | Sales role-play: scenario cards with a hidden buyer sheet, live practice with Claude as the buyer, scored debriefs |
+| bdr-coaching | What should this BDR change next, and how does a new one start? Feedback on real calls and mails with one thing to change, a 30-day start plan with gates, and a test from the company's own rules |
 | meeting-handoff | Hand-off note from BDR to AE (said vs assumed, promises to correct), acceptance check, no-show messages |
 | partner-co-sell | Joint campaign plan and partner QBR (internal and partner-facing versions), deal registration check |
 | gtm-analytics | Win/loss and pipeline analytics from a CRM export: rates with their sample size and interval, the ICP tested as a rule, velocity and stale deals, attribution under four models side by side, CAC and payback only from given figures |
