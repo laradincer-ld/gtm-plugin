@@ -4,7 +4,8 @@
 Usage
   capacity.py plan    plan.json [--draws 4000]
         what this team brings by the end of the period (low, middle, high; chance of the goal), what the goal would take, by
-        when it has to start, where it does not fit (sellers, market, days), what each input moves, and the options
+        when it has to start, where it does not fit (sellers, market, days), what each input moves, and the options. If the list of
+        people runs out, the result is also given for a list that does not grow ("market": "stop_when_used_up": true uses only that)
   capacity.py hire    plan.json [--ramp 0.2,0.5,0.8,1]
         what one more person brings inside the period, by the month in which they start
   capacity.py check   plan.json actuals.json
@@ -245,6 +246,12 @@ class Plan:
             else:
                 raise ValueError(f"{c['name']}: no rate for {s}")
             rates.append(n)
+        if c["name"] == "team" and self.p.get("market", {}).get("stop_when_used_up"):
+            m = self.p["market"]
+            have, used = m["accounts"] * m.get("people_per_account", 1) - m.get("already_contacted", 0) + m.get("new_per_month", 0) * len(self.months), 0
+            for d in sorted(by_day):
+                by_day[d] = max(0.0, min(by_day[d], have - used))
+                used += by_day[d]
         # where a day's work lands: {step: {month: units}} inside the period
         land, cur = {}, [(0, 1.0)]
         for i, s in enumerate(STEPS[at:]):
@@ -393,7 +400,7 @@ def plan(p, draws=4000, options=True):
         R = [q.mid for q in team["rates"]]
         if P.kind in ("amount", "deals"):
             chain = {"deals": rnd(c3), "opportunities": rnd(c3 / R[2]), "first_meetings": rnd(c3 / R[2] / R[1]), "people_contacted": rnd(c3 / R[2] / R[1] / R[0])}
-        take["simple_division"] = {**chain, "note": "as if everything closed inside the period; the dates below are what it takes with the time in between"}
+        take["simple_division"] = {**chain, "note": "these people have to be contacted before the last useful day below; who is contacted later counts for the next period"}
         last = P.b - dt.timedelta(days=way)
         while pc.not_working(last, P.hol):
             last -= dt.timedelta(days=1)
@@ -437,6 +444,10 @@ def plan(p, draws=4000, options=True):
                 break
         fit.append({"who": "market", "people_left_to_contact": have, "planned": round(team["units"]), "fits": run is None, **({"used_up_on": run} if run else {}),
                     **({"at_the_pace_the_goal_takes": f"{take['on_average']['people_contacted']} of {have}"} if isinstance(take.get("on_average"), dict) else {})})
+        if run and not m.get("stop_when_used_up"):
+            q = json.loads(json.dumps(p))
+            q["market"]["stop_when_used_up"] = True
+            out["if_the_list_does_not_grow"] = {k: v for k, v in outcome(Plan(q), draws).items()}
     h = (p.get("team") or {}).get("history")
     if h and team:
         was = h["meetings"] / h["person_months"]

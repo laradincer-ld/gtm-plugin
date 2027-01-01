@@ -59,10 +59,10 @@ The first two run on the same plan file; most requests need the first and end wi
 1. **What comes anyway?** Already won, open deals at their chance, other sources. Only the rest is the question.
 2. **Run `plan`.** Read in this order: the chance of the goal with today's team; what is missing; what it would take; where it does not fit.
 3. **Time first.** The last day on which a first contact can still be signed inside the period, and how much of the year's work lands after it. A goal for this year with a long way to signature is decided in the first months.
-4. **The narrowest place.** Callers, sellers (first meetings a week, open deals at once), the number of companies left, or a daily limit. More of anything in front of the narrowest place only makes a queue.
+4. **The narrowest place.** Callers, sellers (first meetings a week, open deals at once), the number of companies left, or a daily limit. More of anything in front of the narrowest place only makes a queue. A forecast counts only people who are on the list: where the list runs out, `if_the_list_does_not_grow` is the result, and the other one needs new names, with a number, an owner and a day.
 5. **Check against what people have really done.** Meetings a month for one person in the plan against the best months so far. A plan that needs more than that from everybody has a wish in it.
 6. **What moves it?** `what_moves_it` shows what 20% more of each thing brings and what each alone would have to become. Name one or two that are in our hands, and how one would do it.
-7. **Say yes, no, or not before.** The goal as it stands; what goal these people carry with fair certainty; what has to be decided by which day.
+7. **Say yes, no, or not before.** The goal as it stands; what goal these people carry with fair certainty; what has to be decided by which day. A goal below last year's result is explained in the same breath (what was in last year that does not come by itself). A path that rests on a source nobody has a plan for is called that: who would make the plan, by when.
 
 ## Job B — From the people forward
 
@@ -70,25 +70,25 @@ The first two run on the same plan file; most requests need the first and end wi
 2. **The range before the middle.** "Between 3 and 9 deals, most likely about 6." A single number is given only with it.
 3. **A hire:** `hire` shows what one person brings inside the period by starting month. Count back from there: notice, search, first weeks. Say the last month in which a hire still changes this period, and that later ones work for the next.
 4. **Options side by side:** under `options` in the plan file, two to four, one of them without spending money. Result, chance, cost for each unit gained, what has to be true, the day on which it has to be decided. Then one recommendation.
-5. **When the base is too thin** to decide on (a rate from a few cases decides everything), the recommendation is the smallest test that would tell: what, how many people, until when, and the two outcomes with the decision each leads to.
+5. **When the base is too thin** to decide on (a rate from a few cases decides everything), the recommendation is the smallest test that would tell: what, how many people, until when, and the two outcomes with the decision each leads to. The day is right only if enough cases are old enough by then at the pace of these people (`by_month`, less the days between the steps); otherwise a later day, or what can be seen on the early one.
 
 ## Job C — Along the way
 
 1. **Actual numbers by step,** the team's own contacts apart from other sources, and open deals with their chance.
 2. **Run `check`.** It compares each step with what the step before made possible, and leaves out what is too young to have an outcome. A plan that expected too much too early shows up here as well.
 3. **Name the cause:** fewer contacts, one step, time, or chance. Not enough cases for an answer is an answer: say from when on there will be enough.
-4. **Do not repair the wrong step.** More contacts do not help a step behind them that leaks; they use up the market faster. For the weak step: what to look at this week (five meetings read again, who was in them, what was promised), not a theory.
-5. **The rest of the period** with the rates as they are now: what is realistic, which decision is due, what the new plan says for the coming months.
+4. **Do not repair the wrong step.** More contacts do not help a step behind them that leaks; they use up the market faster and bring more of what already fails. Say this in words and with the result of both ways side by side. For the weak step: what to look at this week (five meetings read again, who was in them, what was promised), not a theory.
+5. **The rest of the period** with the rates as they are now: what is realistic, which decision is due, what the new plan says for the coming months. If somebody wants to act today, give what can start today and the earliest day on which the rest can be decided, with what waiting costs.
 
 ## Check, then deliver
 
-- The calculation in the text can be followed: each step with its rate and base, the same numbers in reply, page and message.
-- Somebody else's calculation is repeated step by step before it is corrected, with the place where it goes wrong.
-- Ranges in words and numbers; no result with more digits than its inputs deserve (about 600,000, not 612,480).
+- The calculation in the text can be followed: each step with its rate and base, each source with its amount so that a reader can add it up; one input has one value in reply, page and message.
+- Somebody else's calculation is repeated step by step before it is corrected, with the place where it goes wrong and what their own numbers give once that is put right ("so it is 40 visits a week, not 15" is what they remember).
+- One kind of range in the whole text (8 of 10 cases), explained where it first appears, also in the reply; no second probability in small print. Ranges in words and numbers; no result with more digits than its inputs deserve (about 600,000, not 612,480).
 - Assumptions are marked where they are used and listed once, each with who could confirm it.
 - Time, sellers, market and other sources were looked at, and said if they do not matter.
 - No activity quota without the step it serves, and never a daily number above what one person can write or call well.
 - Nobody is ranked or blamed; a person's numbers appear only to that person or when the user asks, with the differences in their lists.
 - No outside benchmark as our rate. If one helps to judge an assumption, with source and year.
 
-Output: the answer in the reply; one page beside it when somebody else has to decide, written to that person: the answer, the sum, what does not fit, options, the decision and its day. A spreadsheet only when asked for; then the average case with visible formulas and the inputs on top, and the range as figures from the script.
+Output: the answer in the reply; one page beside it when somebody else has to decide, written to that person: the answer, the sum, what does not fit, options, the decision and its day; at most two tables, nothing in footnotes, no notes meant for the user. The messages to be sent stand in the reply, ready to paste; they give a weak rate together with the one it is compared to. A spreadsheet only when asked for; then the average case with visible formulas and the inputs on top, and the range as figures from the script.

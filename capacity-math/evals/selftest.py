@@ -43,6 +43,10 @@ A["sellers"], A["market"] = {"people": 1, "first_meetings_per_week": 2, "open_de
 A["team"]["history"] = {"meetings": 10, "person_months": 1}
 f = {x["who"] + x.get("case", ""): x["fits"] for x in c.plan(A)["does_it_fit"]}
 assert f == {"sellerswith this team": False, "sellersat the pace the goal takes": False, "market": False, "one person": False}, f
+Z = copy.deepcopy(S)
+Z["market"] = {"accounts": 40}
+z = c.plan(Z)
+assert near(z["if_the_list_does_not_grow"]["average"], 5, 0.1) and near(z["with_this_team"]["average"], 10, 0.05), z["if_the_list_does_not_grow"]
 # a second kind of contacts with its own rates is not scaled with the team
 B = copy.deepcopy(S)
 B["channels"] = [{"name": "list", "contacts_per_month": 16, "rates": {k: 0.5 for k in c.STEPS}, "lag_days": {k: 0 for k in c.STEPS}}]
