@@ -45,8 +45,9 @@ Read `references/papers.md` for Job 1, `references/form.md` for Job 2 and 3.
 2. `papers` with the day on which it is handed in, not today. Each one: ready, too old, run out, missing, ask first, not clear.
 3. **Look at the papers themselves,** where you have them: the right company (the group has three), all pages, legible, the address the same everywhere, the people who sign still the same as in the register. A new manager or a move makes an old paper wrong whatever its date.
 4. **Ask first:** signature circular (names, signatures, often identity numbers), identity papers, balance sheet, shareholders, list of customers. For each: is it really needed, is there something with less in it (a registry extract instead of an identity card, a letter from the bank instead of an account statement), who says yes. Offer the buyer the smaller one.
-5. **In order of time:** what takes longest first (notary, chamber, original by post), with who gets it where and by when. Count working days back from the day of hand-in and leave two spare.
-6. What they did not ask for is not sent.
+5. **The buyer hears today** what will be late and why, in a sentence that says enough and not too much; not on the last day. Our own yes comes before we offer them something instead.
+6. **In order of time:** what takes longest first (notary, chamber, original by post), with who gets it where and by when. Count working days back from the day of hand-in and leave two spare.
+7. What they did not ask for is not sent.
 
 ## Job 2 — The form
 
@@ -55,7 +56,7 @@ Read `references/papers.md` for Job 1, `references/form.md` for Job 2 and 3.
 3. **Bank details** go out once, in the way the buyer names, and the covering message says: if somebody ever writes to you that our account has changed, call the number you already have. Somebody who asks us for a change of account by mail gets the same answer.
 4. **Yes and no questions** (certificates, number of staff, insurance, sub-contractors, data protection): only what can be shown. "No" or "not applicable, because" is an answer. A cross in the wrong place is a declaration.
 5. **What has to be signed or accepted:** list with what it says in a sentence, what in it differs from our terms (payment after 90 days, penalties, audit in our offices, liability), and who decides. Nothing is ticked beforehand. Larger contracts go to whoever checks contracts.
-6. Fields nobody can fill stay empty and are in the list, never guessed.
+6. Fields nobody can fill stay empty and are in the list, never guessed. In the draft one colour for "empty, somebody has to decide" and another for "answered, please look once more"; both go before it is sent. For every condition that is not accepted there is a sentence ready for the buyer.
 
 ## Job 3 — Hand-in and afterwards
 
@@ -66,10 +67,11 @@ Read `references/papers.md` for Job 1, `references/form.md` for Job 2 and 3.
 
 ## Check, then deliver
 
-- Every line of the request has a state; the numbers in the reply add up to what was asked for.
+- Every line of the request has one state, the same in table, messages and reply; the numbers add up to what was asked for, and nothing counts as sent that the table calls missing.
 - Ages are counted on the day of hand-in; no paper is called valid because "it usually is".
 - No identity number, no private phone number in the reply or in a message; the eleven-digit number of a person is not written anywhere.
 - Nothing is ticked, signed or accepted in the draft.
-- Nothing sounds as if it had been sent.
+- Nothing sounds as if it had been sent. A mail that looks like fraud is answered by nobody and shown to whoever looks after IT, or to the management if nobody does.
+- A message to a colleague has one thing in each line: what, in which state, by when.
 
 Output: the table of the papers in the order of what has to be done (one sheet), the filled-in form or the list of fields with answers, the messages (to colleagues who have to get something, to the buyer), the list of declarations for whoever signs. The reply: can it be handed in on the day, what holds it up, who has to do what today.

@@ -46,8 +46,9 @@ Read `references/go-no-go.md` for Job 1, `references/answers.md` before writing 
 2. **Must-haves first.** Each one: met with proof, not met, not known. One that is not met and cannot be met by the date ends it, unless the customer confirms in writing that another way is accepted. Ask that question at once.
 3. **Was it written for somebody?** Product names, odd figures, two weeks' time, a must-have only one firm meets, nobody has spoken with us. These are reasons to ask, not proof.
 4. `score` with the customer's weights: what is lost already, what is the best we can reach. Our standing is an estimate; say whose.
-5. **What it costs us:** questions times time, with how many are new (`match`), who has to help, in the days there are.
-6. **One recommendation:** go, go if (one or two conditions with a day), or no. With a no comes a short letter that keeps the door open. Then the calendar back from the hour of hand-in: questions to the customer, answers from colleagues, reading by somebody who did not write it, signature, hand-in one working day early.
+5. **The terms,** all of them, for whoever decides: payment term, length and end of the contract, liability, penalties, who owns what. For each what is usual with us, if the context says it.
+6. **What it costs us:** questions times time, with how many are new (`match`), who has to help, in the days there are.
+7. **One recommendation:** go, go if (one or two conditions with a day), or no. Every must-have that is not met stands in the reply, also the one that could be bought. With a no come two texts: a few kind lines for the one who was looking forward to it (what is good about it, what stands against it, what to do instead), and a short letter to the customer that keeps the door open and names when we write again. Then the calendar back from the hour of hand-in: questions to the customer, answers from colleagues, reading by somebody who did not write it, signature, hand-in one working day early.
 
 ## Job 2 — The answers
 
@@ -55,11 +56,12 @@ Read `references/go-no-go.md` for Job 1, `references/answers.md` before writing 
 2. `match` against the library and the context. Read both questions before an old answer is used: shared words are not the same question.
 3. **Write each answer** as `references/answers.md` says: the first word is yes, partly or no (or the code the form asks for), then how, then the proof. Inside the limit. What was not asked is not told.
 4. **A source for each.** What the context marks as a question, a hypothesis, in progress or planned is never a yes. "We work by the rules of ISO 22000; the audit is booked for June, the handbook is attached" is a good answer; "ISO 22000: yes" is the end of the deal a month later.
-5. **What you cannot answer** gets an owner (a role from the context), a day, and the question written so that the colleague can answer in two sentences. Collect them per person in one message, ready to be sent.
+5. **What you cannot answer** gets an owner (a role from the context), a day, and the question written so that the colleague can answer in two sentences. Collect them per person in one message, ready to be sent. Whoever decides gets a suggestion with its reason and what happens without an answer, not only the question; and is told where an inner rule becomes a duty by being written down here.
 6. **The same thing twice:** questionnaires ask about encryption in four places. One answer, then referred to or repeated in the same words and figures.
-7. `check` with the day of the decision, not only the day of hand-in: proof that runs out in between is named with the day of renewal. Give it the list of customers that may not be named.
-8. `fill` writes into the customer's own file; open the result and look at it. Cells that stay empty are listed.
-9. **The trust pack:** a one-page list of what is attached, what is given after a confidentiality agreement, and what does not exist. No penetration test report, network plan or list of customers goes out with a first questionnaire.
+7. Figures from inner notes (faults in a year, how often a time was kept) go into the customer's file only when their owner has said yes; until then the sentence stands without them.
+8. `check` with the day of the decision, not only the day of hand-in: proof that runs out in between is named with the day of renewal. Give it the list of customers that may not be named.
+9. `fill` writes into the customer's own file; open the result and look at it: can everything be read, also in the rows that are filled in later? Cells that stay empty are listed.
+10. **The trust pack:** a one-page list of what is attached, what is given after a confidentiality agreement, and what does not exist. No penetration test report, network plan or list of customers goes out with a first questionnaire.
 
 ## Job 3 — The library
 

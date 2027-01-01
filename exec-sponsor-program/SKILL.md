@@ -44,9 +44,10 @@ Read `references/pairs.md` for Job 1, `references/talk.md` for Jobs 2 and 3.
 1. **Which accounts?** Those where a talk at the top changes something in the next twelve months: a renewal with a decision above our contact, a plan of theirs in which we could have a part, a relation that hangs on one person, a problem that has gone up on their side. Size alone is no reason. Say which accounts do not need one.
 2. **What for?** One sentence for each account, with what should be different in six months. Without it no pair.
 3. **Who fits?** `match` over accounts and executives: common subject, level, people who know each other, language, hours really there. Read the proposal: it does not know who gets on with whom. Ask the account manager.
-4. **Who should not:** somebody who decides about the price while a renewal is open; somebody in a dispute with them; somebody who is never there. Two accounts well are better than six on paper.
+4. **Who should not:** somebody who decides about the price while a renewal is open; somebody in a dispute with them; somebody who is never there. Two accounts well are better than six on paper. If nobody has said which accounts the executives look after already, ask: the hours may be gone.
 5. **The role on half a page for the executive:** two or three contacts a quarter (a talk, a message, an invitation), about three hours each; listens, opens doors, brings something from above back. Does not: negotiate, apologise for things not yet understood, go past the account manager.
-6. **How it begins:** the account manager speaks with their contact first, so that nobody feels passed over. Then the first message, in the executive's voice, with a reason that is theirs and a small request.
+6. **The one who wants it otherwise** (somebody who asks for more than there are hours for, somebody who gets none): the two or three things they will say, with an answer in figures, and something worth doing for them. A question of somebody's authority is settled in a talk before, it does not stand on the page for everybody.
+7. **How it begins:** the account manager speaks with their contact first, so that nobody feels passed over. Then the first message, in the executive's voice, with a reason that is theirs and a small request.
 
 ## Job 2 — The briefing
 
@@ -64,9 +65,10 @@ Only what belongs to the work. Nothing about family, health, politics or a priva
 
 1. The same day, from two minutes of notes or a voice message: what they said (their words), what it means for us (marked as our reading), **every promise** with who, what, by when. A promise outside the authority goes at once to the one who decides; the message to the customer then says what we look into, not that it is done.
 2. **The message within a working day,** from the executive, four to six lines: what stayed with them, what happens by when, who takes care. It does not repeat the minutes.
-3. What the account manager does with it: CRM note, plan, next contact with a reason.
-4. **Each quarter** `look`: last contact, promises kept and late, next day. Who has gone quiet, and why: no time, no subject, wrong person. End a pair that does nothing, politely: the executive tells the customer who is there for them.
-5. Is it worth it? Not meetings counted, but what moved: a decision, an introduction, a problem that was solved sooner. If nothing in two quarters, say so.
+3. **The order of the day:** who has waited longest gets an answer first; who has to see which text before it goes out; the same figure for the same thing in every text. A date in the executive's name that the executive did not give is pointed out to them.
+4. What the account manager does with it: CRM note, plan, next contact with a reason.
+5. **Each quarter** `look`: last contact, promises kept and late, next day. Who has gone quiet, and why: no time, no subject, wrong person. End a pair that does nothing, politely: the executive tells the customer who is there for them.
+6. Is it worth it? Not meetings counted, but what moved: a decision, an introduction, a problem that was solved sooner. If nothing in two quarters, say so.
 
 ## Check, then deliver
 

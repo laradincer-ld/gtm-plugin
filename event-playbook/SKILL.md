@@ -42,16 +42,17 @@ Read `references/before.md` for Job 1, `references/the-day.md` for Job 2, `refer
 
 ## Job 1 — Before
 
-1. **The goal is a number of conversations of a certain kind,** not of cards: "25 talks with IT managers of firms over 200 people, 8 of them agreed before". If the user has only "be seen", ask what would make them say in two months that it was worth it.
-2. **Whom do we want there?** Customers, open deals, the list of wanted accounts, people who said "later". Who of them is likely to come? Times are agreed before; what happens by chance is extra.
-3. **Calendar:** `calendar` back from the day. What is late already is said first, with what can still be done.
+1. **The goal is a number of conversations of a certain kind,** not of cards: "25 talks with IT managers of firms over 200 people, 8 of them agreed before". If more is hoped for than an event can give, say in a sentence what it can bring (talks, next meetings) and what it cannot (signatures).
+2. **Whom do we want there?** With a list of accounts each one gets a decision: invite first, second, in another way (with the reason), not. Customers, open deals, the list of wanted accounts, people who said "later". Who of them is likely to come? Times are agreed before; what happens by chance is extra.
+3. **Calendar:** `calendar` back from the day; each line with who does it and how long it takes, checked against the hours and days they have. What is late already is said first, with what can still be done.
 4. **People:** `staff`. Can these people hold that many talks? If not: more times agreed before, another person for the full hours, a smaller goal. Who talks, who brings people over, who looks after customers.
 5. **What one does at our stand** in two minutes: one thing to see or try, which begins a talk. Nothing that has to be explained first.
 6. **The half hour with the team** a week before: three questions, capture card, what is not said, who takes whom over.
+7. **The first texts are part of the plan:** invitation (one for those who know us, one for the others), reminder, and the card ready to print. What is not known yet (address, title of the talk) is a marked gap in the text, not a reason to come back later.
 
 ## Job 2 — The day
 
-1. **Capture card** with five fields at most: who (card or badge), what they said (their words), what they want from us, by when, what we promised. One tick for how hot. Under a minute, works without network.
+1. **Capture card** with five fields at most: who (card or badge), what they said (their words), what they want from us, by when, what we promised. One tick for how hot. Under a minute, works without network. Said who holds it: the one who talks, not the guest.
 2. **Three questions** that separate a buyer from a visitor in two minutes, from the ICP; what to do after each answer; a friendly end for everybody else.
 3. Who is where when, breaks, one person who looks at the cards at noon.
 4. **Ten minutes at the end of each day:** every card read aloud, what is missing added while it is still known, the three that cannot wait get a message the same evening from the one who spoke with them.
@@ -60,8 +61,8 @@ Read `references/before.md` for Job 1, `references/the-day.md` for Job 2, `refer
 
 1. **Clean first:** each person once (notes of both lines kept), colleagues, students, competitors, suppliers out, refusals out. An own customer goes to its owner with the note, not into the follow-up.
 2. **Sort by what was said and done,** not by title or by who was kind: wants to talk (asked for price, date, a visit, named a deadline), compares (asked how, has the problem, saw the demo), wants to know (took something, listened). `sort` with rules made from this event's notes; then read all of the first group and ten of the last by eye. Put right what a rule cannot see ("we have just signed with somebody" is no buyer, however long the talk).
-3. **Owner and day for each.** `sort` shares them out by what each person can do in a day. If it cannot be done in the time promised, say it in the first line, with the choice: more people, or the last group gets one general message.
-4. **First messages:** for each of the first group one of their own, with what they said and what was promised. One text for the second group with a place for the one sentence that is theirs. One short one for the rest. The sender is the person they spoke with, if that person looks after them; otherwise the first sentence says who hands over to whom.
+3. **Owner and day for each.** `sort` shares them out by what each person can do in a day. If somebody has room left on the first day, the next group moves up. If it cannot be done in the time promised, say it in the first line, with the choice: more people, or the last group gets one general message.
+4. **First messages:** for each of the first group one of their own, with what they said and what was promised; times that are offered do not clash with each other. For the second group too the text stands complete for each person in the list, so that nobody has to put it together from two files. One text for the second group with a place for the one sentence that is theirs. One short one for the rest. The sender is the person they spoke with, if that person looks after them; otherwise the first sentence says who hands over to whom.
 5. **Promises made at the stand** in one list: what, to whom, who, by when. Something nobody may promise goes to the one who decides, before the message goes out.
 6. **For the next time:** talks held against the goal, what was asked most, what did not work at the stand, in five lines while it is fresh. Conversations after 30 days and opportunities after 60: two days in the diary with a name. What it brought in money is worked out by campaign-builder.
 
@@ -74,4 +75,4 @@ Read `references/before.md` for Job 1, `references/the-day.md` for Job 2, `refer
 - Nothing is promised in a text that the offer or the authority does not cover.
 - The first thing to do stands in the first line: who has to call whom today.
 
-Output: Job 1 one page with goal, calendar, people, open points. Job 2 the card and a page for the stand (prints on one sheet each). Job 3 the list (one table, ready to work down), the messages to the first group, the two general texts, the list of promises. The reply: how many are in which group, who cannot wait, what does not fit into the time, what has to be decided.
+Output: Job 1 one page with goal, calendar, people, open points; the list with a decision for each account; invitation and card. Job 2 the card and a page for the stand (prints on one sheet each). Job 3 the list (one table, ready to work down), the messages to the first group, the two general texts, the list of promises. What is only for the one who leads is a file of its own. The reply: how many are in which group, who cannot wait, what does not fit into the time, what has to be decided.

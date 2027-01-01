@@ -51,10 +51,11 @@ Read `references/talk-track.md` for Job 1, `references/start.md` for Job 2, `ref
 ## Job 1 — Talk track
 
 1. **One page for the conversation:** in which talk it is used and with whom; the opening in the customer's problem; the story in about 90 seconds of speech; three questions that show whether it fits; what to show or send; the next step to ask for; three objections with an answer of at most three sentences; **do not say**, with what to say instead; whom it is not for.
-2. In spoken sentences. Read it aloud: over 20 words is two sentences. No words nobody uses at a table.
-3. **The half hour:** five minutes why, five minutes one person shows it, fifteen in pairs with two roles and a card each, five for questions and who tries it with which real account this week. The people say it themselves; no presentation is needed.
-4. **For the manager:** how to see in four weeks whether it is used: what to listen for in three recorded or visited talks, one field in the CRM, one number that should move and what it is today.
-5. What was asked and not answered in the half hour goes to an owner and comes back as one line in the page.
+2. **Made for the first day it is used.** If the product can be sold only later, the page for tomorrow has what can be done tomorrow: one question, what to say to each answer, an honest reason for the next meeting, and what to say to the three things a customer asks at once (what does it cost, how fast, who uses it), even if it is "from Monday I can tell you". The page for afterwards is a second one. Each kind of person in the room (new business, existing customers, first calls) finds their own line or moment on it.
+3. In spoken sentences. Read it aloud: over 20 words is two sentences. No words nobody uses at a table.
+4. **The half hour:** five minutes why, five minutes one person shows it, fifteen in pairs with two roles and a card each, five for questions and who tries it with which real account this week. The people say it themselves; no presentation is needed.
+5. **For the manager:** how to see in four weeks whether it is used: what to listen for in three recorded or visited talks, one field in the CRM, one number that should move and what it is today.
+6. **What waits for a yes** is a message that can be sent, one for each person who has to say it, with what stands on the page if nothing comes. What was asked and not answered in the half hour goes to an owner and comes back as one line in the page.
 
 ## Job 2 — A new seller or account manager
 
@@ -71,7 +72,8 @@ Read `references/talk-track.md` for Job 1, `references/start.md` for Job 2, `ref
 2. **One page for the partner's seller:** which of their customers, five signs one can notice without being an expert, two sentences to say, two questions to ask, then "call us": whom, how, how fast they get an answer. What they do not have to explain.
 3. **The rules:** registration, who speaks with the customer when, what happens with price, what they may write on their website. Only as the context states them.
 4. **What a partner does not get:** our margins, win rates, loss reasons, other partners, customers without permission, roadmap, internal names of stages. Run `leak` over every partner file with a list of these words and figures.
-5. **The first hour together** and the first three customers, by name of the partner's seller and with a day. Without that the page is paper.
+5. **What the page points to exists:** the form, the address, the person who answers. If not, it is made now or taken out.
+6. **The first hour together** and the first three customers, by name of the partner's seller and with a day. Without that the page is paper. For the questions that will be asked and are not decided yet (what a partner earns, when a customer counts as theirs) the one who leads has a sentence to say, not only a list of open points.
 
 ## Check, then deliver
 

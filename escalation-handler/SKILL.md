@@ -47,29 +47,31 @@ It is not working now, or has just been repaired: Job 1. It works, but they are 
 ## Job 1 — The incident
 
 1. **The first five minutes:** what is affected, for whom, since when, what does the customer notice, who is working on it, who speaks with the customer (one person), could data of people be affected? Two lists: **known** (with source and time) and **not known**. What somebody thinks is in the second.
-2. **The first message** goes out before the cause is known, within the time the context gives, otherwise within an hour of noticing it: what they notice, since when, what we do, when they hear from us again. See `references/messages.md`. Run `message` over it. To the person who has to answer for it on their side, and by phone to the most important ones.
-3. **The rhythm:** at the time that was named, also if there is nothing new. Same form, newest first. If the next time cannot be kept, say so before.
-4. **Inside:** one page for management, after the first message and not before: what is affected, which customers, money and dates that hang on it, what is decided by whom (credit, press, more people), next time.
-5. **Until it works:** who does what by when; a way round for the customer that they can use today; who says "it works" (the customer, not our screen).
-6. **Afterwards,** within the days that were named: `times` from the events, then the report: what happened, what the customer felt, how long, why it could happen (the chain, not a person), why it was not noticed sooner, what we have done, what changes with owner and day, how we see that it works. Cause only if proved; otherwise "what we know so far" and the day of the next version. `sla` with the contract's own rule for counting; the result goes to the one who decides about credits, not into the message.
-7. Look after two and after six weeks whether the changes were made. Without that the report was paper.
+2. **The first message** goes out before the cause is known, within the time the context gives, otherwise within an hour of noticing it: what they notice, since when, what we do, when they hear from us again. See `references/messages.md`. Run `message` over it. To the person who has to answer for it on their side, and by phone to the most important ones. In it or beside it stands **a sentence they can pass on** to their own boss, without our part in it. What they have to do meanwhile, and what not (enter things twice), is in the first one.
+3. **Each thing not known has somebody** who is there now; the one who is only asked for does not count. The steps have one order in the whole answer.
+4. **The rhythm:** at the time that was named, also if there is nothing new. Same form, newest first. If the next time cannot be kept, say so before.
+5. **Inside:** one page for management, after the first message and not before: what is affected, which customers, money and dates that hang on it, what is decided by whom (credit, press, more people), what we promised after the last time and whether it was done, the day on which the report is due and who writes it, next time.
+6. **Until it works:** who does what by when; a way round for the customer that they can use today; who says "it works" (the customer, not our screen).
+7. **Afterwards,** within the days that were named: `times` from the events, then the report: what happened, what the customer felt, how long, why it could happen (the chain, not a person), why it was not noticed sooner, what we have done, what changes with owner and day, how we see that it works. Cause only if proved; otherwise "what we know so far" and the day of the next version. `sla` with the contract's own rule for counting; the result goes to the one who decides about credits, not into the message.
+8. Look after two and after six weeks whether the changes were made. Without that the report was paper.
 
 ## Job 2 — The customer at risk
 
 1. **What lies behind it?** Put all there is in order of time: tickets, mails, reviews, invoices, use. Their sentences as they said them. Then: one fault, or the last of many? the product, the help, the price, a person, or has their own business changed? Our reading is marked, with what would prove it wrong.
-2. **Ask them before planning.** One talk, half an hour, no defence and no offer: what happened from your side, what would have to be different by when so that you stay, who else decides. Prepare it: who speaks (not the one they are angry with, if it is about the person), questions, what is not said.
-3. **Dates:** the last day to give notice, the renewal, their budget. The plan has to show something before that day, not by the end of the year.
-4. **The plan:** three to five things, each with owner here and there, a day, and **a measure they have said counts**, with today's value. First something they notice within a week. `rescue` checks it.
-5. **Not with money first.** A discount for somebody who cannot work with it buys three months. What may be offered, and for what, decides the one the context names; prepare the choice, not the promise.
-6. **The talk between executives** if it has gone up there: the page for it comes from exec-sponsor-program.
-7. **Each week** a look: what was done, what did they notice, still on the way? Agree before which sign means it does not work, and what then: a smaller contract, an orderly end, help with the move. A good end keeps the way back open.
+2. **The answer to their mail, today:** what they said more than once is taken up as such ("you wrote twice about the keys"); each of their points has an answer, or a day; what is not repaired yet is said as not repaired, also if something smaller comes sooner. A check or a call that is promised can be kept on that very day, also by a stand-in.
+3. **Ask them before planning.** One talk, half an hour, no defence and no offer: what happened from your side, what would have to be different by when so that you stay, who else decides. Prepare it: who speaks (not the one they are angry with, if it is about the person), questions, what is not said.
+4. **Dates:** the last day to give notice, the renewal, their budget. The plan has to show something before that day, not by the end of the year.
+5. **The plan:** three to five things, each with owner here and there, a day, and **a measure they have said counts**, with today's value. First something they notice within a week. `rescue` checks it.
+6. **Not with money first.** A discount for somebody who cannot work with it buys three months. What may be offered, and for what, decides the one the context names; prepare the choice, not the promise.
+7. **The talk between executives** if it has gone up there: the page for it comes from exec-sponsor-program.
+8. **Each week** a look: what was done, what did they notice, still on the way? Agree before which sign means it does not work, and what then: a smaller contract, an orderly end, help with the move. A good end keeps the way back open.
 
 ## Check, then deliver
 
 - Nothing stands as known that somebody supposes; times have a source and one time zone.
 - `message` finds nothing; no name of a colleague, no supplier blamed, no "never again", no "brief".
 - What the customer notices comes first, in their words, not the name of a server.
-- Every "by ..." is a time somebody here has agreed to; if not, it stands as a question to them.
+- Every "by ..." is a time somebody here has agreed to; if not, it stands as a question to them. The same date in message, plan and page.
 - Credits, liability and money are only in the page for us.
 - The plan shows something within a week and is decided before the day to give notice.
 
