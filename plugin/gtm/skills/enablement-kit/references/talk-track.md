@@ -21,7 +21,7 @@
 - Said aloud: about 130 words a minute in Turkish and English. 90 seconds are about 200 words.
 - One proof, not three. The one that is nearest to this buyer and may be used.
 - An objection that nobody has raised yet is a guess: mark it, and ask after two weeks which ones came.
-- A competitor only by what the buyer can ask them: "Ask how long a restore took in the last test."
+- A competitor only by what the buyer can ask them: "Ask how long the last repair took."
 - Old words out: if the message changed, say on the page what is no longer said.
 
 ## 4. The half hour

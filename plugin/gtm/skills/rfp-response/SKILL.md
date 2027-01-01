@@ -54,7 +54,7 @@ Read `references/go-no-go.md` for Job 1, `references/answers.md` before writing 
 1. `read` the file. Check the guessed columns and the count against the document; say what it did not read (pictures, free text, a PDF). Keep the customer's numbers, order and words.
 2. `match` against the library and the context. Read both questions before an old answer is used: shared words are not the same question.
 3. **Write each answer** as `references/answers.md` says: the first word is yes, partly or no (or the code the form asks for), then how, then the proof. Inside the limit. What was not asked is not told.
-4. **A source for each.** What the context marks as a question, a hypothesis, in progress or planned is never a yes. "SOC 2: the audit is under way, the report is expected in March; ISO 27001 is valid until May" is a good answer; "SOC 2: yes" is the end of the deal a month later.
+4. **A source for each.** What the context marks as a question, a hypothesis, in progress or planned is never a yes. "We work by the rules of ISO 22000; the audit is booked for June, the handbook is attached" is a good answer; "ISO 22000: yes" is the end of the deal a month later.
 5. **What you cannot answer** gets an owner (a role from the context), a day, and the question written so that the colleague can answer in two sentences. Collect them per person in one message, ready to be sent.
 6. **The same thing twice:** questionnaires ask about encryption in four places. One answer, then referred to or repeated in the same words and figures.
 7. `check` with the day of the decision, not only the day of hand-in: proof that runs out in between is named with the day of renewal. Give it the list of customers that may not be named.

@@ -5,7 +5,7 @@
 | Field | How |
 | --- | --- |
 | Who | Card photographed or badge, company |
-| What they said | Their words, one line: "two servers, one of them from 2016, the boss wants it gone" |
+| What they said | Their words, one line: "two ovens, one of them from 2009, the landlord wants it out" |
 | What they want from us | Price, visit, test, paper, nothing |
 | By when | Their date |
 | Promised | By whom, until when |

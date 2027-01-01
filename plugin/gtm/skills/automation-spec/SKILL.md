@@ -47,7 +47,7 @@ Read `references/spec.md` for the page and the file the script reads, `reference
 
 ## Job 1 — The specification
 
-1. **Say what should get better, in one sentence with a number.** "Every request is answered within a working day; today it is 45 in 100." If nobody knows today's value, the first step is to measure it for two weeks, and the page says so. If a rule or one free hour a week would do it, say that instead of an automation.
+1. **Say what should get better, in one sentence with a number.** "Machines come back on the day agreed; today it is 71 in 100." If nobody knows today's value, the first step is to measure it for two weeks, and the page says so. If a rule or one free hour a week would do it, say that instead of an automation.
 2. **Walk one real case through by hand,** from the start to the end, with the user's material. What is looked up, decided, written, said? Each of these is a step; each has a kind: read, write, draft, message inside, message outside, decide, AI, wait.
 3. **Who and what is left out,** before any step: refusals, customers, open deals, colleagues, tests, empty or broken fields, other countries or languages. For each the reason.
 4. **Where a person decides.** Everything that goes outside, everything that costs money or a promise, everything an AI step wrote. The person needs to see what it is about in one look, and something must happen if they do not react: who is next, after how long.

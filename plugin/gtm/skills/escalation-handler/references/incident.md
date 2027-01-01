@@ -4,13 +4,13 @@
 
 | Known | From where | Since |
 | --- | --- | --- |
-| Orders cannot be saved at three branches | Two calls, our own test | 09:40 |
+| The gates of the car park do not open at two sites | Two calls, our own look | 07:50 |
 
 | Not known | Who finds out | By |
 | --- | --- | --- |
-| Whether orders of this morning are lost | Technician | 11:00 |
+| Whether cars of subscribers are counted | Technician | 09:00 |
 
-"Probably the update" stands in the second table until somebody has shown it.
+"Probably the cold" stands in the second table until somebody has shown it.
 
 Could data of people have been seen, changed or lost? Then whoever is responsible for data protection is told at once, also in the evening. In Turkey: whoever processes data for a customer tells the customer without delay; the customer (controller) has 72 hours from learning of it to tell the Board (decision 2019/10 of 24 January 2019, page of the authority read on 1 January 2027). What is reported, and by whom, they decide, not sales. In the EU and UK similar rules hold; ask.
 
@@ -27,7 +27,7 @@ Six lines: what, whom it hits (with what hangs on it: renewal, value, a date of 
 For the customer, one to two pages, in the language they speak:
 1. What happened, in two sentences, from their side.
 2. Times: began, noticed, told, way round, works again, confirmed by you.
-3. Why it could happen: the chain. "The change was tested with ten orders; at 400 it stopped. The test with many orders was not on the list." Never a person, never "human error": what made the error possible?
+3. Why it could happen: the chain. "The new card was tested with ten cars; at 300 the reader stopped. A test with many cars was not on the list." Never a person, never "human error": what made the error possible?
 4. Why it took so long until we noticed or said so. This is what they really want to know.
 5. What is done, what comes: what, who (role), by when, how you see it.
 6. What we do not know yet, and when we will.

@@ -4,8 +4,8 @@
 
 First word: yes, partly, no. Then how, in one or two sentences, with a figure if there is one. Then the proof. 40 to 90 words unless the form wants more. In the customer's words, in the language of the form, in the form of address of the form.
 
-- **Yes:** "Yes. Backups run each night and are kept for 30 days in a second place. A restore is tested twice a year; the last record is attached (A3)." Not: "As a leading provider we attach great importance to ..."
-- **Partly:** what is there, what is not, what is offered instead, who can decide on more. "Partly. Support answers on working days from 8 to 18. For nights there is a number for failures of the whole service; single questions are answered the next morning."
+- **Yes:** "Yes. Every delivery is weighed at the gate and the slip is kept for two years. The list of last month is attached (A3)." Not: "As a leading provider we attach great importance to ..."
+- **Partly:** what is there, what is not, what is offered instead, who can decide on more. "Partly. The handbook exists in German and English, not in Polish. A short guide of six pages in Polish is attached; the whole can be translated, that would be priced apart."
 - **No:** the word no, then what is done instead, or why it is not needed here. Not hidden in a paragraph. A no with a reason costs a few points; a yes that turns out to be a no costs the contract.
 - **Planned:** only if it is public or released, with month and the word "planned"; never as a yes, never as a promise.
 - **Not applicable:** with the reason in half a sentence.
@@ -16,7 +16,7 @@ Words that turn into duties: always, never, any, all, guarantee, ensure, immedia
 
 Usual parts: organisation, people, access, encryption, operation, development, suppliers, incidents, continuity, data protection. For each, what exists as a document and who can show it.
 
-- **Certificates:** norm, scope (which service, which place), body that issued it, last day. The certificate of the data centre is that of the data centre, not ours; say whose it is.
+- **Certificates:** norm, scope (which service, which place), body that issued it, last day. Say whose it is: a supplier's certificate is the supplier's.
 - **Reports** (SOC 2, penetration test): a summary or a statement; the report itself only after a confidentiality agreement and by whoever is responsible.
 - **Incidents in the last years:** never answered from memory or by sales; goes to whoever is responsible for security.
 - **Where data are, who can see them, sub-processors:** from the contract documents, not from the website.

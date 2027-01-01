@@ -17,9 +17,9 @@
 10. Tests: case, what should happen. At least: a normal one, the same twice, an empty field, one that must be left out, a tool that does not answer, two at once.
 11. Start: who is in the first week, what is looked at each day, when it goes to all, when it is stopped.
 
-## 2. Example, from a garden centre
+## 2. Example, from a firm that hires out machines
 
-"Every request for a garden plan is answered within a working day; of the last 140 requests 63 were. It starts with an entry in the form. Left out: no address (9), towns outside the area (22), the stop list (1). The head gardener sees the draft with three free days and sends it; if the draft lies for four hours, the shop manager gets a message. The same entry twice gives one line in the list. Off: shop manager or head gardener, one switch. On the past requests it would have prepared 104 answers, on the busiest day 11; the limit is 20."
+"Fewer machines come back late; of the last 140 contracts 100 were on the day. Each morning at 8 it looks for contracts that end tomorrow. Left out: already back (22), no mobile number (9, the desk calls them), on the stop list (1). The desk looks at the list at 8:30 and sends; if nobody has looked by 10, the workshop gets a message. The same contract is never reminded twice. Off: head of hire or workshop, one switch. On the past contracts it would have prepared 108 messages, on the busiest day 11; the limit is 20."
 
 ## 3. The file for the script
 

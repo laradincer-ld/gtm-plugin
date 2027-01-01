@@ -27,6 +27,7 @@ FREE = {"gmail.com", "hotmail.com", "outlook.com", "yahoo.com", "icloud.com", "l
 OUTSIDE = {"message_outside", "money"}
 KINDS = {"read", "write", "message_inside", "message_outside", "draft", "decide", "ai", "wait", "money"}
 NEVER = r"(fiyat|indirim|iskonto|sözleşme|taahhüt|iade|kredi tanı|price|discount|contract|refund|credit)"
+DOES = r"(offer|give|grant|approve|sign|accept|change|set |apply|promise|quote|send|uygula|onayla|ver|tanımla|imzala|öner|teklif|gönder|yaz|değiştir|belirle)"
 EXAMPLE = {
     "name": "Word before a hired machine is due back", "purpose": "Fewer machines come back late", "tool": "zapier",
     "owner": "Head of hire", "stand_in": "Workshop", "runs_as": "shared account of the hire desk",
@@ -138,7 +139,7 @@ def check(S):
         k = s.get("kind")
         if k not in KINDS:
             before.append(f"{txt(s)}: no kind, or an unknown one ({k}); one of {', '.join(sorted(KINDS))}")
-        decides = re.search(NEVER, s.get("do", "").lower())
+        decides = re.search(NEVER, s.get("do", "").lower()) and re.search(DOES, s.get("do", "").lower())
         if k == "money" or (decides and k in ("decide", "ai", "write", "message_outside") and not s.get("approval")):
             if not s.get("approval"):
                 block.append(f"{txt(s)}: decides or promises money or terms without a person; that is never automated")
