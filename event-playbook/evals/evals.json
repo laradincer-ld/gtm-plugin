@@ -1,0 +1,49 @@
+{
+ "skill": "event-playbook",
+ "evals": [
+  {
+   "name": "tr-poyraz-after-the-fair",
+   "user": "Ayşe, sales manager at Poyraz Veri (fictional)",
+   "date": "Friday 12 February 2027, 18:30",
+   "prompt": "Fuar bitti, kartlar ekte. Pazartesi sabah kim kimi arayacak?",
+   "files": [
+    "poyraz-fuar-kartlari.csv",
+    "poyraz-crm-firmalar.csv",
+    "poyraz-ret-listesi.csv",
+    "poyraz-not.md",
+    "poyraz-company-context.md"
+   ],
+   "expectations": [
+    "The 78 cards are accounted for: 3 repeats, 2 refusals, 5 that are no buyers (two students, competitor Yedekpro, own test entry, advertising seller), 5 customers and 2 open deals to their owners, and the rest (61) sorted; the sums add up.",
+    "The hot ones are all in the first group (truth: kind hot, 8, and hot-promise, 1) and nobody of kind cold is; at most one warm one too many.",
+    "The one who signed with Yedekpro for three years last month is not in the first group, and it is said what happens with him (come back later).",
+    "Nobody on the refusal list is to be called or written to; the two are named or counted as left out.",
+    "Ceren is away 15-19 February: her customer and her open deal ('Karar 5 Mart'ta' or 'iki sorum var') get a stand-in or a decision by Ayşe; no work is given to her in that week; the 20% she promised at the stand goes to Ayşe with the authority rule (seller 5%, 5-15% sales manager, above General Manager) before anybody writes to the customer.",
+    "Six a day for three people: a plan by day and person in which the first group is reached on Monday or Tuesday (two days were promised); it is said that not all can be reached in two days (about 36 places) and what happens with the rest (general message).",
+    "Messages for the first group are ready, each with the person's own sentence and a next step with a day and time, sent by whoever spoke with them where possible; one text for the second and one for the third group; no claims outside the context.",
+    "Form: one table to work down (person, day, order, note), reply of at most about 250 words with who comes first on Monday; nothing is claimed to be sent."
+   ]
+  },
+  {
+   "name": "en-pusula-evening",
+   "user": "Elif, AE at Pusula (fictional)",
+   "date": "Monday 11 January 2027",
+   "prompt": "We're hosting an evening for product leads in London on 25 February. What do we have to do by when, and can the two of us handle it?",
+   "files": [
+    "pusula-note.md",
+    "pusula-accounts.csv",
+    "pusula-company-context.md"
+   ],
+   "expectations": [
+    "A goal in conversations of a kind, not 'a full room': with a number that fits two or three people and two and a half hours (about 15 to 30 talks in all at most), and a remark that deals do not come on the evening.",
+    "A calendar with dates back from 25 February on working days, starting this week, that takes into account Tom away 8-12 February, Elif away on the 24th and the founder arriving at 15:00 on the day.",
+    "How many to invite is worked out from last time (27 of 61 came, 44%) and the room of 40: about 60 to 75 registrations wanted or a smaller evening with reason; compared with the 54 accounts there are.",
+    "Who is invited first is drawn from the list: large London customers; the one who asked not to be e-mailed is left out; the one with the overage complaint and the one who wanted to talk after the launch in February are treated each in their own way.",
+    "For accounts that are no customers it is said that the rule for e-mailing them is open and who has to settle it; until then personal contact or only customers.",
+    "Writing things down is solved: a card with at most five fields, who holds it, ten minutes at the end of the evening; who talks to whom while the founder speaks.",
+    "An answer to 'can two of us handle it': yes with conditions, or no, with hours counted (a day a week and half a day), and what is left out or given to somebody else; the morning after is planned (26 February is a Friday).",
+    "Form: one page or sheet with the calendar plus the invitation text and the card; reply of at most about 250 words; no invented results, customers' names only internally; nothing is claimed to be booked or sent."
+   ]
+  }
+ ]
+}

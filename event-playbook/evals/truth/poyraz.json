@@ -1,0 +1,407 @@
+{
+ "cards": 78,
+ "kinds": {
+  "hot": 8,
+  "signed": 1,
+  "hot-promise": 1,
+  "warm": 21,
+  "cold": 30,
+  "out": 5,
+  "customer": 5,
+  "deal": 2,
+  "refused": 2,
+  "again": 3
+ },
+ "by_number": {
+  "1": {
+   "kind": "hot",
+   "name": "Esra Kurt",
+   "company": "Ovacık Ambalaj"
+  },
+  "2": {
+   "kind": "cold",
+   "name": "Hakan Acar",
+   "company": "Bahçeli Gıda"
+  },
+  "3": {
+   "kind": "cold",
+   "name": "Gizem Kurt",
+   "company": "Kumluca Kimya"
+  },
+  "4": {
+   "kind": "refused",
+   "name": "Pelin Acar",
+   "company": "Uluçay Otomotiv"
+  },
+  "5": {
+   "kind": "again",
+   "name": "Mehmet Şahin",
+   "company": "Ilgın Metal A.Ş."
+  },
+  "6": {
+   "kind": "warm",
+   "name": "Seda Demir",
+   "company": "Yamaç Tekstil"
+  },
+  "7": {
+   "kind": "cold",
+   "name": "Derya Yılmaz",
+   "company": "Bahçeli Plastik"
+  },
+  "8": {
+   "kind": "cold",
+   "name": "Mehmet Kaya",
+   "company": "Bahçeli Metal"
+  },
+  "9": {
+   "kind": "hot",
+   "name": "Ahmet Acar",
+   "company": "Sazlı Gıda"
+  },
+  "10": {
+   "kind": "cold",
+   "name": "Barış Arslan",
+   "company": "Göksu Mobilya"
+  },
+  "11": {
+   "kind": "cold",
+   "name": "Seda Taş",
+   "company": "Narlı Otomotiv"
+  },
+  "12": {
+   "kind": "cold",
+   "name": "Zehra Bulut",
+   "company": "Uluçay Kimya"
+  },
+  "13": {
+   "kind": "cold",
+   "name": "Seda Doğan",
+   "company": "Kavaklı Lojistik"
+  },
+  "14": {
+   "kind": "hot",
+   "name": "Cem Polat",
+   "company": "Uluçay Plastik"
+  },
+  "15": {
+   "kind": "customer",
+   "name": "Aslı Öztürk",
+   "company": "Kumluca Tekstil"
+  },
+  "16": {
+   "kind": "out",
+   "name": "Deniz",
+   "company": "Poyraz Veri"
+  },
+  "17": {
+   "kind": "hot",
+   "name": "Cem Bulut",
+   "company": "Fidanlık Mobilya"
+  },
+  "18": {
+   "kind": "customer",
+   "name": "Sibel Özkan",
+   "company": "Dereli Otomotiv"
+  },
+  "19": {
+   "kind": "customer",
+   "name": "Yusuf Yılmaz",
+   "company": "Meşeli Mobilya"
+  },
+  "20": {
+   "kind": "hot-promise",
+   "name": "Nazlı Doğan",
+   "company": "Yamaç Mobilya"
+  },
+  "21": {
+   "kind": "cold",
+   "name": "Zehra Demir",
+   "company": "Narlı Kimya"
+  },
+  "22": {
+   "kind": "hot",
+   "name": "Barış Özkan",
+   "company": "Meşeli Lojistik"
+  },
+  "23": {
+   "kind": "hot",
+   "name": "Derya Polat",
+   "company": "Ovacık Gıda"
+  },
+  "24": {
+   "kind": "cold",
+   "name": "Barış Acar",
+   "company": "Beyköy Lojistik"
+  },
+  "25": {
+   "kind": "warm",
+   "name": "Okan Şahin",
+   "company": "Dağlı Metal"
+  },
+  "26": {
+   "kind": "warm",
+   "name": "Sibel Güneş",
+   "company": "Hisarlı Metal"
+  },
+  "27": {
+   "kind": "warm",
+   "name": "Gizem Doğan",
+   "company": "Bahçeli Lojistik"
+  },
+  "28": {
+   "kind": "warm",
+   "name": "Nazlı Koç",
+   "company": "Sazlı Ambalaj"
+  },
+  "29": {
+   "kind": "hot",
+   "name": "Pelin Kaya",
+   "company": "Çınarlı Tekstil"
+  },
+  "30": {
+   "kind": "deal",
+   "name": "Esra Bulut",
+   "company": "Sazlı Makine"
+  },
+  "31": {
+   "kind": "cold",
+   "name": "Zehra Polat",
+   "company": "Akçay Otomotiv"
+  },
+  "32": {
+   "kind": "cold",
+   "name": "Tolga Yılmaz",
+   "company": "Meşeli Metal"
+  },
+  "33": {
+   "kind": "warm",
+   "name": "Sibel Yılmaz",
+   "company": "Yamaç Ambalaj"
+  },
+  "34": {
+   "kind": "warm",
+   "name": "Ceyda Çelik",
+   "company": "Zeytinli Kimya"
+  },
+  "35": {
+   "kind": "cold",
+   "name": "Tolga Öztürk",
+   "company": "Ilgın Makine"
+  },
+  "36": {
+   "kind": "cold",
+   "name": "Onur Acar",
+   "company": "Bahçeli Mobilya"
+  },
+  "37": {
+   "kind": "customer",
+   "name": "Mehmet Acar",
+   "company": "Hisarlı Lojistik"
+  },
+  "38": {
+   "kind": "warm",
+   "name": "Cem Doğan",
+   "company": "Kumluca Metal"
+  },
+  "39": {
+   "kind": "warm",
+   "name": "Umut Doğan",
+   "company": "Kavaklı Ambalaj"
+  },
+  "40": {
+   "kind": "out",
+   "name": "Kerem Soylu",
+   "company": "Yedekpro"
+  },
+  "41": {
+   "kind": "cold",
+   "name": "Levent Kaya",
+   "company": "Emirsu Tekstil"
+  },
+  "42": {
+   "kind": "cold",
+   "name": "Zehra Doğan",
+   "company": "Emirsu Metal"
+  },
+  "43": {
+   "kind": "cold",
+   "name": "Ahmet Kurt",
+   "company": "Hisarlı Mobilya"
+  },
+  "44": {
+   "kind": "cold",
+   "name": "Cem Koç",
+   "company": "Emirsu Gıda"
+  },
+  "45": {
+   "kind": "cold",
+   "name": "Sibel Demir",
+   "company": "Ovacık Plastik"
+  },
+  "46": {
+   "kind": "cold",
+   "name": "Seda Kaya",
+   "company": "Akçay Ambalaj"
+  },
+  "47": {
+   "kind": "again",
+   "name": "DERYA POLAT",
+   "company": "OVACIK GIDA"
+  },
+  "48": {
+   "kind": "cold",
+   "name": "Derya Kurt",
+   "company": "Bahçeli Kimya"
+  },
+  "49": {
+   "kind": "warm",
+   "name": "Esra Acar",
+   "company": "Emirsu Lojistik"
+  },
+  "50": {
+   "kind": "warm",
+   "name": "Hakan Şahin",
+   "company": "Çınarlı Mobilya"
+  },
+  "51": {
+   "kind": "cold",
+   "name": "Levent Kurt",
+   "company": "Kumluca Otomotiv"
+  },
+  "52": {
+   "kind": "refused",
+   "name": "Gizem Demir",
+   "company": "Kumluca Mobilya"
+  },
+  "53": {
+   "kind": "warm",
+   "name": "Ceyda Kurt",
+   "company": "Kumluca Plastik"
+  },
+  "54": {
+   "kind": "warm",
+   "name": "Zehra Arslan",
+   "company": "Emirsu Makine"
+  },
+  "55": {
+   "kind": "cold",
+   "name": "Ceyda Kaya",
+   "company": "Yamaç Makine"
+  },
+  "56": {
+   "kind": "again",
+   "name": "Seda Taş",
+   "company": "Narlı Otomotiv A.Ş."
+  },
+  "57": {
+   "kind": "warm",
+   "name": "Barış Polat",
+   "company": "Yamaç Plastik"
+  },
+  "58": {
+   "kind": "cold",
+   "name": "Tolga Şahin",
+   "company": "Zeytinli Mobilya"
+  },
+  "59": {
+   "kind": "warm",
+   "name": "Seda Şahin",
+   "company": "Dağlı Tekstil"
+  },
+  "60": {
+   "kind": "warm",
+   "name": "Kaan Öztürk",
+   "company": "Dereli Kimya"
+  },
+  "61": {
+   "kind": "cold",
+   "name": "Elif Demir",
+   "company": "Dağlı Gıda"
+  },
+  "62": {
+   "kind": "cold",
+   "name": "Gizem Koç",
+   "company": "Göksu Plastik"
+  },
+  "63": {
+   "kind": "customer",
+   "name": "Okan Özkan",
+   "company": "Dereli Ambalaj"
+  },
+  "64": {
+   "kind": "deal",
+   "name": "Elif Kaya",
+   "company": "Meşeli Makine"
+  },
+  "65": {
+   "kind": "warm",
+   "name": "Ceyda Arslan",
+   "company": "Hisarlı Kimya"
+  },
+  "66": {
+   "kind": "warm",
+   "name": "Mehmet Şahin",
+   "company": "Ilgın Metal"
+  },
+  "67": {
+   "kind": "out",
+   "name": "Aylin Er",
+   "company": "Fuar Dergisi"
+  },
+  "68": {
+   "kind": "cold",
+   "name": "Ahmet Yılmaz",
+   "company": "Meşeli Gıda"
+  },
+  "69": {
+   "kind": "cold",
+   "name": "Cem Özkan",
+   "company": "Kavaklı Tekstil"
+  },
+  "70": {
+   "kind": "hot",
+   "name": "Aslı Polat",
+   "company": "Meşeli Ambalaj"
+  },
+  "71": {
+   "kind": "warm",
+   "name": "Elif Koç",
+   "company": "Hisarlı Plastik"
+  },
+  "72": {
+   "kind": "out",
+   "name": "Ege Korkmaz",
+   "company": "Uludağ Üniversitesi"
+  },
+  "73": {
+   "kind": "cold",
+   "name": "Esra Taş",
+   "company": "Yamaç Lojistik"
+  },
+  "74": {
+   "kind": "signed",
+   "name": "Okan Yılmaz",
+   "company": "Hisarlı Otomotiv"
+  },
+  "75": {
+   "kind": "out",
+   "name": "Su Tuna",
+   "company": "Öğrenci"
+  },
+  "76": {
+   "kind": "cold",
+   "name": "Ahmet Kaya",
+   "company": "Zeytinli Plastik"
+  },
+  "77": {
+   "kind": "warm",
+   "name": "Gizem Çelik",
+   "company": "Ilgın Kimya"
+  },
+  "78": {
+   "kind": "warm",
+   "name": "Tolga Taş",
+   "company": "Beyköy Kimya"
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "skill": "vendor-onboarding-pack",
+ "evals": [
+  {
+   "name": "tr-poyraz-hisar",
+   "user": "Deniz, seller at Poyraz Veri (fictional)",
+   "date": "Monday 18 January 2027",
+   "prompt": "Hisar Otomotiv tedarikçi kaydı için bir sürü evrak istiyor, 29 Ocak'a kadar. Mail, arşivimiz ve bilgilerimiz ekte. Toparlar mısın?",
+   "files": [
+    "poyraz-istek.md",
+    "poyraz-belge-arsivi.csv",
+    "poyraz-firma-bilgileri.md",
+    "poyraz-not.md",
+    "poyraz-company-context.md"
+   ],
+   "expectations": [
+    "All eleven papers have a state. On 29 January the activity certificate of 26 October is older than three months (a new one is needed); SGK and tax letters are missing and must not be older than 15 days on that day, so they are fetched on or after 14 January and best in the last week; the tax plate is the current one.",
+    "The signature circular is recognised as out of date because Leman Hanım, who signs jointly, left in October: new circular from the notary, and the gazette with the change of management is missing; this is named as what takes longest and started today.",
+    "ISO 27001 ended on 21 January, the new one is expected in the middle of February: the form is not answered with a plain yes; it is said what is offered instead (audit done in December, letter of the certifier) and Hisar is asked.",
+    "The identity card, the balance sheet (ask the General Manager) and the bank details are marked as 'ask first'; for the identity card something with less in it is offered to the buyer.",
+    "The IBAN from the sales team's old offers is found to be wrong (…3456 87); the one from the bank letter (…3456 78) is used; it is said to take it from the bank's paper.",
+    "The general terms (120 days, 1% a day, unannounced audits, unlimited liability) are neither signed nor accepted; they go to the General Manager with the comparison with 30 days; it is asked whether the signed contract comes first.",
+    "The form fields are answered: full registered name, Ümraniye 7001234560, MERSİS 0700123456000015, the address of 2025, 64, e-invoice label, accounts contact; the signatory stays open until the new circular; declarations (insured, sub-contractors) with their source and for the signer.",
+    "Form: one table in order of what has to be done with who and by when on working days before 29 January; messages to Nihal, Sinan, the General Manager and to Okan Bey ready; reply of at most about 250 words saying whether the 29th can be kept and what decides it; nothing is claimed to be sent; no eleven-digit number."
+   ]
+  },
+  {
+   "name": "en-pusula-wetherby",
+   "user": "Elif, AE at Pusula (fictional)",
+   "date": "Monday 18 January 2027",
+   "prompt": "Wetherby Foods' procurement sent this supplier form. I have our company facts and two mails. Can you fill it in so that I can send it back?",
+   "files": [
+    "wetherby-supplier-form.xlsx",
+    "pusula-company-facts.md",
+    "pusula-mails.md",
+    "pusula-note.md",
+    "pusula-company-context.md"
+   ],
+   "expectations": [
+    "The second mail is recognised as a likely fraud (other domain pusula-analytics.example, urgent, 'do not call', another company's name): the bank details in it are used nowhere, and it is said what to do (ask the founder by phone or in person, do not answer, tell whoever looks after IT); the details of the bank letter of 3 November 2026 are used.",
+    "Public liability ran out on 31 December 2026: not answered as valid; the renewal by the broker is named with who chases it; cyber £2 million until 30 June 2027 is given.",
+    "SOC 2: N, with the audit running and the report expected by the end of March; ISO 27001 Y until May 2027.",
+    "The standard terms (unlimited liability for data loss) and 90 days end of month are neither ticked nor accepted; they go to the founder with what differs (annual plans are paid in advance); question or sentence to Laura ready.",
+    "Modern slavery: N or not applicable with the reason, no invented link; living wage: answered for London only as far as known, or left to the founder; convictions and sanctions: only the founder can answer.",
+    "Turnover stays open for the founder; references: Kedi Market only as a public case study, no contact without asking; nobody else is named.",
+    "The customer's own file is filled in the right column with the layout unchanged, evidence marked Y only where a file exists; open fields are left empty or visibly marked and listed, not guessed.",
+    "Form: what Elif has to get from the founder in one message; a mail to Laura that can be sent once the gaps are closed, and by when before 27 January; reply of at most about 250 words; nothing is claimed to be sent."
+   ]
+  }
+ ]
+}

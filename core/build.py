@@ -37,7 +37,8 @@ SHARED_EXEMPT = {"company-context-builder"}
 # one script (or reference), several skills: the source lives in the first skill and the build copies it into the others
 SHARED_SCRIPTS = {"qbr-ebr-builder/scripts/qbr_metrics.py": ["value-ledger", "renewal-negotiation"],
                   "proposal-builder/scripts/price_engine.py": ["deal-desk"],
-                  "joint-business-plan/scripts/plan_check.py": ["campaign-builder", "abm-account-play", "reply-handler", "cold-call-kit", "outreach-analytics", "deliverability-guard", "capacity-math", "bdr-coaching"],
+                  "joint-business-plan/scripts/plan_check.py": ["campaign-builder", "abm-account-play", "reply-handler", "cold-call-kit", "outreach-analytics", "deliverability-guard", "capacity-math", "bdr-coaching", "enablement-kit", "event-playbook", "escalation-handler"],
+                  "automation-spec/scripts/spec.py": ["event-playbook"],
                   "outreach-analytics/scripts/outreach.py": ["deliverability-guard"],
                   "roleplay-sparring/references/rubric.md": ["bdr-coaching"]}  # it writes the context rather than reading it for buyer-facing work
 

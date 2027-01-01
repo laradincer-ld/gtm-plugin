@@ -1,0 +1,25 @@
+{
+ "executions": 51,
+ "sent": 46,
+ "errors": 5,
+ "people": 23,
+ "more_than_once": {
+  "917": 2,
+  "904": 2,
+  "914": 8,
+  "902": 10,
+  "909": 6
+ },
+ "unsubscribed_but_sent": {
+  "917": 2,
+  "925": 1,
+  "904": 2
+ },
+ "business_plan_told_to_upgrade_to_business": [
+  905,
+  906,
+  912,
+  919,
+  926
+ ]
+}

@@ -1,0 +1,148 @@
+﻿Kayıt no;Tarih;Ad soyad;Firma;E-posta;Telefon;İl;Mesaj;İlk arama
+1;01.10.2026 08:46;Cem Güneş;yok;cemgunes@gmail.com;0212 000 00 00;Denizli;İş başvurusu, özgeçmişim ekte;
+2;01.10.2026 09:02;Umut Çelik;Meşeli Kimya;umut.celik@meselikimya.example;0212 000 00 00;Tekirdağ;Veri merkezleriniz nerede?;02.10.2026
+3;01.10.2026 13:26;Ahmet Öztürk;Meşeli Plastik;ahmet.ozturk@meseliplastik.example;0212 000 00 00;Sakarya;Demo istiyoruz;05.10.2026
+4;01.10.2026 15:12;Elif Taş;öğrenci;eliftas@gmail.com;0212 000 00 00;Ankara;İş başvurusu, özgeçmişim ekte;
+5;02.10.2026 22:19;Zehra Kaya;yok;zehrakaya@gmail.com;0212 000 00 00;Ankara;Bitirme projem için bilgi;
+6;03.10.2026 16:09;Kaan Kılıç;Güzelyurt Metal;kaan.kilic@guzelyurtmetal.example;0212 000 00 00;İstanbul;Felaket kurtarma testi yapıyor musunuz?;05.10.2026
+7;04.10.2026 15:53;Barış Doğan;Bahçeli Lojistik;baris.dogan@bahcelilojistik.example;0212 000 00 00;Bursa;Mevcut yedekleme sözleşmemiz martta bitiyor;07.10.2026
+8;05.10.2026 16:40;Umut Çelik;Fidanlık Lojistik;umut.celik@fidanliklojistik.example;0212 000 00 00;Konya;Mevcut yedekleme sözleşmemiz martta bitiyor;08.10.2026
+9;05.10.2026 22:57;Mehmet Yılmaz;Bahçeli Otomotiv;mehmet.yilmaz@bahceliotomotiv.example;0212 000 00 00;Adana;Demo istiyoruz;06.10.2026
+10;06.10.2026 08:32;Yusuf Güneş;Hisarlı Otomotiv;yusuf.gunes@hisarliotomotiv.example;0212 000 00 00;İzmir;İki sunucumuz var, yedek aynı binada. Görüşelim;07.10.2026
+11;06.10.2026 19:34;Yusuf Güneş;Narlı Tekstil;yusuf.gunes@narlitekstil.example;0212 000 00 00;Gaziantep;Destek kaydı açamıyorum;
+12;07.10.2026 22:32;Aslı Yılmaz;Sazlı Ambalaj;asli.yilmaz@sazliambalaj.example;0212 000 00 00;Adana;Faturamızda bir soru var;
+13;08.10.2026 22:05;Sibel Çelik;Ovacık Metal;sibel.celik@ovacikmetal.example;0212 000 00 00;Sakarya;İki sunucumuz var, yedek aynı binada. Görüşelim;11.10.2026
+14;09.10.2026 16:32;Elif Özkan;Sazlı Kimya;elif.ozkan@sazlikimya.example;0212 000 00 00;İstanbul;Yedekleme hizmetiniz için fiyat almak istiyoruz;14.10.2026
+15;09.10.2026 22:13;Yusuf Doğan;Göksu Kimya;yusuf.dogan@gmail.com;0212 000 00 00;Kocaeli;Veri merkezleriniz nerede?;13.10.2026
+16;11.10.2026 08:05;Sibel Doğan;Pınarlı Lojistik;sibel.dogan@pinarlilojistik.example;0212 000 00 00;Adana;İki sunucumuz var, yedek aynı binada. Görüşelim;15.10.2026
+17;11.10.2026 09:34;Pelin Öztürk;Sazlı Tekstil;pelin.ozturk@sazlitekstil.example;0212 000 00 00;Bursa;Teklif rica ederiz;16.10.2026
+18;11.10.2026 13:22;Pelin Koç;Sazlı Ambalaj;pelin.koc@sazliambalaj.example;0212 000 00 00;Konya;Destek kaydı açamıyorum;
+19;12.10.2026 10:24;Sibel Doğan;Pınarlı Lojistik;sibel.dogan@pinarlilojistik.example;0212 000 00 00;Adana;Hâlâ dönüş alamadım;
+20;12.10.2026 10:29;Pelin Kurt;Hisarlı Tekstil;pelin.kurt@hisarlitekstil.example;0212 000 00 00;İstanbul;Teklif rica ederiz;
+21;12.10.2026 11:09;Merve Taş;Fidanlık Gıda;merve.tas@fidanlikgida.example;0212 000 00 00;İstanbul;Yedekleme hizmetiniz için fiyat almak istiyoruz;15.10.2026
+22;12.10.2026 13:00;Derya Koç;Zeytinli Tekstil;derya.koc@zeytinlitekstil.example;0212 000 00 00;İstanbul;İki sunucumuz var, yedek aynı binada. Görüşelim;13.10.2026
+23;12.10.2026 19:36;Okan Kaya;Göksu Ambalaj;okan.kaya@goksuambalaj.example;0212 000 00 00;Bursa;Demo istiyoruz;15.10.2026
+24;12.10.2026 19:37;Levent Aydın;Kavaklı Lojistik;levent.aydin@kavaklilojistik.example;0212 000 00 00;Gaziantep;Demo istiyoruz;20.10.2026
+25;13.10.2026 14:15;test;Poyraz Veri;emre@poyrazveri.example;0212 000 00 00;İstanbul;test;
+26;15.10.2026 11:26;Ahmet Güneş;Hisarlı Plastik;ahmet.gunes@hisarliplastik.example;0212 000 00 00;İzmir;Faturamızda bir soru var;
+27;15.10.2026 13:02;test;Poyraz Veri;emre@poyrazveri.example;0212 000 00 00;İstanbul;test;
+28;15.10.2026 19:07;Onur Kurt;Ovacık Ambalaj;onur.kurt@ovacikambalaj.example;0212 000 00 00;Kocaeli;Mevcut yedekleme sözleşmemiz martta bitiyor;
+29;16.10.2026 15:29;Derya Kaya;Kumluca Makine;derya.kaya@kumlucamakine.example;0212 000 00 00;Adana;İki sunucumuz var, yedek aynı binada. Görüşelim;22.10.2026
+30;17.10.2026 13:09;Yusuf Şahin;Dağlı Tekstil;yusuf.sahin@daglitekstil.example;0212 000 00 00;İzmir;Demo istiyoruz;21.10.2026
+31;19.10.2026 09:52;Hakan Çelik;Dağlı Metal;hakan.celik@daglimetal.example;0212 000 00 00;Tekirdağ;Sunucu yedeği için bilgi alabilir miyim;
+32;19.10.2026 15:42;Yusuf Şahin;Dağlı Tekstil;yusuf.sahin@daglitekstil.example;0212 000 00 00;İzmir;Hâlâ dönüş alamadım;
+33;19.10.2026 19:09;Esra Taş;Kumluca Ambalaj;esra.tas@kumlucaambalaj.example;0212 000 00 00;Tekirdağ;Teklif rica ederiz;
+34;19.10.2026 22:07;test;Poyraz Veri;emre@poyrazveri.example;0212 000 00 00;İstanbul;test;
+35;20.10.2026 10:16;Hakan Doğan;Göksu Otomotiv;hakan.dogan@goksuotomotiv.example;0212 000 00 00;Tekirdağ;Veri merkezleriniz nerede?;23.10.2026
+36;20.10.2026 10:38;Cem Kurt;Zeytinli Mobilya;cem.kurt@zeytinlimobilya.example;0212 000 00 00;Kocaeli;Felaket kurtarma testi yapıyor musunuz?;28.10.2026
+37;20.10.2026 10:41;Elif Taş;Akçay Makine;elif.tas@akcaymakine.example;0212 000 00 00;Denizli;Faturamızda bir soru var;
+38;20.10.2026 16:41;Derya Özkan;Üniversite;deryaozkan@gmail.com;0212 000 00 00;Konya;Bitirme projem için bilgi;
+39;21.10.2026 09:11;Mehmet Aydın;Ilgın Ambalaj;mehmet.aydin@ilginambalaj.example;0212 000 00 00;Ankara;Teklif rica ederiz;29.10.2026
+40;21.10.2026 14:14;Seda Demir;Lalapaşa Tekstil;seda.demir@lalapasatekstil.example;0212 000 00 00;Bursa;İki sunucumuz var, yedek aynı binada. Görüşelim;24.10.2026
+41;21.10.2026 16:11;Mehmet Demir;Kavaklı Otomotiv;mehmet.demir@kavakliotomotiv.example;0212 000 00 00;Bursa;İki sunucumuz var, yedek aynı binada. Görüşelim;
+42;22.10.2026 09:43;Mehmet Aydın;Ilgın Ambalaj;mehmet.aydin@ilginambalaj.example;0212 000 00 00;Ankara;Teklif rica ederiz;
+43;22.10.2026 12:35;Hakan Doğan;Göksu Otomotiv;hakan.dogan@goksuotomotiv.example;0212 000 00 00;Tekirdağ;Hâlâ dönüş alamadım;
+44;23.10.2026 08:34;Seda Koç;Ovacık Gıda;seda.koc@gmail.com;0212 000 00 00;Tekirdağ;Veri merkezleriniz nerede?;28.10.2026
+45;24.10.2026 14:19;Umut Polat;Lalapaşa Lojistik;umut.polat@gmail.com;0212 000 00 00;Sakarya;Veri merkezleriniz nerede?;24.10.2026
+46;26.10.2026 10:42;Derya;xx;;;;merhaba;
+47;27.10.2026 09:30;test;Poyraz Veri;emre@poyrazveri.example;0212 000 00 00;İstanbul;test;
+48;27.10.2026 19:43;Zehra Kılıç;Lalapaşa Otomotiv;zehra.kilic@lalapasaotomotiv.example;0212 000 00 00;Bursa;Bilgi;
+49;27.10.2026 22:27;Mehmet Kılıç;Yamaç Otomotiv;mehmet.kilic@yamacotomotiv.example;0212 000 00 00;Bursa;Felaket kurtarma testi yapıyor musunuz?;02.11.2026
+50;28.10.2026 13:11;Kaan Arslan;Ovacık Otomotiv;kaan.arslan@ovacikotomotiv.example;0212 000 00 00;Tekirdağ;Mevcut yedekleme sözleşmemiz martta bitiyor;02.11.2026
+51;28.10.2026 22:44;Barış Bulut;Ilgın Metal;baris.bulut@ilginmetal.example;0212 000 00 00;İstanbul;Sunucu yedeği için bilgi alabilir miyim;30.10.2026
+52;29.10.2026 11:27;Sibel Özkan;Narlı Otomotiv;sibel.ozkan@narliotomotiv.example;0212 000 00 00;İstanbul;İki sunucumuz var, yedek aynı binada. Görüşelim;29.10.2026
+53;29.10.2026 11:39;Cem Güneş;Çınarlı Mobilya;cem.gunes@gmail.com;0212 000 00 00;Kayseri;Veri merkezleriniz nerede?;31.10.2026
+54;29.10.2026 19:35;Elif;xx;;;;;
+55;02.11.2026 13:49;Pelin Taş;Narlı Metal;pelin.tas@narlimetal.example;0212 000 00 00;Bursa;Veri merkezleriniz nerede?;05.11.2026
+56;03.11.2026 08:55;Yusuf Demir;Çınarlı Gıda;yusuf.demir@cinarligida.example;0212 000 00 00;Bursa;Sunucu yedeği için bilgi alabilir miyim;07.11.2026
+57;04.11.2026 08:42;Esra Kılıç;Pınarlı Mobilya;esra.kilic@pinarlimobilya.example;0212 000 00 00;Adana;Veri merkezleriniz nerede?;06.11.2026
+58;04.11.2026 13:31;Okan Koç;Pınarlı Ambalaj;okan.koc@pinarliambalaj.example;0212 000 00 00;Adana;İki sunucumuz var, yedek aynı binada. Görüşelim;07.11.2026
+59;04.11.2026 14:20;Seda Demir;Yamaç Kimya;seda.demir@yamackimya.example;0212 000 00 00;Sakarya;Teklif rica ederiz;10.11.2026
+60;05.11.2026 11:09;Umut Çelik;Çınarlı Otomotiv;umut.celik@cinarliotomotiv.example;0212 000 00 00;İstanbul;Veri merkezleriniz nerede?;10.11.2026
+61;05.11.2026 11:56;Umut Çelik;Çınarlı Otomotiv;umut.celik@cinarliotomotiv.example;0212 000 00 00;İstanbul;Veri merkezleriniz nerede?;
+62;05.11.2026 14:28;Okan Koç;Pınarlı Ambalaj;okan.koc@pinarliambalaj.example;0212 000 00 00;Adana;İki sunucumuz var, yedek aynı binada. Görüşelim;
+63;05.11.2026 16:27;Levent Yılmaz;Zeytinli Metal;levent.yilmaz@zeytinlimetal.example;0212 000 00 00;Sakarya;Yedekleme hizmetiniz için fiyat almak istiyoruz;06.11.2026
+64;05.11.2026 19:54;Levent Çelik;Sazlı Makine;levent.celik@sazlimakine.example;0212 000 00 00;İzmir;Sunucu yedeği için bilgi alabilir miyim;08.11.2026
+65;07.11.2026 13:25;Kaan Şahin;Sazlı Gıda;kaan.sahin@sazligida.example;0212 000 00 00;Kayseri;Sunucu yedeği için bilgi alabilir miyim;15.11.2026
+66;09.11.2026 11:41;test;Poyraz Veri;emre@poyrazveri.example;0212 000 00 00;İstanbul;test;
+67;10.11.2026 11:50;Umut Kaya;Dağlı Lojistik;umut.kaya@daglilojistik.example;0212 000 00 00;Bursa;Arama yapmayın, sadece fiyat listesi;
+68;10.11.2026 16:48;Sibel Kurt;Yamaç Tekstil;sibel.kurt@yamactekstil.example;0212 000 00 00;Gaziantep;Felaket kurtarma testi yapıyor musunuz?;15.11.2026
+69;11.11.2026 08:12;Mehmet Yılmaz;Narlı Gıda;mehmet.yilmaz@gmail.com;0212 000 00 00;Bursa;Veri merkezleriniz nerede?;12.11.2026
+70;11.11.2026 14:28;Aslı Demir;Lalapaşa Kimya;asli.demir@lalapasakimya.example;0212 000 00 00;İzmir;Veri merkezleriniz nerede?;16.11.2026
+71;11.11.2026 16:03;Onur;;;;;merhaba;
+72;12.11.2026 09:22;Gizem Polat;Çınarlı Ambalaj;gizem.polat@cinarliambalaj.example;0212 000 00 00;Bursa;Teklif rica ederiz;12.11.2026
+73;12.11.2026 10:15;Nazlı Koç;Emirsu Makine;nazli.koc@emirsumakine.example;0212 000 00 00;Sakarya;Yedekleme hizmetiniz için fiyat almak istiyoruz;13.11.2026
+74;13.11.2026 19:23;Barış Aydın;yok;barisaydin@gmail.com;0212 000 00 00;İzmir;Staj başvurusu;
+75;14.11.2026 13:28;Pelin Arslan;Güzelyurt Otomotiv;pelin.arslan@guzelyurtotomotiv.example;0212 000 00 00;Kayseri;Yeni sunucuyu da yedeklemek istiyoruz;
+76;15.11.2026 10:05;Mehmet Demir;Kavaklı Ambalaj;mehmet.demir@kavakliambalaj.example;0212 000 00 00;İstanbul;Teklif rica ederiz;
+77;16.11.2026 22:05;Hakan Koç;Uluçay Gıda;hakan.koc@ulucaygida.example;0212 000 00 00;Kocaeli;Teklif rica ederiz;21.11.2026
+78;17.11.2026 19:07;Ahmet Kurt;Ilgın Otomotiv;ahmet.kurt@ilginotomotiv.example;0212 000 00 00;Denizli;Veri merkezleriniz nerede?;22.11.2026
+79;18.11.2026 10:57;Ahmet Arslan;Tepeköy Tekstil;ahmet.arslan@tepekoytekstil.example;0212 000 00 00;Denizli;Faturamızda bir soru var;
+80;18.11.2026 11:02;Esra Öztürk;Tepeköy Mobilya;esra.ozturk@tepekoymobilya.example;0212 000 00 00;Konya;Yedekleme hizmetiniz için fiyat almak istiyoruz;21.11.2026
+81;18.11.2026 15:55;Derya;asdf;;;;;
+82;19.11.2026 15:31;Yusuf;xx;;;;;
+83;20.11.2026 15:45;Esra Şahin;Sazlı Metal;esra.sahin@sazlimetal.example;0212 000 00 00;Gaziantep;İki sunucumuz var, yedek aynı binada. Görüşelim;24.11.2026
+84;23.11.2026 16:22;Gizem Arslan;Meşeli Tekstil;gizem.arslan@meselitekstil.example;0212 000 00 00;Kocaeli;Mevcut yedekleme sözleşmemiz martta bitiyor;01.12.2026
+85;24.11.2026 08:45;Barış Kılıç;Kavaklı Kimya;baris.kilic@kavaklikimya.example;0212 000 00 00;Bursa;Demo istiyoruz;29.11.2026
+86;25.11.2026 19:30;Derya;xx;;;;;
+87;26.11.2026 09:28;Merve Şahin;Narlı Tekstil;merve.sahin@narlitekstil.example;0212 000 00 00;Kayseri;Faturamızda bir soru var;
+88;26.11.2026 10:19;Aslı Şahin;Kumluca Tekstil;asli.sahin@kumlucatekstil.example;0212 000 00 00;Kocaeli;Felaket kurtarma testi yapıyor musunuz?;27.11.2026
+89;27.11.2026 19:12;Derya Bulut;Çınarlı Lojistik;derya.bulut@cinarlilojistik.example;0212 000 00 00;Konya;Yeni sunucuyu da yedeklemek istiyoruz;
+90;30.11.2026 16:38;Zehra Polat;Güzelyurt Mobilya;zehra.polat@guzelyurtmobilya.example;0212 000 00 00;Kocaeli;Yedekleme hizmetiniz için fiyat almak istiyoruz;03.12.2026
+91;30.11.2026 19:49;Esra Koç;Tepeköy Makine;esra.koc@tepekoymakine.example;0212 000 00 00;Denizli;Demo istiyoruz;06.12.2026
+92;01.12.2026 10:20;Barış Şahin;yok;barissahin@gmail.com;0212 000 00 00;Adana;Bitirme projem için bilgi;
+93;02.12.2026 22:00;Okan Polat;Ilgın Mobilya;okan.polat@ilginmobilya.example;0212 000 00 00;İzmir;Faturamızda bir soru var;
+94;03.12.2026 22:45;test;Poyraz Veri;emre@poyrazveri.example;0212 000 00 00;İstanbul;test;
+95;04.12.2026 10:18;Pelin Kurt;Ilgın Lojistik;pelin.kurt@ilginlojistik.example;0212 000 00 00;Kocaeli;Faturamızda bir soru var;
+96;06.12.2026 19:41;Umut;asdf;;;;;
+97;07.12.2026 10:24;Ceyda Aydın;Narlı Mobilya;ceyda.aydin@narlimobilya.example;0212 000 00 00;Bursa;Sunucu yedeği için bilgi alabilir miyim;13.12.2026
+98;07.12.2026 19:43;Seda Aydın;Göksu Gıda;seda.aydin@goksugida.example;0212 000 00 00;Konya;Faturamızda bir soru var;
+99;08.12.2026 13:11;Onur Kaya;Narlı Lojistik;onur.kaya@gmail.com;0212 000 00 00;Ankara;Sunucu yedeği için bilgi alabilir miyim;12.12.2026
+100;08.12.2026 13:13;Merve Polat;Dağlı Kimya;merve.polat@daglikimya.example;0212 000 00 00;Sakarya;Sunucu yedeği için bilgi alabilir miyim;16.12.2026
+101;08.12.2026 13:28;Merve Güneş;Kavaklı Tekstil;merve.gunes@kavaklitekstil.example;0212 000 00 00;Sakarya;İki sunucumuz var, yedek aynı binada. Görüşelim;08.12.2026
+102;08.12.2026 13:36;Seda Doğan;Çınarlı Kimya;seda.dogan@cinarlikimya.example;0212 000 00 00;Gaziantep;Teklif rica ederiz;10.12.2026
+103;08.12.2026 15:24;Hakan Demir;Bahçeli Metal;hakan.demir@bahcelimetal.example;0212 000 00 00;Denizli;Teklif rica ederiz;10.12.2026
+104;08.12.2026 16:08;Nazlı Doğan;Akçay Otomotiv;nazli.dogan@akcayotomotiv.example;0212 000 00 00;Adana;İki sunucumuz var, yedek aynı binada. Görüşelim;08.12.2026
+105;09.12.2026 15:31;Nazlı Kurt;Meşeli Ambalaj;nazli.kurt@meseliambalaj.example;0212 000 00 00;Tekirdağ;Teklif rica ederiz;
+106;09.12.2026 19:48;Tolga Kılıç;Yamaç Lojistik;tolga.kilic@yamaclojistik.example;0212 000 00 00;Bursa;Mevcut yedekleme sözleşmemiz martta bitiyor;09.12.2026
+107;10.12.2026 15:07;Onur Kaya;Narlı Lojistik;onur.kaya@gmail.com;0212 000 00 00;Ankara;Sunucu yedeği için bilgi alabilir miyim;
+108;10.12.2026 16:37;Nazlı Kurt;Meşeli Ambalaj;nazli.kurt@meseliambalaj.example;0212 000 00 00;Tekirdağ;Teklif rica ederiz;
+109;13.12.2026 15:44;Okan Polat;Tepeköy Lojistik;okan.polat@tepekoylojistik.example;0212 000 00 00;Sakarya;Demo istiyoruz;21.12.2026
+110;14.12.2026 11:31;Derya Yılmaz;Emirsu Metal;derya.yilmaz@emirsumetal.example;0212 000 00 00;İzmir;Faturamızda bir soru var;
+111;14.12.2026 15:59;Okan Yılmaz;Kumluca Plastik;okan.yilmaz@kumlucaplastik.example;0212 000 00 00;İstanbul;İki sunucumuz var, yedek aynı binada. Görüşelim;16.12.2026
+112;16.12.2026 11:12;Gizem Çelik;Ilgın Tekstil;gizem.celik@ilgintekstil.example;0212 000 00 00;Tekirdağ;Mevcut yedekleme sözleşmemiz martta bitiyor;17.12.2026
+113;16.12.2026 15:03;Derya Bulut;Kavaklı Makine;derya.bulut@gmail.com;0212 000 00 00;Konya;Teklif rica ederiz;20.12.2026
+114;16.12.2026 16:26;Onur Şahin;Beyköy Metal;onur.sahin@beykoymetal.example;0212 000 00 00;Tekirdağ;Yedekleme hizmetiniz için fiyat almak istiyoruz;20.12.2026
+115;17.12.2026 09:18;Barış Koç;Uluçay Mobilya;baris.koc@ulucaymobilya.example;0212 000 00 00;Gaziantep;Sunucu yedeği için bilgi alabilir miyim;20.12.2026
+116;17.12.2026 16:21;Merve Bulut;Tepeköy Kimya;merve.bulut@tepekoykimya.example;0212 000 00 00;Tekirdağ;Felaket kurtarma testi yapıyor musunuz?;22.12.2026
+117;18.12.2026 10:14;Derya Aydın;Uluçay Metal;derya.aydin@ulucaymetal.example;0212 000 00 00;Denizli;Felaket kurtarma testi yapıyor musunuz?;21.12.2026
+118;18.12.2026 13:49;Seda Acar;Kavaklı Plastik;seda.acar@gmail.com;0212 000 00 00;Denizli;Yedekleme hizmetiniz için fiyat almak istiyoruz;
+119;18.12.2026 13:49;Sibel Kaya;Narlı Ambalaj;sibel.kaya@narliambalaj.example;0212 000 00 00;Kocaeli;Faturamızda bir soru var;
+120;18.12.2026 15:09;Mehmet Güneş;Tepeköy Plastik;mehmet.gunes@tepekoyplastik.example;0212 000 00 00;İstanbul;Felaket kurtarma testi yapıyor musunuz?;18.12.2026
+121;20.12.2026 09:13;Elif Aydın;-;elifaydin@gmail.com;0212 000 00 00;Sakarya;Staj başvurusu;
+122;20.12.2026 11:58;Zehra Kılıç;Emirsu Otomotiv;zehra.kilic@emirsuotomotiv.example;0212 000 00 00;Kocaeli;Demo istiyoruz;26.12.2026
+123;20.12.2026 16:54;Tolga Özkan;Emirsu Lojistik;tolga.ozkan@emirsulojistik.example;0212 000 00 00;Denizli;Destek kaydı açamıyorum;
+124;21.12.2026 09:09;Cem Koç;Pınarlı Kimya;cem.koc@pinarlikimya.example;0212 000 00 00;İstanbul;Teklif rica ederiz;27.12.2026
+125;21.12.2026 19:16;Yusuf Arslan;Hisarlı Mobilya;yusuf.arslan@gmail.com;0212 000 00 00;İstanbul;Demo istiyoruz;22.12.2026
+126;21.12.2026 22:33;Yusuf Arslan;Emirsu Tekstil;yusuf.arslan@emirsutekstil.example;0212 000 00 00;Gaziantep;Veri merkezleriniz nerede?;25.12.2026
+127;23.12.2026 08:59;Derya Kaya;Zeytinli Kimya;derya.kaya@zeytinlikimya.example;0212 000 00 00;Gaziantep;Destek kaydı açamıyorum;
+128;23.12.2026 13:01;Okan Taş;Zeytinli Gıda;okan.tas@zeytinligida.example;0212 000 00 00;Bursa;Bilgi;
+129;24.12.2026 09:05;Merve Güneş;Göksu Metal;merve.gunes@goksumetal.example;0212 000 00 00;İstanbul;Sunucu yedeği için bilgi alabilir miyim;
+130;25.12.2026 13:52;Okan Kaya;Hisarlı Kimya;okan.kaya@hisarlikimya.example;0212 000 00 00;İzmir;Mevcut yedekleme sözleşmemiz martta bitiyor;25.12.2026
+131;25.12.2026 14:18;Ahmet Doğan;Bahçeli Plastik;ahmet.dogan@bahceliplastik.example;0212 000 00 00;Kocaeli;Sunucu yedeği için bilgi alabilir miyim;26.12.2026
+132;25.12.2026 14:46;Cem Kaya;öğrenci;cemkaya@gmail.com;0212 000 00 00;Kocaeli;Staj başvurusu;
+133;25.12.2026 19:03;Mehmet Yılmaz;Pınarlı Tekstil;mehmet.yilmaz@pinarlitekstil.example;0212 000 00 00;Ankara;Yedekleme hizmetiniz için fiyat almak istiyoruz;28.12.2026
+134;26.12.2026 10:58;Ahmet Çelik;Göksu Lojistik;ahmet.celik@goksulojistik.example;0212 000 00 00;Bursa;İki sunucumuz var, yedek aynı binada. Görüşelim;03.01.2027
+135;27.12.2026 11:13;Ahmet Çelik;Göksu Lojistik;ahmet.celik@goksulojistik.example;0212 000 00 00;Bursa;Hâlâ dönüş alamadım;
+136;27.12.2026 15:37;Hakan Kurt;Hisarlı Plastik;hakan.kurt@hisarliplastik.example;0212 000 00 00;Sakarya;Faturamızda bir soru var;
+137;27.12.2026 22:33;Seda Polat;Hisarlı Ambalaj;seda.polat@hisarliambalaj.example;0212 000 00 00;Adana;Demo istiyoruz;02.01.2027
+138;28.12.2026 09:35;Cem Yılmaz;Ilgın Kimya;cem.yilmaz@ilginkimya.example;0212 000 00 00;Denizli;Yedekleme hizmetiniz için fiyat almak istiyoruz;01.01.2027
+139;28.12.2026 13:34;Merve Acar;Emirsu Mobilya;merve.acar@gmail.com;0212 000 00 00;Tekirdağ;Felaket kurtarma testi yapıyor musunuz?;31.12.2026
+140;29.12.2026 08:07;Derya Öztürk;öğrenci;deryaozturk@gmail.com;0212 000 00 00;Konya;Bitirme projem için bilgi;
+141;29.12.2026 15:17;Merve Acar;Emirsu Mobilya;merve.acar@gmail.com;0212 000 00 00;Tekirdağ;Felaket kurtarma testi yapıyor musunuz?;
+142;29.12.2026 19:10;Esra Demir;Uluçay Ambalaj;esra.demir@ulucayambalaj.example;0212 000 00 00;Gaziantep;Sunucu yedeği için bilgi alabilir miyim;01.01.2027
+143;30.12.2026 16:08;Gizem Kurt;Kumluca Otomotiv;gizem.kurt@gmail.com;0212 000 00 00;İstanbul;Felaket kurtarma testi yapıyor musunuz?;02.01.2027
+144;30.12.2026 19:59;Ceyda Bulut;Pınarlı Plastik;ceyda.bulut@pinarliplastik.example;0212 000 00 00;Kocaeli;Veri merkezleriniz nerede?;07.01.2027
+145;31.12.2026 13:42;Kaan Yılmaz;Kumluca Gıda;kaan.yilmaz@kumlucagida.example;0212 000 00 00;Denizli;Yedekleme hizmetiniz için fiyat almak istiyoruz;08.01.2027
+146;31.12.2026 16:44;Aslı Polat;Narlı Plastik;asli.polat@gmail.com;0212 000 00 00;Kayseri;Sunucu yedeği için bilgi alabilir miyim;
+147;31.12.2026 21:11;Esra Demir;Uluçay Ambalaj;esra.demir@ulucayambalaj.example;0212 000 00 00;Gaziantep;Hâlâ dönüş alamadım;
