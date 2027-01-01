@@ -2,13 +2,13 @@
 
 ## 1. Who stays
 
-In this order: the customer before the others · the one with open opportunities · the one with the most work in it · the last activity · the one with the most fields · the oldest. An ERP or billing link outweighs all of these: the record that other systems know by its number stays. The prettier name is no reason; a name is corrected in a second.
+In this order: the customer before the others · the one with open opportunities · the one with the most work in it · the last activity · the one with the most fields · the oldest. An ERP or billing link outweighs all of these: the record that other systems know by its number stays. The prettier name is no reason; a name is corrected in a second. Where the CRM keeps both histories anyway (HubSpot), a few activities more are no reason either: then the record with tax number, domain and the right name stays, and the owner is decided apart from it.
 
 ## 2. Before the merge
 
 1. **A wish to be left alone** on any of them is set on the one that stays. Also "has complained", "only by post", a date of consent: the stricter one holds.
 2. **Empty fields** of the one that stays are filled from the others (`fill`).
-3. **Two different values:** tax number, domain, size: which one is right, and how do we know? The newer one is not always right.
+3. **Two different values:** tax number, domain, size, plan or contract: which one is right, and how do we know? The newer one is not always right. Two records with two paid plans, or one paid and one free, are merged only after somebody has looked which one is alive.
 4. **Two owners:** who keeps it? Usually the one with the open opportunity, then the one with the last real conversation. The two are told before, not by the system. If the context has a rule, it holds.
 5. **Two open opportunities:** the same deal or two? Same amount, same product, same weeks: ask. One is closed as a duplicate, not as lost; otherwise it counts in the win rate. Say what the pipeline total is afterwards.
 6. **Running sequences and tasks** on the one that goes are stopped first.

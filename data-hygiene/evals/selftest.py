@@ -23,7 +23,7 @@ assert d["groups"]["certain"]["groups"] == 1 and len(d["groups_list"][0]["merged
 # a wish to be left alone is carried over, an empty field is filled, the customer stays, owners are a decision
 d = go(("1", "Mavi Gıda A.Ş.", "", "mavi.example", "", "Bursa", "Müşteri", "A", "1", ""), ("2", "MAVİ GIDA", "", "www.mavi.example", "0224 333 22 11", "", "Aday", "B", "9", "Evet"))
 g = d["groups_list"][0]
-assert g["stays"].startswith("1 ") and g["because"] == "customer" and any("Do not contact = Evet" in x for x in g["fill_first"]) and any("Telefon" in x for x in g["fill_first"]) and g["decide"] == ["Durum: Müşteri / Aday (2)", "Sahip: A / B (2)"], g
+assert g["stays"].startswith("1 ") and g["because"] == "customer" and any("Do not contact = Evet" in x for x in g["fill_first"]) and any("Telefon" in x for x in g["fill_first"]) and g["decide"] == ["Sahip: A / B (2)"], g
 # decided before: silent
 assert go(("1", "Mavi Gıda", "", "mavi.example", "", "", "", "", "", ""), ("2", "Mavi Gıda", "", "mavi.example", "", "", "", "", "", ""), known={frozenset(("1", "2")): "apart"})["groups"]["certain"]["groups"] == 0
 # common single words in two cities, a sister word, a branch
@@ -67,7 +67,8 @@ if openpyxl:
     out = tempfile.mkdtemp()
     f = h.write_dupes(D, out, "tr", F("poyraz-hubspot-firmalar.csv")[1], "accounts")[0]
     wb = openpyxl.load_workbook(f)
-    assert wb.sheetnames == ["Birleştir", "Birleştirmeden önce", "Bakılacak", "Ayrı kalsın"], wb.sheetnames
+    assert wb.sheetnames == ["Sıra", "Birleştir", "Birleştirmeden önce", "Bakılacak", "Ayrı kalsın"], wb.sheetnames
+    assert wb["Sıra"].max_row == 1 + sum(len(g["records"]) - 1 for g in D["groups"])
     everything = " ".join(str(c.value) for ws in wb for r in ws.iter_rows() for c in r)
     assert not any(h.tax(x["VKN"])[1] == "person" and x["VKN"] in everything for x in F("poyraz-hubspot-firmalar.csv")[0]), "a person's number in the workbook"
     ws = wb["Bakılacak"]

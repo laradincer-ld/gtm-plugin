@@ -58,8 +58,8 @@ NAMES = {
     "title": ["unvan", "gorev", "gorevi", "unvani", "title", "job title", "pozisyon", "position"],
     "account_id": ["firma id", "bagli hesap", "hesap id", "hesap no", "account id", "company id", "associated company id", "account record id", "firma kayit no"],
 }
-T = {"tr": {"merge": "Birleştir", "look": "Bakılacak", "apart": "Ayrı kalsın", "fill": "Birleştirmeden önce", "certain": "kesin", "likely": "büyük olasılıkla", "lk": "bakılacak", "apart_": "ayrı", "stays": "kalan", "goes": "birleşen", "group": "Grup", "how": "Kesinlik", "role": "Kalan mı", "why": "Neden", "dec": "Karar (birleştir / ayrı)", "col": "Alan", "new": "Yazılacak değer", "from": "Nereden", "now": "Kalan kayıtta", "note": "Not"},
-     "en": {"merge": "Merge", "look": "Look at", "apart": "Keep apart", "fill": "Before merging", "certain": "certain", "likely": "likely", "lk": "look at", "apart_": "apart", "stays": "stays", "goes": "merged in", "group": "Group", "how": "Certainty", "role": "Stays?", "why": "Why", "dec": "Decision (merge / apart)", "col": "Field", "new": "Value to set", "from": "From", "now": "In the record that stays", "note": "Note"}}
+T = {"tr": {"work": "Sıra", "w": ["Sıra", "Kesinlik", "Kalan ID", "Kalan", "Sahip", "Birleşen ID", "Birleşen", "Onun sahibi", "Önce yaz", "Önce karar", "Yapıldı"], "merge": "Birleştir", "look": "Bakılacak", "apart": "Ayrı kalsın", "fill": "Birleştirmeden önce", "certain": "kesin", "likely": "büyük olasılıkla", "lk": "bakılacak", "apart_": "ayrı", "stays": "kalan", "goes": "birleşen", "group": "Grup", "how": "Kesinlik", "role": "Kalan mı", "why": "Neden", "dec": "Karar (birleştir / ayrı)", "col": "Alan", "new": "Yazılacak değer", "from": "Nereden", "now": "Kalan kayıtta", "note": "Not"},
+     "en": {"work": "Order", "w": ["No.", "Certainty", "Stays ID", "Stays", "Owner", "Merge in ID", "Merge in", "Its owner", "Set first", "Decide first", "Done"], "merge": "Merge", "look": "Look at", "apart": "Keep apart", "fill": "Before merging", "certain": "certain", "likely": "likely", "lk": "look at", "apart_": "apart", "stays": "stays", "goes": "merged in", "group": "Group", "how": "Certainty", "role": "Stays?", "why": "Why", "dec": "Decision (merge / apart)", "col": "Field", "new": "Value to set", "from": "From", "now": "In the record that stays", "note": "Note"}}
 
 
 # --- reading ---------------------------------------------------------------------------------------------------------------
@@ -366,8 +366,9 @@ def load_known(path):
 
 
 def stays(G):
-    """Who stays: a customer before all others, then open opportunities, then work done, then how full, then the oldest."""
-    k = lambda r: (r.customer, r.opps > 0, r.opps, r.acts, r.last or dt.date.min, r.full, -(r.created or dt.date.max).toordinal())
+    """Who stays: a customer before all others, then open opportunities, then clearly more work done (steps of five), then tax number
+    and domain, then the rest. A few activities do not make a half-empty record the better one."""
+    k = lambda r: (r.customer, r.opps > 0, r.opps, r.acts // 5, bool(r.tax), bool(r.dom), r.acts, r.last or dt.date.min, r.full, -(r.created or dt.date.max).toordinal())
     return max(G, key=k)
 
 
@@ -377,6 +378,10 @@ def why_stays(s, G):
         return "customer"
     if s.opps and not all(r.opps for r in o):
         return "has the open opportunity"
+    if s.acts // 5 > max((r.acts // 5 for r in o), default=0):
+        return "most activities"
+    if (s.tax and not all(r.tax for r in o)) or (s.dom and not all(r.dom for r in o)):
+        return "has the tax number or the domain"
     if s.acts > max((r.acts for r in o), default=0):
         return "most activities"
     if s.last and all(not r.last or r.last < s.last for r in o):
@@ -390,7 +395,7 @@ def before(s, G, m, H):
     """What the record that stays must get before the merge, and what somebody has to decide."""
     F, C = [], []
     inv = {v: k for k, v in m.items()}
-    skip = {"id", "created", "last", "activities", "opps", "by"}
+    skip = {"id", "created", "last", "activities", "opps", "by", "source"}
     N = {"tax": lambda v: tax(v)[0], "web": domain, "email": mail, "phone": phone, "name": lambda v: " ".join(name(v)), "city": lambda v: fold(v).strip()}
     for h in H:
         k = inv.get(h)
@@ -407,7 +412,7 @@ def before(s, G, m, H):
             continue
         if not own and vals:
             F.append({"field": h, "value": vals[0][1], "from": vals[0][0].id, "now": "", "note": ""})
-        elif own and k != "name":
+        elif own and k != "name" and not (k == "status" and s.customer):
             other = [(r, v) for r, v in vals if f(v) != f(own)]
             if other:
                 C.append({"field": h, "stays": own, "others": [f"{v} ({r.id})" for r, v in other], "kind": "owner" if k == "owner" else "value"})
@@ -572,7 +577,7 @@ def book(path, sheets, valid=None):
         shade, prev = False, None
         for r in rows:
             ws.append([v if isinstance(v, (int, float)) else str(v) for v in r])
-            if H[0] in (T["tr"]["group"], T["en"]["group"]):
+            if H[0] in (T["tr"]["group"], T["en"]["group"]) and len(rows) > len({x[0] for x in rows}):
                 shade = shade != (r[0] != prev)
                 prev = r[0]
                 if shade:
@@ -602,7 +607,7 @@ WHY_TR = [("same name of one word, different cities: can be two companies", "tek
           ("perhaps one group (same domain)", "belki aynı grup (alan adı aynı)"), ("one is a branch or site", "biri şube ya da tesis"), ("one record, or a child record?", "tek kayıt mı, alt kayıt mı?"), ("same domain, different names", "alan adı aynı, adlar farklı"), ("same domain", "alan adı aynı"), ("same phone", "telefon aynı"), ("same city, nothing speaks against it", "il aynı, aksini gösteren bir şey yok"), ("same city", "il aynı"), ("the domains differ only in their ending", "alan adlarının yalnız uzantısı farklı"),
           ("different domains", "alan adları farklı"), ("different cities", "iller farklı"), ("nothing else to compare", "karşılaştıracak başka bilgi yok"), ("one name has more", "birinin adında fazladan var"), ("a branch or site?", "şube ya da tesis mi?"), ("can be a sister company", "kardeş şirket olabilir"), ("a group, a brand name or an old name?", "grup, marka adı ya da eski ad olabilir"), ("the same first word only", "yalnız ilk kelime aynı"), ("different names", "adlar farklı"),
           ("same e-mail address", "e-posta aynı"), ("same shared mailbox", "ortak posta kutusu aynı"), ("same company", "firma aynı"), ("another company: has this person moved?", "firma farklı: iş mi değiştirdi?"), ("but it does not fit the others in the group", "ama gruptaki ötekilere uymuyor"), ("but joining them would put two different companies together", "ama birleştirmek iki farklı firmayı tek kayda koyar"), ("a wish to be left alone holds for the merged record", "ret isteği birleşen kayıtta da geçerli"),
-          ("customer", "müşteri"), ("has the open opportunity", "açık fırsat onda"), ("most activities", "en çok aktivite"), ("last activity", "en son aktivite"), ("most fields filled", "en dolu kayıt"), ("oldest or equal: free choice", "en eski ya da eşit: seçim serbest")]
+          ("customer", "müşteri"), ("has the open opportunity", "açık fırsat onda"), ("most activities", "en çok aktivite"), ("has the tax number or the domain", "vergi numarası ya da alan adı onda"), ("last activity", "en son aktivite"), ("most fields filled", "en dolu kayıt"), ("oldest or equal: free choice", "en eski ya da eşit: seçim serbest")]
 
 
 def tr(s, lang):
@@ -615,7 +620,7 @@ def tr(s, lang):
 def write_dupes(D, out, lang, H, kind):
     t, os_ = T[lang], os.makedirs(out, exist_ok=True)
     m = D["map"]
-    show = [m[k] for k in (("person", "first", "surname", "title", "name", "email", "phone") if kind == "contacts" else ("name", "tax", "web", "email", "phone", "city")) if k in m] + [m[k] for k in ("owner", "status", "opt_out", "opps", "activities", "created", "last", "source") if k in m]
+    show = [m[k] for k in (("person", "first", "surname", "title", "name", "email", "phone") if kind == "contacts" else ("name", "tax", "web", "email", "phone", "city")) if k in m] + [m[k] for k in ("owner", "status", "opt_out", "opps", "last", "source") if k in m]
     hide = lambda r, h: "" if h == m.get("tax") and r.taxkind == "person" else mojibake(r.row.get(h, ""))
     rows, fill, n = [], [], 0
     for g in D["groups"]:
@@ -630,7 +635,17 @@ def write_dupes(D, out, lang, H, kind):
     two = lambda L: [[i, x["a"].id, x["a"].label or x["a"].person, x["b"].id, x["b"].label or x["b"].person] + [hide(x[k], h) for h in ([m["name"]] if kind == "contacts" and "name" in m else [m[y] for y in ("city", "web") if y in m]) for k in "ab"] + [tr(x["why"], lang), ""] for i, x in enumerate(L, 1)]
     h2 = [t["group"], "ID A", "A", "ID B", "B"] + [f"{h} {k}" for h in ([m["name"]] if kind == "contacts" and "name" in m else [m[y] for y in ("city", "web") if y in m]) for k in "AB"] + [t["why"], t["dec"]]
     yes = ["birleştir", "ayrı"] if lang == "tr" else ["merge", "apart"]
-    S = {t["merge"]: ([t["group"], t["how"], t["role"], "ID"] + show + [t["why"], t["dec"]], rows)}
+    # one line for each merge: what the person who does it works down and ticks off. The easy ones first, then the ones that matter
+    twice = {i for x in D["opps_on_both_sides"] for i in x["group"]}
+    G2 = sorted(enumerate(D["groups"], 1), key=lambda x: (x[1]["level"] != SURE, bool(x[1]["decide"]) + 2 * (x[1]["stays"].id in twice), len(x[1]["fill"])))
+    nm = lambda r: (r.person + (", " if r.person and r.label else "") + r.label) if kind == "contacts" else r.label
+    work = []
+    for n, g in G2:
+        s = g["stays"]
+        dec = [f"{c['field']}: {c['stays']} / {', '.join(c['others'])}" for c in g["decide"] if not (kind == "accounts" and c["field"] == m.get("city"))] + (["iki açık fırsat: aynı iş mi?" if lang == "tr" else "two open opportunities: the same deal?"] if s.id in twice else [])
+        for i, r in enumerate(x for x in g["records"] if x is not s):
+            work.append([len(work) + 1, t[g["level"]], s.id, nm(s), s.owner, r.id, nm(r), r.owner, "; ".join(f"{f['field']} = {f['value']}" for f in g["fill"]) if not i else "", "; ".join(dec) if not i else "", ""])
+    S = {t["work"]: (t["w"], work), t["merge"]: ([t["group"], t["how"], t["role"], "ID"] + show + [t["why"], t["dec"]], rows)}
     if fill:
         S[t["fill"]] = ([t["group"], "ID", m.get("name", "Name"), t["col"], t["now"], t["new"], t["from"], t["note"]], fill)
     if D["look"]:
