@@ -1,0 +1,13 @@
+date,type,who,what
+2026-05-04,contract,Ridgeway,Started on Business (annual; $4990); 20 seats
+2026-09-14,ticket,Priya,Can we import three years of history from Mixpanel? (answered: we look into it)
+2026-10-05,incident,,Warehouse sync stopped for 3 days (Fri-Mon); status page not updated
+2026-10-05,ticket,Priya,Sync stopped. CFO report empty (answered after 26 hours)
+2026-10-12,ticket,Priya,What changes so that we hear about it? (answered: we improve monitoring)
+2026-11-03,ticket,Priya,History import again (answered: on our list)
+2026-11-20,usage,,active users in the month: 17 of 20
+2026-12-07,incident,,Warehouse sync stopped for 2 days; status page not updated
+2026-12-07,ticket,Priya,Again. Monday report empty (answered after 9 hours)
+2026-12-20,usage,,active users in the month: 11 of 20
+2027-01-08,ticket,Priya,History import: does it keep user IDs and how far back? (no answer yet)
+2027-01-15,usage,,active users since 1 January: 6 of 20; of the 9 store managers: 0

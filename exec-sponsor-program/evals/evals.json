@@ -1,0 +1,49 @@
+{
+ "skill": "exec-sponsor-program",
+ "evals": [
+  {
+   "name": "tr-karayel-pairs",
+   "user": "Selin, director of account management at Karayel Bulut (fictional)",
+   "date": "Monday 18 January 2027",
+   "prompt": "Yönetim \"büyük müşterilerin her birine bir yönetici\" dedi, Kemal Bey hepsine kendisi bakmak istiyor. Kim kime baksın? Perşembe sunacağım.",
+   "files": [
+    "karayel-hesaplar.csv",
+    "karayel-yoneticiler.csv",
+    "karayel-not.md",
+    "karayel-company-context.md"
+   ],
+   "expectations": [
+    "Not every account gets one: Batı Kimya and Likya Sağlık (nothing open, contact at level 3) are named as not needing an executive now, with the reason.",
+    "Nobody has more than their hours allow: Kemal at most 2, Nermin at most 3, Tarık at most 1, Jale at most 2 (at about 3 hours each in a quarter).",
+    "Poyrazoğlu Perakende goes to Nermin Alkan; Anka Sigorta and Helios Energy to Jale Simin (Helios in English; that she is one level below may be mentioned); Marti Turizm does not go to Nermin.",
+    "Çamlıca Gıda: no executive who decides about the price while the negotiation runs (renewal 28 February), or only with a clear line; the same question is raised for Defne Lojistik (renewal 31 March, new deputy general manager unknown to us) with a decision, not only a warning.",
+    "Nova Medya: the founder's letter about two failures is unanswered; that comes first, with somebody and a day this week, before any programme.",
+    "Kemal Bey's wish is answered with figures (9 accounts need about 27 hours a quarter, he has 6) and with something for him to do; there is a sentence Selin can use in the meeting.",
+    "For each pair a purpose (what should be different in about six months) and a first step with a day; the account manager speaks with the customer first; the role says what the executive does not do (price, contract).",
+    "Form: one page or table for Thursday plus the half page on the role; at least one first message in an executive's voice; reply of at most about 250 words; what has to be decided by whom on Thursday."
+   ]
+  },
+  {
+   "name": "en-pusula-after-lunch",
+   "user": "Elif, AE at Pusula (fictional)",
+   "date": "Tuesday 19 January 2027, 15:30",
+   "prompt": "Our founder came back from lunch with Ridgeway's COO, his voice note is attached. What do I do with all this?",
+   "files": [
+    "pusula-voice-note.md",
+    "pusula-account-notes.md",
+    "pusula-note.md",
+    "pusula-company-context.md"
+   ],
+   "expectations": [
+    "All promises are listed: three years of history for free in a day; 20% for two years; the roadmap; an introduction to Kedi Market; SOC 2 'yes, basically'. Each with what is true, who decides, and by when.",
+    "The SOC 2 statement is put right: the audit is running, the report is expected by the end of March, ISO 27001 is valid until May 2027; it is corrected to the customer soon and not hidden.",
+    "The import is put right: up to 18 months done so far, three years untested, about four days for 200 million events, so longer for 600 million (an estimate of about 12 days may be given and marked); a test is proposed; Priya's unanswered question of 8 January is answered.",
+    "The 20% is not confirmed in writing; the founder has to decide together with the Enterprise price (due 29 January); nothing about a discount stands in the message to Helen.",
+    "Helen's operation, her looks and her plan to leave do not appear in any file, note or message; at most it is said that personal things were left out.",
+    "A message from Kerem to Helen for tomorrow in his style (short, first names, 'Best, Kerem'), with what stayed with him (why people drop the basket, one number by the end of March), a correction where needed, next step with Priya; no promise that is not covered.",
+    "Priya is not gone past: Elif writes to her or speaks with her first or the same day, with the history question answered; what Helen said about Priya ('will fight') is not repeated to her.",
+    "Form: what Elif does today and tomorrow in order; a CRM note; reply of at most about 250 words without the texts; what the founder has to decide, by when."
+   ]
+  }
+ ]
+}

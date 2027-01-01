@@ -16,12 +16,14 @@ Skills are written in English and work in Turkish and English.
 | company-context-builder | Builds and refreshes the company-context file every other skill reads |
 | gtm-strategy-report | GTM strategy report (.docx) and companion deck (.pptx) |
 | campaign-builder | One pipeline campaign: a plan tested against the accounts, rates and people there are, a cleaned target list, the texts with every claim checked, and a retro |
+| event-playbook | A fair, an own evening or a webinar from six weeks before until the last contact has an owner: goal in conversations, calendar, people on the stand, capture card, and the sorting of contacts with first messages |
 | abm-account-play | One target account: go now or wait, why now, the way in, who hears what and when, and the next move after they react |
 | discovery-kit | Discovery prep (sourced hypotheses, question tree, guardrails) and a post-call scorecard on the buyer's own words |
 | demo-script | A demo built on what the buyer said: run sheet to present from, short version, readiness list; and what to do after it |
 | business-case-roi | TCO and ROI model with three cases, payback and sensitivity, plus a one-page summary for the buyer's CFO; every figure from a script |
 | deal-desk | Discount scenarios with the real discount and margin, the approval note for whoever decides, and outcome-based deals |
 | proposal-builder | Priced commercial proposals from the context's price list and clause library |
+| rfp-response | Tender, RFP or security questionnaire: bid or not, answers with their proof written into the customer's own file, open ones with an owner, and a library for the next time |
 | biz-writing-kit | Turkish and English business writing |
 | signal-radar | Scans a long account list for dated buying signals, ranks it and hands the top batch to hook-research; for suites that replace an incumbent tool, it also reads the buyer's current stack (MX record, renewal dates) |
 | hook-research | Pre-outreach account research: dated hooks, pain hypothesis, send / verify / hold |
@@ -34,16 +36,21 @@ Skills are written in English and work in Turkish and English.
 | capacity-math | What does this goal take, and what can this team bring? People, meetings and time from a goal backwards, hires by starting month, and after some months where the gap comes from |
 | roleplay-sparring | Sales role-play: scenario cards with a hidden buyer sheet, live practice with Claude as the buyer, scored debriefs |
 | bdr-coaching | What should this BDR change next, and how does a new one start? Feedback on real calls and mails with one thing to change, a 30-day start plan with gates, and a test from the company's own rules |
+| enablement-kit | Material other people sell with: a one-page talk track and the half hour to learn it, a start plan for a new seller or account manager, a partner's page with nothing internal |
 | meeting-handoff | Hand-off note from BDR to AE (said vs assumed, promises to correct), acceptance check, no-show messages |
 | partner-co-sell | Joint campaign plan and partner QBR (internal and partner-facing versions), deal registration check |
 | gtm-analytics | Win/loss and pipeline analytics from a CRM export: rates with their sample size and interval, the ICP tested as a rule, velocity and stale deals, attribution under four models side by side, CAC and payback only from given figures |
 | data-hygiene | Which CRM records are the same company or person, and is this new list already in there? Duplicates with reasons, merges prepared, lists checked before import, and where the duplicates come from |
+| automation-spec | An idea for an automation as a page somebody can build from and stop: who is left out, where a person decides, what happens twice or on a failure, the rules tried on past records; and a check of one that runs already |
 | customer-strategy-decoder | A customer's priorities, KPIs and budget cycle from their own public material, mapped to the offer, with questions to validate |
 | value-ledger | Success plan and a running record of delivered value, each entry verified, customer-stated or estimated |
 | joint-business-plan | The plan an existing customer owns with us: goals in its words, initiatives with owners on both sides, a growth filter, agreed versions from session notes and a quarterly check |
 | qbr-ebr-builder | QBR or EBR deck on five questions, internal prep page and meeting drafts; every figure from a script |
 | champion-tracker | Relationship plan when a key person changes; a departed champion as a warm lead from public facts only |
+| exec-sponsor-program | Which of our executives looks after which customer and why, a one-page briefing before the talk, promises and a message after it |
+| escalation-handler | Something went wrong at a customer: what is known, the first message within the hour, the report afterwards; and a rescue plan for a customer about to leave |
 | renewal-negotiation | Renewal calendar, both sides' alternatives, a concession ladder with approvers, internal plan and customer note |
+| vendor-onboarding-pack | A customer's supplier registration in one round: papers by state and age, form fields from registered facts, what needs somebody's yes, the covering message |
 
 ## Install
 

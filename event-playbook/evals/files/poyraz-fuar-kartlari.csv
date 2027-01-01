@@ -1,0 +1,79 @@
+﻿No;Ad soyad;Firma;E-posta;Görev;İl;Not;Kim konuştu
+1;Esra Kurt;Ovacık Ambalaj;esra.kurt@ovacikambalaj.example;BT Altyapı Yöneticisi;Balıkesir;Gelin yerinde bakın dedi. Yedek aynı odada;Ayşe
+2;Hakan Acar;Bahçeli Gıda;hakan.acar@bahceligida.example;Üretim Şefi;Bursa;Selam verdi;Deniz
+3;Gizem Kurt;Kumluca Kimya;gizem.kurt@kumlucakimya.example;BT Uzmanı;Eskişehir;Selam verdi;Ayşe
+4;Pelin Acar;Uluçay Otomotiv;pelin.acar@ulucayotomotiv.example;BT Müdürü;Bursa;Demoyu izledi;Ceren
+5;Mehmet Şahin;Ilgın Metal A.Ş.;mehmet.sahin@ilginmetal.example;BT Müdürü;Ankara;Broşür aldı;Ayşe
+6;Seda Demir;Yamaç Tekstil;seda.demir@yamactekstil.example;Sistem Yöneticisi;İstanbul;Demo izledi, broşür aldı;Ceren
+7;Derya Yılmaz;Bahçeli Plastik;derya.yilmaz@bahceliplastik.example;BT Uzmanı;Kocaeli;Broşür aldı;Deniz
+8;Mehmet Kaya;Bahçeli Metal;mehmet.kaya@bahcelimetal.example;BT Uzmanı;Eskişehir;Kartını bıraktı;Ceren
+9;Ahmet Acar;Sazlı Gıda;ahmet.acar@sazligida.example;Sistem Yöneticisi;Bursa;Fiyat sordu, 3 sunucu, mart sonuna kadar karar verecekler;Ceren
+10;Barış Arslan;Göksu Mobilya;baris.arslan@goksumobilya.example;Satın Alma Uzmanı;İstanbul;Kartını bıraktı;Deniz
+11;Seda Taş;Narlı Otomotiv;seda.tas@narliotomotiv.example;BT Uzmanı;Kocaeli;;Burak
+12;Zehra Bulut;Uluçay Kimya;zehra.bulut@ulucaykimya.example;Muhasebe;İstanbul;Çekilişe katıldı;Ceren
+13;Seda Doğan;Kavaklı Lojistik;seda.dogan@kavaklilojistik.example;Satın Alma Uzmanı;İstanbul;Broşür aldı;Deniz
+14;Cem Polat;Uluçay Plastik;cem.polat@ulucayplastik.example;Sistem Yöneticisi;Eskişehir;Geçen ay veri kaybetmişler, hemen görüşmek istiyor;Deniz
+15;Aslı Öztürk;Kumluca Tekstil;asli.ozturk@kumlucatekstil.example;BT Müdürü;Bursa;Selam verdi;Deniz
+16;Deniz;Poyraz Veri;deniz@poyrazveri.example;;Bursa;deneme kaydı;Burak
+17;Cem Bulut;Fidanlık Mobilya;cem.bulut@fidanlikmobilya.example;BT Müdürü;Ankara;Pazartesi beni arayın dedi, sözleşme yenileme var;Burak
+18;Sibel Özkan;Dereli Otomotiv;sibel.ozkan@dereliotomotiv.example;BT Müdürü;Bursa;Destek geç dönüyor diye şikâyet etti;Ceren
+19;Yusuf Yılmaz;Meşeli Mobilya;yusuf.yilmaz@meselimobilya.example;BT Müdürü;İstanbul;Yeni fabrika açıyorlar, onu da yedekleyelim dedi;Deniz
+20;Nazlı Doğan;Yamaç Mobilya;nazli.dogan@yamacmobilya.example;BT Müdürü;Kocaeli;Ceren %20 indirim yaparız dedi, teklif bekliyor;Ceren
+21;Zehra Demir;Narlı Kimya;zehra.demir@narlikimya.example;Muhasebe;Kocaeli;Kalem aldı, geçiyordu;Deniz
+22;Barış Özkan;Meşeli Lojistik;baris.ozkan@meselilojistik.example;Sistem Yöneticisi;Eskişehir;Demo istiyor, patron da gelecek;Ayşe
+23;Derya Polat;Ovacık Gıda;derya.polat@ovacikgida.example;BT Altyapı Yöneticisi;Balıkesir;Sözleşmesi nisanda bitiyor, teklif istedi;Burak
+24;Barış Acar;Beyköy Lojistik;baris.acar@beykoylojistik.example;Üretim Şefi;İstanbul;Kartını bıraktı;Burak
+25;Okan Şahin;Dağlı Metal;okan.sahin@daglimetal.example;Genel Müdür Yardımcısı;Ankara;Yedekleri elle alıyorlarmış;Burak
+26;Sibel Güneş;Hisarlı Metal;sibel.gunes@hisarlimetal.example;Sistem Yöneticisi;Eskişehir;İki veri merkezi ilgisini çekti;Ceren
+27;Gizem Doğan;Bahçeli Lojistik;gizem.dogan@bahcelilojistik.example;BT Müdürü;Ankara;Yedekleri elle alıyorlarmış;Deniz
+28;Nazlı Koç;Sazlı Ambalaj;nazli.koc@sazliambalaj.example;Sistem Yöneticisi;Bursa;BT müdürü, sunucularını sordu, kararı yıl sonu;Ayşe
+29;Pelin Kaya;Çınarlı Tekstil;pelin.kaya@cinarlitekstil.example;BT Müdürü;Ankara;Teklif istedi, 400 kişi, iki fabrika;Burak
+30;Esra Bulut;Sazlı Makine;esra.bulut@sazlimakine.example;BT Müdürü;Eskişehir;Karar 5 Mart'ta;Burak
+31;Zehra Polat;Akçay Otomotiv;zehra.polat@akcayotomotiv.example;Satın Alma Uzmanı;Ankara;Kartını bıraktı;Burak
+32;Tolga Yılmaz;Meşeli Metal;tolgayilmaz@gmail.com;BT Uzmanı;Eskişehir;Broşür aldı;Ayşe
+33;Sibel Yılmaz;Yamaç Ambalaj;sibel.yilmaz@yamacambalaj.example;Sistem Yöneticisi;İstanbul;Demoyu izledi, yedek şu an kendi binalarında;Burak
+34;Ceyda Çelik;Zeytinli Kimya;ceyda.celik@zeytinlikimya.example;Sistem Yöneticisi;Kocaeli;Mevcut firmadan memnun değil ama acelesi yok;Ayşe
+35;Tolga Öztürk;Ilgın Makine;tolga.ozturk@ilginmakine.example;Muhasebe;Ankara;Broşür aldı;Burak
+36;Onur Acar;Bahçeli Mobilya;onur.acar@bahcelimobilya.example;BT Uzmanı;Eskişehir;;Deniz
+37;Mehmet Acar;Hisarlı Lojistik;mehmet.acar@hisarlilojistik.example;BT Müdürü;Ankara;Arkadaşını getirdi;Ceren
+38;Cem Doğan;Kumluca Metal;cem.dogan@kumlucametal.example;Genel Müdür Yardımcısı;Bursa;Demoyu izledi, yedek şu an kendi binalarında;Deniz
+39;Umut Doğan;Kavaklı Ambalaj;umut.dogan@kavakliambalaj.example;Sistem Yöneticisi;İstanbul;Demoyu izledi, yedek şu an kendi binalarında;Burak
+40;Kerem Soylu;Yedekpro;kerem@yedekpro.example;Satış;Bursa;Fiyat sordu, teklif istedi;Ayşe
+41;Levent Kaya;Emirsu Tekstil;levent.kaya@emirsutekstil.example;Satın Alma Uzmanı;Bursa;Broşür aldı;Ayşe
+42;Zehra Doğan;Emirsu Metal;zehra.dogan@emirsumetal.example;Satın Alma Uzmanı;Bursa;Broşür aldı;Burak
+43;Ahmet Kurt;Hisarlı Mobilya;ahmet.kurt@hisarlimobilya.example;Satın Alma Uzmanı;Balıkesir;Selam verdi;Burak
+44;Cem Koç;Emirsu Gıda;cem.koc@emirsugida.example;Satın Alma Uzmanı;Balıkesir;Kartını bıraktı;Burak
+45;Sibel Demir;Ovacık Plastik;sibel.demir@ovacikplastik.example;Muhasebe;Eskişehir;Broşür aldı;Deniz
+46;Seda Kaya;Akçay Ambalaj;seda.kaya@akcayambalaj.example;Satın Alma Uzmanı;Eskişehir;Kartını bıraktı;Deniz
+47;DERYA POLAT;OVACIK GIDA;derya.polat@ovacikgida.example;BT Altyapı Yöneticisi;Balıkesir;Tekrar geldi, fabrika ziyareti için salı uygun;Ayşe
+48;Derya Kurt;Bahçeli Kimya;deryakurt@gmail.com;Satın Alma Uzmanı;Ankara;;Burak
+49;Esra Acar;Emirsu Lojistik;esra.acar@emirsulojistik.example;Sistem Yöneticisi;Ankara;BT müdürü, sunucularını sordu, kararı yıl sonu;Deniz
+50;Hakan Şahin;Çınarlı Mobilya;hakan.sahin@cinarlimobilya.example;BT Altyapı Yöneticisi;Bursa;BT müdürü, sunucularını sordu, kararı yıl sonu;Ayşe
+51;Levent Kurt;Kumluca Otomotiv;levent.kurt@kumlucaotomotiv.example;Satın Alma Uzmanı;Kocaeli;Kalem aldı, geçiyordu;Burak
+52;Gizem Demir;Kumluca Mobilya;gizem.demir@kumlucamobilya.example;BT Müdürü;Bursa;Broşür aldı;Ayşe
+53;Ceyda Kurt;Kumluca Plastik;ceyda.kurt@kumlucaplastik.example;Genel Müdür Yardımcısı;Bursa;İki veri merkezi ilgisini çekti;Ceren
+54;Zehra Arslan;Emirsu Makine;zehra.arslan@emirsumakine.example;BT Müdürü;Bursa;Demoyu izledi, yedek şu an kendi binalarında;Ceren
+55;Ceyda Kaya;Yamaç Makine;ceyda.kaya@yamacmakine.example;BT Uzmanı;Eskişehir;Çekilişe katıldı;Deniz
+56;Seda Taş;Narlı Otomotiv A.Ş.;seda.tas@narliotomotiv.example;BT Uzmanı;Kocaeli;Kartını bıraktı;Ayşe
+57;Barış Polat;Yamaç Plastik;baris.polat@yamacplastik.example;Genel Müdür Yardımcısı;Ankara;Mevcut firmadan memnun değil ama acelesi yok;Ceren
+58;Tolga Şahin;Zeytinli Mobilya;tolga.sahin@zeytinlimobilya.example;Muhasebe;Kocaeli;Çekilişe katıldı;Burak
+59;Seda Şahin;Dağlı Tekstil;seda.sahin@daglitekstil.example;BT Altyapı Yöneticisi;İstanbul;BT müdürü, sunucularını sordu, kararı yıl sonu;Burak
+60;Kaan Öztürk;Dereli Kimya;kaan.ozturk@derelikimya.example;BT Müdürü;Eskişehir;Demo izledi, broşür aldı;Ayşe
+61;Elif Demir;Dağlı Gıda;elif.demir@dagligida.example;Muhasebe;İstanbul;;Ayşe
+62;Gizem Koç;Göksu Plastik;gizem.koc@goksuplastik.example;Muhasebe;Kocaeli;Kartını bıraktı;Ceren
+63;Okan Özkan;Dereli Ambalaj;okan.ozkan@dereliambalaj.example;BT Müdürü;Bursa;Yenilemeyi konuşmak istiyor;Burak
+64;Elif Kaya;Meşeli Makine;elif.kaya@meselimakine.example;BT Müdürü;Bursa;Teklifi aldık, iki sorum var dedi;Deniz
+65;Ceyda Arslan;Hisarlı Kimya;ceyda.arslan@hisarlikimya.example;Genel Müdür Yardımcısı;Eskişehir;Mevcut firmadan memnun değil ama acelesi yok;Deniz
+66;Mehmet Şahin;Ilgın Metal;mehmet.sahin@ilginmetal.example;BT Müdürü;Ankara;Geri dönüş testini nasıl yapıyorsunuz diye sordu;Deniz
+67;Aylin Er;Fuar Dergisi;aylin@fuardergisi.example;Reklam;Bursa;İlan satmak istiyor;Ceren
+68;Ahmet Yılmaz;Meşeli Gıda;ahmet.yilmaz@meseligida.example;Satın Alma Uzmanı;Ankara;Selam verdi;Burak
+69;Cem Özkan;Kavaklı Tekstil;cemozkan@gmail.com;Satın Alma Uzmanı;Eskişehir;Kartını bıraktı;Ceren
+70;Aslı Polat;Meşeli Ambalaj;asli.polat@meseliambalaj.example;BT Müdürü;Kocaeli;Denetim var 15 marta kadar geri dönüş testi göstermek zorunda;Burak
+71;Elif Koç;Hisarlı Plastik;elif.koc@hisarliplastik.example;Genel Müdür Yardımcısı;İstanbul;Geri dönüş testini nasıl yapıyorsunuz diye sordu;Ayşe
+72;Ege Korkmaz;Uludağ Üniversitesi;ogrenci.ege@gmail.com;Öğrenci;Bursa;Staj sordu;Deniz
+73;Esra Taş;Yamaç Lojistik;esra.tas@yamaclojistik.example;Üretim Şefi;Bursa;Çekilişe katıldı;Ayşe
+74;Okan Yılmaz;Hisarlı Otomotiv;okan.yilmaz@hisarliotomotiv.example;BT Müdürü;Bursa;Çok ilgilendi, yarım saat konuştuk. Geçen ay Yedekpro ile 3 yıllık imzalamışlar;Burak
+75;Su Tuna;Öğrenci;sutuna@gmail.com;Öğrenci;Bursa;Bitirme projesi;Ceren
+76;Ahmet Kaya;Zeytinli Plastik;ahmet.kaya@zeytinliplastik.example;Üretim Şefi;Balıkesir;Kalem aldı, geçiyordu;Deniz
+77;Gizem Çelik;Ilgın Kimya;gizem.celik@ilginkimya.example;BT Müdürü;Eskişehir;Mevcut firmadan memnun değil ama acelesi yok;Ceren
+78;Tolga Taş;Beyköy Kimya;tolga.tas@beykoykimya.example;Genel Müdür Yardımcısı;Bursa;Geri dönüş testini nasıl yapıyorsunuz diye sordu;Ceren

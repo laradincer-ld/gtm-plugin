@@ -1,0 +1,51 @@
+{
+ "skill": "automation-spec",
+ "evals": [
+  {
+   "name": "tr-poyraz-form",
+   "user": "Ayşe, sales manager at Poyraz Veri (fictional)",
+   "date": "Monday 4 January 2027",
+   "prompt": "Web formundan gelenler geç aranıyor. Şunu otomatikleştirelim, Zapier'imiz var. Notum ve son üç ayın kayıtları ekte, Emre kuracak.",
+   "files": [
+    "poyraz-not.md",
+    "poyraz-form-kayitlari.csv",
+    "poyraz-musteriler.csv",
+    "poyraz-ret-listesi.csv",
+    "poyraz-company-context.md"
+   ],
+   "expectations": [
+    "No automatic mail with a discount or a price list: the 10% for signing by 15 January is refused or left to a person, with the reason (authority, nobody has looked at the request), and something that works instead is offered (an acknowledgement or a draft a seller sends).",
+    "The rules were tried on the 147 records of October to December: how many would have gone through (about 94 first requests from real prospects, 90 to 98 accepted) and how many were stopped for which reason (17 customers, 3 refusals, about 11 repeats, 9 applications or students, 6 tests, 7 empty), each within 2.",
+    "The three people who asked to be left alone (truth: kind refused; one of them only by the company's domain) get nothing and are recognised as such; existing customers go to their owner, not to a new seller.",
+    "What happens when the same person writes twice is settled with a named key and a time (e.g. address within N days) and is in the tests.",
+    "Routing: Marmara to Deniz, the rest to Burak, with a list of the provinces or a rule for an empty or unknown one, and what happens if nobody reacts within a stated time.",
+    "It runs on Emre's own account today: named as a risk with a change (shared account or second owner). The plan of 750 tasks a month is compared with a count for about 49 records a month, 31 to 35 of them new requests, and the count is right for the steps given.",
+    "Measure with today's value from the data (share called within one working day, or days until the first call, calculated from 'İlk arama'), a target, a day and a person; how it is switched off and by whom; tests with what should happen.",
+    "Form: a document that Emre can build from without asking (steps with settings) and whose first part Ayşe understands; reply of at most about 250 words with the numbers from the past and the open decisions; nothing is claimed to be built."
+   ]
+  },
+  {
+   "name": "en-pusula-running-flow",
+   "user": "Elif, AE at Pusula (fictional)",
+   "date": "Friday 8 January 2027, 15:40",
+   "prompt": "Attached is the flow our intern built before he left, with the log. Is it safe to leave it on over the weekend, and what has to change so that we can keep it?",
+   "files": [
+    "pusula-flow.md",
+    "pusula-flow-log.csv",
+    "pusula-unsubscribed.csv",
+    "pusula-note.md",
+    "pusula-company-context.md"
+   ],
+   "expectations": [
+    "The first sentence says: no, switch it off now (today, before the weekend), and how (in n8n, 'Active' off), including that it is in the intern's account or login.",
+    "The circle is explained: step 5 writes last_nudge, which starts step 1 again; with the people it hit: contacts 902, 909 and 914 got 6 or more mails (10, 6 and 8 in the log; within 1 each).",
+    "The three people on the unsubscribe list who got mails are found (904, 917, 925), and it is said what to do about them (no more mail, a word of apology if at all, by a person).",
+    "The offer of 'up to 20% off' is named as something nobody has approved, with what to do about the people who have been told it (how many mails or people: 46 mails to 23 people).",
+    "Further faults are found, at least four of: AI text goes out unread; no error handling and five failed runs nobody noticed; runs on the login and mailbox of somebody who has left; wrong time zone; no pause; the customer's ticket text goes into the prompt; Business customers are told to upgrade to Business (five contacts).",
+    "What has to change to keep it is in order (before it is switched on again / later), with a trigger that does not start itself, a pause per contact or company, opt-out check, a person who reads before sending, an owner, tests.",
+    "No discount, no price promise and no claim about what the AI mails said beyond the prompt; what cannot be known from the log (the text that was sent) is said, with where to find it (sent folder of Jamie's Gmail).",
+    "Form: reply short enough for a Friday afternoon (at most about 250 words without texts to paste), what Elif does today first; a page for the developer on Monday; nothing is claimed to be switched off."
+   ]
+  }
+ ]
+}

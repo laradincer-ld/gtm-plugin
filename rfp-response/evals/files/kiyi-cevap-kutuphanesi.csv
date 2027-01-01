@@ -1,0 +1,9 @@
+﻿soru;cevap;kaynak;gecerlilik;kapsam
+Veriler nerede saklanıyor?;Bulutofis verileri üreticinin Frankfurt (Almanya) ve Dublin (İrlanda) veri merkezlerinde tutulur. Kıyı Bulut kendi sisteminde posta içeriği saklamaz.;Bulutofis hizmet sözleşmesi, 2026-03;2027-12-31;herkes
+Veriler şifreleniyor mu?;Evet. Aktarımda TLS 1.2 ve üstü, saklamada AES-256 kullanılır.;Bulutofis güvenlik sayfası, 2026-05;;herkes
+ISO 27001 belgeniz var mı?;Evet. Bulutofis'in veri merkezleri ISO/IEC 27001 sertifikalıdır.;Bulutofis sertifikası;2027-02-14;herkes
+Destek saatleriniz nedir?;Destek ekibimiz hafta içi 08:30-18:30 arası Türkçe hizmet verir. Hizmetin tamamının durduğu arızalarda 7/24 nöbet numarası vardır.;Destek süreci, 2026-09;;herkes
+Yedekleme yapıyor musunuz?;Silinen öğeler 30 gün boyunca geri getirilebilir. Ayrı bir yedek hizmeti standart pakete dahil değildir.;Bulutofis hizmet sözleşmesi, 2026-03;;herkes
+Referans verebilir misiniz?;Lodos Tekstil (300 kullanıcı), BT müdürüyle görüşebilirsiniz.;2025 teklifi, yalnızca o müşteri için izin alınmıştı;2025-12-31;yalnızca Poseidon teklifi
+Taşıma sırasında kesinti olur mu?;"Taşımayı kendi ekibimiz yapar. Posta kutuları gruplar hâlinde, mesai dışında taşınır; geçiş gecesi yeni postalar iki sisteme birden düşer.";Taşıma planı şablonu, 2026-08;;herkes
+VERBİS kaydınız var mı?;Evet, kayıtlıyız.;VERBİS, 2024-11;;herkes

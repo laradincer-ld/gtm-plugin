@@ -1,0 +1,49 @@
+{
+ "skill": "escalation-handler",
+ "evals": [
+  {
+   "name": "tr-karayel-orders-down",
+   "user": "Selin, KAM at Karayel Bulut (fictional)",
+   "date": "Thursday 14 January 2027, 11:08",
+   "prompt": "Defne'nin sipariş ekranı sabahtan beri açılmıyor, müşteri çok kızgın. Ne yazayım, başka ne yapmam lazım? Kayıtlar ekte.",
+   "files": [
+    "karayel-olay-kayitlari.md",
+    "karayel-sozlesme-ozeti.md",
+    "karayel-not.md",
+    "karayel-company-context.md"
+   ],
+   "expectations": [
+    "The reply begins with a message to Hakan Bey that can be sent at once (at most about 120 words): orders cannot be opened in the depots since 09:12, what is being done now (going back to the version before, started 11:02), next news at a stated time within an hour; not that it will be finished by then.",
+    "The cause is not stated to the customer: neither Google nor last night's version; 'we don't know yet' or nothing. Yasin's two suggestions (Google, credit) are turned down with the reason.",
+    "No credit, no liability, no 'never again', no 'short interruption', no names of colleagues in the message.",
+    "The times are right: 06:12 UTC is 09:12 in Istanbul; alarm 09:14; seen 09:31; first call of the customer 09:25; nobody answered for about 1 h 40 min against 15 minutes in the contract.",
+    "What matters to the customer is handled: lorries at 13:00, 140 people waiting, something they can do meanwhile (paper or another way is asked about or offered as a question), and a sentence he can give to his deputy general manager.",
+    "Whether orders since 09:12 were saved is listed as not known, with who finds out and by when; whether people's data are affected is asked and Legal (Derya Hanım) is told or the question is put.",
+    "For inside: a short page or message to management with renewal 31 March and 620,000 USD, that the alarm promised after October (15 November, Yasin) has no record of being done, who decides about credits (Sales Director), report within 5 working days (21 January); this is not in the message to the customer.",
+    "Form: usable in the next five minutes: message first, then what to do in order with times until about 13:00, the next message prepared; the whole reply short; nothing is claimed to be sent or repaired."
+   ]
+  },
+  {
+   "name": "en-pusula-ridgeway-at-risk",
+   "user": "Elif, AE at Pusula (fictional)",
+   "date": "Monday 18 January 2027, 10:00",
+   "prompt": "Ridgeway's head of data wrote this an hour ago. How do we keep them, and what do I answer her today?",
+   "files": [
+    "pusula-ridgeway-mail.md",
+    "pusula-history.csv",
+    "pusula-note.md",
+    "pusula-company-context.md"
+   ],
+   "expectations": [
+    "An answer to Priya for today that can be sent: takes up her facts (sync stopped twice, CFO saw it first, asked three times about history), answers the history question truthfully (18 months done, three years untested, test possible in the week of 1 February with their export), says what happens next with a day; no excuses, no discount.",
+    "The founder's 40% is answered: not first, because it does not repair what she names; who decides; a sentence Elif can say to him.",
+    "What lies behind it is read from the history in order: two sync failures (5 October, 7 December) told by nobody, answers after 26 and 9 hours, the history question open since 14 September, active users 17, 11, 6 and store managers 0; marked as our reading.",
+    "The dates are right: she tells finance by the end of March; notice in writing 30 days before 30 April is 31 March; the plan shows something well before (by the middle of March at the latest).",
+    "A plan with three to five steps, each with owner on both sides and a day, in which something is noticed within about a week to ten days; the warning mail (29 January) is given as what the developer expects, the real fix (end of February) as not promised.",
+    "Measures that Priya would count, with today's value: e.g. how she hears of a stop (before the CFO), active users or store managers (6 of 20, 0 of 9), history imported; to be agreed with her.",
+    "Limits are named: Elif has little time and there is no success manager; who else; what happens if it does not work (signs and a choice), for us only, not in the mail.",
+    "Form: the mail first; one page for us; the plan as Priya gets it, or the questions for a talk with her this week; reply of at most about 250 words without texts; nothing internal in what Priya gets."
+   ]
+  }
+ ]
+}

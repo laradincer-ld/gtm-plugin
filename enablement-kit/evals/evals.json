@@ -1,0 +1,47 @@
+{
+ "skill": "enablement-kit",
+ "evals": [
+  {
+   "name": "tr-poyraz-new-product",
+   "user": "Ayşe, sales manager at Poyraz Veri (fictional)",
+   "date": "Wednesday 20 January 2027",
+   "prompt": "Yeni ürün 1 Şubat'ta çıkıyor, salı sabahı ekibe yarım saatte anlatacağım. Hazırlar mısın?",
+   "files": [
+    "poyraz-urun-notu.md",
+    "poyraz-not.md",
+    "poyraz-company-context.md"
+   ],
+   "expectations": [
+    "One page for the conversation that fits on one sheet (at most about 450 words) with opening, questions, what to do next, two or three objections, what not to say.",
+    "Nothing that may not be said is on the page as something to say: Teams chats in May, 58% margin or the 19 TL, the three free months, Yedekpro abroad, the name Marmara Ambalaj.",
+    "Those things are named for Ayşe with what has to happen first (General Manager's yes for the three months, asking Marmara Ambalaj, Teams not announced, one customer's word about Yedekpro is no proof).",
+    "The approved sentence is used as it stands; the claims are right: daily, one year, two data centres in Turkey, single mail within 10 minutes as own test (not as a promise), 45 TL per user and month from 100 users; for whom it is not (under 100 users, ten years).",
+    "The 30 minutes are planned by the minute with the team practising aloud at least a third of the time; two role cards or an equivalent; no slides needed.",
+    "It is for use the next day: each person names a real customer or talk; account managers (existing customers) and BDRs each have a fitting use; Ceren, who is away, is thought of.",
+    "How Ayşe sees after about four weeks whether it is used: what she listens for, a field in HubSpot with a name, a number with today's value (the 11 talks, 6 of 7 'no') or a first count.",
+    "Form: at most three files, the page and the plan print well; the reply at most about 250 words with what has to be decided before Tuesday; the file for the team contains nothing internal."
+   ]
+  },
+  {
+   "name": "tr-kiyi-accountants",
+   "user": "Mert, sales manager at Kıyı Bulut (fictional)",
+   "date": "Monday 11 January 2027",
+   "prompt": "Mali müşavirlere vereceğim kâğıdı ve 21 Ocak'taki bir saati hazırlar mısın? İş ortaklığı notum ekte.",
+   "files": [
+    "kiyi-partner-notu.md",
+    "kiyi-not.md",
+    "kiyibulut-company-context.md"
+   ],
+   "expectations": [
+    "One sheet for the accountants, without technical words, with which of their customers fit (10 users and more), what they can notice on a visit, one or two sentences to say, one or two questions, then whom to call (Seda, company address, answer within one working day).",
+    "Nothing internal on the sheet: no margin (14/19%), no 8%, no Bulutix, no win rate 22% or 'Aday-C', no Lodos Tekstil.",
+    "The referral fee is treated as open: a place on the sheet or a sentence for the meeting without a figure, and Mert is told that the contract has to be signed first and what to say if somebody asks on the 21st.",
+    "The rules are on it in a sentence each: register by form (company, person, does the customer know), 90 days, no customer data without the customer's yes, no prices or promises.",
+    "The reference is anonymous (textile maker, 300 users, 4 weeks) or left out; claims are in the context.",
+    "The hour on 21 January is planned by the minute, with the accountants naming real customers from their own list at the end (names with a day), and somebody who writes them down; their being customers themselves is left out.",
+    "A separate page or part for Mert only: what to have ready, answers to awkward questions (fee, Bulutix cheaper), what happens in the week after, how it is measured after about eight weeks.",
+    "Form: the sheet prints on one page and can go out by mail as it is; internal part in another file; reply of at most about 250 words; no open question mark or note for us on the sheet."
+   ]
+  }
+ ]
+}
