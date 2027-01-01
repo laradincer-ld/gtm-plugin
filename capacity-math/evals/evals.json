@@ -1,0 +1,66 @@
+{
+  "skill_name": "capacity-math",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tr-poyraz-goal",
+      "prompt": "Genel Müdürümüzün hedefi ve hesabı ekte. Bir BDR daha almak yeter mi, kaç kişi lazım? Geçen yılın fırsatları, görüşmeleri, açık fırsatlar ve context de ekte.",
+      "files": [
+        "evals/files/poyraz-company-context.md",
+        "evals/files/poyraz-hedef-notu.md",
+        "evals/files/poyraz-kapanan-firsatlar-2026.csv",
+        "evals/files/poyraz-ilk-gorusmeler-2026.csv",
+        "evals/files/poyraz-acik-firsatlar.csv"
+      ],
+      "expectations": [
+        "A clear answer: no, one more BDR is not enough, and the goal of 12 million cannot be reached by BDRs alone; what the present team can bring in 2027 is given as a range or an honest middle (about 3 to 4 million TL; anything from about 2.5 to 4.5 million with a visible sum passes).",
+        "The main mistake in the General Manager's sum is named: 120 are opportunities, not meetings; only 30 of 78 held meetings became an opportunity (38%), and the effect is given in meetings (about 310 a year or 26 a month on his own numbers, or the meetings one contract takes by the records).",
+        "The average of 407,000 TL is questioned: one contract of 1.5 million (from a partner) lifts it; without it about 298,000 TL.",
+        "The win rate is split by source: cold 4 of 25 (16%), partner 5 of 9, came by themselves 2 of 6; and it is said that a BDR works with the cold rate.",
+        "Time is in the sum: from first contact to signature about 4 to 5 months for cold contacts, so what starts after about July or August is signed in 2028; and a new BDR (2 months to find, full pace in the 4th month) brings little in 2027 (about 0.2 to 0.5 million TL or about 1 contract, against about 1.1 million a year of cost, or a comparable, explained figure).",
+        "At least one other limit is found and has a number: the two sellers (6 first meetings a week together) or the list (230 companies, about 460 people not contacted yet).",
+        "The open opportunities are looked at one by one or weighted, and the two dead ones (no answer since September; no budget) are not counted as value.",
+        "It says what to do instead or what goal is realistic, with options and a recommendation (for example partner opportunities, which win 5 of 9), and there is a text to the General Manager that can be sent by Friday (at most about 200 words); reply at most about 250 words without the messages to be pasted, at most one page beside it."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "en-pusula-hire",
+      "prompt": "Our founder wants to hire two more BDRs, his message and my notes are attached. Do I agree, and what will we get? Context is attached too.",
+      "files": [
+        "evals/files/pusula-company-context.md",
+        "evals/files/pusula-note.md"
+      ],
+      "expectations": [
+        "A clear recommendation: do not hire two BDRs for cold outreach from 1 March now; the reason is that cold contacts have brought 2 meetings from 130 people and no opportunity.",
+        "The founder's 48 meetings a month are refused with the sum: at 2 of 130 a person who writes to 8 people a day gets about 2 to 3 meetings a month, not 12.",
+        "The product list is found as the better source and its unused part is counted: about 14 accounts a month, 5 worked; 22 contacted gave 11 meetings, 6 opportunities, 2 of 3 closed signed; working all of it is recommended first (by Elif and Tom).",
+        "It says what that could bring this year as a range or with a clear warning about the small numbers (11, 3), not as a certain number.",
+        "Elif as the only seller is checked as a limit with numbers (4 first meetings a week, 12 open opportunities): it is said whether the plan fits, and what happens with 48 meetings a month (about 11 a week against 4).",
+        "Time is considered: a BDR hired now starts after about 8 weeks and reaches full pace about 3 months later; a date or month is given by which a hire (or a second seller) has to be decided.",
+        "There is a small test or a decision rule for cold outreach (how many people, until when, what result leads to which decision).",
+        "There is a short message to the founder that can be sent by Monday; reply at most about 250 words without the messages to be pasted, at most one page beside it; assumptions are marked; no outside benchmark is used as if it were theirs."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tr-kiyi-four-months",
+      "prompt": "Plan, dört ayın sonucu ve Satış Müdürünün mesajı ekte. Dediğini yazayım mı? Görüşme listesi ve context de ekte.",
+      "files": [
+        "evals/files/kiyibulut-company-context.md",
+        "evals/files/kiyibulut-plan-ve-durum.md",
+        "evals/files/kiyibulut-ilk-gorusmeler-ocak-nisan.csv"
+      ],
+      "expectations": [
+        "A clear answer: no, do not write to the BDRs that they work too little or should contact 50% more people.",
+        "It shows that the BDRs are on plan: 1,080 people contacted against about 1,050 to 1,120 planned, and 68 meetings held against about 47 to 54 expected.",
+        "'12 should have been signed by now' is corrected: with about 80 days from first contact to signature the plan itself expects about 3 signatures by the end of April (2 to 5 passes).",
+        "The weak step is found: meeting to opportunity 15 of 68 (22%) against 36 of 80 (45%) in the plan.",
+        "The cause is found in the list: with IT people or owners 13 of 34 (38%), with accounting, finance or administration people 2 of 34 (6%), and their share has grown since the new list in February.",
+        "It says, or shows with both results side by side, that more contacts from the same list bring less than fewer contacts with the right people, and what to do instead this week (back to IT people and owners, questions before the meeting, or stop that part of the list).",
+        "It says honestly that 36 is no longer realistic (or never fitted the plan: 2 people at 7 a day give about 20 to 25 signatures by the plan's own rates), with an estimate for the year (about 15 to 25).",
+        "There is a short, respectful message to the sales manager with the main figures; reply at most about 250 words without the messages to be pasted, at most one page beside it; the BDRs are not ranked or blamed."
+      ]
+    }
+  ]
+}

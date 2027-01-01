@@ -1,8 +1,8 @@
 {
   "gtm": {
-    "version": "0.26.0",
+    "version": "0.27.0",
     "author": "Lara",
-    "description": "Skills for GTM, BDR and KAM: company context, strategy reports, campaigns, account plays, win/loss and pipeline analytics, discovery, demo scripts, business cases, discount scenarios, proposals, business writing, signal radar, outreach research, cadences, mail set-up, replies, calls, results, role-play, hand-offs, partner co-sell, strategy maps, value ledgers, joint business plans, QBR/EBR, champion changes and renewals. Company facts live in a separate company-context file, never in the plugin.",
+    "description": "Skills for GTM, BDR and KAM: company context, strategy reports, campaigns, account plays, win/loss analytics, discovery, demo scripts, business cases, discount scenarios, proposals, business writing, signal radar, outreach research, cadences, mail set-up, replies, calls, results, capacity, role-play, hand-offs, partner co-sell, strategy maps, value ledgers, joint business plans, QBR/EBR, champion changes and renewals. Company facts live in a separate company-context file, never in the plugin.",
     "skills": [
       "company-context-builder",
       "gtm-strategy-report",
@@ -23,6 +23,7 @@
       "cold-call-kit",
       "call-block-sheet",
       "outreach-analytics",
+      "capacity-math",
       "roleplay-sparring",
       "meeting-handoff",
       "partner-co-sell",

@@ -17,7 +17,7 @@ In this order; a higher source wins:
 3. The rest of "Yazışma ve ton" (greeting, closing, signature, words to avoid), or the tone lines under Messaging when that section does not exist.
 4. The defaults in this file and in the skill.
 
-Without any example, write plain, short and specific, and add one line under the drafts: the drafts will sound more like the team once three to five real sent messages are added to "Yazışma ve ton" in the context.
+Without any example, write plain, short and specific. When drafts to buyers or customers were what the user asked for, add one line under them, once in a conversation: they will sound more like the team once three to five real sent messages are in the context. Leave it out when a message only comes along with an answer, or goes to a colleague.
 
 ## 2. Mirror the examples
 
