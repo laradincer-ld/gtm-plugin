@@ -83,4 +83,4 @@ Read `references/talk-track.md` for Job 1, `references/start.md` for Job 2, `ref
 - In a partner file nothing internal; `leak` found nothing, and you read it as the partner's seller.
 - The same words for the same thing in page, half hour and partner file.
 
-Output: the page (a document that prints on one sheet), the plan for the half hour or the weeks, for a partner the partner's page and a separate one for us; the list of sources and open releases in the reply or on a page for the user only. The reply: what people will do differently, what is not released yet, the first date.
+Output, three files at most: the page (a document that prints on one sheet; a second page for later is the next sheet of the same file), the plan for the half hour or the weeks with the role cards as its last sheet, for a partner the partner's page and a separate one for us; the list of sources and open releases in the reply or on a page for the user only. The reply: what people will do differently, what is not released yet, the first date.

@@ -6,7 +6,7 @@ open(f"{H}/karayel-olay-kayitlari.md", "w", encoding="utf-8").write("""# Defne L
 **İzleme aracı (saatler UTC)**
 - 06:12 · `orders-api` hata oranı %2 → %61
 - 06:14 · alarm gönderildi: nöbetçi (telefon)
-- 06:12-08:20 arası hata oranı %55-70
+- 06:12-08:05 arası hata oranı %55-70
 
 **Ekip sohbeti (İstanbul saati)**
 - 09:31 Emre (nöbetçi): şimdi gördüm alarmı, toplantıdaydım

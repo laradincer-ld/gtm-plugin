@@ -56,7 +56,7 @@ Read `references/spec.md` for the page and the file the script reads, `reference
 7. **How to see that it works.** One number, today's value, a target, a day, a person. With a group without it where that is honest and large enough (`effect`); otherwise against the weeks before, and the page says what else changed in that time.
 8. **The size:** `volume` counts what a month uses in this tool. Close to the limit of the plan, change the order: leave out first, look up afterwards.
 9. **Switching off and undoing:** who can, how, in which order; what cannot be taken back (what was sent).
-10. **Build steps** for the tool the company has: one line for each module or trigger with its setting. What sounds like half a sentence on the first page is a step here: how earlier records are looked up, whose mailbox sends, what happens on each branch. A field that is not there yet gets a name and a type ("create: 'form status', list with five values"), not "the customer mark". The count of `volume` with its working, for the busiest month as well. Then the tests with what should happen, then the start: a week of drafts only or with one person's records, then all. Say what you could not see (a field's exact name, a right, a plan).
+10. **Build steps** for the tool the company has: one line for each module or trigger with its setting. Connections belong to a shared account, never to one person's own mailbox or token; where there is none yet, creating it is the first step. Everything the builder needs, texts included, stands in the builder's part. What sounds like half a sentence on the first page is a step here: how earlier records are looked up, whose mailbox sends, what happens on each branch. A field that is not there yet gets a name and a type ("create: 'form status', list with five values"), not "the customer mark". The count of `volume` with its working, for the busiest month as well. Then the tests with what should happen, then the start: a week of drafts only or with one person's records, then all. Say what you could not see (a field's exact name, a right, a plan).
 11. **What helps before it is built:** if the records show people who are still waiting, they are a list for today, with name, company and who takes them.
 
 ## Job 2 — The check
@@ -64,7 +64,7 @@ Read `references/spec.md` for the page and the file the script reads, `reference
 1. Write down what it does now, from the material, in the same form. What you cannot see is a question, not a guess.
 2. `check`, then read it as the one who gets the message: twice? at night? with "Merhaba ,"? after having said no? If it has to go off, the reply begins with how: which switch in which tool, whose login, what to do without access, what is still running, how to see that it has stopped.
 3. Sort: **switch off today** (writes to people who said no, decides money, runs in a circle, sends private data to where it does not belong), **repair this week**, **leave**. For each the change, not only the fault. If nothing has to be switched off, say so in the first sentence.
-4. If it has already done damage: who (name and company, not only the number), since when, what has to be put right by hand, who is told. The messages for that are ready: to those who were hit, with what really happened to them (how many mails, which days); to the one who complained; to whoever has to decide about a promise it made. New texts that go outside have a subject and a way to say no.
+4. If it has already done damage: who (name and company, not only the number), since when, what has to be put right by hand, who is told. The messages for that are ready: to those who were hit, with what really happened to them (how many mails, which days); to the one who complained; to whoever has to decide about a promise it made. New texts that go outside have a subject and a way to say no. Whoever asked to be left alone is taken out of every later message too, not only out of the flow, and the list of recipients says so. On the day itself only what stops the damage and the answer to those who complained; the rest has a day.
 
 ## Job 3 — The choice
 
@@ -77,7 +77,7 @@ Where a model decides, writes or calls tools, the page also says: what it may re
 ## Check, then deliver
 
 - `check` shows nothing that blocks; what is open stands on the page with a name.
-- Every number comes from the export or from the user; assumed ones are marked and easy to change.
+- Every number comes from the export or from the user; assumed ones are marked and easy to change. The same group is counted once: if two totals for it appear (all new people, those whose time is up), the page says why they differ.
 - No password, key or token stands in the page. In the builder's page records are numbers; a list somebody works down has names.
 - The one who builds it needs to ask nothing and finds no step that is only a wish; the one who owns it understands the first half without knowing the tool.
 - Nothing sounds as if it were built already.
