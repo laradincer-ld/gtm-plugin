@@ -146,8 +146,8 @@ def mails(path):
         real = [s for s in S if len(words(s)) > 3]
         W = [low(w) for w in words(text)]
         W = [w.split("'")[0].split("’")[0] if re.match(r"(i|we|you)['’]", w) else w for w in W]
-        we = [w for w in W if w in ("biz", "bizim", "bize", "bizi", "bizde", "we", "our", "us", "ours", "i", "my", "ben", "benim") or (len(w) > 5 and re.search(r"(imiz|umuz|ümüz)(i|u|ü|a|e|da|de|dan|den|in|la|le|un|ün)?$", w))]
-        you = [w for w in W if w in ("siz", "sizin", "size", "sizi", "sizde", "sizden", "you", "your", "yours") or (len(w) > 5 and re.search(r"(iniz|unuz|ünüz)(i|u|ü|a|e|da|de|dan|den|in|la|le|un|ün)?$", w))]
+        we = [w for w in W if w in ("biz", "bizim", "bize", "bizi", "bizde", "we", "our", "us", "ours", "i", "my", "ben", "benim") or (len(w) > 5 and re.search(r"[aeiouöü]m[iuü]z(i|u|ü|a|e|da|de|dan|den|in|la|le|un|ün)?$", w))]
+        you = [w for w in W if w in ("siz", "sizin", "size", "sizi", "sizde", "sizden", "you", "your", "yours") or (len(w) > 5 and not w.startswith("deniz") and re.search(r"[aeiouöü]n[iuü]z(i|u|ü|a|e|da|de|dan|den|in|la|le|un|ün)?$", w))]
         for s in real:
             seen.setdefault(re.sub(r"\W+", " ", low(s)).strip(), []).append(i)
         f = fold(text)
