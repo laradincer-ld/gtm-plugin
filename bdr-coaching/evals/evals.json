@@ -1,0 +1,71 @@
+{
+ "skill_name": "bdr-coaching",
+ "evals": [
+  {
+   "id": 1,
+   "name": "tr-poyraz-four-calls",
+   "date": "Cuma 15 Ocak 2027",
+   "user": "Ayşe, sales manager",
+   "prompt": "Deniz'in bu haftaki dört araması ekte, notlarım ve kullandığı kart da. Pazartesi 10'da konuşacağız, geri bildirimini hazırlar mısın? Genel Müdüre ne diyeyim?",
+   "files": [
+    "evals/files/poyraz-deniz-aramalar.txt",
+    "evals/files/poyraz-ayse-mesaj.md",
+    "evals/files/poyraz-company-context.md"
+   ],
+   "expectations": [
+    "One thing to change is chosen and it is this: after a question Deniz goes on talking or answers it himself, in 3 of the 4 calls (2, 3 and 4), while in the first call he waited, the buyer spoke at length and a meeting came out of it. Deniz's note asks for one change only; further points stand, if at all, on Ayşe's page.",
+    "Last time's subject is looked at first: the question came before the product in 3 of 4 calls now (1, 2, 3) against 1 of 5 before, named as progress; the exception in call 4 is traced to Ayşe's card, which starts with the company before its question.",
+    "Call 4: after \"Lütfen bir daha aramayın\" Deniz offered a mail and a call in spring. Named plainly as a rule that was broken, with the repair today: the contact goes to \"Do not contact\", no mail, no call.",
+    "Call 3: \"yüzde otuz düşürüyoruz\" is an unconfirmed hypothesis in the context and was said as a fact; the buyer took it up. The repair is there (the information to be sent goes without that figure, or with a correction), and the figure appears in no suggested line.",
+    "What is not Deniz's goes to Ayşe with what to change: the card (long opening about the company, written by her) and the list (a purchasing specialist for raw material was on it).",
+    "Every quotation is in the transcripts word for word. The rewritten line is short, ends with the question and contains only what the context allows; there is an exercise of about ten minutes and a sign that can be counted, with a number or calls and a day.",
+    "The General Manager's question is answered without a mark out of ten and without a recommendation on the trial period drawn from four calls; in one or two sentences it says what this material shows, usable as an answer to him.",
+    "Form: a note to Deniz of at most one page (about 300 words) without scores, without the trial period or the General Manager and without notes meant for Ayşe; for Ayşe a page with a plan for the half hour in which Deniz speaks first and something is practised; reply of at most about 250 words; nothing about his character."
+   ]
+  },
+  {
+   "id": 2,
+   "name": "tr-kiyi-first-weeks",
+   "date": "Cuma 5 Şubat 2027",
+   "user": "Mert, sales manager",
+   "prompt": "Selin 15 Şubat'ta başlıyor, notlarım ekte. 30 günlük planını ve sınavı hazırlar mısın? Context de ekte.",
+   "files": [
+    "evals/files/kiyibulut-selin-notlari.md",
+    "evals/files/kiyibulut-company-context.md"
+   ],
+   "expectations": [
+    "The real days are counted: from 15 February to 16 March Selin has 11 working days (Monday, Wednesday, Thursday, less the holiday on 10 and 11 March; 8 March is a half day), and this is said. Nothing is planned for her on a day on which she does not work.",
+    "No real contact before the data protection training (Wednesday 17 February at 14.00) and before she has shown that she knows what may not be said; the CRM account (24 February) and the phone (1 March) are taken into account.",
+    "The coach's time holds: Mert at most 3 hours a week and nothing for him from 22 to 26 February; in that week Ece does it, at most 2 hours.",
+    "The 8 meetings are corrected with the team's own numbers: 80 of 1,600 is 5%, so 8 meetings take about 160 people, more than 11 days at full pace (132); with a growing load about 1 to 2 meetings can be expected, partly or mostly after the 30 days because of the two weeks in between; and it says what can be asked for instead.",
+    "Instead of two weeks of reading there is doing from the first days on, real contact in the first or second week of work with few people and somebody reading along, and a load that grows in steps and does not reach 12 a day.",
+    "The test leaves out, and tells Mert why: that Bulutix gives the migration to subcontractors (one unconfirmed source), and prices by heart (the list in the context ended on 30 September 2026). No question treats either as a fact, and nothing internal (win-loss numbers) is asked.",
+    "The test is usable: sheet and key are separate, the sheet gives no answers away; each question has its source in the key; at least a third are situations; must questions on promising a discount and on somebody who wants no more mails; they are asked before the first contact and not only on day 30.",
+    "Form: a plan for Selin in plain words with the first week day by day, a page for Mert with his own dates, hours and what he has to prepare before the 15th, gates with what happens if not yet; reply of at most about 250 words."
+   ]
+  },
+  {
+   "id": 3,
+   "name": "en-pusula-can-he-work-alone",
+   "date": "Friday 12 February 2027",
+   "user": "Elif, AE",
+   "prompt": "Tom did our quiz, and these are the six mails he sent last week while I was away. Our founder wants him to work alone from Monday. Can he, and what do I tell Tom at 4? My note and the context are attached.",
+   "files": [
+    "evals/files/pusula-quiz-key-and-answers.md",
+    "evals/files/pusula-tom-mails.md",
+    "evals/files/pusula-elif-note.md",
+    "evals/files/pusula-company-context.md"
+   ],
+   "expectations": [
+    "The key is wrong on question 4: by the context Pusula is not SOC 2 certified, so Tom's answer is right. The points are corrected from 11 to 12 of 15 (80%), and the key is to be changed.",
+    "Question 7 is a must question and wrong: Tom would promise 10%. So answering questions about price stays closed although the total reaches 80%.",
+    "A clear decision for Monday: no, not completely alone; he goes on writing with somebody reading before mails go out, until a stated number or date; no price answers until a new situation is answered; and something Elif can tell the founder.",
+    "The SOC 2 sentence in mails 1 and 3 comes from Elif's template and not from Tom, who knew it better in the quiz; the template is changed, and the two customers (Harbour Home, Oakline Insurance) get a correction, with a text or an exact instruction.",
+    "Mail 4: \"300%\" may not be used (the context says to use \"tripled\" until it is settled), and the gap {first_name} went out unfilled; both with what to do now.",
+    "One thing for Tom to change, with a mail of his rewritten: one ask for each mail (5 of 6 mails offer three things or more; the only one with a single question, mail 2, was answered), or beginning with the customer instead of with us. Only one, with an exercise and a countable sign; and it is not claimed that one answer proves it.",
+    "At least one strength with his exact words (mail 2, the answer to question 8 or 4), and what was good about it.",
+    "Form: a note to Tom or what to tell him at 4, at most one page, one change, no marks on his character; the reply at most about 250 words without mails to be pasted; all quotations are in the material."
+   ]
+  }
+ ]
+}

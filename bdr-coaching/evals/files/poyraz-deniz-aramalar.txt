@@ -1,0 +1,40 @@
+# Arama 1 · Ardıç Lojistik · BT Müdürü · 12 Ocak 2027 Salı
+[00:00] Deniz: Merhaba Hakan Bey, ben Deniz, Poyraz Veri'den. Sizi ilk kez arıyorum. Gebze'deki yeni deponuzun açıldığını gördüm, onun için aradım. Bir dakikanız var mı?
+[00:11] Hakan Bey: Kısa olsun ama buyurun.
+[00:14] Deniz: Yeni deponun yedekleri şu an nerede duruyor?
+[00:18] Hakan Bey: Şimdilik aynı binada bir cihazda duruyor. Aslında merkezdekini de oraya taşımayı düşünüyorduk ama geçen ay elektrik kesintisinde iki gün uğraştık, o yüzden karar veremedik. Yönetim de bana bunu çözmemi söyledi.
+[00:38] Deniz: İki gün mü? O iki günde neler durdu?
+[00:42] Hakan Bey: Sevkiyat planı durdu, şoförleri telefonla yönettik. Bir daha yaşamak istemiyorum açıkçası. Martta ikinci depo da açılıyor, ondan önce bir şey yapmam lazım.
+[00:56] Deniz: Anladım, marttan önce olması gerekiyor. Biz yedeği Türkiye'de iki ayrı veri merkezinde tutuyoruz ve geri dönüşü yılda iki kez sizinle birlikte test ediyoruz. Buna yirmi dakika bir uzmanımızla bakalım mı? Salı 10.00 ya da perşembe 14.00.
+[01:13] Hakan Bey: Perşembe olur. Davet gönderin.
+[01:16] Deniz: Hemen gönderiyorum. Adresiniz sitedeki biçimde mi, ad nokta soyad?
+[01:20] Hakan Bey: Evet, doğru.
+[01:22] Deniz: Perşembe 14.00'te görüşmek üzere, iyi günler.
+
+# Arama 2 · Meriç Ambalaj · Satın Alma Uzmanı · 12 Ocak 2027 Salı
+[00:00] Deniz: Merhaba Sevgi Hanım, ben Deniz, Poyraz Veri'den. Sizi ilk kez arıyorum, yarım dakikada nedenini söyleyeyim mi?
+[00:08] Sevgi Hanım: Buyurun.
+[00:10] Deniz: Yedekleme tarafına sizde kim bakıyor? Genelde BT oluyor ama bazı firmalarda satın alma da işin içinde oluyor, hani sözleşmeler falan, sizde de herhalde öyledir diye düşündüm, listede sizin adınız vardı çünkü.
+[00:26] Sevgi Hanım: Ben ambalaj hammaddesi alıyorum. Bilgisayar işine BT bakar.
+[00:31] Deniz: Tamam. BT'de kiminle konuşmam doğru olur?
+[00:35] Sevgi Hanım: BT Müdürümüz var, santralden bağlatabilirsiniz. Öğleden sonra daha rahat oluyor.
+[00:41] Deniz: Çok teşekkür ederim, öğleden sonra arayayım. İyi günler.
+
+# Arama 3 · Sarnıç Makine · BT Altyapı Yöneticisi · 13 Ocak 2027 Çarşamba
+[00:00] Deniz: Merhaba Onur Bey, ben Deniz, Poyraz Veri'den. Sizi ilk kez arıyorum, yarım dakikada nedenini söyleyeyim mi?
+[00:08] Onur Bey: Söyleyin.
+[00:10] Deniz: Geri dönüş testini en son ne zaman yaptınız? Yani yedeğiniz var mı değil de, gerçekten geri dönüp dönmediğini ne zaman denediniz, çoğu firma bunu hiç yapmıyor aslında, sizde de belki planlı bir şey yoktur, biz bunu yılda iki kez müşteriyle birlikte yapıyoruz.
+[00:30] Onur Bey: Yapıyoruz arada.
+[00:32] Deniz: Peki yedeğin maliyeti konusunda ne durumdasınız? Çünkü biz yedekleme maliyetini yüzde otuz düşürüyoruz, hem de iki ayrı veri merkezi, yedi yirmi dört Türkçe destek de var, kurulum da iki dört hafta arası sürüyor.
+[00:50] Onur Bey: Yüzde otuz iyiymiş. Siz bilgi gönderin, bakalım.
+[00:55] Deniz: Tabii, hemen gönderirim. İyi çalışmalar Onur Bey.
+[00:58] Onur Bey: Size de.
+
+# Arama 4 · Yeniköy Gıda · BT Müdürü · 14 Ocak 2027 Perşembe
+[00:00] Deniz: Merhaba Aylin Hanım, ben Deniz, Poyraz Veri'den arıyorum. Poyraz Veri, üretim ve lojistik firmalarına yönetilen yedekleme ve felaket kurtarma hizmeti veren bir şirket. Türkiye'de iki veri merkezimiz var, yedi yirmi dört Türkçe destek veriyoruz ve yedeklerin geri dönüşünü yılda iki kez müşterilerimizle birlikte test ediyoruz. Sizin yedekleriniz şu an nerede duruyor? Merkezde mi, bulutta mı, yoksa ikisi birden mi, çünkü gıda firmalarında genelde merkezde oluyor ve orada bir yangın olsa ikisi birden gidiyor.
+[00:36] Aylin Hanım: Bizim bir sistemimiz var, memnunuz. İhtiyacımız yok.
+[00:41] Deniz: Anlıyorum, peki hangi sistemi kullanıyorsunuz? Biz çoğu sistemle birlikte de çalışabiliyoruz aslında.
+[00:48] Aylin Hanım: Bakın, geçen ay da arandık. Lütfen bir daha aramayın.
+[00:53] Deniz: Tabii, anladım. O zaman size sadece kısa bir mail göndereyim, vaktiniz olunca okursunuz, içinde bir de örnek var.
+[01:01] Aylin Hanım: Mail de istemiyorum.
+[01:03] Deniz: Peki, sorun değil. Belki ilkbaharda tekrar bir ararım, o zamana durum değişmiş olabilir. İyi günler dilerim.
