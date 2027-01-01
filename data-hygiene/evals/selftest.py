@@ -10,6 +10,9 @@ for a, b, want in (("Işık Tekstil A.Ş.", "IŞIK TEKS. SAN. TİC. LTD.ŞTİ.",
                    ("Ege Cam", "Anadolu Seramik", "different"), ("Harbour Foods Ltd", "HARBOUR FOODS LIMITED", "same"), ("AshbyMedia", "Ashby Media Ltd", "same"), ("Akçam GÄ±da", "Akçam Gıda", "same")):
     assert cmp_(a, b)[0] == want, (a, b, cmp_(a, b))
 assert h.mojibake("ÃœrgÃ¼plÃ¼") == "Ürgüplü" and h.proper("İREM IŞIK") == "İrem Işık" and h.proper("KARAÇAM GIDA A.Ş.") == "Karaçam Gıda A.Ş." and h.proper("JOHN SMITH") == "John Smith"
+# a name without any other Turkish letter, in a list that writes İ elsewhere
+assert h.proper("SALIH YALIN") == "Salih Yalin" and h.proper("SALİH YALIN", True) == "Salih Yalın" and h.proper("ADIL CANDAN", True) == "Adıl Candan"
+assert h.proper("KARTAL HOLDING", True) == "Kartal Holding" and h.proper("MİTHAT SMITH", True) == "Mithat Smith" and h.proper("Ali Kırık", True) == "Ali Kırık"
 assert h.domain("https://www.Abc.com.tr/iletisim") == "abc.com.tr" and h.base("abc.com.tr") == h.base("abc.com") == "abc" and h.domain("x@gmail.com") == "" and h.mail("a at b.com") == "" and h.mail(" A@B.com ") == "a@b.com"
 assert h.phone("+90 212 555 44 33") == h.phone("0212 555 44 33") == "2125554433" and h.phone("0000000") == ""
 assert h.tax("12345678901") == ("", "person") and h.tax("0000000000")[1] == "empty" and h.day("04.01.2027") == h.day("2027-01-04") == dt.date(2027, 1, 4)
@@ -76,7 +79,9 @@ if openpyxl:
     wb.save(f)
     p = h.plan(f, 2)
     assert len(p["merge"]) == 13 and len(p["remember_as_apart"]) == 1 and all(len(x) == 1 for s in p["merge"] for x in s["then_merge_in"]) and any("no decision" in x for x in p["still_open"]), (len(p["merge"]), p["remember_as_apart"])
-    f = h.write_match(M, out, "tr", F("kiyi-fuar-listesi.csv")[1])
+    f = h.write_match(M, out, "tr", F("kiyi-fuar-listesi.csv")[1], mail_list=True)
+    gm = [r for r in openpyxl.load_workbook(f if isinstance(f, str) else f[0])["Genel mail"].iter_rows(min_row=2, values_only=True)]
+    assert gm and all(r[2] for r in gm) and {r[4] for r in gm} <= {"yeni", "firma bizde var, kişi yeni", "kişi bizde var"} and not any("Aydin" in r[0] for r in gm), gm[:3]
     c = h.write_import(M, out, "Hesap ID=account,Hesap adı=company,Ad=first,Soyad=last,E-posta=email,Telefon=phone,Görev=title,Sahip=owner", "Ece", "tr")
     rows, Hi = h.read(c)
     assert Hi == ["Hesap ID", "Hesap adı", "Ad", "Soyad", "E-posta", "Telefon", "Görev", "Sahip"] and 51 <= len(rows) <= 54 and all(r["Sahip"] == "Ece" for r in rows if not r["Hesap ID"]) and all(r["Ad"] != r["Ad"].upper() for r in rows), (Hi, len(rows))

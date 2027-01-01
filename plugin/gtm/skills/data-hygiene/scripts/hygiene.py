@@ -10,10 +10,11 @@ Usage
         groups that are the same company or person, in three degrees of certainty, each with its reason; who stays; what has to be
         filled in first; what only looks alike; --known leaves out pairs somebody has already decided; --since shows only groups
         with a record created after that day. With --out a workbook (or CSV files) with a column for the decision
-  hygiene.py match   NEW.csv --in CRM.csv [--contacts CRM_CONTACTS.csv] [--optout LIST.csv] [--map-new m.json] [--map m.json] [--out DIR] [--lang tr|en]
+  hygiene.py match   NEW.csv --in CRM.csv [--contacts CRM_CONTACTS.csv] [--optout LIST.csv] [--map-new m.json] [--map m.json] [--out DIR] [--lang tr|en] [--mail-list]
                      [--import-columns "Hesap ID=account,Hesap adı=company,Ad=first,Soyad=last,E-posta=email,Telefon=phone,Görev=title,İl=city,Sahip=owner" --new-owner NAME]
         each row of a new list: new, known, customer, asked to be left alone, twice in the list, to be looked at, not usable. With
-        --import-columns also the file to import, in the CRM's own headings: only new people, known companies with their number
+        --import-columns also the file to import, in the CRM's own headings: only new people, known companies with their number;
+        with --mail-list also a sheet of those who can get one general message: no refusal, no customer, nobody doubtful
   hygiene.py plan    DECISIONS.xlsx|csv [--at-once 3] [--out DIR]
         the filled-in workbook back: the order of merging, in steps the CRM can do, and the pairs to remember for next month
   hygiene.py titles  FILE [--column NAME]
@@ -725,33 +726,35 @@ def match(new, Hn, crm, Hc, mn=None, mc=None, people=None, opt=None):
             if any(p.opt for p in moved):
                 cl = "to be looked at"
         out.append({**x, "class": cl})
-    return {"map_new": mn, "map_crm": mc, "rows": out}
+    return {"map_new": mn, "map_crm": mc, "rows": out, "dotted": any("İ" in str(v) for r in new for k, v in r.items() if k != "_line")}
 
 
 CLASS_TR = {"new": "yeni", "company known": "firma bizde var, kişi yeni", "person known": "kişi bizde var", "customer": "müşterimiz", "asked to be left alone": "ret vermiş", "twice in the list": "listede iki kez", "to be looked at": "bakılacak", "not usable": "kullanılamaz"}
 NOTE_TR = [("e-mail address not valid", "e-posta geçersiz"), ("same as line", "şu satırla aynı:"), ("also fits", "şunlara da uyuyor:"), ("twice in the CRM?", "CRM'de iki kez mi?"), ("the same name is at", "aynı ad şurada da var:"), ("has the person moved?", "iş mi değiştirdi?"), (", asked to be left alone there", ", orada ret vermiş"), ("looks like", "şuna benziyor:"), ("the person", "kişi"), ("the company", "firma")]
 
 
-def proper(s):
-    """A name written in capitals or small letters only, as one would write it; Turkish letters kept."""
+def proper(s, dotted=False):
+    """A name written in capitals or small letters only, as one would write it; Turkish letters kept.
+    dotted: the list writes İ somewhere, so a plain I in capitals is an ı, even in a name without another Turkish letter."""
     s = re.sub(r"\s+", " ", mojibake(s)).strip()
     if s and (s == s.upper() or s == s.lower()):
-        up, lo = {"i": "İ", "ı": "I"}, {"I": "ı", "İ": "i"}
-        turkish = bool(re.search(r"[ıİşŞğĞüÜöÖçÇ]", s))
-        L = lambda w: "".join(lo.get(c, c.lower()) if turkish else c.lower() for c in w)
+        up = {"i": "İ", "ı": "I"}
+        turkish = bool(re.search(r"[ıİşŞğĞüÜöÖçÇ]", s)) or (dotted and s == s.upper())
+        foreign = lambda w: bool(re.search(r"[QWX]|TH|PH|ING$", w))
+        L = lambda w: "".join("i" if c == "İ" else "ı" if c == "I" and turkish and not foreign(w) else c.lower() for c in w)
         U = lambda w: (up.get(w[0], w[0].upper()) if turkish else w[0].upper()) + w[1:] if w else w
         s = " ".join("A.Ş." if re.fullmatch(r"(a\.?ş\.?|a\.?s\.)", L(w)) else w if re.search(r"\.\w", w) else U(L(w)) for w in s.split(" "))
     return s
 
 
-def write_match(M, out, lang, Hn):
+def write_match(M, out, lang, Hn, mail_list=False):
     os.makedirs(out, exist_ok=True)
     mn = M["map_new"]
     nt = lambda l: "; ".join(l) if lang == "en" else "; ".join([(lambda z: [z := z.replace(a, b) for a, b in NOTE_TR][-1])(tr(x, lang)) for x in l])
     c = lambda s: CLASS_TR[s] if lang == "tr" else s
     keep = [h for h in Hn if h != "_line"]
     extra = ["Sınıf", "CRM kaydı", "CRM'deki ad", "Sahip", "Neden", "Not"] if lang == "tr" else ["Class", "CRM record", "Name in the CRM", "Owner", "Why", "Note"]
-    clean = lambda r, h: proper(r.row[h]) if h in (mn.get("name"), mn.get("person"), mn.get("first"), mn.get("surname"), mn.get("city")) else (r.mail or mojibake(r.row[h])) if h == mn.get("email") else ("" if h == mn.get("tax") and r.taxkind == "person" else mojibake(r.row[h]))
+    clean = lambda r, h: proper(r.row[h], M["dotted"]) if h in (mn.get("name"), mn.get("person"), mn.get("first"), mn.get("surname"), mn.get("city")) else (r.mail or mojibake(r.row[h])) if h == mn.get("email") else ("" if h == mn.get("tax") and r.taxkind == "person" else mojibake(r.row[h]))
     line = lambda x: [clean(x["rec"], h) for h in keep] + [c(x["class"]), x["account"].id if x["account"] else "", x["account"].label if x["account"] else "", (x["account"].owner if x["account"] else x["person"].owner if x["person"] else ""), tr(x["why"][1], lang) if x.get("why") else "", nt(x["note"])]
     L = lambda *cl: [line(x) for x in M["rows"] if x["class"] in cl]
     H = keep + extra
@@ -759,6 +762,9 @@ def write_match(M, out, lang, Hn):
     for n, cl in ((("Yüklenecek", "Import"), ("new", "company known")), (("Sahibine iletilecek", "To their owner"), ("customer", "person known")), (("Bakılacak", "Look at"), ("to be looked at",)), (("Yüklenmeyecek", "Not imported"), ("asked to be left alone", "twice in the list", "not usable"))):
         if L(*cl):
             S[n[lang == "en"]] = (H, L(*cl))
+    if mail_list:   # one message to all: nobody who said no, no customer, nobody doubtful, nobody without an address
+        rows = [[proper(x["rec"].person, M["dotted"]), x["account"].label if x["account"] else proper(x["rec"].label, M["dotted"]), x["rec"].mail, (x["account"].owner if x["account"] else x["person"].owner if x["person"] else ""), c(x["class"])] for x in M["rows"] if x["class"] in ("new", "company known", "person known") and x["rec"].mail]
+        S["Genel mail" if lang == "tr" else "General mail"] = (["Ad soyad", "Firma", "E-posta", "Sahip", "Sınıf"] if lang == "tr" else ["Name", "Company", "E-mail", "Owner", "Class"], rows)
     return book(os.path.join(out, "liste-eslesmesi.xlsx" if lang == "tr" else "list-check.xlsx"), S)
 
 
@@ -770,9 +776,9 @@ def write_import(M, out, spec, owner, lang):
         if x["class"] not in ("new", "company known"):
             continue
         r, a = x["rec"], x["account"]
-        p = proper(r.person).split(" ")
+        p = proper(r.person, M["dotted"]).split(" ")
         tel = f"+90 {r.phone[:3]} {r.phone[3:6]} {r.phone[6:8]} {r.phone[8:]}" if len(r.phone) == 10 and lang == "tr" else r.row.get(M["map_new"].get("phone", ""), "")
-        V = {"account": a.id if a else "", "company": a.label if a else proper(r.label), "first": " ".join(p[:-1]) or p[0], "last": p[-1] if len(p) > 1 else "", "email": r.mail, "phone": tel, "title": proper(r.title), "city": proper(r.row.get(M["map_new"].get("city", ""), "")), "owner": (a.owner if a else "") or owner or ""}
+        V = {"account": a.id if a else "", "company": a.label if a else proper(r.label, M["dotted"]), "first": " ".join(p[:-1]) or p[0], "last": p[-1] if len(p) > 1 else "", "email": r.mail, "phone": tel, "title": proper(r.title), "city": proper(r.row.get(M["map_new"].get("city", ""), ""), M["dotted"]), "owner": (a.owner if a else "") or owner or ""}
         rows.append([V[k] if k in V else r.row.get(k, k) for _, k in H])
     path = os.path.join(out, "yuklenecek-kisiler.csv" if lang == "tr" else "people-to-import.csv")
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
@@ -927,7 +933,7 @@ def main(argv):
             K = {}
             for x in M["rows"]:
                 K.setdefault(x["class"], []).append(f"line {x['rec'].line}: {x['rec'].label} / {x['rec'].person}" + (f" -> {x['account'].id} {x['account'].label} ({x['account'].owner})" if x["account"] else "") + (f"; {x['why'][1]}" if x.get("why") else "") + ("; " + "; ".join(x["note"]) if x["note"] else ""))
-            files = write_match(M, v("--out"), lang, n[1]) if v("--out") else []
+            files = write_match(M, v("--out"), lang, n[1], "--mail-list" in argv) if v("--out") else []
             if v("--import-columns") and v("--out"):
                 files.append(write_import(M, v("--out"), v("--import-columns"), v("--new-owner"), lang))
             res = {**({"files": files} if files else {}), "columns_new": M["map_new"], "columns_crm": M["map_crm"], "count": {k: len(l) for k, l in K.items()}, "rows": K}

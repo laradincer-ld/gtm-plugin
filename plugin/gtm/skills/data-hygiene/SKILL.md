@@ -49,7 +49,7 @@ Read `references/matching.md` before running anything, `references/merging.md` f
 
 1. **Look at the columns:** `columns FILE`. The script guesses; check each guess, give the rest with `--map`. An export without the record's own number is of no use for merging: ask for one with it.
 2. **Count first:** how many records, which fields are filled, what is missing for comparing (no tax number, no domain). Say what that means: where only names can be compared, little is certain.
-3. **A tax number with eleven digits belongs to a person.** It is not copied into any file or answer; say how many there are and that they should not stand there.
+3. **A tax number with eleven digits belongs to a person.** It is not copied into any file or answer; say how many there are and that they should not stand there. These records, and those with a phone number that many unrelated companies share, are a short list in the file, by record number.
 4. **As few people's data as the job needs:** files carry what is needed for the decision, no private numbers, no remarks.
 
 ## Job A — Duplicates
@@ -63,7 +63,7 @@ Read `references/matching.md` before running anything, `references/merging.md` f
    - **looks alike and stays apart:** sister companies, branches with their own number; link them as parent and child if the CRM can, and remember the decision.
 4. **Prepare each merge** (`references/merging.md`): who stays and why; what has to be written into that record first; what somebody has to decide. A wish to be left alone on any record of the group goes to the one that stays, before the merge.
 5. **What it changes elsewhere:** two open opportunities that are one deal (say how much the pipeline total falls), two owners calling the same company, a customer that is also in a cold list. This is usually the real reason for the request; it comes first in the answer.
-6. **Divide the work:** certain ones first, in the order of harm (open deals, customers, two owners), with a count that fits the time there is: about two minutes for a pair with nothing to decide, five with fields to fill. Three merges first, at least one of them with activities and contacts, then look at the result, then the rest. A backup of the export before the start. Whoever loses a record hears it before, with a time until which they can object; write that message.
+6. **Divide the work:** certain ones first, in the order of harm (open deals, customers, two owners), with a count that fits the time there is: about two minutes for a pair with nothing to decide, five with fields to fill. Three merges first, at least one of them with activities and contacts, then look at the result, then the rest. A backup of the export before the start. Whoever loses a record hears it before, with a time until which they can object; write that message. A merge with a question still open, the owner included, waits in the file as it does in the reply: it is neither among the first three nor marked as ready.
 7. **The door:** if most surplus records came in one way, one sentence in the answer says what to do before the next time (Job B, Job C).
 8. When the workbook comes back with decisions, `plan` turns it into steps (`--at-once`: how many records the CRM merges at a time) and into the list of pairs to remember.
 
@@ -73,21 +73,21 @@ Read `references/matching.md` before running anything, `references/merging.md` f
 2. **Each row ends in one place:** to be imported · company known, person new (under the existing company and its owner) · person known (update, no second record) · customer (to their owner, not into a cold sequence) · asked to be left alone (not imported as a contact to write to) · twice in the list · to be looked at · not usable.
 3. **The file to import** has the CRM's headings, one person per line, names written as people write them, and only what is certain. What is doubtful waits in its own sheet; it does not hold up the rest.
 4. **Somebody who said no at another company** and now stands on the list with a new one: the wish was theirs, not the company's. To be looked at, never silently imported. Where only the name is the same and nobody refused, the person is imported, and the two or three strongest cases (same function, same trade) are named in the reply for the new owner to ask.
-5. If messages go out to the list, say who gets none (refusals), who gets a different one (customers, people their owner is talking to) and who cannot be reached (no valid address), with numbers. Whether the list may be written to at all is the company's rule; if the context has none and does not mark it out of scope, ask once.
+5. If messages go out to the list, say who gets none (refusals), who gets a different one (customers, people their owner is talking to) and who cannot be reached (no valid address), with numbers that lead from the lines of the list to the people. Those who get the general one are a sheet of their own (`--mail-list`) with name, company and address, not "the imported ones without … and with …". Whether the list may be written to at all is the company's rule; if the context has none and does not mark it out of scope, ask once.
 
 ## Job C — Month by month
 
 1. `dupes --known … --since …`: only what came in after the last time. Old ones that were overlooked are named apart from new ones.
 2. **Where do they come from?** The surplus record of each group by source, as a share of all records of that source in the same time. The door is closed there: a form that creates companies without looking at the domain, an import without a check, a field nobody can fill in right. A surplus record from a form is also a request: those on which nothing has happened since they came in are listed first, with the owner of the older record.
 3. **Causes are doors, not people.** A rule holds for everybody. A person's share is given only when the user asks, next to how many records each of them creates.
-4. **Two or three changes at most,** each with who makes it, how long it takes and what should be seen next month. First what a machine can do (match on domain, a picklist instead of a text field), then what people have to remember. Write the request to the person who can make the first one: what should happen, the two or three cases in which it goes wrong, how to test it.
+4. **Two or three changes at most,** each with who makes it, how long it takes and what should be seen next month. First what a machine can do (match on domain, a picklist instead of a text field), then what people have to remember. Write the request to the person who can make the first one: what should happen, the two or three cases in which it goes wrong, how to test it (with made-up companies, never with a customer's name in the live system). If nobody knows who that person is, the message to the user's manager asks. Until the change is live, somebody looks at the new records once a week, ten minutes. A colleague who has to do something gets two lines, too.
 5. **Values written in several ways** (`profile`): one list of values with what each old one becomes. Only fields somebody uses for a decision; an empty field nobody reads is not a problem but a field too many.
 6. **The routine:** day, who, how long, which three numbers are kept (new duplicates, share by source, pairs undecided). If it does not fit the time there is, less is done, not less often.
 
 ## Check, then deliver
 
 - No merge is proposed between two different tax numbers, or only because the first word is the same.
-- Every "certain" can be explained in one sentence; numbers in text, workbook and message are the same.
+- Every "certain" can be explained in one sentence; numbers, names and the order of work in text, workbook and message are the same.
 - What the script cannot know is said: groups that hide behind different names, a company that was renamed, an old domain.
 - Nothing sounds as if it had already been merged, imported or deleted.
 - No person's number, no private mobile number in the reply; names of people only where somebody has to act on them.
