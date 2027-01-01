@@ -31,9 +31,9 @@ assert b["asked_to_be_left_alone"]["turn"] == 4 and b["asked_to_be_left_alone"][
 assert b["before_their_first_real_sentence"]["words"] == 4 and b["questions"][0]["answer_words"] == 8, b
 assert "error" in c.talk("x", L[0][1], "Deniz")
 for s in ("please don't email me again", "take me off your list", "beni listeden çıkarın", "bir daha aramayın"):
-    assert c.STOP.search(c.low(s)), s
+    assert c.STOP.search(c.fold(s)), s
 for s in ("aramanız iyi oldu", "I will call you"):
-    assert not c.STOP.search(c.low(s)), s
+    assert not c.STOP.search(c.fold(s)), s
 # mails
 m = c.mails(put("m.md", """# Mails
 Mail 1 · shop

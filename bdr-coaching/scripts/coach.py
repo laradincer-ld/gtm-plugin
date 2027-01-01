@@ -49,7 +49,7 @@ def seconds(s):
 
 # --- calls -----------------------------------------------------------------------------------------------------------------
 TURN = re.compile(r"^\s*(?:[\[(]?(\d{1,2}:\d{2}(?::\d{2})?)[\])]?\s*[-–]?\s*)?([^:\n]{1,50}?)\s*:\s+(.*\S)\s*$")
-STOP = re.compile(r"(bir daha|artik|lutfen|beni|bizi)?[^.!?]{0,25}\b(aramayin|aramayiniz|yazmayin|yazmayiniz|rahatsiz etmeyin|silin|siler misiniz|listeden? cikar\w*|(do not|don't|stop) (call|contact|e-?mail|writ)\w*|take (me|us) off|remove (me|us|my))", re.I)
+STOP = re.compile(r"\b(aramayin|aramayiniz|yazmayin|yazmayiniz|rahatsiz etmeyin|silin|siler misiniz|listeden? cikar\w*|(do not|don't|stop) (call|contact|e-?mail|writ)\w*|take (me|us) off|remove (me|us|my))", re.I)
 NO = re.compile(r"ilgilenmiyor|istemiyor|ihtiyacimiz yok|vaktim yok|musait degil|gerek yok|not interested|no time|we're fine|no need", re.I)
 
 
@@ -105,8 +105,8 @@ def talk(name, lines, rep):
         if t in R and q:
             rest = t["text"][t["text"].rfind("?") + 1:]
             own.append({"question": q[-1], "turn": i + 1, **({"went_on_for_words": len(words(rest))} if len(words(rest)) > 5 else {}), "answer_words": len(words(T[i + 1]["text"])) if i + 1 < len(T) else 0})
-    stop = next((i for i, t in enumerate(T) if t not in R and STOP.search(low(t["text"]))), None)
-    no = [i for i, t in enumerate(T) if t not in R and len(words(t["text"])) <= 12 and NO.search(low(t["text"]))]
+    stop = next((i for i, t in enumerate(T) if t not in R and STOP.search(fold(t["text"]))), None)
+    no = [i for i, t in enumerate(T) if t not in R and len(words(t["text"])) <= 12 and NO.search(fold(t["text"]))]
     out = {"call": name, "turns": len(T), "words_of_the_rep": f"{wr} of {wr + wo} ({wr / (wr + wo):.0%})",
            "before_their_first_real_sentence": {"words": sum(len(words(t["text"])) for t in before), "about_seconds": sum(seconds(t["text"]) for t in before), "questions_asked": sum(len(questions(t["text"])) for t in before)},
            "longest_stretch": {"words": len(words(long["text"])), "about_seconds": seconds(long["text"]), "turn": T.index(long) + 1, "starts": " ".join(long["text"].split()[:8])},
