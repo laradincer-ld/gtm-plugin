@@ -77,7 +77,7 @@ No scores, no list of further points, no praise sandwich. Written so that they c
 - **To be repaired today,** who does it: a customer gets a correction, a record is closed.
 - **Not theirs:** card, list, template, and who changes it by when; the new lines themselves when they are few.
 - **Seen, kept for later:** one line each, at most three.
-- **The talk, about 20 minutes:** (0) the coach's own share, in one sentence: "Kart öyle yazılmıştı, onu değiştirdim." (1) they begin: "Hangi anı bir daha yaşasan farklı yapardın?" Often they name it themselves; then theirs counts. (2) One moment, heard or read together, half a minute. (3) The new line, aloud, twice, the coach plays the other side. (4) What stands in the way? (5) Agreed: what, in which calls, when we look.
+- **The talk, about 20 minutes:** (0) the coach's own share, in one sentence: "Numaraları geç yeniledim, o benim payım." (1) they begin: "Hangi anı bir daha yaşasan farklı yapardın?" Often they name it themselves; then theirs counts. (2) One moment, heard or read together, half a minute. (3) The new line, aloud, twice, the coach plays the other side. (4) What stands in the way? (5) Agreed: what, in which calls, when we look.
 - **Hard sentences, ready to say.** For a serious point: what happened, which rule, what now. "Bir müşterimizin adını izni yokken söyledik. Adı ancak listede 'izinli' yazıyorsa söylüyoruz. Bugün ben müşteriyi arıyorum; sen de diğer maillerinde adın geçip geçmediğine bakıyorsun."
 
 Asked for a rating for the personnel file: these examples were chosen, they are few, and somebody who knows that their practice ends up in a file shows only their good calls. What can be said: what was agreed and whether it was done.
