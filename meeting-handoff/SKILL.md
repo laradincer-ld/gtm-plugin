@@ -1,6 +1,6 @@
 ---
 name: meeting-handoff
-description: Turns a booked first meeting into a clean hand-off and gets the buyer to it. Three jobs - a one-page hand-off note for the AE from call notes, a CRM record or a product signal (why the buyer said yes, known versus assumed, every promise made with those to correct, gaps, risks); an acceptance check against the context's meeting criteria (accept, clarify or return); and the messages that cut no-shows - confirmation, reminder, reschedule reply, one no-show follow-up - as drafts in the buyer's language and time zone. Branches for sales-led, PLG and partner-sourced meetings. Reads ICP, sales process, authority limits and proof from company-context; never sends, invites or writes a CRM without approval. Use it for "toplantıyı AE'ye devret", "devir notu", "handoff note", "toplantı teyidi", "no-show", "gelmedi", "kabul edeyim mi". Not for call summaries (sales:call-summary), meeting prep (sales:call-prep), scheduling or AE-to-CS hand-offs.
+description: Hands over cleanly: a booked first meeting from BDR to AE, and a signed customer from AE to account manager. Four jobs - a one-page note for the AE (why the buyer said yes, known versus assumed, promises to correct, gaps); an acceptance check against the meeting criteria (accept, clarify, return); drafts that cut no-shows - confirmation, reminder, reschedule reply, one follow-up; and the account hand-off after the signature (what was signed, each promise kept or wrong, goals, people, first 90 days). Branches for sales-led, PLG and partner-sourced meetings. Reads ICP, sales process, authority limits and proof from company-context; never sends, invites or writes a CRM without approval. Use it for "toplantıyı AE'ye devret", "devir notu", "handoff note", "toplantı teyidi", "no-show", "gelmedi", "kabul edeyim mi", "imzaladılar, KAM'a devret", "hesap devri". Not for call summaries (sales:call-summary), meeting prep (sales:call-prep), or a success plan (value-ledger).
 ---
 
 # Meeting Handoff
@@ -92,6 +92,14 @@ Draft only what the situation needs, from the set in `references/no-show-message
 - creates no urgency of our own (an invented deadline, a usage cap we watched, a limited offer); urgency comes only from the buyer's own dates;
 - honours any channel preference or refusal the buyer stated ("e-posta ile", "don't call my mobile"); a refusal to be contacted ends all messages;
 - has no recipient added and is never sent; it comes from the owner the context names.
+
+## After the signature — from the AE to the account owner
+
+When a deal is signed and somebody else looks after the customer from now on, read `references/account-handoff.md` and write that document instead of the one-page note; Steps 1 to 3 apply to every talk since the first call. Three things decide whether it is any good:
+- **Every promise is held against what was really bought,** not only against what the product can do: a feature of the larger package promised to somebody who signed the smaller one is a wrong promise. The one who made it corrects it before the new owner is introduced.
+- **Every amount and date is counted** from list price, discount, quantity and start: month, year, end, last day for notice.
+- **Nothing the next one needs is taken for granted:** the company's trade and city, days on which nobody may call, what the customer owes us, what was never asked.
+Drafts for the customer (corrections, introduction) stand in a second file without anything internal. The success plan itself is the new owner's first job (value-ledger).
 
 ## Motion branches
 

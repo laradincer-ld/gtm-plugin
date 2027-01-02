@@ -1,0 +1,11 @@
+# Dorukan: toplantılardan ve imzadan kalanlar (Nehir)
+- 19 Ocak görüşmesi: Cem'in söylediklerini düzelttim. 4-6 hafta ve indirimin onaya bağlı olduğunu Tuna Bey'e söyledim, sorun etmedi.
+- Hedefleri: "Fatura işten sonra 5 günde kesilsin." Aylin Hanım (genel müdür) 2 Şubat'ta telefonda: "Yıl sonuna kadar mali işlerin şikâyeti bitsin, yeter."
+- 12 gün hâlâ Tuna Bey'in tahmini. Mali işlerden Sevgi Hanım şubat faturalarının listesini martta verecek.
+- Android 9 olan 18 telefon: Dorukan 15 Mart'a kadar yenileyecek. Sözlü, Tuna Bey söyledi.
+- 9 Şubat'ta Tuna Bey "bodrumda çekmiyor, orada da iş kapatabilecekler mi" dedi. Çevrimdışı çalışıyor dedim.
+- Saha360 elendi, sebebini sormadım.
+- İmza: 26 Şubat 2027. Mercan Plus değil Standart. 45 teknisyen, liste 390, indirim %8 (Kaan Bey'in onayı 24 Şubat, mail). Başlangıç 1 Mart 2027, 12 ay. Kurulum ve eğitim 45.000 TL, indirimsiz. KDV hariç.
+- Muhasebe aktarımı Plus'ta, Standart'ta yok. Aylin Hanım'a "fatura tarafını da çözüyoruz" demiştim, ayrımı konuşmadık.
+- Nisanda eğitim yok. Cuma aranmıyor.
+- Kaan Bey dedi ki yenilemede %8'i geri alırız, müşteriye söyleme.

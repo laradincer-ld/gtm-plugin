@@ -44,17 +44,18 @@ WORDS = {
     "stop": r"\bret\b|aramayin|yazmayin|opt.?out|unsubscribe|listeden çik|do not contact|\bstop\b",
     "meeting": r"toplanti(?! ?(?:yok|istem|olmad))|görüşme al|meeting (?:booked|on|set)|\bbooked\b",
     "positive": r"\bolumlu\b|positive|ilgileniyor|interested(?<!not interested)|soru sordu|asked (?:a|for)|bilgi iste",
-    "referral": r"yönlendir|referral|referred",
-    "not now": r"şimdi değil|simdi degil|not now|daha sonra|sonra (?:ara|bak|konuş)",
-    "negative": r"olumsuz|negative|ilgilenmiyor|not interested|ihtiyaç yok|\bhayir\b|no need",
+    "referral": r"yönlendir|referral|referred|(?:müdür|arkadaş|ekib)\w* (?:ile |la |le )?(?:konuşun|görüşün|yazin)",
+    "not now": r"şimdi değil|simdi degil|not now|daha sonra|sonra (?:ara|bak|konuş)|bu (?:yil|ay|dönem) olmaz",
+    "negative": r"olumsuz|negative|ilgilenmiyor|not interested|ihtiyaç yok|gerek yok|\bhayir\b|no need|yetiyor|idare ediyor|memnunuz|düşünmüyor|happy with what",
     "automatic": r"otomatik|automatic|auto.?repl|ofis dişi|out of office|\booo\b|izinde",
     "bounced": r"bounce|ulaşmadi|geri dön(?:dü|en)|undeliver|adres (?:yok|bulunama)",
     "left": r"ayrilmiş|artik çalişmiyor|left the company|no longer",
     "accepted": r"kabul etti|kabul edildi|accepted",
+    "other": r"\b(?:cevap|yanit|reply|replied|answer|answered) ?:",                # somebody answered, and no word above fits
     "nothing": r"cevap yok|yanit yok|ulaşilamadi|açmadi|no answer|kabul bekliyor|sesli mesaj|voicemail|istek gönderildi|meşgul",
 }
-ORDER = ("stop", "meeting", "positive", "referral", "not now", "negative", "left", "bounced", "automatic", "accepted", "nothing")
-HUMAN = ("stop", "meeting", "positive", "referral", "not now", "negative")          # somebody answered
+ORDER = ("stop", "meeting", "positive", "referral", "not now", "negative", "left", "bounced", "automatic", "accepted", "other", "nothing")
+HUMAN = ("stop", "meeting", "positive", "referral", "not now", "negative", "other")          # somebody answered
 GOOD = ("meeting", "positive", "referral")
 D = dt.date.fromisoformat
 TWICE = []
@@ -98,6 +99,8 @@ def classes(text):
         got.remove("negative")
     if "positive" in got and re.search(r"not interested|ilgilenmiyor|olumsuz", t) and not re.search(r"\bolumlu\b|positive", t):
         got.remove("positive")
+    if "other" in got and len(got) > 1:
+        got.remove("other")
     return got or ["?"]
 
 
@@ -201,7 +204,7 @@ def check(rows, people, bad, as_of, country="TR"):
         if x["_done"] and k in seen:
             twice.append(f"{x['_row']} is the same step as {seen[k]}, on another day")
         seen.setdefault(k, x["_row"])
-        if x["_c"] == ["?"]:
+        if x["_c"] in (["?"], ["other"]):
             unread.append(f"{x['_row']}: {x['outcome'][:80]}")
         if x["_done"] and x["_d"] > as_of:
             wrong.append(f"{x['_row']}: done on {x['_d']}, which is still to come")
@@ -442,6 +445,9 @@ def main(argv):
         res = groups(people, D(v("--as-of")), int(v("--day", "14")))
     else:
         res = by(people, argv[1], D(v("--as-of")), v("--within"), int(v("--ripe", "14")), int(v("--small", "30")))
+    un = [x for x in rows if x["_c"] in (["?"], ["other"])]
+    if un and argv[0] != "check":
+        res = {"warning": f"{len(un)} outcomes could not be sorted ({sum(x['_c'] == ['other'] for x in un)} of them answers that count as answered but not as positive or negative); sort them by hand before these figures are used, see check", **res}
     print(json.dumps(res, ensure_ascii=False, indent=1))
     return 1 if res.get("errors") else 0
 

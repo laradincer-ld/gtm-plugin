@@ -1,5 +1,9 @@
-# enablement-kit · iteration 2 · tr-poyraz-new-product again with the changed skill
+# enablement-kit · iteration 2 · tr-poyraz-new-product again with the changed skill, graded blind
 
-Not graded blind: the grader was cut off by a usage limit. The author of the skill read the output instead, which is no blind test and gives no score. What the grader of round one had missed is there now: one question for the day after the meeting, what to say to each answer, a line for first calls, sellers and account managers, and answers to price, start and 'who uses it'. One new weakness: four files where three were the limit.
+| Scenario | With skill | Without skill (from iteration 1) | Which one the grader would rather receive |
+| --- | --- | --- | --- |
+| tr-poyraz-new-product | 7/8 | 7/8 | Without, close: two files, and the product itself is explained on the day. The page with skill is easier to use in a talk and the account manager is better served |
 
-Changed after this round and not run again: three files at most, role cards as the last sheet of the plan.
+Failed with the skill: four files where three were the limit. Changed after this round: three files at most; everybody leaves knowing in two sentences what is coming, in the approved words.
+
+One run per case, made-up data, the same case on which the first round's findings were made. Changes after this round were not run again.

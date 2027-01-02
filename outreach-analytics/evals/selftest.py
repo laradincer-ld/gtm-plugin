@@ -77,4 +77,7 @@ assert s["people_in_each_group"] == 435 and s["weeks_to_write_to_them"] == 35 an
 assert o.size(0.05, 3)["people_in_each_group"] in range(138, 143), o.size(0.05, 3)
 x = o.wanted(12, 5, 40)
 assert x["new_people_needed"] == 96 and x["range"][0] < 96 < x["range"][1], x
+# answers written down in the buyer's own words
+for t, c in (("2027-06-04 cevap: Bize yetiyor", "negative"), ("cevap: Depo müdürümle konuşun", "referral"), ("cevap: Bu yıl olmaz, martta arayın", "not now"), ("cevap: Başka bir program kullanıyoruz", "other"), ("cevap yok", "nothing"), ("reply: out of office", "automatic")):
+    assert o.classes(t) == [c], (t, o.classes(t))
 print("outreach self-test OK")

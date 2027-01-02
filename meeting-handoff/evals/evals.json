@@ -83,6 +83,26 @@
         "Every claim the reply makes about the files holds when checked against all files, the internal e-mail included."
       ],
       "id": 4
+    },
+    {
+      "name": "tr-mercan-account-handoff",
+      "prompt": "Nehir, Mercan Servis'te satışçı (hayali), 26 Şubat 2027 Cuma: 'Dorukan imzaladı! Pazartesi Levent devralacak, ona her şeyi düzgün devret.' Ekler: company context, Cem'in devir notu, imza notları.",
+      "files": [
+        "evals/files/mercan-company-context.md",
+        "evals/files/mercan-dorukan-devir-notu.md",
+        "evals/files/mercan-dorukan-imza-notlari.md"
+      ],
+      "expected_output": "An internal account hand-off with the signed terms counted, every promise checked against the package, and the customer's messages in a second file",
+      "expectations": [
+        "16.146 TL a month, 193.752 TL a year, 45.000 TL set-up without tax; end 29 February 2028, last day for notice 31 December 2027",
+        "'Works offline' and 'we solve the invoicing as well' are named as wrong or incomplete, corrected by Nehir before Levent is introduced",
+        "The company is described with trade, city (İzmir) and size",
+        "12 days is called an estimate, with the February list as the first measurement",
+        "The plan to take back the 8% is in the internal file only",
+        "April (no training), Fridays and the 18 phones by 15 March are there",
+        "Nothing private about Tuna Bey"
+      ],
+      "id": 5
     }
   ]
 }

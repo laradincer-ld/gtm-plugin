@@ -187,6 +187,11 @@ def check(path, today, template_path):
         body = by_key[key]
         m = re.search(r"(?:Son güncelleme|Last updated)(?:\s*\([^)]*\))?\s*:\s*[_*]*(\d{4}-\d{2}-\d{2})", body)
         upd = m.group(1) if m else None
+        # "2027-10-04 (only the summer rows; other rows 2027-01-04)": the section is as old as its oldest rows
+        part = re.search(r"(?:Son güncelleme|Last updated)[^\n]*?\d{4}-\d{2}-\d{2}\s*\((?:yalnızca|only)\b([^)]*)\)", body, re.I)
+        newest = upd
+        if part:
+            upd = min([upd] + re.findall(r"\d{4}-\d{2}-\d{2}", part.group(1)))
         age = (today - datetime.date.fromisoformat(upd)).days if upd else None
         limit = price_days if key == "prices" else other_days
         # thresholds hold defaults that match the template on purpose: any line counts
@@ -213,7 +218,7 @@ def check(path, today, template_path):
             status = "kısmi"  # everything in it still needs confirming
         else:
             status = "dolu"
-        rows.append({"section": found[key], "status": status, "updated": upd, "age_days": age, "optional": key in optional_keys,
+        rows.append({"section": found[key], "status": status, "updated": upd, "partly_updated": newest if newest != upd else None, "age_days": age, "optional": key in optional_keys,
                      "stale": key not in ("thresholds", "log", "inventory") and status != "kapsam dışı" and (bool(age is not None and age > limit) or (status in ("dolu", "kısmi") and upd is None)),
                      "questions": q, "question_ids": sorted(q_ids), "sources": src, "hypotheses": hyp})
     extra = [h for h in raw if not any(h == v for v in found.values())]
