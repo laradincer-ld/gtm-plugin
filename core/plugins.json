@@ -1,6 +1,6 @@
 {
   "gtm": {
-    "version": "0.30.0",
+    "version": "0.31.0",
     "author": "Lara",
     "description": "GTM, BDR and KAM skills: company context, strategy, campaigns, events, account plays, win/loss, clean data, automation specs, discovery, demos, business cases, deal desk, proposals, RFPs, business writing, signals, research, cadences, mail set-up, replies, calls, results, capacity, role-play, coaching, enablement, hand-offs, partners, value, joint plans, QBR/EBR, sponsors, champions, escalations, renewals, supplier forms. Company facts live in a separate context file, never in the plugin.",
     "skills": [
