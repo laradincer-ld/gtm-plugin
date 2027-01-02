@@ -51,7 +51,8 @@ Accounts are lost in the quarter after the champion leaves, not because the prod
 Only when the person's new role is public (an announcement, their own profile) and dated:
 - New company, role, start date, source.
 - ICP fit of the new company and a one-line reason to reach out (they used the offer before; the outcome they saw, as a public or permitted fact).
-- **Conflict check:** if the new company competes with the account the person left (same sector and region, a rival bid), say so. The account's KAM keeps that account's materials and people away from the lead, the BDR works it alone, and the user decides with their manager whether to pursue it now.
+- **Closed doors first:** whoever writes the note looks the new company up on the refusal list and in the CRM before it goes out. A company that asked not to be contacted stays closed, whoever works there now: the note then says only that, without a first message. Where the writer cannot look, this is the first line of the note, above the date from which the BDR may write.
+- **Conflict check:** trade and city of the account the person left are needed for this; if they are not in the file, find them before the note goes out. If the new company competes with the account the person left (same sector and region, a rival bid), say so. The account's KAM keeps that account's materials and people away from the lead, the BDR works it alone, and the user decides with their manager whether to pursue it now.
 - **Who writes:** the BDR, unless the context's CRM rules give first contact to the relationship owner.
 - The lead note does not name the old account as our customer or give its dates, terms or status (renewal, review dates, plan); only that the person used the offer before, and only where that is public or the context permits naming the customer.
 - What never goes in the lead: the old customer's data, prices, internal notes, anything not public; personal details.

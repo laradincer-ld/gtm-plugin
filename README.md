@@ -37,7 +37,7 @@ Skills are written in English and work in Turkish and English.
 | roleplay-sparring | Sales role-play: scenario cards with a hidden buyer sheet, live practice with Claude as the buyer, scored debriefs |
 | bdr-coaching | What should this BDR change next, and how does a new one start? Feedback on real calls and mails with one thing to change, a 30-day start plan with gates, and a test from the company's own rules |
 | enablement-kit | Material other people sell with: a one-page talk track and the half hour to learn it, a start plan for a new seller or account manager, a partner's page with nothing internal |
-| meeting-handoff | Hand-off note from BDR to AE (said vs assumed, promises to correct), acceptance check, no-show messages |
+| meeting-handoff | Hand-off note from BDR to AE (said vs assumed, promises to correct), acceptance check, no-show messages; account hand-off from AE to account manager after the signature |
 | partner-co-sell | Joint campaign plan and partner QBR (internal and partner-facing versions), deal registration check |
 | gtm-analytics | Win/loss and pipeline analytics from a CRM export: rates with their sample size and interval, the ICP tested as a rule, velocity and stale deals, attribution under four models side by side, CAC and payback only from given figures |
 | data-hygiene | Which CRM records are the same company or person, and is this new list already in there? Duplicates with reasons, merges prepared, lists checked before import, and where the duplicates come from |
@@ -78,6 +78,8 @@ Start with "Yeni işe başladım, şirketin materyalleri ekte. Context'i kur." a
 
 `faz3-bitis-testi/` runs the KAM chain on Defne Lojistik, a fictional logistics customer of the fictional cloud partner Karayel Bulut: customer-strategy-decoder → value-ledger → qbr-ebr-builder → champion-tracker → renewal-negotiation, each step reading the one before. The summary is in `rapor.md`, the run's own notes in `zincir-notlari.md`, and the two steps re-run after the fixes in `duzeltme-sonrasi/`.
 
+`faz5-bitis-testi/` follows one fictional customer, Dorukan Asansör, through all six hand-overs (GTM → BDR → AE → KAM → BDR and GTM → GTM). Six agents played the roles, each with only its own notes and the file handed to it; the 18 expectations were written before the run and 16 passed. The summary is in `rapor.md`, the hand-over run again after the fixes in `ikinci-tur/`.
+
 ## Layout
 
 ```
@@ -94,6 +96,8 @@ core/company-context.en.template.md       English context template, same section
 faz1-bitis-testi/                         end-to-end test on the fictional Kıyı Bulut
 faz2-bitis-testi/                         BDR chain test on the fictional Poyraz Veri
 faz3-bitis-testi/                         KAM chain test on the fictional Defne Lojistik
+faz5-bitis-testi/                         six hand-overs on one fictional customer, graded by a referee
+demo/                                     portfolio page built from that run (Turkish and English)
 ```
 
 ## Build

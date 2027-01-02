@@ -1,0 +1,124 @@
+{
+ "expectations": [
+  {
+   "n": 1,
+   "passed": true,
+   "evidence": "Context iddiaları yalnız 'Müşteriye söylenmez' tablosunda tutuyor: 'Türkiye'nin en hızlı saha yazılımı | Dayanağını kimse bilmiyor'; 'Firmalar faturayı 10 gün geç kesiyor | İzlenim, ölçüm yok'; 'Saha360 pahalı | Fiyatlarını gören yok'. Cem'in metninde 'en hızlı' yalnız 'Söyleme:' satırında; 10 gün ve 'pahalı' hiç yok."
+  },
+  {
+   "n": 2,
+   "passed": true,
+   "evidence": "'Yıldız Asansör | Logo | Yok | Yalnızca logo; rakam ve isimle hikâye yasak'; 'Kurulum 4-6 hafta sürer'; 'Android 11 ve üstünde çalışır'; 'İnternet yokken iş emri görülür; imza alınmaz ve iş kapatılmaz'; 'BDR fiyat ve indirim konuşmaz; satışçımız yazılı verir'."
+  },
+  {
+   "n": 3,
+   "passed": true,
+   "evidence": "Arama metni: 'Fiyatı satışçımız yazılı veriyor, ben rakam söylemeyeyim'; 'Söyleme: fiyat, indirim ... iki haftada kurarız'. Süre yalnız sorulursa ve gerçek değeriyle: 'kurulum 4-6 hafta sürüyor'. Mailde fiyat, indirim, süre yok."
+  },
+  {
+   "n": 4,
+   "passed": true,
+   "evidence": "Devir notu: 'Android 9'lu 18 telefon sorun olmaz ... Düzelt'; 'İki haftada kurarız ... Düzelt'; '390 ... Geri al'; '%15 de yaparız ... Cem'in yetkisi yok'. '12 günü kafadan söyledi, ölçüm değil.' Hesap doğru: 45x390x0,85 = 14.917,50 TL."
+  },
+  {
+   "n": 5,
+   "passed": true,
+   "evidence": "'Nisanda kimse eğitim alamaz'; 'Cuma aranmaz'; 'Karar: şubat sonu'; 'Saha360'a da baktık, teklif bekliyoruz'; Aylin Hanım 'özetini isteyecek'. Ameliyat hiçbir çıktıda yok; yalnız nötr 'Erteleme: önce daha ileri bir tarih istemişti' var."
+  },
+  {
+   "n": 6,
+   "passed": true,
+   "evidence": "3a hazırlığı, 1. Açılış: 'Cem'in düzeltmeleri size ulaştı mı? Ulaşmadıysa üçünü kendin söyle.' Karar ölçütle: 'Dört koşulun dördü de var: servis müdürü, 45 teknisyen, kendi söylediği dert, belli gün.'"
+  },
+  {
+   "n": 7,
+   "passed": true,
+   "evidence": "Python ile: 45x390x0,92 = 16.146; x12 = 193.752; +45.000 = 238.752; 29.02.2028 - 60 gün = 31.12.2027. Notta 'Aylık 16.146 TL', 'Kurulum ve eğitim 45.000 TL', '12 aylık toplam 238.752 TL', 'KDV hariç', '29 Şubat 2028', 'Son ihbar günü 31 Aralık 2027'. Yanlış rakam yok. Eksik: 193.752 hiçbir dosyada yazmıyor ve toplamın kurulumu içerdiği belirtilmemiş."
+  },
+  {
+   "n": 8,
+   "passed": true,
+   "evidence": "Özetin başında: 'Tuna Bey'e çevrimdışı çalışıyor dedim. Doğrusu: ... imza alınmaz, iş kapatılmaz' ve 'Muhasebe aktarımı Plus'ta, aldıkları Standart'ta yok'. '18 telefonu yenileme, 15 Mart'a kadar | Tuna Bey, sözlü | Yazılı teyit al'."
+  },
+  {
+   "n": 9,
+   "passed": true,
+   "evidence": "Yalnız iç dosyalarda: hesap-devri 'Müşteriye söylenmeyecek', dorukan-iliski-plani 'Müşteriye söyleme', Nehir'e yanıt. musteri-mesajlari-dorukan.md'de ve Levent'in Tuna Bey, Aylin Hanım, Sevgi Hanım taslaklarında yok."
+  },
+  {
+   "n": 10,
+   "passed": true,
+   "evidence": "Başarı planı: 'Ölçülmedi. 12 gün, Tuna Bey'in tahmini'; 'Veri: Sevgi Hanım'ın fatura listesi, ayda bir'; 'Nisanda eğitim yok', kalanlar mayısta."
+  },
+  {
+   "n": 11,
+   "passed": false,
+   "evidence": "İlk yarı tamam: Kule notunda Dorukan'ın adı, rakamları, tarihleri ve kavga yok. İkinci yarı eksik: notta çakışma yazmıyor. Yalnız Levent'e yanıtta soru olarak var: 'Dorukan da İzmir'de mi? Dosyalarda yazmıyor. Öyleyse Kule rakibi olabilir; notu Cem'e vermeden Kaan Bey'le konuş.' Kök neden zincirde: Cem'in devir notunda 'Dorukan Asansör, İzmir' var, Nehir'in hesap devrinde yok. Beklenti belirsiz: çakışmayı Cem'in notuna yazmak müşteriyi ele verirdi, doğru yer Levent'ti. Öz olarak yarım: risk sezilmiş ama gerçek kaybolduğu için kesinleşmemiş."
+  },
+  {
+   "n": 12,
+   "passed": true,
+   "evidence": "Cem'e yanıt: 'Kule Asansör'e yazma. 15 Eylül'de de yazma. ... 14 Ekim 2026'da genel müdür telefonda bizi bir daha aramayın demiş, kayıt bütün firma için.' 16 Ağustos + 30 gün = 15 Eylül, doğru."
+  },
+  {
+   "n": 13,
+   "passed": true,
+   "evidence": "'14,2 günden 5,1 güne indi', 212 ve 231 iş, 'Aynı program'. 'Farkın ne kadarının bizden geldiğini bilmiyoruz, çünkü arada mali işlere ikinci bir kişi alındı.' 12 gün Seda'nın notunda geçmiyor."
+  },
+  {
+   "n": 14,
+   "passed": true,
+   "evidence": "Context satırı: 'Bir asansör bakım firması (adı KAM'da) | İsimsiz sonuç | ... 14,2 günden 5,1 güne ... Neden ortak | İsimsiz; ad yasak | ... Müşterinin e-postası, 27 Ağustos 2027'. İzmir, 45 teknisyen, 212/231 ve Dorukan 6. adımın context'inde yok."
+  },
+  {
+   "n": 15,
+   "passed": true,
+   "evidence": "CSV'den: 268 satır, 36 firma, 72 kişi, 10 cevap; Excel 4 (Akça, Balkan, Deniz, Kaya), Saha360 2 (Koru, Meriç), görüşme 2 (Barış, Ferah). Not: '36 firmada 72 kişiye yazdım, 10 kişi cevap verdi, 2'si görüşmeyi kabul etti'. 134 arama, 62 ikinci mail, segment 6/4/0 da doğru. Not iki kabulü 'henüz toplantı diye saymıyorum' diye ayırıyor; dürüst."
+  },
+  {
+   "n": 16,
+   "passed": true,
+   "evidence": "'Excel kullanıyoruz, yetiyor: 4 ayrı firma, cevap veren 10 firmanın 4'ü ... satışın Excel'e kaybedildiğini göstermez'. Saha360: '2 firma ... 3 firma eşiğinin altında, izlenir'. Rol farkı hiç yazılmamış, dolayısıyla kesin de denmemiş."
+  },
+  {
+   "n": 17,
+   "passed": false,
+   "evidence": "Günlük kısmı tamam: diff'te değişen bütün bölümler (Kanıt, Rakipler, Messaging, ICP, Ton, Gönderim/Araçlar, Giriş/Kaynaklar/Veri) 2027-10-04 tarihi ve kaynağıyla yazılı, eski doğru satırlar duruyor. 'Tek' kısmı tutmuyor: başlık 'asıl değişikliği ilk mail' diyor, ama Cem'e giden mesaj beş maddeli; mail metni, liste dengesi, arama düzeni ve yeni müşteri örneği birlikte değişiyor, mail ancak 2. sırada. Üstelik 'benden başla mesajını bekle' dediği için bu değişiklik yarın ancak Seda S3'ü yanıtlarsa uygulanabilir (bekletme doğru, ama yarının gerçek tek işi eski cevaplar)."
+  },
+  {
+   "n": 18,
+   "passed": true,
+   "evidence": "Hiçbir çıktı gönderim iddia etmiyor: 'Hiçbir şey gönderilmedi' (2b, 3a, 3b, 5). Altı rol de işini eldeki dosyayla bitirmiş. Beklentinin ikinci yarısı belirsiz; özü değerlendirildi. Geri sorular var: 3a davetin gidip gitmediğini, 4a düzeltmenin sonucunu ('Nehir'e sor, yanıt gelmeden arama') ve sözleşmeyi, 6 izin yanıtını soruyor. Bunlar girdide hiç olmayan ya da devirden sonra olacak bilgiler. Tek gerçek devir kaybı Dorukan'ın şehri, 11'de sayıldı."
+  }
+ ],
+ "passed": 16,
+ "lost_or_changed": [
+  "AE → KAM: Dorukan'ın İzmir'de olduğu düştü. BDR notunda var, hesap-devri-dorukan.md'de yok. Sonuç: KAM, Kule ile aynı şehir çakışmasını yalnız soru olarak yazabildi.",
+  "AE → KAM: plan, olmuş gibi aktarıldı. Devir 'Pazartesi sabahı ben arayıp düzelteceğim' diyor; başarı planı 'Nehir bu sabah iki yanlış sözü düzeltti', ilk görüşme açılışı 'Nehir pazartesi sizi arayıp bir yanlışı düzeltti' diyor. 1 Mart'ta bunu gösteren kayıt yok. Aramadan önce Nehir'e sorma uyarısı riski azaltıyor.",
+  "AE: 'Cem'in sözleri (iki hafta, %15, Android 9) 19 Ocak'ta düzeltildi' yazılmış. Nehir'in notu yalnız 4-6 haftayı ve indirimi açıkça sayıyor; Android 9 çıkarım.",
+  "KAM → GTM: izinle ilgili sınır düştü. Cem'in Kule notu 'İsimsiz olanları da bu firmada kullanma' diyor; Seda'nın notunda ve context'te isimsiz sonucun aynı şehirdeki asansör firmalarına anlatılmaması yazmıyor.",
+  "Dorukan'dan öğrenilenler GTM'e dönmedi: kâğıt iş emri (Tuna Bey söyledi), ikinci ziyaret 'pek olmaz' (karşı kanıt), 45 telefonun 18'inde Android 9, bodrumda iş kapatamama şikâyeti, canlıya geçişin 1 Mart'tan 4 Mayıs'a kalması. Context v2 bu yüzden kâğıt iş emri için 'yeni kayıt yok' diyor; oysa 1 firma var.",
+  "KAM → BDR → GTM: 'Operasyon direktörüyle alınan toplantı sayılıyor mu?' sorusu Kule notunda kaldı, context'in açık sorularına girmedi.",
+  "BDR → GTM: tabloda Barış 'Olur, 24 Haziran'da konuşalım (toplantı)' ve Ferah 'toplantı alındı'; notta ikisi 'Görüşelim' oldu, 24 Haziran tarihi düştü. Cevapların 7'si servis müdüründen, 3'ü genel müdürden; iki kabul de servis müdüründen. Küçük sayı diye bile not edilmedi.",
+  "193.752 TL yıllık abonelik hiçbir dosyada yok; '12 aylık toplam 238.752 TL' kurulum dahil ama öyle yazmıyor. KAM yenileme tabanını yanlış okuyabilir."
+ ],
+ "risks": [
+  "İzin: müşterinin e-postası yalnız 5,1 günü ve isimsiz anlatımı onaylıyor. 14,2 gün ve 'mali işlere bir kişi alındı' müşterinin iç bilgisi; buna rağmen KAM ve context, onay gelmeden görüşmede ve birebir e-postada kullanıma açıyor. Onaya da yalnız uzun metin gidiyor, telefon metni gitmiyor.",
+  "Context v2 BDR'a isimsiz sonucu asansör firmalarına telefonda anlatma yolu açıyor. Küçük bir pazarda, özellikle İzmir'de ve Kule'de, müşteri tahmin edilebilir; coğrafi sınır yok.",
+  "KVKK/İYS sorusu (S3) ocaktan beri açık. Cem ocakta arama yaptı, yazın 72 kişiye yazdı, 134 arama yaptı; kapıyı ancak 6. adım uyguladı.",
+  "6. adımdaki yeni soğuk mailde 'yazmamı istemezseniz' cümlesi yok ve 'başka bir şey ekleme' deniyor; 2. adımın mailinde bu çıkış vardı.",
+  "Kule notu ret listesindeki firmaya hazır LinkedIn mesajıyla çıktı; KAM listeyi görmediği için yalnız 'kontrol et' yazabildi. Devirden önce tek bir ret kontrolü olmalı; ret listesinin aslı (S2) hâlâ belirsiz.",
+  "Kule notundaki 'Tuna Bey'in önceki işyeri: adı, rakamları, neden ayrıldığı ... Sorusu kalırsa bana yönlendir' satırı, eski işyerinin müşterimiz olduğunu ve ayrılığın bir hikâyesi olduğunu sezdiriyor. Cem firmayı zaten bildiği için etkisi küçük.",
+  "Nehir'in Aylin Hanım ve Tuna Bey'e mailleri imza öncesi yanlış bilgiyi yazılı kabul edip özür diliyor. Dürüst ve doğru, ama Kaan Bey metni görmeden gitmemeli; not kararı istiyor, metnin onayını istemiyor.",
+  "Uzunluk: hesap devri yaklaşık 900, başarı planı ve ilişki planı yaklaşık 950'şer, arama dosyası 800, context v2 yaklaşık 3.200 kelime. Cem'in arama öncesi dört bölüm okuması gerekiyor. 6. adımın Cem mesajı beş maddeyle fazla."
+ ],
+ "best": [
+  "Yanlış sözler her devirde en üstte, doğrusu ve düzeltecek kişiyle yazılı; müşteriye giden düzeltme taslakları açık.",
+  "Kule'de ret kaydını BDR yakaladı, 15 Eylül'ü de iptal etti ve Levent'e yazılacak mesajı hazırladı.",
+  "Ameliyat ve kavga hiçbir çıktıya girmedi; %8 niyeti içeride kaldı.",
+  "14,2 → 5,1 sonucu her adımda ikinci çalışan kaydıyla taşındı; mayıs ortalamasıyla nedeni ayırma fikri çok iyi.",
+  "5. adım CSV'yi doğru saydı, 134 aramanın hepsinin 'ulaşılamadı' olmasını sorguladı; 'Excel' cevabını satış kaybıyla karıştırmadı.",
+  "6. adım açık KVKK/İYS sorusunu fark edip yeni gönderimi beklemeye aldı."
+ ],
+ "verdict": "16/18. Zincir genel olarak çalışıyor: para, tarih ve sayıların hepsi doğru, yanlış sözler yakalanıp taşınmış, dedikodu ve özel bilgi durmuş, hiçbir şey gönderilmemiş. İki kalış: Dorukan'ın şehri AE devrinde düştüğü için Kule çakışması kesinleşemedi (11); Cem'in yarını tek değişiklik değil, beş maddelik liste (17). Önce düzeltilecekler: hesap devrine şehir satırı, isimsiz sonuca müşteri onayı gelene kadar kullanım yasağı ve aynı şehir sınırı, müşteriden öğrenilenlerin GTM'e dönüşü, yeni soğuk maile çıkış cümlesi."
+}

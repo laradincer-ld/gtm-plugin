@@ -38,3 +38,13 @@ assert len(q["duplicate_question_ids"][0]["questions"]) == 2
 r = subprocess.run([sys.executable, SCRIPT, os.path.join(HERE, "files", "test-question-ids.md"),
                     "--today", "2026-09-27"], capture_output=True, text=True, check=True)
 assert "Aynı soru kimliği farklı sorularda" in r.stdout and "S14:" in r.stdout, r.stdout
+# a section where only some rows are new is as old as its oldest rows
+import tempfile
+with tempfile.TemporaryDirectory() as td:
+    for text, want, partly in (("_Son güncelleme: 2027-10-04 (yalnızca yaz satırı; diğer satırlar 2027-01-04) · Kaynak: notlar_", "2027-01-04", "2027-10-04"),
+                               ("_Son güncelleme: 2027-10-04 · Kaynak: notlar_", "2027-10-04", None)):
+        fp = os.path.join(td, "c.md")
+        open(fp, "w", encoding="utf-8").write("# company-context.md · Deneme\n\n## Rakipler\n" + text + "\n- Rakip: Örnek. (kaynak: notlar)\n")
+        r = subprocess.run([sys.executable, SCRIPT, fp, "--today", "2027-10-04", "--json"], capture_output=True, text=True, check=True)
+        row = next(x for x in json.loads(r.stdout)["sections"] if x["section"] == "Rakipler")
+        assert (row["updated"], row["partly_updated"]) == (want, partly), row

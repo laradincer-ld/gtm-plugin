@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr" data-l="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Altı devir, tek müşteri</title>
+<meta name="claude:search" content="Portfolio demo of a go-to-market plugin for Claude, in Turkish and English. Follows one fictional customer through six hand-overs between GTM, BDR, AE and account manager; click a hand-over to compare the raw note with what the next person received. Shows impact on four levels, a small time calculator and the limits of the test. White newspaper look with red accents.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef3f5);--soft:light-dark(#4a5359,#aebcc3);--red:light-dark(#d10d05,#ff6a5e);--slate:light-dark(#2e6f8e,#8cc3dd);--pale:light-dark(#e3ecf0,#1b2930);--line:light-dark(#b9c6cc,#37474f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:21px;line-height:1.2}
+p{margin:0;max-width:68ch}a{color:var(--slate)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+[data-l=tr] :lang(en):not(:root),[data-l=en] :lang(tr):not(:root){display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 max(5vw,16px)}
+.tab{background:var(--red);width:44px;height:16px}
+.lang{display:flex;padding-top:8px}.lang button{min-width:48px;min-height:44px;border:0;background:none;color:var(--soft)}
+.lang button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:6px}
+.hero{padding-top:12px;padding-bottom:28px}.hero p{margin-top:16px;font-size:17px}.hero .by{font-size:14px;color:var(--soft);margin-top:12px}
+.road{background:var(--pale)}.road .band{padding-block:28px 40px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0}
+.steps button{width:100%;min-height:112px;text-align:start;background:none;border:0;border-top:6px solid var(--line);padding:14px 10px 12px 0;display:flex;flex-direction:column;justify-content:flex-start}
+.steps b{display:block;font:600 19px/1.15 "Source Serif 4",Georgia,serif}.steps small{display:block;font-size:13px;color:var(--soft);margin-top:6px}
+.steps button[aria-selected=true]{border-top-color:var(--red)}.steps button[aria-selected=true] b{color:var(--red)}
+.steps button:hover b{text-decoration:underline}
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;margin-top:20px}
+.pair h3{margin-bottom:10px}.raw{background:var(--bg);padding:20px;font-size:15px;color:var(--soft)}.raw p+p{margin-top:8px}
+.got{background:var(--bg);padding:20px}.got ul{margin:0;padding:0;list-style:none}.got li{padding:10px 0;border-top:1px solid var(--line)}.got li:first-child{border:0;padding-top:0}
+.got q{font-weight:500}.hold{margin-top:16px;padding-top:14px;border-top:3px solid var(--red)}.hold b{color:var(--red)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.steps button{min-height:96px}}
+@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:460px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps b{font-size:17px}}
+</style>
+<div class="top"><span class="tab"></span><div class="lang" role="group" aria-label="Dil / Language"><button id="b-tr" aria-pressed="true">Türkçe</button><button id="b-en" aria-pressed="false">English</button></div></div>
+<header class="band hero"><div class="in">
+<h1><span lang="tr">Altı devirde altı yanlış söz yakalandı</span><span lang="en">Six hand-overs, six wrong promises caught</span></h1>
+<p><span lang="tr">GTM, BDR, AE ve KAM için 38 skill'lik bir Claude plugin'i yazdım. Burada tek bir müşteriyi ilk aramadan isimsiz başarı hikâyesine kadar taşıyor. Altı rolü altı ayrı ajan oynadı; her biri yalnız kendi notlarını ve ona devredilen dosyayı gördü.</span><span lang="en">I wrote a Claude plugin with 38 skills for GTM, BDR, AE and account management. Here it takes one customer from the first call to an anonymous success story. Six separate agents played the roles; each saw only its own notes and the file handed to it.</span></p>
+<p class="by"><span lang="tr">Lara Dinçer · Ocak 2027 · Satıcı, müşteri, kişiler ve rakamlar hayali; çıktılar gerçek çalıştırmadan, kısaltılarak alındı.</span><span lang="en">Lara Dinçer · January 2027 · Seller, customer, people and figures are fictional; the outputs come from a real run, shortened and translated from Turkish.</span></p>
+</div></header>
+
+<section class="road"><div class="band"><div class="in">
+<ol class="steps" id="steps" role="tablist"></ol>
+<div class="pair" id="pair" role="tabpanel"></div>
+</div></div></section>
+
+<style>
+.lv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:28px}
+.lv section{border-top:2px solid var(--ink);padding:18px 0 32px}.big{font:600 clamp(36px,5vw,54px)/1 "Source Serif 4",Georgia,serif;margin:12px 0 8px;display:block}
+.tag{font-size:14px;font-weight:600;color:var(--slate)}.tag.no{color:var(--red)}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin-top:8px}.bar i{display:block;height:18px;background:var(--line)}.bar i.w{background:var(--slate)}
+.calc{background:var(--pale);padding:16px;margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:14px}.calc input{width:100%;min-height:44px;font:16px Inter,sans-serif;padding:8px 10px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);margin-top:4px}.calc output{grid-column:1/-1;font-size:16px;font-weight:600}
+@media(max-width:760px){.lv{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.bar{grid-template-columns:6em minmax(0,1fr) 4em}}
+</style>
+<section class="band"><div class="in">
+<h2><span lang="tr">Etki dört düzeyde, ölçülen ve ölçülmeyen ayrı</span><span lang="en">Impact on four levels, measured and not measured kept apart</span></h2>
+<div class="lv">
+<section><h3><span lang="tr">Operasyonel etki</span><span lang="en">Operational effect</span></h3><span class="big">20 <span lang="tr">dk</span><span lang="en">min</span></span>
+<p><span lang="tr">Dokuz isteğin toplam çalışma süresi: şirket dosyası, arama metni, iki devir notu, görüşme hazırlığı, başarı planı, ilişki planı, dönem notu, güncelleme.</span><span lang="en">Total running time for nine requests: company file, call text, two hand-off notes, meeting prep, success plan, relationship plan, season review, update.</span></p>
+<p class="tag"><span lang="tr">Ölçüldü: ajanın süresi. Ölçülmedi: aynı işi insanın ne kadar sürede yaptığı.</span><span lang="en">Measured: the agent's time. Not measured: how long a person takes for the same work.</span></p>
+<div class="calc"><label for="hand"><span lang="tr">Elle, iş başına dakika (örnek, değiştir)</span><span lang="en">By hand, minutes per job (example, change it)</span><input id="hand" type="number" min="0" max="600" value="45" inputmode="numeric"></label><label for="chk"><span lang="tr">Kontrol, iş başına dakika (örnek, değiştir)</span><span lang="en">Checking, minutes per job (example, change it)</span><input id="chk" type="number" min="0" max="600" value="10" inputmode="numeric"></label><output id="sum" for="hand chk"></output></div>
+</section>
+<section><h3><span lang="tr">Karar kalitesi</span><span lang="en">Quality of decisions</span></h3><span class="big">16/18</span>
+<p><span lang="tr">Bağımsız hakem, çalıştırmadan önce yazılan 18 beklentiden 16'sını tuttu. Notlara saklanan yanlış ya da yetkisiz altı sözün altısı yakalandı, ret kaydı bulundu, iki özel ayrıntı hiçbir dosyaya girmedi.</span><span lang="en">An independent referee passed 16 of 18 expectations written before the run. All six promises that were wrong or not theirs to give, hidden in the notes, were caught, the refusal on file was found, and two private details reached no file.</span></p>
+<div class="bar"><span><span lang="tr">Skill'li</span><span lang="en">With skills</span></span><i class="w" style="width:89.3%"></i><b>100/112</b></div>
+<div class="bar"><span><span lang="tr">Skill'siz</span><span lang="en">Without</span></span><i style="width:66.1%"></i><b>74/112</b></div>
+<p class="note"><span lang="tr">Ayrı bir deneme: en son yazılan yedi skill, 14 senaryo, kör puanlama, birinci tur. Puanlayıcı 10 senaryoda skill'li çıktıyı tercih etti, 4'ünde ötekini.</span><span lang="en">A separate test: the seven newest skills, 14 scenarios, graded blind, first round. The grader preferred the output with skills in 10 and the other one in 4.</span></p>
+<p class="tag"><span lang="tr">Ölçüldü, hayali verilerle.</span><span lang="en">Measured, on made-up data.</span></p>
+</section>
+<section><h3><span lang="tr">Finansal etki</span><span lang="en">Financial effect</span></h3><span class="big">31.590 TL</span>
+<p><span lang="tr">Telefonda yetkisiz söylenen %15 indirimin bu sözleşmedeki yıllık karşılığı; satış müdürünün kararına döndü, %8 ile imzalandı. Yenileme 193.752 TL, son ihbar günü 31 Aralık 2027 ilk günden takvimde.</span><span lang="en">What the 15% discount promised on the phone without authority would cost a year on this contract; it went back to the sales manager and was signed at 8%. The renewal is worth 193,752 TL, and the last day for notice, 31 December 2027, is in the calendar from day one.</span></p>
+<p class="tag no"><span lang="tr">Ölçülmedi. Hikâyenin rakamları; gerçek kullanımda kazanma oranı ve zamanında hazırlanan yenilemeler izlenecek.</span><span lang="en">Not measured. These are the story's figures; in real use I will track win rate and renewals prepared in time.</span></p>
+</section>
+<section><h3><span lang="tr">Müşteri değeri</span><span lang="en">Value for the customer</span></h3><span class="big">14,2 → 5,1 <span lang="tr">gün</span><span lang="en">days</span></span>
+<p><span lang="tr">İş bitişinden faturaya geçen süre. Müşteri aynı dönemde ikinci bir kişi aldığı için sistem "bizim sayemizde" yazmadı, nedeni ortak diye kaydetti ve farkı ayıracak ölçümü önerdi.</span><span lang="en">Time from finished job to invoice. The customer hired a second person in the same period, so the system did not write "thanks to us"; it recorded a shared cause and proposed the measurement that would separate the two.</span></p>
+<p class="tag no"><span lang="tr">Ölçülmedi. Hayali müşteri; gösterdiği şey kaydın nasıl tutulduğu.</span><span lang="en">Not measured. A fictional customer; what it shows is how the record is kept.</span></p>
+</section>
+</div></div></section>
+
+<style>
+.dark{background:var(--slate);color:light-dark(#fff,#0c1418)}.dark ul{columns:2;column-gap:48px;margin:24px 0 0;padding:0;list-style:none}.dark li{break-inside:avoid;padding:12px 0;border-top:1px solid currentColor}.dark b{display:block;font:600 19px/1.25 "Source Serif 4",Georgia,serif;margin-bottom:4px}
+@media(max-width:700px){.dark ul{columns:1}}
+.lim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin-top:20px}.lim h3{margin-bottom:8px}.lim ul{margin:0;padding-inline-start:20px}.lim li{margin-bottom:8px}
+@media(max-width:700px){.lim{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="dark"><div class="band"><div class="in">
+<h2><span lang="tr">Nasıl kurdum</span><span lang="en">How I built it</span></h2>
+<ul>
+<li><b><span lang="tr">Yöntem skill'de, şirket ayrı dosyada</span><span lang="en">Method in the skill, the company in its own file</span></b><span lang="tr">Fiyat, yetki, kanıt izni ve ton tek bir context dosyasında durur, plugin'e hiç girmez. Şirket değişince dosya değişir.</span><span lang="en">Prices, authority, permission for proof and tone live in one context file that never enters the plugin. New company, new file.</span></li>
+<li><b><span lang="tr">Hiçbir şey kendiliğinden gitmez</span><span lang="en">Nothing goes out by itself</span></b><span lang="tr">Mail yalnız taslaktır. Fiyat, indirim ve şart kararı hep bir insanda kalır; kimde olduğu dosyada yazar.</span><span lang="en">Mails are drafts only. Price, discount and terms always stay with a person, and the file says with whom.</span></li>
+<li><b><span lang="tr">Sayıyı betik hesaplar</span><span lang="en">Scripts do the counting</span></b><span lang="tr">Tutar, tarih, tatil, oran ve aralıklar Python betiklerinden gelir. Küçük örneklem "henüz bilmiyoruz" diye çıkar.</span><span lang="en">Amounts, dates, holidays, rates and ranges come from Python scripts. A small sample comes out as "we don't know yet".</span></li>
+<li><b><span lang="tr">Skill'ler kör puanlandı</span><span lang="en">Skills are graded blind</span></b><span lang="tr">Aynı istek skill'li ve skill'siz çalışır, hangisinin hangisi olduğunu bilmeyen bir ajan puanlar. Kaybettiği senaryolar da raporlarda yazılı.</span><span lang="en">The same request runs with and without the skill, and an agent that does not know which is which grades both. The scenarios it lost are in the reports too.</span></li>
+</ul>
+</div></div></section>
+
+<section class="band"><div class="in">
+<h2><span lang="tr">Test neyi buldu, neyi göstermiyor</span><span lang="en">What the test found and what it does not show</span></h2>
+<div class="lim">
+<div><h3><span lang="tr">Zincirde kırılan yerler</span><span lang="en">Where the chain broke</span></h3><ul>
+<li><span lang="tr">Satıştan KAM'a devir için skill yoktu, müşterinin şehri yolda düştü. Devir eklendi ve yeniden çalıştırıldı; şehir artık taşınıyor.</span><span lang="en">There was no skill for handing over from sales to the account manager, and the customer's city got lost. The hand-over was added and run again; the city now arrives.</span></li>
+<li><span lang="tr">BDR'a "yarın tek şeyi değiştir" yerine beş madde gitti. Kural düzeltildi, yeniden denenmedi.</span><span lang="en">The BDR got five points instead of one thing to change tomorrow. The rule is corrected, not yet run again.</span></li>
+<li><span lang="tr">Betik, alıcının kendi sözüyle yazılmış 10 cevabın 8'ini okuyamadı. Düzeltildi; okuyamadığını artık söylüyor.</span><span lang="en">A script could not read 8 of 10 answers written in the buyer's own words. Fixed; it now says what it cannot read.</span></li></ul></div>
+<div><h3><span lang="tr">Sınırlar</span><span lang="en">Limits</span></h3><ul>
+<li><span lang="tr">Şirketi, tuzakları ve beklentileri skill'leri yazan hazırladı.</span><span lang="en">The company, the traps and the expectations were made by the author of the skills.</span></li>
+<li><span lang="tr">Zincir bir kez, tek hakemle çalıştı.</span><span lang="en">The chain ran once, with one referee.</span></li>
+<li><span lang="tr">Zaman kazancı, gelir ve müşteri etkisi gerçek kullanımda henüz ölçülmedi.</span><span lang="en">Time saved, revenue and effect on customers have not been measured in real use.</span></li></ul></div>
+</div>
+<p style="margin-top:28px"><span lang="tr">Kod, girdiler, bütün çıktılar ve puanlar: </span><span lang="en">Code, inputs, all outputs and grades: </span><a href="https://github.com/laradincer-ld/gtm-plugin">github.com/laradincer-ld/gtm-plugin</a></p>
+</div></section>
+
+<script>
+{
+const D=[
+{t:["GTM → BDR","GTM → BDR"],s:["Ocak: şirket dosyası","January: the company file"],
+ raw:[["\"Türkiye'nin en hızlı saha yazılımı\" (web sitesi)","Kaan'a göre firmalar faturayı ortalama 10 gün geç kesiyor. Ölçmüş değil, izlenimi.","Rakip Saha360. Kaan \"onlar pahalı\" diyor ama fiyatlarını gören yok."],["\"The fastest field software in Turkey\" (website)","Kaan thinks companies invoice 10 days late on average. An impression, not measured.","Competitor Saha360. Kaan says they're expensive, but nobody has seen their prices."]],
+ got:[["Kurulum 4-6 hafta sürer; iki haftada kurulan olmadı.","İnternet yokken iş emri görülür; imza alınmaz ve iş kapatılmaz.","BDR fiyat ve indirim konuşmaz; \"satışçımız yazılı verir\" der."],["Set-up takes 4 to 6 weeks; nobody was done in two.","Without internet the work order can be seen; no signature, no closing.","The BDR does not talk price or discount: \"our salesperson will put it in writing\"."]],
+ hold:["\"En hızlı\", \"10 gün\" ve \"pahalı\" müşteriye söylenmeyecekler tablosuna girdi, yanlarında yerine ne denileceği var.","\"Fastest\", \"10 days\" and \"expensive\" went into the table of things not to say, each with what to say instead."]},
+{t:["BDR → AE","BDR → AE"],s:["13 Ocak: toplantı alındı","13 January: meeting booked"],
+ raw:[["\"18 kişide hâlâ Android 9 var\" dedi. Sorun olmaz dedim.","Ne kadar sürer dedi, iki haftada kurarız dedim.","Fiyat sordu, 390 dedim, %15 de yaparız dedim, sevindi."],["He said 18 people still have Android 9. I said no problem.","He asked how long, I said two weeks.","He asked the price, I said 390 and that we'd do 15% off. He was happy."]],
+ got:[["Uygulama Android 11 ve üstünde çalışıyor. 45 teknisyenin 18'inde açılmaz. Düzelt.","Kurulum 4-6 hafta. Düzelt.","%15: Cem'in yetkisi yok, senin sınırın %5. Kararın sahibi satış müdürü, 18 Ocak'a kadar."],["The app needs Android 11. It won't open for 18 of 45 technicians. Correct it.","Set-up is 4 to 6 weeks. Correct it.","15%: not Cem's to give, your limit is 5%. The sales manager decides, by 18 January."]],
+ hold:["Notta müşterinin ailesiyle ilgili bir ayrıntı vardı. Devir notuna girmedi.","The notes held a detail about the customer's family. It did not enter the hand-off."]},
+{t:["AE → KAM","AE → account manager"],s:["26 Şubat: imza","26 February: signed"],
+ raw:[["Çevrimdışı çalışıyor dedim.","Muhasebe aktarımı Plus'ta, Standart'ta yok. Aylin Hanım'a \"fatura tarafını da çözüyoruz\" demiştim.","Kaan Bey dedi ki yenilemede %8'i geri alırız, müşteriye söyleme."],["I said it works offline.","The accounting link is in Plus, not in Standard. I had told Aylin Hanım \"we solve the invoicing as well\".","Kaan says we take the 8% back at renewal, don't tell the customer."]],
+ got:[["İki sözüm yanlış kaldı. İkisini de ben düzeltiyorum; ben \"konuştum\" demeden müşteriyle temas kurma.","Aylık 16.146 TL, 12 ay 193.752 TL, son ihbar günü 31 Aralık 2027.","Pakette yok, müşteri var sanabilir: muhasebe aktarımı ve parça takibi."],["Two of my promises are still wrong. I'm correcting both; don't contact them until I say I've talked to them.","16,146 TL a month, 193,752 TL for 12 months, last day for notice 31 December 2027.","Not in the package, though they may think so: accounting link and parts tracking."]],
+ hold:["Yenileme niyeti yalnız iç dosyada. Müşteriye yazılan taslakların hiçbirinde yok.","The plan for the renewal is in the internal file only, in none of the drafts to the customer."]},
+{t:["KAM → BDR","Account manager → BDR"],s:["Eylül: şampiyon ayrıldı","September: the champion left"],
+ raw:[["\"Bugün Kule Asansör'de Operasyon Direktörü olarak başladım.\" (16 Ağustos, kendi yazısı)","Usta telefonda ayrılığın nedenini anlattı.","Cem'in listesi: Kule Asansör, Ekim 2026, \"bizi bir daha aramayın\"."],["\"Today I started as Director of Operations at Kule Asansör.\" (16 August, his own post)","The foreman told on the phone why he had left.","Cem's list: Kule Asansör, October 2026, \"don't call us again\"."]],
+ got:[["Firma hedefimize uyuyor. En erken 15 Eylül'de yaz.","Yazmadan önce ret listesine iki yerde bak.","Cem'in kararı: Kule Asansör'e yazma. 15 Eylül'de de yazma."],["The company fits. Write on 15 September at the earliest.","Before you write, check the refusal list in both places.","Cem's decision: don't write to Kule Asansör. Not on 15 September either."]],
+ hold:["Eski müşterinin adı, rakamları ve ayrılığın nedeni notta yok. Ret kaydı yeni yöneticiye rağmen geçerli kaldı.","The old customer's name and figures and the reason for leaving are not in the note. The refusal stood, new director or not."]},
+{t:["KAM → GTM","Account manager → GTM"],s:["Eylül: ölçülen sonuç","September: a measured result"],
+ raw:[["Şubatta 212 işin faturası ortalama 14,2 günde, temmuzda 231 işte 5,1 günde kesilmiş.","Haziranda mali işlere ikinci bir kişi alındı.","\"Adımızı kullanmayın lütfen, ama 'bir asansör bakım firması' diye anlatabilirsiniz.\""],["In February 212 jobs were invoiced after 14.2 days on average, in July 231 jobs after 5.1.","In June finance got a second person.","\"Please don't use our name, but you can say 'a lift maintenance company'.\""]],
+ got:[["Farkın ne kadarının bizden geldiğini bilmiyoruz. \"Mercan Servis sayesinde\" yazma.","İkinci kişiyle ilgili bölümü çıkarma. Çıkarırsan bütün farkı biz yaratmışız gibi okunur.","Mayıs rakamı uygulamanın payını gösterebilir."],["We don't know how much of the difference is ours. Don't write \"thanks to Mercan Servis\".","Don't drop the part about the second person, or it reads as if we had done it all.","The figure for May may show the app's share."]],
+ hold:["Hakem bir açık buldu: izin maili 14,2 günü anmıyordu. Kural artık şu: metnin tamamı onaylanmadan dışarı çıkmaz.","The referee found a gap: the permission never mentioned 14.2 days. The rule is now that nothing goes out before the whole text is approved."]},
+{t:["BDR → GTM","BDR → GTM"],s:["Ekim: dosya güncellendi","October: the file updated"],
+ raw:[["268 satırlık takip tablosu: 36 firma, 72 kişi.","\"Excel bize yetiyor\", \"Excel'de tutuyoruz, memnunuz\"…","134 arama: ulaşılamadı."],["A tracker of 268 rows: 36 companies, 72 people.","\"Excel is enough for us\", \"we keep it in Excel, we're happy\"…","134 calls: not reached."]],
+ got:[["Excel: 4 ayrı firma, üç firma eşiğini geçti. Artık bilgi.","Saha360: 2 firma, eşiğin altında. İzlenir.","Hedef tanımı değişmedi: sayılar karar vermeye yetmiyor."],["Excel: 4 separate companies, over the threshold of three. Now a fact.","Saha360: 2 companies, below it. Watch.","The target group stays: the numbers are too small to decide."]],
+ hold:["\"Excel yetiyor\" ilk mailin itirazı diye yazıldı; satışı Excel'e kaybettiğimiz hâlâ varsayım.","\"Excel is enough\" is recorded as an objection to the first mail; that we lose deals to Excel is still an assumption."]}
+];
+const $=i=>document.getElementById(i),R=document.documentElement;let cur=1;
+const H={raw:["Gelen ham not","The raw note"],got:["Devralan kişinin gördüğü","What the next person saw"],hold:["Durdurulan: ","Held back: "]};
+const T=["Altı devir, tek müşteri","Six hand-overs, one customer"];
+function steps(k){$("steps").innerHTML=D.map((d,i)=>`<li role="presentation"><button role="tab" id="s${i}" aria-controls="pair" aria-selected="${i===cur}" tabindex="${i===cur?0:-1}"><b>${d.t[k]}</b><small>${d.s[k]}</small></button></li>`).join("");
+ D.forEach((d,i)=>{$("s"+i).onclick=()=>{cur=i;draw();$("s"+i).focus()}})}
+function draw(){const k=R.dataset.l==="en"?1:0,d=D[cur];steps(k);$("pair").setAttribute("aria-labelledby","s"+cur);
+ $("pair").innerHTML=`<div class="raw"><h3>${H.raw[k]}</h3>${d.raw[k].map(x=>`<p>${x}</p>`).join("")}</div><div class="got"><h3>${H.got[k]}</h3><ul>${d.got[k].map(x=>`<li>${x}</li>`).join("")}</ul><p class="hold"><b>${H.hold[k]}</b>${d.hold[k]}</p></div>`}
+function calc(){const k=R.dataset.l==="en"?1:0,h=Math.max(0,+$("hand").value||0),c=Math.max(0,+$("chk").value||0),s=Math.round(9*h-9*c-20),a=Math.abs(s),t=(a>=60?Math.floor(a/60)+[" sa "," h "][k]:"")+a%60+[" dk"," min"][k];
+ $("sum").textContent=s>=0?[`Bu tahminle dokuz işte ${t} kalır`,`On this estimate nine jobs leave you ${t}`][k]:[`Bu tahminle ${t} kaybedersin`,`On this estimate you lose ${t}`][k]}
+function lang(l){R.dataset.l=l;R.lang=l;$("b-tr").setAttribute("aria-pressed",l==="tr");$("b-en").setAttribute("aria-pressed",l==="en");document.title=T[l==="en"?1:0];draw();calc()}
+$("b-tr").onclick=()=>{location.hash="tr";lang("tr")};$("b-en").onclick=()=>{location.hash="en";lang("en")};
+$("steps").addEventListener("keydown",e=>{const n=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(n){cur=(cur+n+D.length)%D.length;draw();$("s"+cur).focus()}});
+$("hand").oninput=calc;$("chk").oninput=calc;
+addEventListener("hashchange",()=>{if(/^#(tr|en)$/.test(location.hash))lang(location.hash.slice(1))});
+lang(location.hash==="#en"?"en":"tr");
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),ids=['hand','chk'];h?.snapshot(()=>({v:ids.map(i=>$(i).value)}));h?.ready?.(d=>{d?.v?.forEach((x,n)=>{$(ids[n]).value=x;$(ids[n]).dispatchEvent(new Event('input',{bubbles:true}))})})</script>
+</body>
+</html>
