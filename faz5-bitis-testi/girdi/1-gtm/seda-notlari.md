@@ -1,0 +1,17 @@
+# Notlarım (satış müdürü Kaan Bey ve ürün sorumlusu İpek ile konuştum, 28-30 Aralık 2026)
+- Kime satıyoruz: asansör, klima ve yangın sistemi bakım firmaları. 20-200 teknisyen. 20'nin altı uğraştırıyor, 200 üstü kendi yazılımını yazdırmış oluyor. (Kaan)
+- Kim alıyor: servis müdürü istiyor, genel müdür imzalıyor. Mali işler faturanın geç kesilmesinden şikâyetçi.
+- Dert: iş emri kâğıtta, fatura geç kesiliyor, aynı arızaya iki kez gidiliyor.
+- Kaan'a göre firmalar faturayı ortalama 10 gün geç kesiyor. Ölçmüş değil, izlenimi.
+- Kurulum 4-6 hafta. İki haftada kurulan olmadı. (İpek)
+- Uygulama Android 11 ve üstünde çalışıyor. Eskisinde açılmıyor. (İpek)
+- İnternet yokken iş emri görülür, ama imza alınmaz ve iş kapatılmaz. 2027 sonunda gelecek deniyor, söz vermeyelim. (İpek)
+- İndirim: satışçı %5'e kadar, Kaan %15'e kadar, üstü genel müdür. BDR indirim ve fiyat konuşmaz, "satışçımız yazılı verir" der.
+- Yıldız Asansör: logo izni var. Rakam ve isimle hikâye anlatma izni yok. Başka izinli müşteri yok. "En hızlı" cümlesinin dayanağını kimse bilmiyor.
+- Rakip: Saha360. Kaan "onlar pahalı" diyor ama fiyatlarını gören yok. En çok kaybettiğimiz şey bence "Excel ile idare ediyoruz"; bu da his, sayı yok.
+- CRM: HubSpot. Toplantının sayılması için: servis müdürü ya da genel müdür, 20+ teknisyen, bir dert söylemiş, günü belli.
+- İmzadan sonra müşteriye Levent (KAM) bakıyor. Üç ayda bir görüşme. Yenileme ihbarı sözleşme bitmeden 60 gün önce.
+- Müşteriden yazılı izin olmadan isim, rakam yok. İsimsiz anlatmak için de müşterinin maille "olur" demesi gerekiyor.
+- Ret listesi HubSpot'ta ve Cem'in tablosunda. "Aramayın" diyen hiçbir kanaldan aranmaz.
+- Ton: "Merhaba Tuna Bey," diye başlarız, siz deriz, "Sevgiler," ile biter. Kısa.
+- Kanıt için eşik: bir şeyi context'e "böyle" diye yazmadan en az 3 ayrı firmadan duymuş olalım.
